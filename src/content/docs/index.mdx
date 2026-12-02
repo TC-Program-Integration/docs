@@ -1,0 +1,28 @@
+---
+title: TC Program Integration docs
+description: How we build Power Platform apps, and the documentation of each project.
+template: splash
+hero:
+  tagline: How we build model-driven apps and flows as code, and the documentation of each project built that way.
+  actions:
+    - text: Start here
+      link: /docs/guide/
+      icon: right-arrow
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <LinkCard
+    title="Guide"
+    description="The shared way of working: set up, build a feature, write a flow, ship, and the reference."
+    href="/docs/guide/"
+  />
+  <LinkCard
+    title="NSEP"
+    description="National Simulator Evaluation Program: requests, evaluations, intake, GC Forms and the calendar."
+    href="/docs/nsep/"
+  />
+  <LinkCard title="TAN-BDN" description="The TAN-BDN request dialog, approver detection and acting sync." href="/docs/tan-bdn/" />
+  <LinkCard title="Français" description="Le guide en français." href="/docs/fr/" />
+</CardGrid>
