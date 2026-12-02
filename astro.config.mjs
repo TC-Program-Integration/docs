@@ -1,0 +1,38 @@
+// The TC Program Integration docs: one Starlight site for every project, published on GitHub Pages.
+// Each project is a topic with its own sidebar (sidebar.mjs); the shared guide is its own topic.
+import starlight from "@astrojs/starlight";
+import { defineConfig } from "astro/config";
+import mermaid from "astro-mermaid";
+import starlightLinksValidator from "starlight-links-validator";
+import starlightSidebarTopics from "starlight-sidebar-topics";
+import { sidebars } from "./sidebar.mjs";
+
+export default defineConfig({
+  site: "https://tc-program-integration.github.io",
+  base: "/docs",
+  trailingSlash: "always",
+  integrations: [
+    mermaid({ autoTheme: true }),
+    starlight({
+      title: "TC Program Integration docs",
+      logo: { src: "./src/assets/mark.svg" },
+      favicon: "/favicon.svg",
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/TC-Program-Integration/docs" }],
+      editLink: { baseUrl: "https://github.com/TC-Program-Integration/docs/edit/main/" },
+      lastUpdated: true,
+      customCss: ["./src/styles/custom.css"],
+      plugins: [
+        starlightLinksValidator({ errorOnLocalLinks: false }),
+        starlightSidebarTopics(
+          [
+            { label: "Guide", link: "/guide/", icon: "open-book", items: sidebars.guide },
+            { label: "NSEP", link: "/nsep/", icon: "puzzle", items: sidebars.nsep },
+            { label: "TAN-BDN", link: "/tan-bdn/", icon: "document", items: sidebars.tanbdn },
+            { label: "Français", link: "/fr/", icon: "translate", items: sidebars.fr },
+          ],
+          { exclude: ["/", "/index"] },
+        ),
+      ],
+    }),
+  ],
+});

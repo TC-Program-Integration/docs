@@ -1,0 +1,11 @@
+/* Site colours: the accent of the former docs. */
+:root {
+  --sl-color-accent-low: #dbe6fd;
+  --sl-color-accent: #2563eb;
+  --sl-color-accent-high: #1e3a8a;
+}
+:root[data-theme="dark"] {
+  --sl-color-accent-low: #1e2a4a;
+  --sl-color-accent: #3b82f6;
+  --sl-color-accent-high: #c7d7fb;
+}
