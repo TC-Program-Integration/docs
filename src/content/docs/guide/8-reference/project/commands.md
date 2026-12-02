@@ -46,7 +46,7 @@ Tables, columns, choices, relationships and keys written in TypeScript: [Define 
 
 | Command | Does | Needs |
 |---|---|---|
-| `pnpm check` | every check CI runs except the browser tests: `check:web`, `check:flows`, `docs:build`. The pre-push hook runs it. | uv |
+| `pnpm check` | every check CI runs except the browser tests: `check:web` and `check:flows`. The pre-push hook runs it. | uv |
 | `pnpm check:web` | `format:check`, `lint`, `type-check`, `test:coverage` | |
 | `pnpm check:flows` | `format:flows:check`, `lint:flows`, `type-check:flows`, `test:flows` | uv |
 | `pnpm format` / `pnpm format:check` | Prettier (`.prettierrc.json`, width 120) rewrites / only checks the web code, tools and config files | |

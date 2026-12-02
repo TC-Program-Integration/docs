@@ -15,7 +15,7 @@ title: "Commandes, configuration et conventions"
 | `pnpm dv:preview [feature]` | Ouvre le serveur d'aperçu local sur données simulées (`?lang=fr` ou sélecteur **Français (1036)** pris en charge) |
 | `pnpm schema:build` | Valide et compile `schema/` vers `schema/out/schema.json` |
 | `pnpm flows:build` | Compile tous les flux Python vers `flows/out/` (`--solution-name-fr`, `--publisher-name-fr` pris en charge par `flows/build-all.py`) |
-| `pnpm check` | Exécute `check:web` (Prettier, ESLint, `tsc`, couverture Vitest), `check:flows` (Ruff, `mypy`, `pytest`) et `docs:build` |
+| `pnpm check` | Exécute `check:web` (Prettier, ESLint, `tsc`, couverture Vitest), et `check:flows` (Ruff, `mypy`, `pytest`) |
 | `pnpm check:all` | Exécute `pnpm check` suivi des tests navigateur Playwright (`pnpm test:e2e`) |
 | `pnpm dv:q` / `dv:access` / `dv:pull` / `dv:verify` | Commandes Dataverse en lecture seule via `pac` (voir aussi `pac org who`) |
 | `pnpm dv:pull` | Extrait des lignes et options (`1033` + `1036`) depuis Dataverse vers un format prêt pour `mock-data.json` |

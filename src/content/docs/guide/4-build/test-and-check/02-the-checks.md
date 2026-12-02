@@ -55,7 +55,7 @@ pnpm check
 ```
 
 It runs `check:web` (format, lint, types, tests with coverage), `check:flows` (Black, Ruff, Pyright, flow
-tests) and `docs:build`. Add `pnpm test:e2e` when a page changed. To fix what can be fixed
+tests). Add `pnpm test:e2e` when a page changed. To fix what can be fixed
 automatically: `pnpm format`, `pnpm lint --fix`, `pnpm format:flows`, `pnpm lint:flows --fix`.
 
 ## Git hooks
@@ -77,7 +77,6 @@ In an emergency `git push --no-verify` skips the hook. CI still runs, and a fail
 | `web` | install with the lockfile, Prettier, ESLint, `tsc`, unit tests with coverage, the build; uploads `dist/` |
 | `e2e` | the Playwright tests in Chromium; uploads the report when one fails |
 | `flows` | Black, Ruff, Pyright, the flow tests, the build of the project's flows; uploads `flows/out/` |
-| `docs` | `pnpm docs:build` |
 | `CI passed` | fails when any job above failed, was cancelled or was skipped |
 
 Other workflow: `release.yml` builds a release when a `v*` tag is pushed

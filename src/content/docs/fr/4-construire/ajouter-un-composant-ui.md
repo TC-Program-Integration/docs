@@ -47,5 +47,5 @@ Avant chaque validation Git et en intégration continue :
 |---|---|
 | `pnpm check:web` | Formatage Prettier, ESLint, `tsc --noEmit` (app + schéma + doc) et tests Vitest avec seuils de couverture (`90 %` lignes/fonctions/instructions, `85 %` branches) |
 | `pnpm check:flows` | Formatage et lint Ruff, typage `mypy` et suite `pytest` |
-| `pnpm check` | Enchaîne `check:web`, `check:flows` et `docs:build` |
+| `pnpm check` | Enchaîne `check:web` et `check:flows` |
 | `pnpm test:e2e` | Exécute les tests Playwright dans Chromium contre le serveur d'aperçu |
