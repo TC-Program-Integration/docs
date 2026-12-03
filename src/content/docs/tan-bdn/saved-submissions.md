@@ -7,7 +7,8 @@ sidebar:
 > **For:** anyone changing, building or installing the Travel Requests page in the Support area.
 > **Result:** you know what the page does, which files draw it, and how to put it in the app.
 
-Open Andrew's HTML resource `nopspi_nopspi_tan_bdn_view` from Support to show one page with three tabs:
+Open the HTML resource `nopspi_tan_bdn_request_page.html` from Support with no data parameters to show one page
+with three tabs:
 
 - **My Submissions**: requests whose Employee is the signed-in user.
 - **My Team’s Submissions**: requests from the user's direct reports, or requests whose
@@ -55,7 +56,9 @@ existing web-resource link and plan-table button is unchanged.
 
 | Path | Does |
 |---|---|
-| `page/support.tsx` | the page's entry point: always mounts the hub, whatever the parameters |
+| `page/RequestEntry.tsx` | the shared router: `mode=review` opens one request with decision controls, `mode=view` a saved request, plan parameters the creation form, no parameters the hub |
+| `page/support.tsx` | the separate Support entry point: the hub, or one request for `mode=review` |
+| `page/saved/ReviewRequestPage.tsx`, `page/saved/ApprovalActions.tsx`, `page/saved/approval.ts` | the review link's page, the Approve and Deny buttons, and the eligibility check and decision write |
 | `page/hub/TravelRequestsPage.tsx` | the three tabs (the UI kit's `Tabs`), the open request with Back, the Start over question (`ConfirmDialog`) |
 | `page/hub/SubmissionList.tsx` | one list: a `DataTable` whose first column opens the request, Refresh, and Previous / Page N / Next |
 | `page/hub/submissions.ts` | the FetchXML of each list (paged with Dataverse's paging cookie) and the plan picker |
@@ -80,23 +83,29 @@ native one. The form and dialog path keeps using the native client when it is th
 
 ## Upload the prepared resources
 
-Build the isolated Support page with `pnpm build:support-travel` (the same as `node tools/build-support-travel.mjs`, no arguments). It writes only to
-`tools/.out/support-travel-andrew`, under Andrew's three resource names. Use the existing
-development/Sandbox solution. Update only Andrew's three resources with those files (local
-filenames add the corresponding extension):
+Use the existing four-resource setup. `pnpm build` writes the files to `dist/`; upload each file to its existing
+resource with the same name in the Sandbox solution:
 
-- HTML: `nopspi_nopspi_tan_bdn_view`
-- JavaScript: `nopspi_nopspi_tan_bdn_view_page`
-- CSS: `nopspi_nopspi_support_tan_bdn_request_page`
+- `nopspi_tan_bdn_request_command.js`
+- `nopspi_tan_bdn_request_page.html`
+- `nopspi_tan_bdn_request_page.js`
+- `nopspi_tan_bdn_request_page.css`
 
-Save and publish these resources. The isolated build does not replace the shared resources,
-command buttons, deployment manifest, or the colleague's four existing resources.
+Save and publish the four resources. The shared page routes by its parameters: no data opens the submissions hub,
+plan table and ID data open a new request, `mode=view&id=...` opens a read-only saved request, and
+`mode=review&id=...` opens one saved request with eligibility-checked decision controls, used by the
+[Teams review card](/docs/tan-bdn/request-approvals/). Existing plan commands remain `TanBdnRequest.open`; no new web
+resources or command bindings are needed.
+
+Updating these shared files deploys the current implementation everywhere they are used, so check the plan
+creation dialogs as well as Support. The separate three-resource Support page (`pnpm build:support-travel`, written
+to `tools/.out/`) stays available for environments that already use it; it is not needed for the four-resource setup.
 
 ## Replace the navigation entry
 
 1. In the NOIR App designer, choose **Add page > Web resource**.
-2. Select Andrew's HTML resource `nopspi_nopspi_tan_bdn_view`.
-3. Enable navigation and label the page **Travel Requests**.
+2. Select the HTML resource `nopspi_tan_bdn_request_page.html`.
+3. Enable navigation and label the page **TAN/BDN Requests**.
 4. Place this new page under **Support**.
 5. Remove the legacy table entry from navigation, retaining its table in the app if still needed
    elsewhere. Do not delete the table, its forms, or any records.
@@ -202,7 +211,20 @@ The existing plan preview remains available when that checkbox is cleared.
 Open a team request to check the read-only viewer retains the employee's saved name, not the manager's.
 The local preview evaluates the submissions FetchXML filters, but does not emulate Dataverse
 permissions or real sign-in. These are fictional identities; this selector is only in the local preview.
-The manager page is a review interface: it does not currently offer Approve/Reject actions.
+Eligible direct managers and assigned approvers see **Approve** and **Deny** below the final Travel Directive section
+of a fully loaded saved form. The traveller cannot decide their own request, and the request must still have
+**Request Created** status. Approve sets Approval Status to the metadata choice **Approved** and `nopspi_approved` to
+true; Deny selects **Rejected** (or **Denied**) and sets that boolean to false. The decision values come from live
+metadata, not the preview's numbers. The buttons are disabled while saving and disappear after success; a failed
+write shows an error and allows a retry. Both visited lists reload their current page after a decision. All decision
+controls, status labels and messages are in English and French.
+
+In the preview, updates are kept in memory until the page reloads (the mock data's `persistUpdatesInMemory`); they
+never touch Dataverse. Managers need Write access to the record and the approval fields. The browser's eligibility
+checks do not enforce authorization outside this page, nor stop two reviewers overwriting each other: enforce the
+same manager, approver, pending and self-approval checks server-side before production. The
+[Teams review card](/docs/tan-bdn/request-approvals/) opens this viewer; the
+[decision email](/docs/tan-bdn/request-decision/) handles the saved status.
 
 Run the automated manager checks with:
 

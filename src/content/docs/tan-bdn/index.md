@@ -22,6 +22,8 @@ components, the tests and the tools. The dialog is drawn with **React**.
 | [Switch over from the old dialog](/docs/tan-bdn/switch-over/) | the new web resource names and the command change, once |
 | [Approver detection](/docs/tan-bdn/approver-detection/) | how "Whose approval are you seeking?" is filled in |
 | [Acting sync](/docs/tan-bdn/acting-sync/) | the flow: what it does, importing it, its findings |
+| [Teams review notifications](/docs/tan-bdn/request-approvals/) | private Teams review cards, decisions in the app, setup and recovery |
+| [Decision notification email](/docs/tan-bdn/request-decision/) | the email to the employee when a request is approved or rejected |
 | [Travel Requests page (Support)](/docs/tan-bdn/saved-submissions/) | the submissions hub in Support: its tabs, files and how to install it |
 
 ## The dialog's files

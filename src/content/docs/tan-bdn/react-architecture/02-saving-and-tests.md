@@ -26,7 +26,8 @@ sequenceDiagram
     P->>Q: createRequest(values, context, onProgress)
     Q->>D: create the request
     Q->>D: link the transportation modes
-    alt linking fails
+    Q->>D: mark approval ready after modes succeed
+    alt linking or readiness fails
       Q->>D: delete the request again
       Q-->>P: Nothing was saved: ... (reason)
       P-->>U: Saving failed: ... , Save is enabled again
@@ -38,6 +39,11 @@ sequenceDiagram
 ```
 
 *Save stays disabled after success, so the request cannot be created twice.*
+
+The last write sets `nopspi_teamsapprovalid` to `ready`: the signal for the
+[Teams review notification](/docs/tan-bdn/request-approvals/). The optional text column must exist, and the employee
+must be allowed to write it, before this app version is deployed. The notification flow replaces it with `notifying`,
+then `notified`. A failed readiness write is a failed save, with the same rollback as a failed transportation link.
 
 ## How the tests map to the files
 

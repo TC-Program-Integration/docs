@@ -324,6 +324,8 @@ export const sidebars = {
           ]
         },
         "tan-bdn/request-confirmation",
+        "tan-bdn/request-decision",
+        "tan-bdn/request-approvals",
         "tan-bdn/saved-submissions",
         "tan-bdn/bilingual"
       ]
