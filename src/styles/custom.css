@@ -9,3 +9,13 @@
   --sl-color-accent: #3b82f6;
   --sl-color-accent-high: #c7d7fb;
 }
+
+/* The Transport Canada wordmark is wide: keep it short, and on a phone show it without the site title. */
+.site-title img {
+  height: 1.5rem;
+}
+@media (max-width: 50rem) {
+  .site-title span {
+    display: none;
+  }
+}
