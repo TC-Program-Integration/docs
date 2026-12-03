@@ -39,7 +39,8 @@ solution. Its definition is `flow.json` (in the project repo), generated from th
        them to schedule the on-site evaluation. The inspector is emailed to schedule it, with the link (the lead team
        when there is no inspector).
    - **Information required**: the contact is emailed (bilingual): the request is missing information or documents,
-     please fix the items below and resubmit. The intake issues of the request are listed when there are any.
+     please fix the items below and resubmit. The intake issues of the request are listed when there are any, then
+     the request's "complete package" list (see [The package lists](#the-package-lists)).
    - **Scheduled**: when no evaluation has this request, one is created: the request's simulator, the request, type
      Initial for a new simulator, Recurrent for a recurrent request, Special otherwise, planned start the on-site
      date (or today when there is none), the same day as planned end (a new evaluation covers one day until a planner
@@ -47,7 +48,9 @@ solution. Its definition is `flow.json` (in the project repo), generated from th
      is `<TC ID> - <type label> - <planned start yyyy-MM-dd>`, for example `1234 - Recurrent - 2027-05-01`. Then the
      contact is emailed the date.
    - **Completed**: by request type, a voluntary suspension sets the simulator to Voluntarily suspended, a
-     reinstatement sets it to Active. Then the contact is emailed that the request is completed.
+     reinstatement sets it to Active. Then the contact is emailed that the request is completed, with the operator's
+     responsibilities under TP 9685 (maintain the device to its standards, tell NSEP of any change of status, use it
+     only in approved training programs), except for a voluntary suspension.
    - **Rejected**: the contact is emailed a text chosen by the rejection reason (see the rules below).
    - **Withdrawn**: the contact is emailed the status.
 
@@ -92,6 +95,26 @@ bad address does not stop the others. The run ends as Failed at the end when any
   - Any other reason, or none: the generic rejection text.
 - **Recipients.** The contact is the request's contact email. The inspector is the request's inspector; when there is
   none, the lead team (the NSEP lead team email variable).
+- **Signature.** Every contact email ends each language with the lead's NSEP signature: the program, Transport
+  Canada Civil Aviation, the Government of Canada and the shared mailbox (`lib/nsep/email.py`).
+
+## The package lists
+
+The lead's stock replies are the "complete package" lists (`flows/lib/nsep/package_texts.py`), sent in the
+acknowledgement and the Information required email. The request form replaces the Letter of Intent and the
+Qualification Profile, so no list asks for those templates; the documents go to the organization's S-Filer channel.
+`flows/lib/nsep/packages.py` picks the list at run time from the request's type and **evaluation route** (an empty
+route is Canada); the first rule that matches wins:
+
+| Route | Request type | List |
+|---|---|---|
+| Foreign | New simulator, upgrade, reinstatement | Foreign: the MQTG, the foreign authority's qualification documents, the Cost Recovery Form signed for this evaluation |
+| BASA SIP | New simulator, upgrade, reinstatement, recurrent | BASA SIP: FAA forms T001 (with T001a) and T002 |
+| Any | New simulator, upgrade, reinstatement | Initial: the proposed validation data (TP 9685, 3.2) if applicable, the proposed QTG; one request per configuration or aircraft model |
+| Any | Change | Modification or update: a Letter of Compliance (3.4.3 c), the proposed MQTG if the change remasters or revises it |
+| Any | Recurrent (in Canada or abroad), voluntary suspension, relocation | none |
+
+Interim and additional qualifications use the initial list until they have their own.
 
 ## Settings and placeholders
 
@@ -100,9 +123,11 @@ bad address does not stop the others. The run ends as Failed at the end when any
 (`EVALUATION_TYPE_LABELS`, used in the evaluation's name).
 
 The emails have placeholders in braces, filled in by the steps: `{number}` is the request number, `{date}` a date
-(`yyyy-MM-dd`), `{issues_en}` and `{issues_fr}` the intake issues (empty when there are none) and `{link}` the link to
-the request record. The English and French texts are short and polite, in the tone of Government of Canada
-correspondence. The French texts are drafts until a French reviewer has read them.
+(`yyyy-MM-dd`), `{issues_en}` and `{issues_fr}` the intake issues (empty when there are none), `{package_en}` and
+`{package_fr}` the request's package list (empty when its type has none) and `{responsibilities_en}` and
+`{responsibilities_fr}` the operator's responsibilities (empty for a voluntary suspension). The English and French
+texts are short and polite, in the tone of Government of Canada correspondence, and end with their last sentence: the
+signature is added by `lib.nsep.email.bilingual`. The French texts are drafts until a French reviewer has read them.
 
 The shared values come from `flows/lib/nsep/`: the shared mailbox, the lead team address, the record link, the Eastern
 date, the child flow and the service standards.
@@ -130,10 +155,9 @@ The choice numbers are not written in the flow. The first actions are the choice
 numbers of these options by their English labels: the seven statuses with a condition, the rejection reasons, the
 request types (new simulator, recurrent, voluntary suspension, reinstatement), the evaluation types (Initial, Recurrent,
 Special), the evaluation status Planned, the simulator statuses (Active, Voluntarily suspended) and the preliminary
-evaluation deadline of the service standards. The list is `CHOICE_KEYS` in `settings.py`. `statecode` values stay numeric.
-
-The emails are still sent from the mailbox literal in `flows/lib/nsep/email.py` until that shared helper reads the
-shared mailbox variable.
+evaluation deadline of the service standards, and the types and routes the package lists read (`PACKAGE_KEYS` and
+`RESPONSIBILITY_KEYS` of `lib/nsep/packages.py`). The list is `CHOICE_KEYS` in `settings.py`. `statecode` values stay
+numeric.
 
 ## Tests
 
