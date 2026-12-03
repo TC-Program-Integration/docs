@@ -59,12 +59,16 @@ Both run before `If_email_errors`, which stays the last action, and both are ski
 
 The acknowledgement uses the `DOCUMENTS_ATTACHED` paragraph: "The documents you attached to the form have been received
 with your request. To send comments or other documents, email the shared mailbox with the request number and the TC ID
-in the subject line." The French text has the same meaning.
+in the subject line." Then the S-Filer paragraph asks for the QTG and other large files there. The French text has the
+same meaning.
 
 ## Questions to answers
 
 The GC Forms form keeps the **same 32 questions, sections and choice lists** as the Letter of Intent form
-(`notes/v2-intake-form.md`), so each question maps to its answer as `flows/lib/intake_gcforms/questions.py` says. What differs is how
+(`notes/v2-intake-form.md`), plus the six application answers of the lead's decision 27 (33 to 38): the evaluation
+route and the device use on the Request page, and on the Comments page the form's QTG timing question (the QTG
+commitment), the alternate means of compliance requested and the two optional BASA SIP questions (Canadian airport
+scenes, Canadian companies using the device). Each question maps to its answer as `flows/lib/intake_gcforms/questions.py` says. What differs is how
 a question is found: by the GC Forms element id, in `ELEMENT_IDS` (`flows/lib/intake_gcforms/settings.py`). The labels
 of the choices are the same maps (`flows/lib/intake/choices.py`).
 
@@ -77,12 +81,13 @@ of the choices are the same maps (`flows/lib/intake/choices.py`).
 
 A QTG package received at intake is a request document. The lead creates the QTG submission (`nopspi_qtgsubmission`):
 creating it at intake would move the request to QTG review before the lead has accepted it. A full QTG package is often
-larger than 10 MB: it still comes by TitanFile or email.
+larger than 10 MB: it comes through the operator's S-Filer channel, as the acknowledgement asks.
 
 ## Settings and placeholders
 
 - `ELEMENT_IDS`: filled from the form built in GC Forms on 2026-11-18 (the Simulator section shares one element between
-  each New simulator question and its existing-simulator comparison). The ids are checked against the form's template
+  each New simulator question and its existing-simulator comparison). The five new questions of decision 27 have the
+  element ids after the form's last one, given on their question rows before the form file is generated. The ids are checked against the form's template
   after any rebuild; a changed id stops the answers from being read, so keep the flow off until the ids match.
 - The register row's `nopspi_DocumentElements` (a column of the GC Forms form register): the element ids that are file
   elements, with the kind of document each one gives (QTG, Modification sheet, SLA agreement, Other). It belongs to the

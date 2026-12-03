@@ -86,7 +86,11 @@ the English half.
    acknowledgement (English, a rule, French) goes to the contact from the shared mailbox. Subject
    `NSEP request received / Demande reçue par le NSEP – <number>`. The paragraph for requests with intake issues
    is in both languages. The SLA sentence (SLA holders email the signed agreement to the shared mailbox, quoting the
-   request number) is in both languages too. The text is the "Acknowledgement email" of `notes/v2-intake-form.md`.
+   request number) is in both languages too. After the issues paragraph comes the request's "complete package" list,
+   picked from the answers' request type and evaluation route (see
+   [The package lists](/docs/nsep/lifecycle/request-status/#the-package-lists)); the S-Filer paragraph asks for the QTG
+   and other large files there; each language ends with the lead's signature. The text is the "Acknowledgement email"
+   of `notes/v2-intake-form.md`, in `flows/lib/intake/acknowledgement.py`.
 9. **Send_lead_notice**: to the NSEP lead team variable (`nopspi_NsepLeadTeamEmail`), subject `New request <number> - <type> / Nouvelle demande <number> -
    <type>` (English, then French), the request's link, the operator, the TC ID and the issue lines as a list (or "No
    intake issues").
@@ -105,18 +109,22 @@ what the intake email does today, so a channel that passes none gets the same ac
 |---|---|---|
 | `before_errors` | none | The channel's own actions that run before the email-errors check, which stays the last action. The check waits for each of them in any status. The intake email writes its request form file and deletes its temporary folder here. |
 | `channel_checks` | none | The channel's own check actions. Each one appends lines to the Intake issues array with `add_issue`. They run after the lookups and before Create_request, so their lines reach the request, the issues paragraph of the acknowledgement and the lead notice. A channel check reads the answers and the lookups, not the request. |
-| `documents_paragraph` | `DOCUMENTS_BY_EMAIL` | Which paragraph about documents the acknowledgement uses. `DOCUMENTS_BY_EMAIL` asks the contact to email comments and documents to the shared mailbox (the current text). `DOCUMENTS_ATTACHED` says that the documents attached to the form were received, and asks for later ones by email (GC Forms). Both are in `flows/lib/intake/texts.py`. |
+| `documents_paragraph` | `DOCUMENTS_BY_EMAIL` | Which paragraph about documents the acknowledgement uses. `DOCUMENTS_BY_EMAIL` asks the contact to email comments and documents to the shared mailbox (the current text). `DOCUMENTS_ATTACHED` says that the documents attached to the form were received, and asks for later ones by email (GC Forms). Both are followed by the S-Filer paragraph, and are in `flows/lib/intake/acknowledgement.py`. |
 
 ## Settings and placeholders
 
 - `flows/lib/intake/settings.py`: the variable names, the action names the rules read, `MAX_TC_ID_DIGITS = 6` and
   the `NEW-` prefix.
-- `flows/lib/intake/choices.py`: the English and French labels of the request types, the priorities, the yes/no answers
-  and the qualification levels, each mapped to its English label, and the English text of each level and request type.
-  Shared by every form channel.
+- `flows/lib/intake/choices.py`: the English and French labels of the request types, the priorities, the yes/no
+  answers, the qualification levels, the evaluation routes, the device uses and the QTG commitments, each mapped to its
+  English label, and the English text of each level and request type. Shared by every form channel.
 - `flows/lib/intake/lookup.py`: the choice lookup every run starts with (see Dynamic values below).
-- The email wording is in `flows/lib/intake/texts.py`. The "(to confirm)" and "reference to confirm" markers of
-  `notes/v2-intake-form.md` are kept in the text until the team confirms them.
+- The email wording is in `flows/lib/intake/acknowledgement.py` (the acknowledgement) and `texts.py` (its subject, the
+  issues paragraph and the lead notice). The "reference to confirm" markers of `notes/v2-intake-form.md` are kept in
+  the text until the team confirms them.
+- The request gets the six application answers of the lead's decision 27 (evaluation route, device use, QTG
+  commitment, alternate means of compliance, and the BASA SIP airport scenes and Canadian companies). A channel that
+  does not ask them leaves them empty; the email channel's Word file asks none.
 
 ## Dynamic values
 

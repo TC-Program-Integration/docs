@@ -303,8 +303,15 @@ Status Reason (design section 3), set by the request-status and qtg-review flows
 | `nopspi_typerating`                | text 100                                       |             | Associated aircraft type rating                                                                                  |
 | `nopspi_authorityid`               | text 100                                       |             | The device's id with the local or foreign authority                                                              |
 | `nopspi_approvalauthority`         | text 200                                       |             | TCCA operations approval authority                                                                               |
+| `nopspi_evaluationroute`           | choice (local)                                 |             | Canada, Foreign, BASA SIP: picks the documents the emails ask for; empty is Canada                              |
+| `nopspi_deviceuse`                 | choice (local)                                 |             | Approved training program, Dry lease only, Other purposes (cost recovered)                                       |
+| `nopspi_qtgcommitment`             | choice (local)                                 |             | Where the QTG tests are run: Factory (45 days before) or On site (30 days before)                                |
+| `nopspi_amcrequested`              | multiple lines 4,000                           |             | The alternate means of compliance the operator asks for                                                          |
+| `nopspi_airportscenes`             | multiple lines 4,000                           |             | BASA SIP: the Canadian airport scenes the device will use                                                        |
+| `nopspi_canadiancompanies`         | multiple lines 4,000                           |             | BASA SIP: the Canadian companies that will use the device                                                        |
 
-The last eleven are the request's own Letter of Intent answers (the form: `notes/v2-intake-form.md`).
+From `nopspi_requestedevaluationdate` on, the columns are the request's own Letter of Intent answers (the form:
+`notes/v2-intake-form.md`); the last six are the application answers of the lead's decision 27.
 Answers that describe the device (aircraft type, manufacturer, type and level, location, qualification
 standard) are not copied onto the request: intake fills them on a new Proposed simulator, and for a
 known simulator lists the differences in Intake issues.
