@@ -46,5 +46,5 @@ Vous n'avez pas besoin d'une connexion Dataverse pour développer ou lancer les 
 Ce dépôt sert à la fois de **gabarit de départ** (*starter*) et de source du **kit partagé** :
 
 - `kit.json` énumère les dossiers et outils communs à tous les projets (`src/core`, `src/ui`, `flows/lib/flowkit`, `tools`, `docs/theme`, etc.).
-- Un projet dérivé récupère les nouveautés du gabarit avec `pnpm kit:update` et renvoie une amélioration générique avec `pnpm kit:push --pr` (voir [Maintenir le kit et la documentation](/docs/fr/7-maintenir/maintenir-le-kit-et-la-doc/)).
+- Un projet dérivé récupère les nouveautés du gabarit avec `pnpm kit:update` et renvoie une amélioration générique avec `pnpm kit:push --pr` (voir [Maintenir le kit et la documentation](/docs/fr/guide/7-maintain/maintain-the-kit-and-docs/)).
 - Aucun fichier de code, de test, d'outil ou de flux ne dépasse **175 lignes** (`test/unit/file-length.test.ts`).

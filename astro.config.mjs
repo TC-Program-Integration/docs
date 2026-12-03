@@ -14,7 +14,17 @@ export default defineConfig({
   integrations: [
     mermaid({ autoTheme: true }),
     starlight({
-      title: "TC Program Integration docs",
+      title: {
+        en: "TC Program Integration docs",
+        fr: "Documentation TC Program Integration",
+      },
+      // English is the root locale (no /fr prefix). French pages live in src/content/docs/fr/ at the
+      // same paths as their English counterparts, so the language picker links them.
+      defaultLocale: "root",
+      locales: {
+        root: { label: "English", lang: "en" },
+        fr: { label: "Français", lang: "fr" },
+      },
       logo: {
         light: "./src/assets/tc-logo.svg",
         dark: "./src/assets/tc-logo-dark.svg",
@@ -32,7 +42,6 @@ export default defineConfig({
             { label: "Guide", link: "/guide/", icon: "open-book", items: sidebars.guide },
             { label: "NSEP", link: "/nsep/", icon: "puzzle", items: sidebars.nsep },
             { label: "TAN-BDN", link: "/tan-bdn/", icon: "document", items: sidebars.tanbdn },
-            { label: "Français", link: "/fr/", icon: "translate", items: sidebars.fr },
           ],
           { exclude: ["/", "/index"] },
         ),

@@ -1,0 +1,31 @@
+---
+title: Documentation TC Program Integration
+description: Comment nous construisons les applications Power Platform, et la documentation de chaque projet.
+template: splash
+hero:
+  tagline: Comment nous construisons les applications pilotées par modèle et les flux en tant que code, et la documentation de chaque projet bâti ainsi.
+  actions:
+    - text: Commencer ici
+      link: /docs/fr/guide/
+      icon: right-arrow
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <LinkCard
+    title="Guide"
+    description="La façon de travailler commune : installation, construction d'une fonctionnalité, flux, livraison et référence."
+    href="/docs/fr/guide/"
+  />
+  <LinkCard
+    title="NSEP"
+    description="Programme national de simulateur d'évaluation : demandes, évaluations, réception, GC Forms et calendrier. (Documentation en anglais.)"
+    href="/docs/nsep/"
+  />
+  <LinkCard
+    title="TAN-BDN"
+    description="La boîte de dialogue de demande TAN-BDN, la détection des approbateurs et la synchronisation des intérimaires. (Documentation en anglais.)"
+    href="/docs/tan-bdn/"
+  />
+</CardGrid>

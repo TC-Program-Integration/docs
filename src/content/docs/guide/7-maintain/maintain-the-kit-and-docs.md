@@ -1,0 +1,46 @@
+---
+title: "Maintain the kit and the documentation"
+---
+
+> **For:** pulling updates to the shared kit into a project, sending a fix back to the template, and writing or publishing the bilingual documentation.
+> **Result:** the shared base stays in sync across projects and the documentation stays accurate.
+
+## 1. Update the kit in a project (`pnpm kit:update`)
+
+When a new version of `Power-Platform-Starter` improves `@core`, `@ui`, `flowkit` or `tools/`:
+
+```powershell
+pnpm kit:update ..\Power-Platform-Starter
+pnpm check
+```
+
+`kit:update` copies only the paths declared in `kit.json`, without overwriting your features (`src/features/`), your configuration (`webresources.config.mjs`, `flows/solution.json`) or your schema. The documentation is not part of the kit: it lives in the docs repository.
+
+## 2. Send a fix back to the template (`pnpm kit:push`)
+
+If you fix a bug or add a generic component in `src/core/`, `src/ui/` or `flows/lib/flowkit/` inside a project:
+
+```powershell
+pnpm kit:push ..\Power-Platform-Starter --pr
+```
+
+This command opens a branch and a pull request against the template repository, so every project benefits.
+
+## 3. Write the documentation
+
+The documentation of every project lives in one public repository,
+[TC-Program-Integration/docs](https://github.com/TC-Program-Integration/docs), rendered by
+[Astro Starlight](https://starlight.astro.build) and published to GitHub Pages on every merge into `main`.
+
+- The pages are in `src/content/docs/`: `guide/` (the shared guide), one folder per project
+  (`nsep/`, `tan-bdn/`), and `fr/` (the French version of the same pages, at the same paths).
+- Add every new page to its topic's menu in `sidebar.mjs` (the path without `.md`).
+- Asides are written `:::note[Title]` ... `:::` (also `:::tip`, `:::caution`, `:::danger`).
+- `pnpm check` in the docs repository builds the site and fails on a broken link or `#heading` anchor.
+
+:::caution[The site is public]
+Never write an environment address, a record or subscription id, a person's name or email, a key, or how to get access to a system.
+:::
+
+Details: [Write the docs](/docs/guide/7-maintain/write-the-docs/) and
+[Publish the docs](/docs/guide/7-maintain/publish-the-docs/).
