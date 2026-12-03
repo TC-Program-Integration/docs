@@ -28,8 +28,9 @@ Name things by their role ("the dev environment", "the Program Integration team"
 
 | File | What it is |
 |---|---|
-| `src/content/docs/` | the pages: `guide/` (the shared guide), one folder per project (`nsep/`, `tan-bdn/`), `fr/` (the French guide) |
-| `sidebar.mjs` | the sidebar of each topic (one topic per project, plus the guide and the French pages) |
+| `src/content/docs/` | the English pages (the root locale): `guide/` (the shared guide), one folder per project (`nsep/`, `tan-bdn/`) |
+| `src/content/docs/fr/` | the French pages (the `fr` locale). A French page has the same path as its English page, for example `fr/guide/1-learn/01-power-platform.md` for `guide/1-learn/01-power-platform.md`, so the language picker finds it. A page without a French version shows the English one |
+| `sidebar.mjs` | the sidebar of each topic (one topic per project, plus the guide). Both languages use it |
 | `astro.config.mjs` | the site's name, logo, topics and plugins |
 | `src/styles/custom.css` | the site colours |
 | `src/assets/`, `public/` | the logo, and files served as they are (`favicon.svg`) |

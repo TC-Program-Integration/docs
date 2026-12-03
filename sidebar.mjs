@@ -1,4 +1,5 @@
-// The sidebar of each topic (one per project, plus the shared guide and the French pages).
+// The sidebar of each topic (one per project, plus the shared guide). Starlight localizes these links:
+// the French site shows the same tree, with each page's French version under fr/ (same path).
 export const sidebars = {
   "guide": [
     {
@@ -59,6 +60,7 @@ export const sidebars = {
         },
         "guide/4-build/read-real-data",
         "guide/4-build/define-the-schema",
+        "guide/4-build/bilingual-english-french",
         {
           "label": "Add a UI component",
           "collapsed": true,
@@ -143,6 +145,7 @@ export const sidebars = {
     {
       "label": "Maintain",
       "items": [
+        "guide/7-maintain/maintain-the-kit-and-docs",
         "guide/7-maintain/update-the-kit",
         "guide/7-maintain/send-kit-changes-back",
         "guide/7-maintain/write-the-docs",
@@ -153,10 +156,12 @@ export const sidebars = {
       "label": "Reference",
       "items": [
         "guide/8-reference",
+        "guide/8-reference/schema-flows-and-tools",
         {
           "label": "Project & Setup",
           "collapsed": true,
           "items": [
+            "guide/8-reference/project/commands-and-configuration",
             "guide/8-reference/project/commands",
             "guide/8-reference/project/configuration",
             "guide/8-reference/project/conventions",
@@ -167,6 +172,7 @@ export const sidebars = {
           "label": "Web Resources & UI",
           "collapsed": true,
           "items": [
+            "guide/8-reference/web-resources/core-and-ui-components",
             "guide/8-reference/web-resources/core-api",
             "guide/8-reference/web-resources/ui-components",
             "guide/8-reference/web-resources/ui-components-data",
@@ -326,77 +332,6 @@ export const sidebars = {
       "label": "History",
       "items": [
         "tan-bdn/history/tan-bdn-lessons"
-      ]
-    }
-  ],
-  "fr": [
-    {
-      "label": "Commencer ici",
-      "items": [
-        "fr"
-      ]
-    },
-    {
-      "label": "Apprendre",
-      "items": [
-        "fr/1-apprendre/01-power-platform",
-        "fr/1-apprendre/02-fonctionnement-du-projet",
-        "fr/1-apprendre/03-react-dans-les-ressources-web"
-      ]
-    },
-    {
-      "label": "Installation",
-      "items": [
-        "fr/2-installation/01-installer",
-        "fr/2-installation/02-nouveau-projet"
-      ]
-    },
-    {
-      "label": "Première fonctionnalité",
-      "items": [
-        "fr/3-premiere-fonctionnalite/premiere-fonctionnalite"
-      ]
-    },
-    {
-      "label": "Construire",
-      "items": [
-        "fr/4-construire/construire-une-fonctionnalite",
-        "fr/4-construire/bilinguisme-et-francais",
-        "fr/4-construire/definir-le-schema",
-        "fr/4-construire/ajouter-un-composant-ui"
-      ]
-    },
-    {
-      "label": "Flux",
-      "items": [
-        "fr/5-flux/construire-un-flux"
-      ]
-    },
-    {
-      "label": "Livrer",
-      "items": [
-        "fr/6-livrer/deployer-et-livrer"
-      ]
-    },
-    {
-      "label": "Maintenir",
-      "items": [
-        "fr/7-maintenir/maintenir-le-kit-et-la-doc"
-      ]
-    },
-    {
-      "label": "Référence",
-      "items": [
-        "fr/8-reference",
-        "fr/8-reference/commandes-et-configuration",
-        "fr/8-reference/core-et-composants-ui",
-        "fr/8-reference/schema-flux-et-outils"
-      ]
-    },
-    {
-      "label": "Aide",
-      "items": [
-        "fr/9-aide/acces-securite-et-depannage"
       ]
     }
   ]

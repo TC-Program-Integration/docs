@@ -46,4 +46,4 @@ L'API cliente `Xrm.Utility.getGlobalContext().userSettings.languageId` indique l
 l'utilisateur dans Power Apps. Le socle `@core` et le kit `@ui` lisent automatiquement cette valeur afin
 d'afficher l'interface, les options de liste déroulante et les messages d'erreur dans la bonne langue, tout en
 permettant de basculer en direct grâce à `<LanguageSwitch />` ou `<SettingsButton />`. Consultez
-[Bilinguisme anglais et français](/docs/fr/4-construire/bilinguisme-et-francais/) pour tous les détails.
+[Bilinguisme anglais et français](/docs/fr/guide/4-build/bilingual-english-french/) pour tous les détails.

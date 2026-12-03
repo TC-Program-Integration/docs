@@ -9,7 +9,7 @@ https://tc-program-integration.github.io/docs/
 | `src/content/docs/guide/` | the shared guide: set up, build, flows, ship, maintain, reference |
 | `src/content/docs/nsep/` | NSEP |
 | `src/content/docs/tan-bdn/` | TAN-BDN |
-| `src/content/docs/fr/` | the guide in French |
+| `src/content/docs/fr/` | the French locale: the same paths as the English pages, translated (see `guide/7-maintain/write-the-docs.md`) |
 
 ```powershell
 pnpm install
