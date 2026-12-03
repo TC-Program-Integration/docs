@@ -15,7 +15,11 @@ export default defineConfig({
     mermaid({ autoTheme: true }),
     starlight({
       title: "TC Program Integration docs",
-      logo: { src: "./src/assets/mark.svg" },
+      logo: {
+        light: "./src/assets/tc-logo.svg",
+        dark: "./src/assets/tc-logo-dark.svg",
+        alt: "Transport Canada / Transports Canada",
+      },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/TC-Program-Integration/docs" }],
       editLink: { baseUrl: "https://github.com/TC-Program-Integration/docs/edit/main/" },

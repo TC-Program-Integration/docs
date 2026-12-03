@@ -19,3 +19,9 @@ pnpm check    # type checks and builds; fails on a broken link
 
 Every page is in a topic's sidebar in `sidebar.mjs`. This repo and the site are **public**: no
 environment addresses, ids, names, emails or keys. See `guide/7-maintain/write-the-docs.md`.
+
+## Credits
+
+The Transport Canada logo is
+[public domain, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transport_Canada_-_Transports_Canada_Logo.svg);
+`src/assets/tc-logo-dark.svg` is the same logo with white text for the dark theme.
