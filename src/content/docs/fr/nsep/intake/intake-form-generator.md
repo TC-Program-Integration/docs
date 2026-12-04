@@ -1,0 +1,217 @@
+---
+title: "Générateur du formulaire de réception (lettre d'intention dans Formulaires GC)"
+sidebar:
+  label: "Générateur de formulaire"
+---
+
+> **Pour :** les administrateurs NSEP qui modifient la lettre d'intention, et l'équipe d'intégration des programmes qui exécute la Fonction.
+> **Résultat :** le formulaire est conservé sous forme de données dans l'application NSEP, la Fonction génère le fichier de formulaire Formulaires GC à partir de celles-ci, et un administrateur
+> importe ce fichier dans Formulaires GC. La Fonction vérifie ensuite le formulaire importé par rapport aux données.
+
+Le formulaire n'est plus construit à la main dans Formulaires GC. Ses questions, pages, options et itinéraires sont des lignes dans cinq tables Dataverse.
+Une modification dans l'application NSEP devient un nouveau fichier de formulaire, afin que les identifiants d'élément demeurent stables et que le formulaire Formulaires GC concorde avec les données.
+
+## Les tables
+
+| Table | Ce qu'est une ligne |
+|---|---|
+| `nopspi_intakeform` | Le formulaire : ses titres et textes, son statut, sa version, le fichier généré et le dernier identifiant d'élément attribué |
+| `nopspi_intakepage` | Une page du formulaire, avec son identifiant de groupe Formulaires GC et sa page suivante |
+| `nopspi_intakequestion` | Une question : son type, son identifiant d'élément, son numéro de réponse (pour le flux de réception) et sa page |
+| `nopspi_intakechoice` | Une option d'une question à boutons radio ou liste déroulante, à une position fixe |
+| `nopspi_intakeroute` | Un itinéraire : l'option qui dirige le répondant d'une page à une autre |
+
+Le schéma se trouve dans `schema/intake/` ; la référence des tables est dans [Modèle de données](/docs/fr/nsep/foundation/data-model/), section « Formulaire de réception ».
+
+### Valeurs des choix
+
+Dataverse stocke chaque choix sous la forme 897630000 plus sa position. La Fonction lit les valeurs stockées, elle utilise donc ces nombres.
+N'utilisez pas les positions 0 à 6 dans du code ou dans un flux.
+
+| Statut (`nopspi_status`) | Valeur |
+|---|---|
+| Draft (Brouillon) | 897630000 |
+| Generation requested (Génération demandée) | 897630001 |
+| Generated (Généré) | 897630002 |
+| Verified in GC Forms (Vérifié dans Formulaires GC) | 897630003 |
+| Does not match GC Forms (Ne correspond pas à Formulaires GC) | 897630004 |
+| Failed (En échec) | 897630005 |
+| Verification requested (Vérification demandée) | 897630006 |
+
+| Type de question (`nopspi_kind`) | Valeur |
+|---|---|
+| Short answer (Réponse courte) | 897630000 |
+| Long answer (Réponse longue) | 897630001 |
+| Radio buttons (Boutons radio) | 897630002 |
+| Drop-down (Liste déroulante) | 897630003 |
+| Number (Nombre) | 897630004 |
+| Date | 897630005 |
+| File upload (Téléversement de fichier) | 897630006 |
+
+## Pages et itinéraires, en mots simples
+
+Un formulaire Formulaires GC est une suite de pages. Après chaque page, Formulaires GC décide quelle page vient ensuite :
+
+- **Page suivante (`Next page`).** Par défaut, le formulaire passe à la page définie comme **Next page** de la page. La dernière page a
+  **Last page: goes to the review page** réglé à Yes plutôt : le répondant vérifie alors ses réponses et soumet.
+- **Itinéraires (`Routes`).** Un itinéraire envoie le répondant vers une autre page selon une réponse. Par exemple, *Si « What is the
+  request for? » vaut Change, aller à Change* n'affiche les questions de modification qu'aux personnes ayant choisi Change. Seules les questions à boutons radio
+  et les listes déroulantes peuvent avoir des itinéraires, un itinéraire par réponse.
+- **Les pages sautées par un itinéraire ne sont pas affichées.** Leurs questions demeurent sans réponse, de sorte que le flux de réception les traite comme non posées.
+
+:::caution
+Le flux de réception lit une réponse à boutons radio ou liste déroulante par son **libellé**, en anglais ou en français, au moyen des listes de libellés dans
+`flows/lib/intake_gcforms/` et `flows/lib/intake/`. Lorsque vous renommez une option ou en ajoutez une, mettez à jour cette liste dans la
+même modification. Sinon, le flux ne reconnaît pas la réponse et le champ de la demande reste vide.
+:::
+
+Dans l'application NSEP, le formulaire d'une page affiche sa **Next page** et une grille de ses itinéraires (la réponse et la page vers laquelle elle mène).
+Le menu **Related** (Associés) comprend **Routes from this page**, **Routes to this page** et **Pages that lead here**. Le champ
+**Summary** d'un itinéraire est une phrase à l'intention de l'équipe ; Formulaires GC ne l'affiche pas, et le générateur ne le lit pas.
+
+## Comment un administrateur l'utilise
+
+1. Modifiez les pages, questions, options ou itinéraires dans l'application **NSEP**, sous **Intake forms**.
+2. Passez le statut du formulaire à **Generation requested**.
+3. Le minuteur de génération s'exécute chaque minute. Il vérifie le formulaire, attribue tout nouvel identifiant d'élément (aucun identifiant n'est réutilisé) et écrit
+   le fichier dans **Form file**, nommé `nsep-intake-v<version>.json`. Le statut devient **Generated**, la version augmente
+   de un, et **Generated on** est renseigné. Le champ **Last element ID** est enregistré sur le formulaire.
+4. Si la vérification échoue (par exemple, un identifiant de page est réutilisé ou un itinéraire ne mène nulle part), le statut devient **Failed** et
+   **Problem** indique ce qu'il faut corriger. Aucun fichier n'est écrit.
+5. Téléchargez le fichier depuis **Form file** et chargez-le dans Formulaires GC. Les importations sont manuelles : l'API de Formulaires GC est en lecture seule pour les
+   formulaires. Pour le formulaire publié, ouvrez-le, choisissez **Publié** (*Published*), **Modifier le formulaire** (*Edit form*), **Téléverser un fichier** (*Upload file*) puis le fichier JSON : cela
+   crée un brouillon du même formulaire (même identifiant de formulaire, de sorte que la clé d'API et la ligne du registre continuent de s'appliquer). **Ouvrir un fichier de formulaire** (*Open a form file*)
+   sur la page de démarrage créerait plutôt un nouveau formulaire. Publiez ensuite (catégorie **Prêt pour l'utilisation publique**, type `AGREE`).
+
+   La déclaration de confidentialité provient des colonnes **Privacy statement (EN)** et **(FR)** du formulaire ; la vérification refuse un formulaire
+   sans les deux, car Formulaires GC ne publie pas sans elle. Le titre de la première page est le nom de cette page ; les pages d'examen et de
+   confirmation s'intitulent Review / Examen et confirmation et Confirmation.
+
+   :::caution
+   Si vous modifiez le brouillon à la main dans Formulaires GC, l'éditeur ne l'enregistre que lorsque vous passez à une autre page de l'éditeur (par
+   exemple **Tester**), et non au fil de la frappe : passez à une autre page avant de publier, sinon la version publiée conserve l'ancien
+   texte. Une modification manuelle est également perdue lors de la prochaine importation : apportez plutôt la modification dans les données.
+   :::
+
+6. Passez le statut à **Verification requested**. Le minuteur de vérification (`gcformsVerifyTimer`, chaque minute) lit le modèle que Formulaires GC
+   détient pour le formulaire, le compare avec les données et définit **Verified in GC Forms** ou **Does not match GC Forms**,
+   avec la date de vérification. Si la vérification ne peut pas s'exécuter, le statut devient **Failed** et **Problem** l'indique.
+
+La colonne **Form file** et les autres colonnes se trouvent sur la page principale du formulaire dans l'application NSEP. L'entrée de navigation
+**Intake forms** se trouve dans l'application NSEP.
+
+## La Fonction
+
+- Le minuteur `gcformsGenerateTimer` exécute la génération chaque minute (`GCFORMS_REQUESTS_SCHEDULE`). Il traite chaque formulaire ayant le statut Generation requested. Un formulaire en échec n'arrête pas les autres.
+- Le code se trouve dans `functions/gcforms-sync/src/formfile/`. Les règles se trouvent dans `validate.ts` et `validate-routes.ts`.
+- La Fonction se connecte avec l'identité managée `id-nsep-gcforms-dev`. En développement, elle nécessite un utilisateur d'application dans Dataverse
+  (par l'identifiant client de l'identité) doté du rôle **NSEP Intake Generator (dev)**. Ce rôle dispose des privilèges Lecture et
+  Écriture sur les cinq tables de réception et rien d'autre. Il doit également être membre du profil de sécurité de champ **NSEP GC Forms
+  Answers**, qui couvre la colonne sécurisée des réponses de la table des soumissions.
+
+### Règles appliquées par la vérification
+
+- Chaque page possède un identifiant de groupe Formulaires GC, utilisé une seule fois. La première page est la page de démarrage de Formulaires GC, elle utilise donc `start`.
+  `review` et `end` sont réservés à Formulaires GC.
+- Chaque question possède un identifiant d'élément, attribué une seule fois, et les identifiants d'un formulaire ne sont jamais réutilisés.
+- Les questions à boutons radio et listes déroulantes ont au moins deux options, aux positions 0 à n-1.
+- Chaque page mène à une page existante, la dernière page mène à `review`, et chaque page est atteignable.
+- Les itinéraires proviennent uniquement des options de questions à boutons radio et listes déroulantes.
+
+## État en développement
+
+- Le formulaire approuvé (**NSEP Letter of Intent / Lettre d'intention du NSEP**) est chargé en dev, avec 7 pages, 34 questions,
+  35 options et 7 itinéraires.
+- La génération s'est exécutée le 2026-11-18 : la version 1 est générée, avec 34 éléments et les groupes `start`, `review` et `end`.
+- L'application NSEP affiche **Intake forms** dans sa navigation, et le formulaire principal affiche le fichier et les colonnes de statut. Les deux
+  ont été publiés le 2026-11-18.
+- La vérification s'est exécutée le 2026-11-19 : le formulaire est **Verified in GC Forms**, concordant avec le modèle que Formulaires GC détient pour lui.
+
+## Points en suspens
+
+- **Le formulaire de question n'existe qu'en dev.** Jusqu'au 2026-11-26, le formulaire principal de la question de réception n'affichait que le texte anglais,
+  si bien qu'un administrateur ne pouvait pas modifier une question dans l'application. Il a été structuré en dev ce jour-là :
+  - une section Question : le texte et l'aide, en anglais et en français ;
+  - une section Placement : formulaire, page, position, type, obligatoire, ainsi que l'identifiant d'élément et le numéro de réponse, tous deux en lecture seule.
+
+  Comme la propre mise en page du formulaire de réception, il ne figure pas encore dans le dépôt, de sorte qu'un déploiement vers un autre environnement ne l'emporte pas.
+
+  Le même jour, le menu **Related** de la page a reçu des libellés distincts, également en dev seulement. Il affichait auparavant « Intake routes » deux fois,
+  puisqu'un itinéraire pointe deux fois vers une page (`From page` et `To page`). Les libellés sont désormais :
+  - **Routes from this page** ;
+  - **Routes to this page** ;
+  - **Pages that lead here**, pour le lien `Next page`.
+
+  Le langage de schéma ne peut pas encore définir ces libellés.
+
+  Également en dev seulement, depuis le même jour :
+  - les formulaires de page et d'itinéraire, structurés comme décrit dans « Pages et itinéraires, en mots simples » ;
+  - les listes d'itinéraires, qui affichent maintenant la page, la réponse et l'endroit où elle mène ;
+  - les noms d'itinéraires, réécrits sous forme de phrases.
+- **Chaque importation constitue une nouvelle version de Formulaires GC.** Le formulaire de dev a atteint la version 7 de Formulaires GC le 2026-11-26 (version 6 de NSEP) : un
+  téléversement de répétition du fichier inchangé, la modification de démonstration et son retour en arrière.
+
+- **Tables de la Fonction.** Le rôle de réception dispose de l'accès complet (étendue Organisation) sur les quatre tables utilisées par la Fonction : le registre
+  Formulaires GC (`nopspi_gcformsform`), les soumissions Formulaires GC, le journal de synchronisation et les documents de demande. Sans la lecture du registre,
+  la vérification échoue avec une erreur 403. La table `cr161_gcformsubmission` n'est pas accordée.
+- **Nouveau statut dans l'application.** Un nouveau choix ne s'affiche dans l'application qu'après la publication des personnalisations. Publiez toutes les
+  personnalisations après une modification de schéma touchant un choix.
+- **Vérification d'importation.** Le rôle `Key Vault Secrets User` pour l'identité a été accordé par une demande à l'équipe infonuagique. La clé du formulaire
+  de dev est stockée sous le nom `gcforms-key-<form id>`, et sa ligne de registre la relie au formulaire de réception. La vérification
+  elle-même n'est pas encore vérifiée par rapport à un véritable modèle de Formulaires GC : confirmez-la lors de la première exécution.
+- **Minuteurs de synchronisation et de demandes.** Ils obtenaient une erreur 403 sur la table du journal de synchronisation jusqu'au 2026-11-19 ; le rôle dispose désormais de l'accès complet dessus, et le
+  minuteur de demandes ne consigne plus d'erreurs.
+- **Privilèges par défaut sur le rôle.** Un nouveau rôle dans cet environnement comportait neuf privilèges par défaut (lectures SharePoint et de
+  plugiciels, ainsi qu'écriture et création SharePoint). Ils ne sont pas nécessaires et doivent être retirés.
+- **Sécurité de la colonne des réponses.** `nopspi_answers` sur la table des soumissions est une colonne sécurisée. L'utilisateur d'application doit être
+  membre du profil de sécurité de champ **NSEP GC Forms Answers** (création, lecture et mise à jour sur cette colonne). Sans cela, la
+  création dans la table intermédiaire renvoie 403 (`POST nopspi_gcformssubmissions`), même si le rôle dispose de l'accès complet sur la table.
+  L'appartenance a été ajoutée en dev le 2026-11-19, et une synchronisation manuelle a ensuite reçu et confirmé la soumission d'essai sans
+  aucune erreur. Toute autre entité qui lit les réponses (par exemple un flux ou une personne) a également besoin du profil.
+- **Test et production.** Les mêmes étapes (utilisateur d'application, rôle, appartenance au profil de sécurité de champ, navigation, colonnes,
+  rôle Key Vault, clé et ligne de registre) doivent y être effectuées. Le rôle ne figure pas encore dans la solution NSEP, il ne sera donc pas déployé
+  avec l'application.
+
+## Pièges rencontrés le 2026-11-19
+
+Les premières soumissions réelles ont échoué trois fois dans le flux de réception, chacune à une étape différente. Chaque problème est corrigé dans le code.
+
+- **Déployé avant les identifiants.** Le flux en dev avait été construit avant que les identifiants d'élément ne soient renseignés, si bien qu'il lisait chaque
+  réponse par une clé vide (`Parse_answers?['']`). Une fois les identifiants validés, le flux a dû être poussé de nouveau ; le
+  symptôme est « property '' cannot be selected ».
+- **Questions qui ne sont pas toujours posées.** Les questions de modification (éléments 65 et 95 à 98) ne s'affichent que lorsque le
+  type de demande est Change, si bien que toutes les autres soumissions n'ont aucune réponse pour elles. Une recherche Oui/Non avec une réponse manquante a échoué ;
+  `yes_no` dans `questions.py` renvoie désormais `null` lorsque la réponse est vide, afin que la demande ne prétende pas « Non » pour une question
+  qui n'a pas été posée.
+- **Une colonne de recherche dans une clé alternative.** Dans une URL de clé, une colonne de recherche est désignée par sa propriété de valeur : la clé du document de demande
+  est `_nopspi_submissionid_value=…,nopspi_attachmentid='…'`. Le nom simple `nopspi_submissionid=…` est refusé avec une erreur
+  400. Cela ne s'est manifesté que lors de la première soumission avec fichiers (2026-11-19).
+- **Un nombre n'est pas vide.** La vérification de priorité utilisait `empty()` sur le numéro de choix, qui n'accepte que le texte, les tableaux
+  et les objets. Elle utilise maintenant `is_blank` (partagé avec le flux de réception par courriel).
+- **Une variable ne peut pas se lire elle-même.** Dataverse a refusé d'enregistrer le flux de réception par courriel parce que `Set_word_field` définissait
+  `Word_fields` à partir d'une expression qui lisait `Word_fields`. Le nouvel objet est d'abord composé (`New_word_fields`) et la
+  variable est définie à partir de cette sortie.
+
+- **Une insertion/mise à jour (upsert) sans identifiant de ligne.** L'écriture avec création seule d'une ligne de document est un PATCH d'upsert, et Dataverse peut répondre
+  sans l'en-tête `OData-EntityId` même si la ligne a été créée. Cela faisait auparavant échouer l'exécution (« the new row has no id »),
+  et seule l'exécution suivante rattrapait l'état. Une réponse sans en-tête signifie désormais « existe déjà », et l'étape du fichier relit la ligne par
+  sa clé (`createOnly` dans `client.ts`, `storeOne` dans `attachments-sync.ts`).
+- **Les fichiers très petits sont mis en quarantaine par Formulaires GC.** Lors des essais en dev (2026-11-20), les fichiers de 25, 46 et 70 octets sont
+  revenus avec `isPotentiallyMalicious` à vrai, si bien qu'ils ont été mis en quarantaine et que les anomalies de réception de la demande l'ont indiqué. Un
+  PDF de 193 octets, un fichier Word de 887 octets et un fichier texte de 2,8 Ko ont été enregistrés. La cause se situe du côté de Formulaires GC et le seuil est
+  inconnu ; les documents réels sont nettement plus volumineux.
+
+Les soumissions d'essai sont devenues les demandes NSEP-01002 à NSEP-01007 en dev avec leurs lignes intermédiaires passées à Processed. Les fichiers qui
+ont été enregistrés ont été relus depuis Dataverse avec le même MD5 que les originaux (PDF, Word et texte).
+
+## Pièges rencontrés le 2026-11-18
+
+- Une clé d'objet numérique de `897630000` était écrite par le regroupement (bundler) sous la forme `89763e4`, soit une chaîne différente, de sorte qu'une recherche ne
+  correspondait jamais. Utilisez un `Map` pour les clés numériques (`read-design.ts`).
+- Le bloc catch du minuteur définissait **Failed** avec un message générique. Il consigne désormais le texte de l'erreur dans le journal de la Fonction
+  (`runGenerationRequests`).
+- Un nouveau rôle de sécurité Dataverse est copié dans chaque division sous forme de rôle enfant. Les copies ne peuvent pas être supprimées une à une ;
+  elles disparaissent lorsque le rôle parent est supprimé.
+- Le centre d'administration Power Platform et la page des rôles de sécurité de l'application NSEP ne permettaient pas la modification des privilèges pour ce
+  compte. La modification a été effectuée dans l'éditeur de rôles du centre d'administration.
+- Après un déploiement, l'instance de travail précédente peut encore s'exécuter une fois. Vérifiez l'heure du déploiement avant d'interpréter un échec.
