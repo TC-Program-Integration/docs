@@ -2,18 +2,18 @@
 title: "Ajouter un composant UI et tester"
 ---
 
-> **Pour :** enrichir le kit partagé `src/ui/` avec un composant réutilisable, l'exposer dans la vitrine `quick-task` et vérifier toute la suite de tests.
+> **Pour :** enrichir le kit partagé `packages/power-kit/ui/` avec un composant réutilisable, l'exposer dans la vitrine `quick-task` et vérifier toute la suite de tests.
 > **Résultat :** un composant accessible, bilingue, documenté et couvert à plus de 90 % par les tests.
 
-## 1. Règles d'un composant dans `src/ui/`
+## 1. Règles d'un composant dans `packages/power-kit/ui/`
 
-Chaque composant ajouté ou modifié dans `src/ui/` respecte ces conventions :
+Chaque composant ajouté ou modifié dans `packages/power-kit/ui/` respecte ces conventions :
 
 - **Bilingue** : toute propriété de texte visible accepte `Localized` (`string | BilingualText | ((lang) => string)`) et utilise `localize(prop, language)` ou `useLanguage()`.
-- **Styles en `.css`** : utilisez des classes préfixées `pp-` et les variables CSS du thème (`src/ui/styles/`). Aucun `style=\{\}`.
+- **Styles en `.css`** : utilisez des classes préfixées `pp-` et les variables CSS du thème (`packages/power-kit/ui/styles/`). Aucun `style=\{\}`.
 - **Commentaires JSDoc** : chaque fonction, interface et type exporté possède un commentaire `/** ... */`.
 - **Limite de taille** : aucun fichier `.ts`, `.tsx` ou `.css` ne dépasse **175 lignes** ; découpez en sous-modules clairs.
-- **Export public** : réexportez le composant et ses types depuis `src/ui/index.ts`.
+- **Export public** : réexportez le composant et ses types depuis `packages/power-kit/ui/index.ts`.
 - **Vitrine et référence** : dans le dépôt gabarit, ajoutez une démonstration dans `src/features/quick-task/page/showcase/` (bilingue anglais/français) ainsi qu'une ligne dans la page de référence des composants UI.
 
 ## 2. Écrire les tests
@@ -28,7 +28,7 @@ Le projet combine trois niveaux de tests :
      pnpm vitest run test/unit/ui/language.test.tsx
      ```
 
-   - Note pour `test/unit/core/` et `test/unit/ui/` : ces fichiers font partie de `kit.json` et doivent passer même lors de la mise à jour d'un projet existant ; définissez vos choix bilingues de test directement dans `installMockDataverse((data) => \{ ... \})`.
+   - Note pour `test/unit/core/` et `test/unit/ui/` : ces tests vivent dans le gabarit, avec le paquet `packages/power-kit/` ; définissez vos choix bilingues de test directement dans `installMockDataverse((data) => \{ ... \})`.
 
 2. **Tests de flux Python (`flows/tests/`, pytest)** :
 

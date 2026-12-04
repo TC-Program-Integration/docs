@@ -46,12 +46,12 @@ to `101`) and check that the test goes red; then put it back.
 Follow [Add a UI component](/docs/guide/4-build/add-a-ui-component/), which builds two other components step by
 step. Yours:
 
-1. `src/ui/char-counter/char-counter.css`: the look. Class names start with `pp-`, colours come from
+1. `packages/power-kit/ui/char-counter/char-counter.css`: the look. Class names start with `pp-`, colours come from
    `var(--pp-*)`. Muted text normally; the error colour when over the limit.
-2. `src/ui/char-counter/CharCounter.tsx`: props `value: string` and `max: number`, both documented.
+2. `packages/power-kit/ui/char-counter/CharCounter.tsx`: props `value: string` and `max: number`, both documented.
    Shows `5 / 500`; over the limit it adds the words "too long" and the over-the-limit style. It
    announces the change to screen readers (`aria-live="polite"`).
-3. Export it from `src/ui/index.ts`.
+3. Export it from `packages/power-kit/ui/index.ts`.
 4. Use it in the page under the notes field: `<CharCounter value=... max=... />`. The limit is the
    same number the rule uses: export it from `rules.ts` instead of writing 500 twice.
 5. `test/unit/ui/char-counter.test.tsx`: shows the length and the limit; plain at exactly the limit;

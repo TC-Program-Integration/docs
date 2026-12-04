@@ -11,7 +11,7 @@ A field has a label, a hint, an error message and a value. The label, hint and e
 `FieldShell`; you only supply the control. The page keeps the text as typed, and `digitsOf` turns
 it into digits only when the value is used, so `(613) 555-0100` is saved as `6135550100`.
 
-**1. The component**, `src/ui/phone-field/PhoneField.tsx`:
+**1. The component**, `packages/power-kit/ui/phone-field/PhoneField.tsx`:
 
 ```tsx
 /**

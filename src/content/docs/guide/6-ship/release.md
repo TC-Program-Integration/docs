@@ -83,6 +83,21 @@ Linux machine:
 It has 30 minutes. If it fails, the run's log shows the step; fix it, then make a new version (`pnpm version patch`)
 and push it.
 
+## 4. In the starter: publish the kit package
+
+The starter's core, UI kit and schema builders are the npm package `@tc-program-integration/power-kit`
+(`packages/power-kit/`). `pnpm version` gives it the starter's version, so the kit and the package
+share a number. After the tag, publish it from your machine (it needs `npm login`, with two-step
+verification, as a member of the npm organization):
+
+```powershell
+pnpm --filter @tc-program-integration/power-kit publish
+```
+
+The package is public: like these docs, it holds no environment addresses, ids, names or keys.
+Publish before projects run `pnpm kit:update`, since their `pnpm install` fetches that version.
+A published version cannot be changed: a fix is a new version.
+
 ## When it fails
 
 The failing step prints its output, then `... failed. Nothing was zipped.` Run the same command in

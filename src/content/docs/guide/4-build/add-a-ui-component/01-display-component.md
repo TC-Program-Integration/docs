@@ -7,7 +7,7 @@ sidebar:
 > Part 1 of 2 of [Add a UI component](/docs/guide/4-build/add-a-ui-component/). **Example:** `Notice`, a
 > highlighted message to put above or between fields.
 
-**1. The look**, `src/ui/notice/notice.css`:
+**1. The look**, `packages/power-kit/ui/notice/notice.css`:
 
 ```css
 .pp-notice {
@@ -24,7 +24,7 @@ sidebar:
 }
 ```
 
-**2. The component**, `src/ui/notice/Notice.tsx`:
+**2. The component**, `packages/power-kit/ui/notice/Notice.tsx`:
 
 ```tsx
 /**
@@ -59,7 +59,7 @@ Three things to notice: the `.tsx` imports the `.css` (that is how the build kno
 the props are an exported, documented interface, and the message is `children`, so it can hold
 more than text.
 
-**3. Export it**, in `src/ui/index.ts`:
+**3. Export it**, in `packages/power-kit/ui/index.ts`:
 
 ```ts
 export { Notice, type NoticeProps } from "./notice/Notice";

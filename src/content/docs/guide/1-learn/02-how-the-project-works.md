@@ -30,8 +30,8 @@ core, a scaffold, a local preview, tests, and read-only checks against a real en
 ```mermaid
 flowchart TB
   feat["src/features/NAME<br/>one feature: your tables and columns"]
-  ui["src/ui<br/>React form components"]
-  core["src/core<br/>Xrm, Web API, metadata, dialogs, saving<br/>(knows nothing about your tables)"]
+  ui["packages/power-kit/ui<br/>React form components"]
+  core["packages/power-kit/core<br/>Xrm, Web API, metadata, dialogs, saving<br/>(knows nothing about your tables)"]
   xrm(["Xrm and the Dataverse Web API"])
   feat --> ui
   feat --> core
@@ -122,16 +122,19 @@ names, unbalanced brackets, `items()` outside its loop...) and writes plain flow
 
 ## The shared kit
 
-Every project made from the starter shares most of its files with it: `src/core`, `src/ui`,
-`flows/lib/flowkit/`, `tools/`, the tests of those, the configs (`setup.cmd`, lint, test and
-TypeScript settings, CI workflows) and the shared docs. That set is the **kit**, and `kit.json`
-lists it. Your features, flows, mock data and settings are yours, not the kit's.
+Every project made from the starter shares a **kit** with it, in two parts. The core (`@core`), the
+UI kit (`@ui`) and the schema builders (`@schema-dsl`) are the npm package
+`@tc-program-integration/power-kit`: a dependency, installed in `node_modules`, whose source is
+`packages/power-kit/` in the starter. The rest is copied into your project: `flows/lib/flowkit/`,
+`tools/`, the test helpers and the configs (`setup.cmd`, lint, test and TypeScript settings, CI
+workflows); `kit.json` lists those files. Your features, flows, mock data and settings are yours, not
+the kit's.
 
 The kit files live in your project like any other file, so you can read and change them.
 `kit.json` records the version of each one. `pnpm kit:status` lists the kit files you changed;
 `pnpm kit:update <starter folder>` brings in a newer starter (your changes are kept, the new version
-goes next to them as `<file>.kit-new` to merge), and `pnpm kit:push --pr` sends a kit fix of yours
-to the starter as a pull request. Fixes reach every project without copying files by hand:
+goes next to them as `<file>.kit-new` to merge, and the package moves to the new version), and
+`pnpm kit:push --pr` sends a kit fix of yours to the starter as a pull request. Fixes reach every project without copying files by hand:
 [update the kit](/docs/guide/7-maintain/update-the-kit/), [send kit changes back](/docs/guide/7-maintain/send-kit-changes-back/).
 
 ## The tools, and why each exists

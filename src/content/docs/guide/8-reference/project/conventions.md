@@ -57,15 +57,15 @@ title: "Conventions"
 
 ## The core
 
-- A feature reaches Dataverse only through `src/core`. No `Xrm.` or `fetch` in features.
+- A feature reaches Dataverse only through `packages/power-kit/core`. No `Xrm.` or `fetch` in features.
 - The core never names a project table.
-- Forms are built from `src/ui` components; the core does not import React.
+- Forms are built from `packages/power-kit/ui` components; the core does not import React.
 - A helper or piece of UI used by two features moves into the core, with a doc comment saying
   when to use it, a unit test, an export from its `index.ts`, and a line in
   [core API](/docs/guide/8-reference/web-resources/core-api/) or [UI components](/docs/guide/8-reference/web-resources/ui-components/).
-- Markup is JSX and styles are in `.css` files next to the component that uses them: one folder per UI component (`src/ui/<name>/`) or page part. No HTML in strings, no `innerHTML`, no `dangerouslySetInnerHTML`, no `style={...}`, no elements created by hand (`test/unit/conventions.test.ts` checks).
+- Markup is JSX and styles are in `.css` files next to the component that uses them: one folder per UI component (`packages/power-kit/ui/<name>/`) or page part. No HTML in strings, no `innerHTML`, no `dangerouslySetInnerHTML`, no `style={...}`, no elements created by hand (`test/unit/conventions.test.ts` checks).
 - Import the core and the UI kit through the aliases `@core` and `@ui` (see [Configuration](/docs/guide/8-reference/project/configuration/#import-aliases)), not through `../`. Files inside a folder still import their neighbours with `./`.
-- A feature never imports another feature; a shared piece moves to `src/ui` or `src/core`.
+- A feature never imports another feature; a shared piece moves to `packages/power-kit/ui` or `packages/power-kit/core`.
 - Pure logic goes in the feature's `logic/` folder, e.g. `logic/rules.ts` (no React, no DOM, no Xrm). Loading and state changes that need no screen (`load.ts`, `formState.ts`) are plain TypeScript too, so they are tested without rendering.
 
 ## Tests

@@ -37,7 +37,7 @@ title: "Commands, configuration and conventions"
 - **175 lines maximum** per code, test, tool or flow file (`.md` and `.json` excluded).
 - **Code documentation required**: a JSDoc `/** ... */` on every function, class, method, interface and type in `src/`; a Python docstring on every module, class, function and method in `flows/`.
 - **Strict typing**: no `any` in TypeScript and no `Any` in Python; no comment that disables a checker (`eslint-disable`, `ts-ignore`, `noqa`, `type: ignore`).
-- **Architecture boundaries**: no import of React or `@ui` in `src/core/`; no `style={}`, `innerHTML` or `document.createElement` in `src/`.
+- **Architecture boundaries**: no import of React or `@ui` in `packages/power-kit/core/`; no `style={}`, `innerHTML` or `document.createElement` in `src/`.
 
 ## 4. Bilingual glossary
 

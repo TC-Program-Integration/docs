@@ -7,11 +7,19 @@ title: "Update the kit"
 > [release](/docs/guide/6-ship/release/)). **Result:** the new kit in your project, your own changes kept.
 > The other direction, a kit fix made in your project: [send kit changes back](/docs/guide/7-maintain/send-kit-changes-back/).
 
-The **kit** is everything projects share with the starter: `src/core`, `src/ui`, `flows/lib/flowkit`,
-`tools/`, the tests of those, the configs, the workflows and the shared docs. The starter's
-`kit.json` lists them (`include`, `exclude`). The kit files live in your project like any other
-file: you can read and change them. Your `kit.json` remembers the version of each file you got
-(`files`), so an update knows what you changed.
+The **kit** is everything projects share with the starter, in two parts:
+
+- **The npm package** `@tc-program-integration/power-kit`: the core (`@core`), the UI kit (`@ui`) and
+  the schema builders (`@schema-dsl`). It is a dependency in your `package.json`, installed in
+  `node_modules` like any package, and its source is `packages/power-kit/` in the starter. You do not
+  change it in your project: a fix is a pull request to the starter.
+- **The kit files**: `flows/lib/flowkit`, `tools/`, the test helpers, the configs and the workflows.
+  The starter's `kit.json` lists them (`include`, `exclude`). They live in your project like any
+  other file: you can read and change them. Your `kit.json` remembers the version of each file you
+  got (`files`), so an update knows what you changed.
+
+`pnpm kit:update` updates both: it copies the kit files and sets the package's version in
+`package.json`; `pnpm install` then fetches that version.
 
 ## Check what you changed
 
@@ -21,7 +29,7 @@ pnpm kit:status
 
 ```text
 Kit 1.4.0 from pp-starter-react. 2 kit file(s) differ from it:
-  changed  src/ui/fields/TextField.tsx
+  changed  tools/build.mjs
   deleted  docs/7-maintain/write-the-docs.md
   to merge tools/build.mjs.kit-new
 ```
@@ -65,7 +73,14 @@ Line endings do not count as a change: a Windows checkout compares like a Linux 
 Then `package.json` gets the scripts and packages the kit's tools need (the starter's `kit.json`
 lists them under `packageJson`): new ones are added and versions updated, each printed as
 `package.json scripts.release added` or `devDependencies.vitest ^4 -> ^5`. Your own scripts and
-packages are not touched, and nothing is removed.
+packages are not touched, and nothing is removed. The kit package is one of them: the starter has it
+as `workspace:*`, and your project gets the version the starter publishes (`^2.2.0`).
+
+From kit 2.2.0, `src/core`, `src/ui` and `src/schema-dsl` are no longer in your project: they are the
+package. The update removes them (or keeps a file you changed, as `keep-removed`: send it to the
+starter, then delete it), and rewrites any import of yours that reached them by a relative path
+(`../../src/ui/scheduler/sample`) to the short name (`@ui/scheduler/sample`), printed as `imports`.
+Your coverage now counts only your own code, not the kit's.
 
 Last, `kit.json` records the new version. The docs are not part of the kit: they live in the
 [docs repo](/docs/guide/7-maintain/write-the-docs/).
@@ -114,6 +129,7 @@ node tools/kit.mjs update ..\pp-starter-react-new --base ..\pp-starter-react-old
 ## In the starter
 
 The starter is where the kit is made. Its `kit.json` has `include`, `exclude` and `packageJson`
-and no `files`. Change kit files there; a new tool, script or package the kit uses goes in
-`kit.json` too. Run `pnpm check`, then [make a release](/docs/guide/6-ship/release/). A kit fix made in a
+and no `files`. Change kit files there, and the core, UI kit and schema builders in
+`packages/power-kit/`; a new tool, script or package the kit uses goes in `kit.json` too. Run
+`pnpm check`, then [make a release](/docs/guide/6-ship/release/), which also publishes the package. A kit fix made in a
 project arrives as a pull request ([send kit changes back](/docs/guide/7-maintain/send-kit-changes-back/)): review it here.

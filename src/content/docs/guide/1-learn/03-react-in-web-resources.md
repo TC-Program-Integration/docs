@@ -60,7 +60,7 @@ The code that does not draw anything is plain TypeScript, with no React import:
 
 | Folder | Why it does not use React |
 |---|---|
-| `src/core/` | Xrm, Web API, metadata, saving with rollback, navigation. A test fails if it imports React. |
+| `packages/power-kit/core/` | Xrm, Web API, metadata, saving with rollback, navigation. A test fails if it imports React. |
 | `src/features/<name>/logic/` | Rules and payloads. Pure functions are the easiest code to test and to move. |
 | `src/features/<name>/page/load.ts`, `formState.ts`, `testData.ts` | Loading and state changes as functions of plain data; the components only call them. A small feature has none of these; a larger one adds them. |
 
@@ -71,7 +71,7 @@ The code that does not draw anything is plain TypeScript, with no React import:
 | **PCF** (Power Apps component framework) | The right tool for a custom control that replaces a field or grid *inside* a form. This project opens a dialog from a command button, which a web resource does with far less packaging. |
 | **Vue, Svelte, Solid** | They bundle the same way. React was chosen for its ecosystem and testing tools; the structure here (state, specs, hooks) carries over. |
 | **A state library** (Redux, Zustand) | One dialog has one form. `useReducer` is enough, and a reducer is a plain function that is tested without React. |
-| **A UI library** (Fluent UI, MUI) | They add hundreds of KB and their own styling. The small kit in `src/ui/` matches the model-driven app with a few CSS variables. |
+| **A UI library** (Fluent UI, MUI) | They add hundreds of KB and their own styling. The small kit in `packages/power-kit/ui/` matches the model-driven app with a few CSS variables. |
 | **Vite** | esbuild already bundles the web resources in one step; Vite's dev server does not know the `PREFIX_feature_` names or the mock Xrm. |
 
 ## Rules of hooks, in practice

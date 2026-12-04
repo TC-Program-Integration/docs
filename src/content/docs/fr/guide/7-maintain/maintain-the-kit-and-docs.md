@@ -14,17 +14,17 @@ pnpm kit:update ..\Power-Platform-Starter
 pnpm check
 ```
 
-`kit:update` copie uniquement les chemins déclarés dans `kit.json` sans écraser vos fonctionnalités métier (`src/features/`), votre configuration (`webresources.config.mjs`, `flows/solution.json`) ni votre schéma. La documentation ne fait pas partie du kit : elle vit dans le dépôt docs.
+`kit:update` copie uniquement les chemins déclarés dans `kit.json` et fait passer le paquet npm `@tc-program-integration/power-kit` (le socle, le kit d'interface, les constructeurs de schéma) à la version du gabarit, sans écraser vos fonctionnalités métier (`src/features/`), votre configuration (`webresources.config.mjs`, `flows/solution.json`) ni votre schéma. La documentation ne fait pas partie du kit : elle vit dans le dépôt docs.
 
 ## 2. Renvoyer un correctif au gabarit (`pnpm kit:push`)
 
-Si vous corrigez un bogue ou ajoutez un composant générique dans `src/core/`, `src/ui/` ou `flows/lib/flowkit/` au sein d'un projet :
+Si vous corrigez un bogue dans `flows/lib/flowkit/`, un outil ou une configuration au sein d'un projet :
 
 ```powershell
 pnpm kit:push ..\Power-Platform-Starter --pr
 ```
 
-Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient.
+Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif du socle ou du kit d'interface se fait dans le gabarit lui-même, dans `packages/power-kit/` : le paquet n'est pas un fichier de votre projet.
 
 ## 3. Rédiger la documentation
 

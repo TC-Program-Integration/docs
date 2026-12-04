@@ -60,7 +60,7 @@ the table's relationships in Power Apps, and change only `config.ts`.
 
 `CharCounter` shows `123 / 500` under a text field and turns red, with the words "too long", when the
 text is longer than the limit. It takes two props, the text and the maximum, and knows nothing about
-notes or Dataverse. It belongs to the shared kit in `src/ui/char-counter/`, because any page could
+notes or Dataverse. It belongs to the shared kit in `packages/power-kit/ui/char-counter/`, because any page could
 use it.
 
 ## Done means

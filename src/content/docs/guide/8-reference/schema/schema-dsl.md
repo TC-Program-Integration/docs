@@ -2,7 +2,7 @@
 title: "Schema DSL"
 ---
 
-> **Reference.** Every builder of `@schema-dsl` (`src/schema-dsl/`) and its options. How to use them:
+> **Reference.** Every builder of `@schema-dsl` (`packages/power-kit/schema-dsl/`) and its options. How to use them:
 > [Define the schema in code](/docs/guide/4-build/define-the-schema/). The file they produce:
 > [dist/schema.json](/docs/guide/8-reference/project/configuration/#distschemajson).
 
