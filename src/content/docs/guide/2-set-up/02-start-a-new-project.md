@@ -62,7 +62,7 @@ pnpm kit:update ..\pp-starter-react      # records which kit version your projec
 pnpm kit:status                          # "Kit <version> from pp-starter-react. 0 kit file(s) differ from it"
 ```
 
-The **kit** is the part every project shares with the starter: `src/core`, `src/ui`, flowkit,
+The **kit** is the part every project shares with the starter: `packages/power-kit/core`, `packages/power-kit/ui`, flowkit,
 `tools/`, the tests of those, the configs and the shared docs. `kit.json` lists it. Your project
 keeps its own copy of these files, and `kit.json` records the version of each one, so a later
 `pnpm kit:update` brings in the starter's fixes without losing your changes. That is why this

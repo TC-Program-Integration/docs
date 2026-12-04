@@ -2,14 +2,21 @@
 title: "Send kit changes back to the starter"
 ---
 
-> **For:** a project made from the starter where you changed a kit file (flowkit, `src/core`, a UI
-> field, a tool, a shared docs page) that every project should have. **Needs:** `git`, and the
+> **For:** a project made from the starter where you changed a kit file (flowkit, a tool, a config)
+> that every project should have. **Needs:** `git`, and the
 > [GitHub CLI](https://cli.github.com) (`gh`, signed in with `gh auth login`) to open the pull
 > request for you. **Result:** a pull request on the starter; once merged, every project gets the
 > change with [`pnpm kit:update`](/docs/guide/7-maintain/update-the-kit/).
 
 Kit files are made in the starter, so a fix made in a project has to get there. `pnpm kit:push` does
 the copying; you review and merge. Nothing reaches the starter's `main` without a pull request.
+
+:::note
+The core, the UI kit and the schema builders are not kit files: they are the npm package
+`@tc-program-integration/power-kit`, in `node_modules`, and `kit:push` does not send them. Make the
+change in the starter's `packages/power-kit/` and open the pull request there; projects get it with
+the next release.
+:::
 
 ## 1. Keep project-only files out first
 

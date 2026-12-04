@@ -17,12 +17,12 @@ flowchart TB
   subgraph draw["Draws (React)"]
     page["page/dialog/RequestLayout.tsx<br/>the layout: sections, rows, &lt;Field name=...&gt;"]
     help["page/dialog/approver-help/ApproverHelp.tsx<br/>the hint and the (i) tooltip"]
-    kit["src/ui<br/>Field, SaveBar, Page, Section, Row, TestDataBox"]
+    kit["packages/power-kit/ui<br/>Field, SaveBar, Page, Section, Row, TestDataBox"]
   end
   subgraph behave["Behaves (hooks)"]
     hook["page/dialog/useTanBdnRequest.ts<br/>loading, saving, wires everything"]
     ahook["page/dialog/approver-help/useApproverHelp.ts<br/>approver detection"]
-    sb["src/ui useSaveBar<br/>Saving..., Saved, Saving failed"]
+    sb["packages/power-kit/ui useSaveBar<br/>Saving..., Saved, Saving failed"]
   end
   subgraph plain["Plain TypeScript (no React)"]
     fields["page/dialog/fields/<br/>the 33 fields as data"]
@@ -30,7 +30,7 @@ flowchart TB
     load["page/dialog/load.ts<br/>reads plan, user, options"]
     td["page/dialog/testData.ts<br/>random valid answers"]
     logic["logic/<br/>rules, plans, request, approver"]
-    core["src/core<br/>Xrm, Web API, metadata, createThen"]
+    core["packages/power-kit/core<br/>Xrm, Web API, metadata, createThen"]
   end
   page --> hook
   page --> kit

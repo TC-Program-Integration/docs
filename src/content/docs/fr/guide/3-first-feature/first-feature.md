@@ -24,7 +24,7 @@ Sans toucher à Dataverse, vous allez construire de bout en bout une fonctionnal
    - Dans `logic/rules.ts`, validez les champs obligatoires avec `requiredError` et vérifiez le format du numéro de téléphone sans importer React.
 
 3. **Créer un petit composant UI réutilisable** :
-   - Ajoutez un compteur de caractères (ex. `CharCounter`) dans `src/ui/`, présentez-le dans `quick-task/page/showcase/` et couvrez-le par un test unitaire.
+   - Ajoutez un compteur de caractères (ex. `CharCounter`) dans `packages/power-kit/ui/`, présentez-le dans `quick-task/page/showcase/` et couvrez-le par un test unitaire.
 
 4. **Construire un flux d'alerte associé** :
    - Dans `flows/`, écrivez un flux Python avec `flowkit` qui réagit aux demandes urgentes, accompagné de son test `pytest`.

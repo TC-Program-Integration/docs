@@ -5,7 +5,7 @@ title: "@core API, @ui components and simulated Dataverse"
 > **For:** the exact signatures of the `@core` foundation, the `@ui` form and display components, and the `mock-data.json` format.
 > **Result:** direct use of the shared building blocks in English and French, without reinventing what exists.
 
-## 1. `@core` foundation (`src/core/`)
+## 1. `@core` foundation (`packages/power-kit/core/`)
 
 | Export | Description |
 |---|---|
@@ -18,7 +18,7 @@ title: "@core API, @ui components and simulated Dataverse"
 | `openDialog`, `openRecordDialog`, `openPage`, `closeDialog` | Open or close a Power Apps dialog; `title` and `unsavedMessage` accept `string \| { en, fr }` |
 | `runTransaction(steps)` | Runs writes in sequence and automatically undoes the earlier steps if one fails |
 
-## 2. Internationalization and `@ui` forms (`src/ui/`)
+## 2. Internationalization and `@ui` forms (`packages/power-kit/ui/`)
 
 | Export | Description |
 |---|---|

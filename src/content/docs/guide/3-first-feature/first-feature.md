@@ -42,7 +42,7 @@ flowchart LR
 | 3 | Point it at your table, add the mock data and the button | the preview opens your page from a contact |
 | 4 | Build the form, the rules and the page | the preview behaves as the brief says |
 | 5 | Write the tests | `pnpm test` and `pnpm test:e2e` pass, with your tests in them |
-| 6 | Build `CharCounter` | it is in `src/ui`, tested, and shown under the notes |
+| 6 | Build `CharCounter` | it is in `packages/power-kit/ui`, tested, and shown under the notes |
 | 7 | Write the alert flow and its tests | `pnpm flows:build` and `pnpm test:flows` pass |
 | 8 | Run the check | `pnpm first-feature:check` prints **READY** |
 | 9 | Show your mentor, then deploy | a review, then the feature and the flow work in the dev environment |

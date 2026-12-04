@@ -14,17 +14,17 @@ pnpm kit:update ..\Power-Platform-Starter
 pnpm check
 ```
 
-`kit:update` copies only the paths declared in `kit.json`, without overwriting your features (`src/features/`), your configuration (`webresources.config.mjs`, `flows/solution.json`) or your schema. The documentation is not part of the kit: it lives in the docs repository.
+`kit:update` copies only the paths declared in `kit.json` and moves the npm package `@tc-program-integration/power-kit` (the core, the UI kit, the schema builders) to the starter's version, without overwriting your features (`src/features/`), your configuration (`webresources.config.mjs`, `flows/solution.json`) or your schema. The documentation is not part of the kit: it lives in the docs repository.
 
 ## 2. Send a fix back to the template (`pnpm kit:push`)
 
-If you fix a bug or add a generic component in `src/core/`, `src/ui/` or `flows/lib/flowkit/` inside a project:
+If you fix a bug in `flows/lib/flowkit/`, a tool or a config inside a project:
 
 ```powershell
 pnpm kit:push ..\Power-Platform-Starter --pr
 ```
 
-This command opens a branch and a pull request against the template repository, so every project benefits.
+This command opens a branch and a pull request against the template repository, so every project benefits. A fix to the core or the UI kit is made in the starter itself, in `packages/power-kit/`: the package is not a file of your project.
 
 ## 3. Write the documentation
 
