@@ -59,14 +59,19 @@ In the project folder, before changing any file:
 ```powershell
 .\setup.cmd                              # packages and offline tests, as in install
 pnpm kit:update ..\pp-starter-react      # records which kit version your project starts from
+pnpm install                             # the power-kit from npm (see below)
 pnpm kit:status                          # "Kit <version> from pp-starter-react. 0 kit file(s) differ from it"
 ```
 
-The **kit** is the part every project shares with the starter: `packages/power-kit/core`, `packages/power-kit/ui`, flowkit,
-`tools/`, the tests of those, the configs and the shared docs. `kit.json` lists it. Your project
-keeps its own copy of these files, and `kit.json` records the version of each one, so a later
-`pnpm kit:update` brings in the starter's fixes without losing your changes. That is why this
-first update runs before any edit: it only records, and changes nothing. Later updates:
+The **kit** is the part every project shares with the starter. The core, the UI kit and the schema
+builders are the npm package `@tc-program-integration/power-kit`: your copy of the starter came with
+its source in `packages/power-kit/`, and this first update removes it (`remove packages/power-kit/`)
+and sets the published version in `package.json`, so `pnpm install` takes it from npm. A project
+never changes it: see [change the power-kit](/docs/guide/7-maintain/change-the-power-kit/). The rest
+of the kit (flowkit, `tools/`, the test helpers, the configs) stays copied in your project, and
+`kit.json` records the version of each file, so a later `pnpm kit:update` brings in the starter's
+fixes without losing your changes. That is why this first update runs before any edit: apart from
+the package, it only records. Later updates:
 [update the kit](/docs/guide/7-maintain/update-the-kit/). What the kit is for:
 [how the project works](/docs/guide/1-learn/02-how-the-project-works/#the-shared-kit).
 
