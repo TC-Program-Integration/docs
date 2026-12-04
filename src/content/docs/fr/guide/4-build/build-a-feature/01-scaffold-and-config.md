@@ -83,7 +83,7 @@ La commande affiche le bloc `target` et les options de `pidev_status`. Remplacez
   inspectors: { table: "systemuser", relationship: "pidev_sitevisit_inspectors" },
 
   /** La recherche qui lie la visite au compte depuis lequel la boîte de dialogue a été ouverte. */
-  sourceBinding: "pidev_Account@odata.bind",
+  sourceBinding: () => "pidev_Account@odata.bind",
 ```
 
 - `statusCancelled` est la seule valeur d'option que le code compare directement. Les autres options de la colonne de statut ne sont jamais écrites en dur dans le code : la page les charge depuis les métadonnées de la table.

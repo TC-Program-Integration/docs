@@ -28,6 +28,18 @@ La date d'échéance du certificat (`nopspi_certificatedue`, date seulement) cor
 
 Lorsqu'**aucune norme Certificate n'est trouvée**, rien n'est consigné et le flux poursuit son exécution : l'évaluation conserve une date d'échéance de certificat vide, et le flux d'échéances n'a alors aucune date à surveiller pour elle. Aucune erreur n'est levée.
 
+**Un cas détaillé.** L'évaluation est achevée le vendredi 2026-11-27, et la norme est de 5 jours ouvrables, sans jour férié entre les deux :
+
+| Jour ouvrable | Date |
+|---|---|
+| 1 | lundi 2026-11-30 |
+| 2 | mardi 2026-12-01 |
+| 3 | mercredi 2026-12-02 |
+| 4 | jeudi 2026-12-03 |
+| 5 | vendredi 2026-12-04 |
+
+L'échéance du certificat est `2026-12-04`. Un jour férié dans cet intervalle la repousse d'un jour ouvrable, comme dans [Calculer les jours ouvrables](/docs/fr/nsep/foundation/calculate-working-days/).
+
 Le chemin « non qualifié » ne définit jamais de date d'échéance de certificat.
 
 ## Dates

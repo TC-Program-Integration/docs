@@ -21,6 +21,23 @@ English labels, not written in the flow. Check the request entity set and the tr
 
 ## Behaviour
 
+A sample of the email for an approved request (made-up names, ids and dates):
+
+```text
+Subject: TAN-BDN decision: Approved - TR-0001
+
+Your travel request has a final decision.
+
+Decision           Approved
+Request            TR-0001
+Traveller          Jane Doe
+Approver           Sam Roe
+Dates              November 12 to November 14, 2026
+Purpose            Training visit to the simulator site
+Transportation     Air
+Costs              1,250.00 CAD (air fare 900.00, per diem 350.00)
+```
+
 - Modified request events are filtered to `nopspi_approvalstatus`. Processing concurrency is one.
 - Intermediate statuses, deleted requests, stale events and an already-notified final status send no email.
 - The employee's Dataverse email is used first, their saved form email as the fallback. A missing recipient fails

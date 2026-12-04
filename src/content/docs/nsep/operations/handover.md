@@ -16,7 +16,7 @@ so a flow owned by one person can stop without anyone on the team hearing about 
 
 ## What exists
 
-The v2 flows use five connectors. Each connection reference is named `nopspi_<FlowKey><Connector>`, the names
+The v2 flows use four connectors. Each connection reference is named `nopspi_<FlowKey><Connector>`, the names
 `pnpm flows:build` prints for each flow. A connection reference is filled once, with a connection, in Power Apps >
 Solutions > NSEP > the connection reference.
 
@@ -27,7 +27,7 @@ Solutions > NSEP > the connection reference.
 | OneDrive for Business | `onedriveforbusiness` | Intake email |
 | Word Online (Business) | `wordonlinebusiness` | Qualification profile |
 
-The connection references of each flow:
+The connection references of each flow listed here:
 
 | Flow | Connection references |
 |---|---|
@@ -77,7 +77,7 @@ After a flow is created, add the group as a co-owner:
 2. Open the flow, then Share.
 3. Under Edit details / Co-owners, add the program's Microsoft 365 group.
 
-Do this for all ten flows, and add the two permanent members in the same step.
+Do this for every flow of the NSEP solution (sixteen at the time of writing), and add the two permanent members in the same step.
 
 ## Switch the account
 

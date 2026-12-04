@@ -65,6 +65,11 @@ sites, CAE YUL INC, Helisim). Those operators stay empty in dev. Each environmen
   date last certified in the future is left empty.
 - **Everything left out or empty** is one row in `issues.csv` (table, key, kind, detail).
 
+  ```csv
+  table,key,kind,detail
+  simulators,"TC ID ABC",tc-id-not-numeric,"Not migrated: the TC ID is not a number."
+  ```
+
 | Issue kind | Meaning |
 |---|---|
 | `tc-id-not-numeric` | Not migrated; the lead gives it a real or Proposed simulator. |
@@ -90,7 +95,7 @@ Design and decisions: `notes/migration-evaluations.md`. The evaluations come fro
 4. **Build the package.**
 
    ```text
-   pnpm migrate --step evaluations --history flows/out/migration/history ^
+   pnpm migrate --step evaluations --history flows/out/migration/history `
      --target flows/out/migration/in/target-evaluations.zip --acc flows/out/migration/in/acc-certifications.zip --subset 5
    ```
 
@@ -136,8 +141,8 @@ status On hold, the request types Upgrade and Relocation, and the column Priorit
 3. **Build the package.**
 
    ```text
-   pnpm migrate --step requests --tracker flows/out/migration/in/sharepoint/requests.json ^
-     --target flows/out/migration/in/target-evaluations.zip --people flows/out/migration/in/people.json ^
+   pnpm migrate --step requests --tracker flows/out/migration/in/sharepoint/requests.json `
+     --target flows/out/migration/in/target-evaluations.zip --people flows/out/migration/in/people.json `
      --history flows/out/migration/history --subset 5
    ```
 
@@ -164,7 +169,7 @@ the automated sync to come: `notes/aircraft-types-databricks.md`.
 2. **Build the package.**
 
    ```text
-   pnpm migrate --step icao-types --register flows/out/migration/in/databricks/aircraft-types.csv ^
+   pnpm migrate --step icao-types --register flows/out/migration/in/databricks/aircraft-types.csv `
      --out flows/out/migration/icao-types
    ```
 

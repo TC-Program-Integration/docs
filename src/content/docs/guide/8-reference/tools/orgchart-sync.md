@@ -40,6 +40,16 @@ them, or a HAR), an OrgChart URL, or a box id.
 | `pnpm orgchart:tree <source>` | the same as `nesting` |
 | `pnpm orgchart:plan <source> [--env url] [--refresh]` | writes the manager plan for the plugin |
 
+The usual run, from a crawl to the plan the plugin loads. `<source>` is the file the previous step wrote:
+
+```powershell
+pnpm orgchart:crawl <source-url> --out tools/.out/orgchart-full.json
+pnpm orgchart:match tools/.out/orgchart-full.json --env https://contoso-dev.crm3.dynamics.com
+pnpm orgchart:plan tools/.out/orgchart-full.json --env https://contoso-dev.crm3.dynamics.com
+```
+
+Then load `tools/.out/orgchart-sync-plan.csv` in OrgChart Manager Sync. Read the matches in `orgchart-match.json` before you load the plan.
+
 ### Options
 
 | Option | Default | Meaning |

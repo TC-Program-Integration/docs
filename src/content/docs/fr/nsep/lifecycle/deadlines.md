@@ -13,6 +13,20 @@ Un flux quotidien destiné à l'équipe responsable. Chaque jour de semaine à 7
 
 Lorsqu'aucune des six listes ne contient de ligne, aucun courriel n'est envoyé.
 
+Un exemple du début du courriel, avec des nombres fictifs. L'objet est en anglais puis en français, suivi de la date du jour, et chaque liste a un titre (les lignes sont inventées) :
+
+```text
+Subject: Upcoming NSEP deadlines / Échéances NSEP à venir - 2026-12-04
+
+1. Demandes actives dont l'échéance est dans 5 jours
+   Numéro     SLA  Statut          Préliminaire  Sur place
+   REQ-0411   Oui  QTG review      2026-12-07    (vide)
+   REQ-0415   Non  Waiting for QTG (vide)        2026-12-09
+
+2. Dates préliminaires perdues
+   Nothing to list.
+```
+
 Le cinquième tableau surveille la réception Formulaires GC. La fonction de synchronisation consigne chaque exécution réussie sur la ligne de registre de son formulaire (`nopspi_gcformsform`, dernière réussite). Un formulaire qui n'a pas été synchronisé depuis une heure, ou qui ne l'a jamais été, est répertorié ici. Une exécution en échec est signalée immédiatement par le flux d'alertes Formulaires GC (`flows/gcforms-alerts/`), donc ce tableau vise une fonction qui ne s'exécute pas du tout. La liste fait partie de l'exécution des jours de semaine, comme les cinq autres.
 
 Le sixième tableau affiche les indicateurs que la vérification de l'horaire définit sur les entrées de calendrier d'une évaluation (`nopspi_flags`, voir [Vérification de l'horaire](/docs/fr/nsep/calendar/schedule-check/)), afin qu'un planificateur voie les conflits des deux semaines à venir. Ce flux lit les indicateurs et ne les modifie pas.

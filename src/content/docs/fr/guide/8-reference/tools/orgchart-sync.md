@@ -40,6 +40,16 @@ ceux-ci, ou un HAR), une URL OrgChart ou un identifiant de case.
 | `pnpm orgchart:tree <source>` | identique à `nesting` |
 | `pnpm orgchart:plan <source> [--env url] [--refresh]` | écrit le plan des gestionnaires pour le greffon |
 
+La séquence habituelle, de l'exploration au plan que le greffon charge. `<source>` est le fichier écrit par l'étape précédente :
+
+```powershell
+pnpm orgchart:crawl <source-url> --out tools/.out/orgchart-full.json
+pnpm orgchart:match tools/.out/orgchart-full.json --env https://contoso-dev.crm3.dynamics.com
+pnpm orgchart:plan tools/.out/orgchart-full.json --env https://contoso-dev.crm3.dynamics.com
+```
+
+Chargez ensuite `tools/.out/orgchart-sync-plan.csv` dans OrgChart Manager Sync. Lisez les correspondances dans `orgchart-match.json` avant de charger le plan.
+
 ### Options
 
 | Option | Par défaut | Signification |

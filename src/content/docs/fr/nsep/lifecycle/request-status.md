@@ -37,6 +37,8 @@ Chaque envoi est entouré d'un gestionnaire d'erreur (*catch*) : un courriel en 
 - **Dates écrites uniquement lorsqu'elles sont vides.** La date préliminaire et la date sur place ne sont écrites que lorsque leur variable est vide, de sorte qu'une date saisie manuellement n'est pas modifiée.
 - **La date sur place est la date préliminaire.** Il n'y a plus de norme de service sur place. Une demande avec SLA dont le QTG est accepté au plus tard à sa date préliminaire reçoit cette date comme date sur place, confirmée à la personne-ressource.
 - **Date préliminaire perdue.** Une demande avec SLA dont le QTG est accepté après sa date préliminaire ne reçoit aucune date ; l'équipe responsable est invitée à replanifier.
+
+  **Exemple.** Une demande avec SLA a une date préliminaire le mercredi 2026-12-09. Le QTG l'accepte le mardi 2026-12-08 : la date sur place est fixée au 2026-12-09. S'il l'accepte plutôt le jeudi 2026-12-10, la date préliminaire est perdue et aucune date n'est écrite.
 - **Jours ouvrables tirés de la norme de service.** La norme d'évaluation préliminaire est la ligne active pour l'étape, pour le type de la demande ou sans type, et pour le SLA de la demande. La ligne propre au type de la demande est utilisée avant une ligne générique.
 - **Aucune norme, aucune date.** Lorsqu'aucune norme de service n'est trouvée, aucune date n'est écrite ; une erreur est plutôt consignée et l'exécution se termine en échec (*Failed*).
 - **Une évaluation par demande.** Les évaluations de la demande sont d'abord listées ; l'évaluation n'est créée que s'il n'y en a aucune.

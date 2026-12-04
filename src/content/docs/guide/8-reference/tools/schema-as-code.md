@@ -47,6 +47,18 @@ activities once turned on, and a key's name or label. To rename a column, add th
 `previously: "<old schema name>"`: the tool pairs the two rows, creates the new column, and lets you
 delete the old one only in a later push, once the data is copied.
 
+The schema side of a rename, in `schema/callback-request.ts` (made-up names): the column keeps its new name, and `previously` holds the old one.
+
+```ts
+phone: text("pidev_Telephone", {
+  display: { en: "Phone", fr: "Téléphone" },
+  previously: "pidev_Phone",
+  format: "phone",
+}),
+```
+
+Run `pnpm schema:build` first, then push: the tool shows the pair as one rename, creates `pidev_Telephone`, and leaves `pidev_Phone` in place until a later push.
+
 ## Push ticked
 
 1. Shows exactly what will be created, changed and deleted.

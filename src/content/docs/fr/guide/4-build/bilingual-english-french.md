@@ -35,8 +35,39 @@ import { Field, Page, LanguageSwitch, Section, SaveBar, requiredError } from "@u
 
 Pour les erreurs de validation :
 
-- `errors` dans `<FormProvider>` accepte des valeurs `Localized` (`Partial\<Record\<string, Localized\>\>`).
+- `errors` dans le `FormContext.Provider` du formulaire accepte des valeurs `Localized` (`Partial\<Record\<string, Localized\>\>`).
 - `requiredError(spec)` retourne une fonction `Localized` liée au `label` ou au `requiredMessage` bilingue du champ : si l'utilisateur déclenche une erreur en anglais puis clique sur **Français**, le message passe aussitôt à *« Veuillez remplir le champ « Sujet ». »*.
+
+Un champ dont les libellés sont donnés dans les deux langues, un champ dont le libellé est une chaîne simple, et une fonction qui choisit le texte elle-même :
+
+```tsx
+import { text } from "@ui";
+
+const subject = text({
+  id: "subject",
+  label: { en: "Subject", fr: "Sujet" },
+  hint: { en: "Two or three words", fr: "Deux ou trois mots" },
+  requiredMessage: { en: "Enter the subject.", fr: "Saisissez le sujet." },
+});
+
+const code = text({
+  id: "code",
+  label: "Reference", // identique dans les deux langues, donc une chaîne simple
+});
+
+const notes = text({
+  id: "notes",
+  label: (language) => (language === "fr" ? "Notes (facultatif)" : "Notes (optional)"),
+});
+```
+
+Un bouton de commande a besoin de son libellé dans les deux langues dans `webresources.config.mjs` (`label` pour l'anglais, `labelFr` pour le français) :
+
+```js
+buttons: {
+  "callback-request": { label: "Callback request", labelFr: "Demande de rappel", table: "contact" },
+},
+```
 
 ## 3. Choix et métadonnées Dataverse (`1033` / `1036`)
 
@@ -64,7 +95,7 @@ Dans `tools/preview/mock-data.json` et `test/fixtures/mock-data.json`, chaque ch
 }
 ```
 
-La commande `pnpm dv:pull --choices task.prioritycode` interroge `stringmap` et apparie automatiquement `langid = 1033` et `langid = 1036` sous cette forme `[valeur, anglais, français]`.
+La commande `pnpm dv:pull task --columns prioritycode` (une colonne de choix parmi `--columns`) interroge `stringmap` et apparie automatiquement `langid = 1033` et `langid = 1036` sous cette forme `[valeur, anglais, français]`.
 
 ## 4. Dialogues `@core`, boutons, schémas et flux
 

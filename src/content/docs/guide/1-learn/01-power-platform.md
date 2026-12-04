@@ -52,6 +52,18 @@ flowchart LR
 | Admin CRUD screens | **Model-driven app** | Forms, views and navigation generated from table metadata. You configure, not code. |
 | Static files on a CDN | **Web resources** | HTML, JS, CSS, images stored as rows in Dataverse and served from the org URL. |
 | The browser SDK | **Xrm client API** | `Xrm.WebApi`, `Xrm.Navigation`, `formContext`... available inside the app. |
+
+A lookup in both directions, with made-up ids. Reading a record, the id comes back in a property named `_<column>_value`:
+
+```json
+{ "pidev_callbackrequestid": "9d2a7c4e-0b1f-4c3d-8e5a-6f7b8c9d0e1f", "_pidev_contact_value": "3b1e0c9d-4f2a-4e6b-8a7c-5d9e1f0a2b3c" }
+```
+
+Writing the link, the body uses the navigation property and the entity set, with `@odata.bind`:
+
+```json
+{ "pidev_Contact@odata.bind": "/contacts(3b1e0c9d-4f2a-4e6b-8a7c-5d9e1f0a2b3c)" }
+```
 | Cron jobs, webhooks, integration glue | **Power Automate cloud flows** | Built in a designer (or here, as code). Same engine as Azure Logic Apps. |
 | OAuth clients/credentials for an integration | **Connections** and **connection references** | A connection is a signed-in account for a connector; a reference is a named slot a flow uses, filled per environment. |
 | Git release / deploy artifact | **Solution** | A zip of customizations. Unmanaged in dev (editable), managed in prod (locked). |

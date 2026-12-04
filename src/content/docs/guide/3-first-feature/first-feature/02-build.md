@@ -41,12 +41,47 @@ Dataverse names live in `config.ts` and nowhere else.
    value of the *Urgent* option here too (a named constant), not as a bare `2` inside the rules.
    The table does not exist in dev yet, so you write these names from the brief; `pnpm dv:pull`
    confirms them in step 9.
+
+   The shape of `config.ts` (the names come from the brief; the scaffold's file has the other keys):
+
+   ```ts
+   export const CallbackRequestConfig = {
+     pageWebResource: `${WEB_RESOURCE_PREFIX}_callback_request_page.html`, // prefix injected by the build
+     dialogTitle: "Callback request",
+     target: {
+       table: "pidev_callbackrequest",
+       columns: { topic: "pidev_topic", priority: "pidev_priority", preferredDate: "pidev_preferreddate", phone: "pidev_phone", notes: "pidev_notes" },
+     },
+     // The lookup that links the request to the contact, as "<NavigationProperty>@odata.bind"
+     sourceBinding: (sourceTable: string) => "pidev_Contact@odata.bind",
+     priority: { urgent: 2 }, // the Urgent value, named here, never a bare 2 in the rules
+   } as const;
+   ```
 2. **`schema.ts`**: it is built from `config.ts`. It lists the table and columns, and the choice column
    the page reads options from. Check that it matches what you wrote.
 3. **Mock data**: the preview and the tests use fake data, not Dataverse. Add your table to **both**
    `tools/preview/mock-data.json` and `test/fixtures/mock-data.json`: its name column, its id column,
    its entity set and no records, and the options of the priority column. The format is in
    [Mock Dataverse](/docs/guide/8-reference/web-resources/mock-dataverse/#data-file-format).
+
+   What you add to `mock-data.json` for the new table (the same entry goes in both files):
+
+   ```json
+   {
+     "tables": {
+       "pidev_callbackrequest": {
+         "nameField": "pidev_topic",
+         "idField": "pidev_callbackrequestid",
+         "entitySet": "pidev_callbackrequests",
+         "records": []
+       }
+     },
+     "choices": {
+       "pidev_callbackrequest.pidev_priority": [[0, "Low", "Basse"], [1, "Normal", "Normale"], [2, "Urgent", "Urgente"]]
+     }
+   }
+   ```
+
 4. **The button**: in `webresources.config.mjs`, add
    `"callback-request": { label: "Callback request", table: "contact" }` to `buttons`
    ([how](/docs/guide/4-build/build-a-feature/#6-describe-the-command-button)). The build turns it into

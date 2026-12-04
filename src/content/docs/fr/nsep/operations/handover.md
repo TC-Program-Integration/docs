@@ -12,7 +12,7 @@ Un flux agit sous l'identité du compte de ses connexions. Chaque connexion corr
 
 ## Ce qui existe
 
-Les flux v2 utilisent cinq connecteurs. Chaque référence de connexion est nommée `nopspi_<FlowKey><Connector>`, selon les noms que `pnpm flows:build` affiche pour chaque flux. Une référence de connexion est renseignée une seule fois, à l'aide d'une connexion, dans Power Apps > Solutions > NSEP > la référence de connexion.
+Les flux v2 utilisent quatre connecteurs. Chaque référence de connexion est nommée `nopspi_<FlowKey><Connector>`, selon les noms que `pnpm flows:build` affiche pour chaque flux. Une référence de connexion est renseignée une seule fois, à l'aide d'une connexion, dans Power Apps > Solutions > NSEP > la référence de connexion.
 
 | Connecteur | Suffixe de la référence de connexion | Flux qui l'utilisent |
 |---|---|---|
@@ -21,7 +21,7 @@ Les flux v2 utilisent cinq connecteurs. Chaque référence de connexion est nomm
 | OneDrive for Business | `onedriveforbusiness` | Intake email |
 | Word Online (Business) | `wordonlinebusiness` | Qualification profile |
 
-Les références de connexion de chaque flux :
+Les références de connexion de chaque flux listé ici :
 
 | Flux | Références de connexion |
 |---|---|
@@ -63,7 +63,7 @@ Une fois un flux créé, ajoutez le groupe comme copropriétaire :
 2. Ouvrez le flux, puis cliquez sur Share (Partager).
 3. Sous Edit details / Co-owners (Modifier les détails / Copropriétaires), ajoutez le groupe Microsoft 365 du programme.
 
-Effectuez cette opération pour les dix flux, et ajoutez les deux membres permanents à la même étape.
+Effectuez cette opération pour chaque flux de la solution NSEP (seize au moment de la rédaction), et ajoutez les deux membres permanents à la même étape.
 
 ## Changer de compte
 

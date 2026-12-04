@@ -153,7 +153,12 @@ create native approvals).
 | Request table, set, key | `nopspi_travelrequests`, `nopspi_travelrequestses`, `nopspi_travelrequestsid` |
 | Approver set, key, person | `nopspi_approverses`, `nopspi_approversid`, `_nopspi_approvername_value` |
 | Recipient | the active selected position's active person's `internalemailaddress`; self-selection or no email fails |
-| Card size | the full card up to 32,000 base64 characters (at most 24,000 UTF-8 bytes), otherwise a labelled summary |
+
+The app URL is the value of `nopspi_TanBdnAppUrl`, and it ends with `main.aspx?appid=` and the app's id, with nothing after it. A made-up value:
+
+```text
+https://contoso.crm3.dynamics.com/main.aspx?appid=00000000-0000-0000-0000-000000000000
+```| Card size | the full card up to 32,000 base64 characters (at most 24,000 UTF-8 bytes), otherwise a labelled summary |
 
 | Function | Purpose |
 | --- | --- |

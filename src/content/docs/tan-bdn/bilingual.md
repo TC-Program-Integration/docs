@@ -40,6 +40,16 @@ button controls the custom TAN/BDN pages only.
   the Support hub show the same `LanguageBar` (the kit's switch); `mountPage` gives both the
   language. Existing saved requests remain read-only.
 
+A message key and its two texts, as the `en/` and `fr/` files hold them (a sketch of the shape):
+
+```ts
+// en/messages.ts
+export const messages = { "request.saved": "Your request was saved." };
+
+// fr/messages.ts
+export const messages = { "request.saved": "Votre demande a été enregistrée." };
+```
+
 To add a text, add the key to `en/` and its French to `fr/`, then use it. To add a field or
 choice, add its French to `fr/fields.ts` or `fr/choices.ts`.
 

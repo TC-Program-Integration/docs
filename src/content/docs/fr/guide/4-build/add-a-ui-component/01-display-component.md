@@ -46,7 +46,7 @@ export interface NoticeProps {
 /** Une boîte de message avec un titre en gras et le message passé dans children. */
 export function Notice({ title, warning, children }: NoticeProps) {
   return (
-    <div className={warning ? "pp-notice pp-warning" : "pp-notice"} role="status">
+    <div className={warning ? "pp-notice pp-warning" : "pp-notice"} role="note">
       <strong>{title}</strong>
       <span>{children}</span>
     </div>
@@ -78,14 +78,14 @@ import { Notice } from "@ui";
 describe("Notice", () => {
   it("shows a title and a message, red when it is a warning", () => {
     const { rerender } = render(<Notice title="Heads up">Offices are closed on Monday.</Notice>);
-    expect(screen.getByRole("status")).toHaveTextContent("Heads upOffices are closed on Monday.");
-    expect(screen.getByRole("status")).not.toHaveClass("pp-warning");
+    expect(screen.getByRole("note")).toHaveTextContent("Heads upOffices are closed on Monday.");
+    expect(screen.getByRole("note")).not.toHaveClass("pp-warning");
     rerender(
       <Notice title="Stop" warning>
         This cannot be undone.
       </Notice>,
     );
-    expect(screen.getByRole("status")).toHaveClass("pp-warning");
+    expect(screen.getByRole("note")).toHaveClass("pp-warning");
   });
 });
 ```

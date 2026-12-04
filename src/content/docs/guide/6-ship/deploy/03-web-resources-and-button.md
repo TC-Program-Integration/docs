@@ -69,7 +69,7 @@ web resource is; the tool is faster and makes no typing mistakes.
 
 ```js
 buttons: {
-  "callback-request": { label: "New callback request", table: "contact" },
+  "callback-request": { label: "Callback request", table: "contact" },
 },
 ```
 
@@ -101,7 +101,7 @@ a command...** and publish again.
 :::note[By hand, in the command designer]
 
 In the app designer, open the **Contact** table's command bar (*Edit command bar*, **Main
-form**). **New > Command**, label `New callback request`. **Action**: Run JavaScript.
+form**). **New > Command**, label `Callback request`. **Action**: Run JavaScript.
 **Library**: `pidev_callback_request_command.js`. **Function**: `CallbackRequest.open`.
 **Parameter 1**: PrimaryControl. **Visibility**: on a saved record. **Save and publish** the
 command bar, then the app.

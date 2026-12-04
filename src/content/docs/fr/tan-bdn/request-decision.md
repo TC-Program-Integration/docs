@@ -21,6 +21,23 @@ libellés anglais, non écrits en dur dans le flux. Vérifiez le nom de jeu d'en
 
 ## Comportement
 
+Un exemple du courriel pour une demande approuvée (noms, identifiants et dates fictifs) :
+
+```text
+Objet : Décision TAN-BDN : Approuvée - TR-0001
+
+Votre demande de voyage a reçu une décision finale.
+
+Décision           Approuvée
+Demande            TR-0001
+Voyageur           Jane Doe
+Approbateur        Sam Roe
+Dates              du 12 au 14 novembre 2026
+Objet              Visite de formation sur le site du simulateur
+Transport          Avion
+Coûts              1 250,00 CAD (billet d'avion 900,00, indemnité journalière 350,00)
+```
+
 - Les événements de modification de demande sont filtrés sur `nopspi_approvalstatus`. La concurrence de traitement est fixée à un.
 - Les statuts intermédiaires, les demandes supprimées, les événements périmés et un statut final déjà notifié n'envoient aucun courriel.
 - Le courriel Dataverse de l'employé est utilisé en premier, et son courriel enregistré dans le formulaire sert de solution de repli. Un destinataire manquant fait échouer

@@ -48,6 +48,42 @@ Nom du flux : *Urgent callback alert*. Clé : `CallbackAlert`.
 7. **Compilez-le souvent :** `pnpm flows:build` formate, linte, vérifie les types et **vérifie** le flux, et
    écrit `flows/out/CallbackAlert/flow.json`. Lisez ce fichier une fois : c'est ce que stocke Power Automate.
 
+## À quoi ressemblent les deux fichiers
+
+C'est la forme, pas le code final. Comparez avec `flows/examples/overdue-tasks/flow.py` pour les appels exacts.
+
+`flows/callback-alert/settings.py` : chaque nom Dataverse, au même endroit. Les noms sont ceux du cahier des charges.
+
+```python
+TABLE = "pidev_callbackrequest"       # nom logique
+ENTITY_SET = "pidev_callbackrequests" # nom de l'ensemble d'entités, pour les lectures
+PRIORITY_URGENT = 2                   # la valeur Urgente du choix de priorité
+CONTACT_COLUMN = "pidev_contact"      # la colonne de recherche
+```
+
+`flows/callback-alert/flow.py` : le déclencheur, les lectures, la décision et le chemin d'échec.
+
+```python
+from lib.flowkit import Flow, dataverse_trigger, terminate_failed, try_catch
+from settings import PRIORITY_URGENT, TABLE
+
+def build() -> Flow:
+    trigger = dataverse_trigger(
+        TABLE,
+        "Added",
+        filter_expression=f"pidev_priority eq {PRIORITY_URGENT}",  # F1 : seulement les demandes Urgentes
+    )
+    work = {
+        # F2 : lire le contact, puis son propriétaire (voir l'exemple de flux pour les appels dataverse("GetItem"))
+        # F3/F4 : condition sur l'adresse courriel du propriétaire ; la branche vraie envoie le courriel,
+        # la branche fausse est terminate_failed("NoOwnerEmail", "Le propriétaire du contact n'a pas d'adresse courriel.")
+    }
+    handle = {"Stop": terminate_failed("AlertFailed", "L'alerte n'a pas pu être envoyée.")}
+    return Flow(name="Urgent callback alert", key="CallbackAlert", trigger=trigger, actions=try_catch("Alert", work, handle))
+```
+
+Le bloc `work` est un espace réservé : les lectures et la condition s'écrivent comme les écrit l'exemple de flux.
+
 ## Tests
 
 `flows/tests/test_callback_alert.py`, avec `unittest` comme dans

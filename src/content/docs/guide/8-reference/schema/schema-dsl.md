@@ -88,3 +88,108 @@ Lookups and customers also give `navigationProperty` (for `@odata.bind`) and `we
 | `validate(schema)` | every problem, as `{ severity, path, message }`; used by the build |
 | `serialize(schema, generatedBy)` | the `dist/schema.json` object; used by the build |
 | `choiceOptions(set)` | a set's options in their written order |
+
+## Examples
+
+These are the files `pnpm schema:init` writes, with the names shortened to `pidev`. Each table goes in its own file, and `schema/index.ts` lists them.
+
+`schema/project.ts`: the project. Its `id` is made once and never changes.
+
+```ts
+import { defineProject } from "@schema-dsl";
+import flowsSolution from "../flows/solution.json";
+
+export const project = defineProject({
+  key: "pidev",
+  id: "3f9a2c1e-7b4d-4e8a-9c6f-2d1e0b5a8c74",
+  publisherFrom: flowsSolution,
+  solution: { uniqueName: "pidev_callbacks", display: { en: "Callbacks", fr: "Rappels" } },
+});
+```
+
+`schema/callback-request.ts`: one table, with a local choice, a lookup to a table the solution does not own, and typed columns.
+
+```ts
+import { choice, date, existingTable, localChoice, lookup, memo, table, text } from "@schema-dsl";
+import { project } from "./project";
+
+// Stored as 0, 1, 2 ("raw"): the numbers the code and the flow compare.
+export const Priority = localChoice(
+  project,
+  {
+    Low: [0, { en: "Low", fr: "Basse" }],
+    Normal: [1, { en: "Normal", fr: "Normale" }],
+    Urgent: [2, { en: "Urgent", fr: "Urgente" }],
+  },
+  { values: "raw" },
+);
+
+export const CallbackRequest = table("pidev_CallbackRequest", {
+  display: { en: "Callback request", fr: "Demande de rappel" },
+  plural: { en: "Callback requests", fr: "Demandes de rappel" },
+  ownership: "user",
+  primary: text("pidev_Topic", {
+    display: { en: "Topic", fr: "Sujet" },
+    description: { en: "What the call is about", fr: "L'objet de l'appel" },
+    required: "required",
+  }),
+  columns: {
+    preferredDate: date("pidev_PreferredDate", {
+      display: { en: "Preferred date", fr: "Date souhaitée" },
+      description: { en: "When to call back", fr: "Quand rappeler" },
+    }),
+    priority: choice("pidev_Priority", {
+      display: { en: "Priority", fr: "Priorité" },
+      description: { en: "How soon to call back", fr: "Dans quel délai rappeler" },
+      set: Priority,
+      default: Priority.Normal.value,
+    }),
+    notes: memo("pidev_Notes", {
+      display: { en: "Notes", fr: "Notes" },
+      description: { en: "What the caller said", fr: "Ce que la personne a dit" },
+      maxLength: 500,
+    }),
+    contact: lookup("pidev_Contact", {
+      display: { en: "Contact", fr: "Contact" },
+      description: { en: "Who to call back", fr: "Qui rappeler" },
+      target: () => existingTable("contact"),
+      cascade: "restrict", // deleting the contact is refused while requests point to it
+    }),
+  },
+});
+```
+
+`schema/index.ts`: the schema that `pnpm schema:build` checks and writes to `dist/schema.json`.
+
+```ts
+import { defineSchema } from "@schema-dsl";
+import { CallbackRequest } from "./callback-request";
+import { project } from "./project";
+
+export { CallbackRequest, Priority } from "./callback-request";
+export { project } from "./project";
+
+export default defineSchema(project, {
+  tables: [CallbackRequest],
+});
+```
+
+**Rename a column without losing its data.** Give the new name and the old one in `previously`. Schema as Code then renames the column instead of creating a new one:
+
+```ts
+phone: text("pidev_Telephone", {
+  display: { en: "Phone", fr: "Téléphone" },
+  previously: "pidev_Phone",
+  format: "phone",
+}),
+```
+
+**Keep a file column out of Advanced find.** A `file` or `image` column is never searchable in Dataverse, so set `searchable: false`, or leave it out and the default is the same:
+
+```ts
+attachment: file("pidev_Attachment", {
+  display: { en: "Attachment", fr: "Pièce jointe" },
+  maxSizeKb: 5120,
+  searchable: false,
+}),
+```

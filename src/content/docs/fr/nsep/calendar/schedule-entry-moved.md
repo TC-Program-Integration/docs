@@ -45,6 +45,8 @@ le flux.
   rien.
 - **Les jours sont en heure de l'Est.** Le début et la fin de l'entrée sont en UTC ; le jour est le jour civil de l'Est de chacun, donc une entrée
   à 08 h 00 heure de l'Est correspond au même jour que le début prévu, et non au jour précédent.
+  Par exemple, une entrée qui commence à 22 h 00 heure de l'Est le jeudi 2026-12-03 est stockée en UTC à 03 h 00 le
+  vendredi 2026-12-04. Son jour reste le jeudi 2026-12-03, car le jour se lit en heure de l'Est.
 - **La réattribution de l'entrée à une autre personne** n'est pas traitée ici. Le contrôle de calendrier écrit la personne
   (`nopspi_personid`), ce qui ne modifie ni le début ni la fin, donc ce flux ne démarre pas.
 

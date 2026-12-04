@@ -31,7 +31,11 @@ NSEP, doté d'un identifiant de flux de travail fixe (défini dans `flows/soluti
 2. **If_not_received** : met immédiatement fin à l'exécution lorsque la ligne n'est pas au statut **Received**. Une ligne n'est Received qu'une seule fois ; après l'exécution, elle est
    Processed ou Failed, de sorte qu'une seconde modification ne crée pas une seconde demande.
 3. **Try_Intake** (une portée), suivie de **Catch_Intake** :
-   1. **Parse_answers** : la colonne `nopspi_answers` de la ligne (un objet JSON indexé par l'identifiant d'élément de Formulaires GC), analysée une seule fois.
+   1. **Parse_answers** : la colonne `nopspi_answers` de la ligne (un objet JSON indexé par l'identifiant d'élément de Formulaires GC), analysée une seule fois. Un exemple fictif de l'objet, avec des identifiants et des valeurs inventés pour l'illustration :
+
+      ```json
+      { "1001": "Yes", "1013": "TC-1234", "1008": { "YYYY": 2027, "MM": 3, "DD": 15 } }
+      ```
    2. **Answers** : l'objet de réponses partagé. Chaque question est lue par son identifiant d'élément. Les réponses aux choix sont associées à
       leur libellé anglais (le texte du formulaire peut être en anglais ou en français), puis au numéro v2 par la recherche de choix.
       Les règles sont celles des réponses de la lettre d'intention dans `notes/v2-intake-form.md` : la question SLA vaut vrai pour Yes ou Oui, les questions sur l'appareil

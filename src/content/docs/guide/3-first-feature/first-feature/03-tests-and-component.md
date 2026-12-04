@@ -59,6 +59,36 @@ step. Yours:
 6. Add a row for it to [UI components](/docs/guide/8-reference/web-resources/ui-components/) in the documentation, as
    the add-a-component guide says.
 
+What the component and its test look like (the names are the ones this step gives):
+
+```tsx
+/** A character count under a text field: "5 / 500", and "too long" over the limit. */
+export function CharCounter({ value, max }: { value: string; max: number }) {
+  const over = value.length > max;
+  return (
+    <p className={over ? "pp-charcount pp-over" : "pp-charcount"} aria-live="polite">
+      {value.length} / {max}{over ? " (too long)" : ""}
+    </p>
+  );
+}
+```
+
+```tsx
+// test/unit/ui/char-counter.test.tsx
+it("is red and says 'too long' one character over the limit", () => {
+  const { container } = render(<CharCounter value={"x".repeat(501)} max={500} />);
+  expect(container.querySelector(".pp-over")).not.toBeNull();
+  expect(screen.getByText(/too long/)).toBeInTheDocument();
+});
+
+it("is plain at exactly the limit", () => {
+  const { container } = render(<CharCounter value={"x".repeat(500)} max={500} />);
+  expect(container.querySelector(".pp-over")).toBeNull();
+});
+```
+
+The boundary tests prove the rule. Change `>` to `>=` in the component on purpose: the "plain at exactly the limit" test must go red. Put it back.
+
 `pnpm lint` enforces the conventions (a doc comment on every export, no inline `style`, no HTML in
 strings). Fix what it reports; the messages say what to do.
 

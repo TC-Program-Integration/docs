@@ -142,3 +142,86 @@ installé par `mountPage` ; le socle ne contient aucun composant React.
 Règles dans [conventions](/docs/fr/guide/8-reference/project/conventions/#le-socle-core) : aucun nom de table du projet, un commentaire de documentation indiquant
 quand l'utiliser, un test unitaire, exporté depuis `index.ts` et une ligne sur cette page.
 Le socle ignore tout de React ou du DOM ; les composants de formulaire se trouvent dans [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/).
+
+## Exemples
+
+Les noms de tables et les identifiants sont fictifs. Chaque exemple utilise les signatures ci-dessus.
+
+**Créer un enregistrement et ses écritures de suivi.** `createThen` annule la création si `finish` échoue :
+
+```ts
+import { createThen, associate } from "@core";
+
+const id = await createThen("pidev_callbackrequest", { pidev_topic: "Renouvellement" }, async (newId) => {
+  await associate({ table: "pidev_callbackrequest", id: newId }, "pidev_callbackrequest_tag", {
+    table: "pidev_tag",
+    ids: ["7f3c0e2a-1b2d-4e5f-8a9b-0c1d2e3f4a5b"],
+  });
+});
+```
+
+**Plusieurs écritures, tout ou rien.** `executeBatch` envoie une seule transaction. Si une opération échoue, rien n'est enregistré, et l'erreur nomme l'opération :
+
+```ts
+import { executeBatch } from "@core";
+
+const [newId] = await executeBatch([
+  { kind: "create", table: "pidev_callbackrequest", payload: { pidev_topic: "Renouvellement" } },
+  { kind: "update", table: "pidev_visit", id: "2c9e1f0a-5d6b-4a7c-8e9f-1a2b3c4d5e6f", payload: { pidev_status: 2 } },
+]);
+// newId est l'identifiant de la ligne créée. Un échec affiche :
+// "Nothing was saved: operation 2 (update) failed: <message Dataverse>"
+```
+
+Un lot accepte au plus 1000 opérations. Découpez un travail plus grand en plusieurs lots, sachant que chaque lot est atomique, et non l'ensemble du travail.
+
+**Filtrer avec une saisie utilisateur.** Mettez toujours la saisie entre guillemets avec `odataString`, jamais par concaténation :
+
+```ts
+import { odataString } from "@core";
+
+const term = texteSaisi; // vient de l'utilisateur
+const query = `?$select=pidev_callbackrequestid,pidev_topic&$filter=contains(pidev_topic,${odataString(term)})`;
+// Une apostrophe saisie, comme dans O'Brien, devient 'O''Brien' et ne peut pas modifier la requête.
+```
+
+**Lire une recherche depuis un enregistrement récupéré.** Sélectionnez la propriété `_<nom>_value`, puis lisez-la avec `readLookup` :
+
+```ts
+import { lookupValueProperty, readLookup, textOf } from "@core";
+
+const select = `$select=${lookupValueProperty("ownerid")},name`; // "_ownerid_value"
+// ...récupérez l'enregistrement avec ce select, puis :
+const owner = readLookup(record, "ownerid"); // { id, name } ou null
+const name = textOf(record, "name");
+```
+
+**Afficher une commande à certains rôles seulement.** Utilisez `currentUserHasRole` dans la règle d'activation du bouton. Les rôles de sécurité de la table décident toujours de ce que l'utilisateur peut modifier :
+
+```ts
+import { currentUserHasRole } from "@core";
+
+export function canSeeEscalate(): boolean {
+  return currentUserHasRole("System Administrator", "Customer Service Manager");
+}
+```
+
+**Ouvrir une boîte de dialogue avec des valeurs, et les lire dans la boîte.** L'appelant envoie les valeurs dans `extra`. La page les lit avec `readDialogData()` :
+
+```ts
+// Dans la commande (formContext vient du formulaire) :
+import { openRecordDialog } from "@core";
+
+await openRecordDialog(formContext, "pidev_callback_dialog_page.html", {
+  title: { en: "Callback request", fr: "Demande de rappel" },
+  width: 50,
+  height: 60,
+  extra: { source: "contact" },
+});
+
+// Dans la page de la boîte de dialogue :
+import { readDialogData, readSourceRecord } from "@core";
+
+const source = readSourceRecord();           // { table, id } de l'enregistrement d'où la boîte a été ouverte
+const from = readDialogData().get("source"); // "contact"
+```

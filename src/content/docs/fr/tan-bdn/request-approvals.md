@@ -153,6 +153,12 @@ créent jamais d'approbations natives).
 | Table, jeu, clé de demande | `nopspi_travelrequests`, `nopspi_travelrequestses`, `nopspi_travelrequestsid` |
 | Jeu, clé, personne d'approbateur | `nopspi_approverses`, `nopspi_approversid`, `_nopspi_approvername_value` |
 | Destinataire | `internalemailaddress` de la personne active du poste actif sélectionné ; l'auto-sélection ou l'absence de courriel échoue |
+
+L'URL de l'application est la valeur de `nopspi_TanBdnAppUrl`. Elle se termine par `main.aspx?appid=` suivi de l'identifiant de l'application, sans rien après. Une valeur fictive :
+
+```text
+https://contoso.crm3.dynamics.com/main.aspx?appid=00000000-0000-0000-0000-000000000000
+```
 | Taille de carte | la carte complète jusqu'à 32 000 caractères base64 (au plus 24 000 octets UTF-8), sinon un résumé libellé |
 
 | Fonction | Rôle |

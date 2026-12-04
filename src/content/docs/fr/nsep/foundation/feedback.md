@@ -48,6 +48,22 @@ l'adresse de l'équipe (`nopspi_NsepGcFormsTeamEmail`, l'adresse des alertes de 
 - le message, avec `&`, `<` et `>` écrits sous forme d'entités et les sauts de ligne conservés ;
 - un lien vers la ligne de rétroaction, pour rédiger la réponse et la passer à Répondu.
 
+Un exemple du courriel (noms, adresses et identifiants fictifs) :
+
+```text
+Objet : Rétroaction NSEP FB-00001 : Problème
+
+De : Jane Doe <jane.doe@example.org>
+Page : Calendrier
+Langue : français
+Dossier : Évaluation 1234, statut Planifié (lien vers le dossier)
+
+Message :
+Le calendrier affiche la 2e évaluation deux fois & le bouton d'enregistrement ne fait rien.
+
+Ouvrez la ligne de rétroaction pour rédiger la réponse et la passer à Répondu.
+```
+
 Un échec d'envoi est consigné et l'exécution se termine en échec (*Failed*). Sa définition est `flow.json` (dans le dépôt du projet), générée à partir du
 code ; les étapes se trouvent dans `flows/lib/feedback_received/`.
 

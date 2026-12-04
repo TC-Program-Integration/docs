@@ -51,6 +51,12 @@ l'ID de l'élément, le poste, le nom et le courriel de la personne, et le nombr
 (`no user with this email, and 0 with this name`). Corrigez le courriel dans SharePoint ou l'utilisateur dans
 Dataverse et la prochaine exécution quotidienne reprendra la ligne.
 
+Une ligne de cet avertissement, avec des valeurs fictives :
+
+```text
+Non associé : élément 42, poste « Program lead », personne « Jane Doe » <jane.doe@example.org>, aucun utilisateur avec ce courriel, et 0 avec ce nom
+```
+
 Dans `flows/lib/acting_sync/steps/find_approver_and_user.py`, les recherches sont `find_user_by_email` et `find_user_by_name` ; l'action
 Composer `Matched_user` conserve la ligne choisie et `Matched_by` indique `email`, `name` ou `none`.
 

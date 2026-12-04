@@ -43,6 +43,25 @@ Sa définition est `flow.json` (dans le dépôt du projet), générée par `pnpm
 
 Le courriel est envoyé uniquement au demandeur. L'approbateur n'est pas mis en copie.
 
+Un exemple, avec des noms et des dates fictifs. La mise en page et la formulation viennent du flux, pas de ce texte :
+
+```text
+Objet : Demande TAN-BDN reçue - TR-0001
+
+Jane Doe, votre demande de voyage a été créée et envoyée à l'approbateur pour examen.
+Statut : Demande créée
+
+Nom de la demande  TR-0001
+Poste              Agente de programme
+Approbateur        Sam Roe
+Transport          Avion, Véhicule personnel
+Départ             12 novembre 2026
+Retour             14 novembre 2026
+Soumise            10 novembre 2026, 14 h 32
+
+Ceci est un message automatique de TAN-BDN. Aucune réponse n'est requise.
+```
+
 ## Noms à confirmer avant l'importation
 
 Le flux est vérifié et compilé avec les outils du projet, mais il ne peut pas être exécuté contre Dataverse depuis

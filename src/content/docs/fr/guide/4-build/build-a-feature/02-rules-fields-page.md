@@ -153,7 +153,7 @@ async function toPayload(values: SiteVisitValues, source: SourceRecord): Promise
     [columns.visitDate]: values.visitDate,
     [columns.status]: values.status,
     [columns.cancelReason]: needsReason(values.status) ? values.cancelReason : null,
-    [Config.sourceBinding]: await Metadata.recordPath(source.table, source.id),
+    [Config.sourceBinding(source.table)]: await Metadata.recordPath(source.table, source.id),
   };
 }
 ```

@@ -30,6 +30,15 @@ RFC 4180, UTF-8, une ligne d'en-tête, ces colonnes :
 
 `employeeId, employeeName, employeeEmail, managerId, managerName, managerEmail, unit`
 
+Une ligne ressemble à ceci (les GUID et les noms sont fictifs) :
+
+```csv
+employeeId,employeeName,employeeEmail,managerId,managerName,managerEmail,unit
+3b1e0c9d-4f2a-4e6b-8a7c-5d9e1f0a2b3c,"Doe, Jane",jane.doe@example.org,7f3c0e2a-1b2d-4e5f-8a9b-0c1d2e3f4a5b,Sam Roe,sam.roe@example.org,Unité exemple
+```
+
+Le nom est entre guillemets parce qu'il contient une virgule : lisez le fichier avec un lecteur CSV, jamais en coupant aux virgules.
+
 `employeeId` et `managerId` sont des GUID `systemuserid` Dataverse ; les autres colonnes servent à l'affichage et aux
 rapports. Les problèmes sont listés en premier et ces lignes sont ignorées, jamais corrigées silencieusement :
 
