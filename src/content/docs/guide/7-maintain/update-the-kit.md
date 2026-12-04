@@ -12,7 +12,8 @@ The **kit** is everything projects share with the starter, in two parts:
 - **The npm package** `@tc-program-integration/power-kit`: the core (`@core`), the UI kit (`@ui`) and
   the schema builders (`@schema-dsl`). It is a dependency in your `package.json`, installed in
   `node_modules` like any package, and its source is `packages/power-kit/` in the starter. You do not
-  change it in your project: a fix is a pull request to the starter.
+  change it in your project: a change takes the road in
+  [change the power-kit](/docs/guide/7-maintain/change-the-power-kit/) (starter, publish, update, use).
 - **The kit files**: `flows/lib/flowkit`, `tools/`, the test helpers, the configs and the workflows.
   The starter's `kit.json` lists them (`include`, `exclude`). They live in your project like any
   other file: you can read and change them. Your `kit.json` remembers the version of each file you

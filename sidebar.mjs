@@ -164,6 +164,7 @@ export const sidebars = {
       "items": [
         "guide/7-maintain/maintain-the-kit-and-docs",
         "guide/7-maintain/update-the-kit",
+        "guide/7-maintain/change-the-power-kit",
         "guide/7-maintain/send-kit-changes-back",
         "guide/7-maintain/write-the-docs",
         "guide/7-maintain/publish-the-docs"

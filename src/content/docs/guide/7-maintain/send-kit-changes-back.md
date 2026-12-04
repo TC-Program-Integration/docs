@@ -14,8 +14,8 @@ the copying; you review and merge. Nothing reaches the starter's `main` without 
 :::note
 The core, the UI kit and the schema builders are not kit files: they are the npm package
 `@tc-program-integration/power-kit`, in `node_modules`, and `kit:push` does not send them. Make the
-change in the starter's `packages/power-kit/` and open the pull request there; projects get it with
-the next release.
+change in the starter's `packages/power-kit/`, publish it, then take it in your project:
+[change the power-kit](/docs/guide/7-maintain/change-the-power-kit/).
 :::
 
 ## 1. Keep project-only files out first

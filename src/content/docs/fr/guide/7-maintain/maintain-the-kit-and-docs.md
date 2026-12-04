@@ -24,7 +24,14 @@ Si vous corrigez un bogue dans `flows/lib/flowkit/`, un outil ou une configurati
 pnpm kit:push ..\Power-Platform-Starter --pr
 ```
 
-Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif du socle ou du kit d'interface se fait dans le gabarit lui-même, dans `packages/power-kit/` : le paquet n'est pas un fichier de votre projet.
+Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif ou un ajout au socle ou au kit d'interface se fait dans le gabarit lui-même, dans `packages/power-kit/`, toujours dans cet ordre, même quand un seul projet en a besoin :
+
+1. modifier `packages/power-kit/` dans le gabarit (tests, panneau de vitrine, ligne de référence), puis demande de tirage ;
+2. publier une nouvelle version : `pnpm version`, `git push --follow-tags`, puis `pnpm --filter @tc-program-integration/power-kit publish` ;
+3. dans le projet : `pnpm kit:update ..\Power-Platform-Starter`, puis `pnpm install` ;
+4. l'utiliser dans la fonctionnalité.
+
+Aucune copie dans `src/core`, `src/ui` ou `src/schema-dsl`, et aucun correctif du paquet installé : le test `test/unit/power-kit-boundary.test.ts` échoue dans ces cas. Détails : [Change the power-kit](/docs/guide/7-maintain/change-the-power-kit/) (en anglais).
 
 ## 3. Rédiger la documentation
 
