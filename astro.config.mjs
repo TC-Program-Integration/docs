@@ -39,9 +39,9 @@ export default defineConfig({
         starlightLinksValidator({ errorOnLocalLinks: false }),
         starlightSidebarTopics(
           [
-            { label: "Guide", link: "/guide/", icon: "open-book", items: sidebars.guide },
-            { label: "NSEP", link: "/nsep/", icon: "puzzle", items: sidebars.nsep },
-            { label: "TAN-BDN", link: "/tan-bdn/", icon: "document", items: sidebars.tanbdn },
+            { label: { en: "Guide", fr: "Guide" }, link: "/guide/", icon: "open-book", items: sidebars.guide },
+            { label: { en: "NSEP", fr: "NSEP" }, link: "/nsep/", icon: "puzzle", items: sidebars.nsep },
+            { label: { en: "TAN-BDN", fr: "TAN-BDN" }, link: "/tan-bdn/", icon: "document", items: sidebars.tanbdn },
           ],
           { exclude: ["/", "/index"] },
         ),

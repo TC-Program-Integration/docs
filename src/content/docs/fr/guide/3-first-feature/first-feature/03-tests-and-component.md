@@ -1,0 +1,69 @@
+---
+title: "Votre première fonctionnalité : 3. Tester et construire le composant"
+sidebar:
+  label: "Tester et construire le composant"
+---
+
+> Partie 3 de 6 de [Votre première fonctionnalité](/docs/fr/guide/3-first-feature/first-feature/). Étapes 5 et 6.
+
+## Étape 5. Tests
+
+Le squelette a créé `test/unit/callback-request.test.tsx` et `test/e2e/callback-request.spec.ts`
+pour une tâche. Réécrivez-les pour une demande de rappel. [Écrire des tests](/docs/fr/guide/4-build/test-and-check/01-write-tests/) explique les outils.
+
+**Règles, testées directement** (aucune page, aucune simulation) : un test par ligne, nommé comme une phrase.
+
+| Test | Pourquoi c'est important |
+|---|---|
+| un sujet de 100 caractères est accepté, 101 ne l'est pas | la limite, des deux côtés |
+| aujourd'hui est accepté comme date préférée, hier ne l'est pas | passez `today` en paramètre ; ne dépendez jamais de l'horloge réelle |
+| une demande Urgent sans téléphone est rejetée, avec un téléphone valide elle est acceptée | règle 3 |
+| les autres priorités ne demandent pas de téléphone | règle 4 |
+| un téléphone de 6 chiffres est rejeté, avec 7 il est accepté ; les lettres sont rejetées | la vérification du téléphone isolée |
+| des notes de 500 caractères sont acceptées, 501 ne le sont pas | la limite |
+
+**La page, avec le Dataverse simulé** (`render`, `userEvent`) : les utilitaires sont décrits dans
+[Dataverse simulé](/docs/fr/guide/8-reference/web-resources/mock-dataverse/).
+
+| Test | Prouve |
+|---|---|
+| enregistrer sans sujet affiche `"Enter topic."` et n'écrit rien | la vérification des champs requis, aucune écriture |
+| le champ téléphone apparaît pour Urgent et disparaît pour une autre priorité | `isVisible` |
+| Urgent sans téléphone affiche le message du téléphone | un champ masqué puis affiché est obligatoire |
+| des notes de plus de 500 caractères font passer le compteur au rouge et bloquent l'enregistrement | le composant et la règle ensemble |
+| une demande valide crée l'enregistrement, avec vos noms de colonnes et le lien du contact | la charge utile |
+| lorsque l'appel de création échoue, l'erreur s'affiche et Enregistrer fonctionne de nouveau | règle 7 |
+
+**Un test navigateur** dans `test/e2e/callback-request.spec.ts` : ouvrez la page depuis un contact, choisissez
+*Urgent*, remplissez le sujet et le téléphone, enregistrez et lisez la charge utile depuis `page.writes()`. Supprimez les
+autres tests du squelette ou réécrivez-les. `pnpm test:e2e` l'exécute (il utilise Microsoft Edge).
+
+**Un test qui ne peut pas échouer n'est pas un test.** Après en avoir écrit un, cassez le code exprès (remplacez `100`
+par `101`) et vérifiez que le test passe au rouge ; puis remettez la bonne valeur.
+
+## Étape 6. Le composant `CharCounter`
+
+Suivez [Ajouter un composant UI](/docs/fr/guide/4-build/add-a-ui-component/), qui construit deux autres composants étape par
+étape. Le vôtre :
+
+1. `packages/power-kit/ui/char-counter/char-counter.css` : l'apparence. Les noms de classes commencent par `pp-`, les couleurs proviennent de
+   `var(--pp-*)`. Texte atténué normalement ; la couleur d'erreur en cas de dépassement de limite.
+2. `packages/power-kit/ui/char-counter/CharCounter.tsx` : propriétés `value: string` et `max: number`, toutes deux documentées.
+   Affiche `5 / 500` ; au-delà de la limite, il ajoute les mots `"too long"` et le style de dépassement de limite. Il
+   annonce le changement aux lecteurs d'écran (`aria-live="polite"`).
+3. Exportez-le depuis `packages/power-kit/ui/index.ts`.
+4. Utilisez-le dans la page sous le champ des notes : `<CharCounter value=... max=... />`. La limite est le
+   même nombre que celui utilisé par la règle : exportez-le depuis `rules.ts` au lieu d'écrire 500 deux fois.
+5. `test/unit/ui/char-counter.test.tsx` : affiche la longueur et la limite ; normal exactement à la limite ;
+   rouge et `"too long"` un caractère au-dessus.
+6. Ajoutez-lui une ligne dans [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/) dans la documentation, comme
+   l'indique le guide d'ajout d'un composant.
+
+`pnpm lint` applique les conventions (un commentaire de documentation sur chaque exportation, aucun `style` en ligne, aucun HTML dans les
+chaînes). Corrigez ce qu'il signale ; les messages indiquent quoi faire.
+
+**Suivant :** [Le flux d'alerte](/docs/fr/guide/3-first-feature/first-feature/04-alert-flow/).
+
+---
+
+**Précédent :** [2. Construire](/docs/fr/guide/3-first-feature/first-feature/02-build/)

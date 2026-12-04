@@ -4,12 +4,14 @@ export const sidebars = {
   "guide": [
     {
       "label": "Start here",
+      "translations": { "fr": "Commencer ici" },
       "items": [
         "guide"
       ]
     },
     {
       "label": "Learn",
+      "translations": { "fr": "Apprendre" },
       "items": [
         "guide/1-learn/01-power-platform",
         "guide/1-learn/02-how-the-project-works",
@@ -18,9 +20,11 @@ export const sidebars = {
     },
     {
       "label": "Set up",
+      "translations": { "fr": "Installation" },
       "items": [
         {
           "label": "Install",
+          "translations": { "fr": "Installer" },
           "collapsed": true,
           "items": [
             "guide/2-set-up/01-install",
@@ -33,6 +37,7 @@ export const sidebars = {
     },
     {
       "label": "Your first feature",
+      "translations": { "fr": "Votre première fonctionnalité" },
       "items": [
         "guide/3-first-feature/first-feature",
         "guide/3-first-feature/first-feature/01-brief",
@@ -45,9 +50,11 @@ export const sidebars = {
     },
     {
       "label": "Build",
+      "translations": { "fr": "Construire" },
       "items": [
         {
           "label": "Build a feature",
+          "translations": { "fr": "Construire une fonctionnalité" },
           "collapsed": true,
           "items": [
             "guide/4-build/build-a-feature",
@@ -63,6 +70,7 @@ export const sidebars = {
         "guide/4-build/bilingual-english-french",
         {
           "label": "Add a UI component",
+          "translations": { "fr": "Ajouter un composant UI" },
           "collapsed": true,
           "items": [
             "guide/4-build/add-a-ui-component",
@@ -72,6 +80,7 @@ export const sidebars = {
         },
         {
           "label": "Test and check",
+          "translations": { "fr": "Tester et vérifier" },
           "collapsed": true,
           "items": [
             "guide/4-build/test-and-check",
@@ -83,9 +92,11 @@ export const sidebars = {
     },
     {
       "label": "Flows",
+      "translations": { "fr": "Flux" },
       "items": [
         {
           "label": "Build a flow",
+          "translations": { "fr": "Construire un flux" },
           "collapsed": true,
           "items": [
             "guide/5-flows/build-a-flow",
@@ -96,6 +107,7 @@ export const sidebars = {
         },
         {
           "label": "Flow patterns",
+          "translations": { "fr": "Modèles de flux" },
           "collapsed": true,
           "items": [
             "guide/5-flows/flow-patterns",
@@ -109,6 +121,7 @@ export const sidebars = {
         },
         {
           "label": "Environment variables",
+          "translations": { "fr": "Variables d'environnement" },
           "collapsed": true,
           "items": [
             "guide/5-flows/environment-variables"
@@ -116,6 +129,7 @@ export const sidebars = {
         },
         {
           "label": "Choice values",
+          "translations": { "fr": "Valeurs de choix" },
           "collapsed": true,
           "items": [
             "guide/5-flows/choice-values"
@@ -125,9 +139,11 @@ export const sidebars = {
     },
     {
       "label": "Ship",
+      "translations": { "fr": "Livrer" },
       "items": [
         {
           "label": "Deploy",
+          "translations": { "fr": "Déployer" },
           "collapsed": true,
           "items": [
             "guide/6-ship/deploy",
@@ -144,6 +160,7 @@ export const sidebars = {
     },
     {
       "label": "Maintain",
+      "translations": { "fr": "Maintenir" },
       "items": [
         "guide/7-maintain/maintain-the-kit-and-docs",
         "guide/7-maintain/update-the-kit",
@@ -154,11 +171,13 @@ export const sidebars = {
     },
     {
       "label": "Reference",
+      "translations": { "fr": "Référence" },
       "items": [
         "guide/8-reference",
         "guide/8-reference/schema-flows-and-tools",
         {
           "label": "Project & Setup",
+          "translations": { "fr": "Projet et configuration" },
           "collapsed": true,
           "items": [
             "guide/8-reference/project/commands-and-configuration",
@@ -170,6 +189,7 @@ export const sidebars = {
         },
         {
           "label": "Web Resources & UI",
+          "translations": { "fr": "Ressources web et UI" },
           "collapsed": true,
           "items": [
             "guide/8-reference/web-resources/core-and-ui-components",
@@ -182,6 +202,7 @@ export const sidebars = {
         },
         {
           "label": "Schema",
+          "translations": { "fr": "Schéma" },
           "collapsed": true,
           "items": [
             "guide/8-reference/schema/schema-dsl"
@@ -189,6 +210,7 @@ export const sidebars = {
         },
         {
           "label": "Flows",
+          "translations": { "fr": "Flux" },
           "collapsed": true,
           "items": [
             "guide/8-reference/flows/flowkit",
@@ -199,6 +221,7 @@ export const sidebars = {
         },
         {
           "label": "Tools",
+          "translations": { "fr": "Outils" },
           "collapsed": true,
           "items": [
             "guide/8-reference/tools/overview",
@@ -214,6 +237,7 @@ export const sidebars = {
     },
     {
       "label": "Help",
+      "translations": { "fr": "Aide" },
       "items": [
         "guide/9-help/access-and-security",
         "guide/9-help/runtime-services",
@@ -224,10 +248,12 @@ export const sidebars = {
   "nsep": [
     {
       "label": "NSEP",
+      "translations": { "fr": "NSEP" },
       "items": [
         "nsep",
         {
           "label": "Foundation",
+          "translations": { "fr": "Fondation" },
           "collapsed": true,
           "items": [
             "nsep/foundation/data-model",
@@ -242,6 +268,7 @@ export const sidebars = {
         },
         {
           "label": "Intake",
+          "translations": { "fr": "Réception" },
           "collapsed": true,
           "items": [
             "nsep/intake/shared-steps",
@@ -252,6 +279,7 @@ export const sidebars = {
         },
         {
           "label": "GC Forms sync",
+          "translations": { "fr": "Synchronisation Formulaires GC" },
           "collapsed": true,
           "items": [
             "nsep/gcforms/gcforms-sync",
@@ -261,6 +289,7 @@ export const sidebars = {
         },
         {
           "label": "Requests & evaluations",
+          "translations": { "fr": "Demandes et évaluations" },
           "collapsed": true,
           "items": [
             "nsep/lifecycle/request-status",
@@ -274,6 +303,7 @@ export const sidebars = {
         },
         {
           "label": "Calendar & scheduling",
+          "translations": { "fr": "Calendrier et planification" },
           "collapsed": true,
           "items": [
             "nsep/calendar/schedule-page",
@@ -285,6 +315,7 @@ export const sidebars = {
         },
         {
           "label": "Migration & handover",
+          "translations": { "fr": "Migration et passation" },
           "collapsed": true,
           "items": [
             "nsep/operations/migration",
@@ -300,10 +331,12 @@ export const sidebars = {
   "tanbdn": [
     {
       "label": "TAN-BDN",
+      "translations": { "fr": "TAN-BDN" },
       "items": [
         "tan-bdn",
         {
           "label": "How the dialog is built (React)",
+          "translations": { "fr": "Fonctionnement du dialogue (React)" },
           "collapsed": true,
           "items": [
             "tan-bdn/react-architecture",
@@ -315,6 +348,7 @@ export const sidebars = {
         "tan-bdn/approver-detection",
         {
           "label": "Acting sync",
+          "translations": { "fr": "Synchronisation des intérimaires" },
           "collapsed": true,
           "items": [
             "tan-bdn/acting-sync",
@@ -332,6 +366,7 @@ export const sidebars = {
     },
     {
       "label": "History",
+      "translations": { "fr": "Historique" },
       "items": [
         "tan-bdn/history/tan-bdn-lessons"
       ]

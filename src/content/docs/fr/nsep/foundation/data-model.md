@@ -1,0 +1,632 @@
+---
+title: "Modèle de données"
+---
+
+Les tables NSEP v2, écrites sous forme de code dans `schema/` avec le [DSL de schéma](/docs/fr/guide/8-reference/schema/schema-dsl/)
+(conception : `notes/v2-design.md`, sections 2, 3, 5 et 7). `pnpm schema:build` (ou `pnpm build`) les vérifie
+et écrit `dist/schema.json` ; l'outil Schema as Code dans XrmToolBox pousse ce fichier vers un
+environnement de développement ([Définir le schéma en code](/docs/fr/guide/4-build/define-the-schema/)).
+
+- **Solution** : `NSEPTables` (éditeur `Program_Integration`, préfixe `nopspi`), et non la solution `NSEP` des
+  flux : autrement, une importation gérée du paquet ne contenant que les flux supprimerait les tables.
+- **Libellés** : chaque table, colonne, choix et raison du statut possède un libellé en anglais et un libellé en français.
+- **Valeurs de choix** : écrites 0, 1, 2… dans `schema/` et stockées sous forme 897630000, 897630001… (préfixe
+  d'option 89763). Le code les lit par nom, par exemple `RequestType.NewSimulator.value`.
+- **Dates** : date seule pour un jour (reçue le, dates d'échéance, terminée le, début prévu et fin prévue d'une
+  évaluation, qui est planifiée en jours complets) ; date et heure locales de l'utilisateur pour un instant (début et fin
+  d'une entrée d'horaire). La description de chaque colonne précise lequel s'applique.
+- **Statut** : lorsqu'un enregistrement comporte des étapes, ce sont des raisons du statut, de sorte que les enregistrements
+  terminés sont inactifs et disparaissent des vues actives. Dataverse conserve ses raisons intégrées Actif (1) et Inactif (2)
+  à côté de celles ci-dessous ; les flux ne les définissent jamais, sauf Actif et Inactif sur un simulateur, où il s'agit
+  des valeurs métier.
+
+```mermaid
+erDiagram
+  nopspi_enterprises ||--o{ nopspi_simulator : "exploitant, commanditaire"
+  nopspi_qualificationbasis |o--o{ nopspi_simulator : "base de qualification"
+  nopspi_evaluationperiod |o--o{ nopspi_simulator : "période d'évaluation"
+  nopspi_simulator ||--o{ nopspi_certificateextension : "simulateur (obligatoire)"
+  nopspi_evaluationreport |o--o{ nopspi_certificateextension : "certificat"
+  nopspi_aircrafttype |o--o{ nopspi_simulator : "type d'aéronef"
+  nopspi_simulator ||--o{ nopspi_request : "simulateur (obligatoire)"
+  nopspi_simulator ||--o{ nopspi_simulatorcontact : "simulateur (parent)"
+  nopspi_enterprises |o--o{ nopspi_request : "exploitant, commanditaire"
+  nopspi_request ||--o{ nopspi_qtgsubmission : "demande (parent)"
+  nopspi_simulator ||--o{ nopspi_evaluation : "simulateur (obligatoire)"
+  nopspi_request |o--o{ nopspi_evaluation : "demande"
+  nopspi_evaluation ||--o{ nopspi_evaluationreport : "évaluation (obligatoire)"
+  nopspi_request |o--o{ nopspi_gcformssubmission : "demande"
+  nopspi_gcformsform ||--o{ nopspi_gcformssubmission : "formulaire (restreindre)"
+  nopspi_gcformsform |o--o{ nopspi_gcformssynclog : "formulaire"
+  nopspi_request ||--o{ nopspi_requestdocument : "demande (parent)"
+  nopspi_gcformssubmission |o--o{ nopspi_requestdocument : "soumission"
+  nopspi_evaluation |o--o{ nopspi_scheduleentry : "évaluation"
+  nopspi_evaluation |o--o{ nopspi_planchange : "évaluation"
+  nopspi_scheduleentry |o--o{ nopspi_planchange : "entrée d'horaire"
+  nopspi_servicestandard {
+    choice nopspi_requesttype
+    choice nopspi_deadline
+    yesno nopspi_sla
+    int nopspi_workingdays
+  }
+```
+
+Les personnes (responsable, inspecteur, réviseur, la personne d'une entrée d'horaire) sont des colonnes de recherche
+vers la table des utilisateurs Dataverse, `systemuser` ; elles sont omises du diagramme.
+
+## Où se trouve le schéma
+
+`schema/` contient un fichier par table, dans des dossiers classés par groupe. Une table qui nécessite plusieurs fichiers
+dispose d'un dossier avec un `index.ts` (la table) et ses parties à côté ; les parties utilisées par plus d'une table vont
+dans `shared/`. `project.ts` reste tout en haut : les outils le lisent.
+
+```
+schema/
+  index.ts                 les tables, dans l'ordre de création, et les noms importés par le code
+  project.ts               le projet : clé, identifiant, éditeur et solution
+  shared/                  about, capabilities, choices, existing
+  simulators/
+    simulator/             index.ts (la table), profile.ts, technical.ts
+    simulator-contact.ts
+    aircraft-type.ts
+    qualification-basis.ts
+  requests/
+    request/               index.ts (la table), intake.ts, outcome.ts
+    qtg-submission.ts
+    request-document.ts
+    gcforms/
+      form.ts
+      submission/           index.ts (la table), status.ts
+      sync-log/             index.ts (la table), counts.ts
+    service-standard.ts
+  evaluations/
+    evaluation.ts
+    evaluation-planning.ts
+    evaluation-report.ts
+    schedule-entry.ts
+  calendar/
+    choices.ts
+    plan-change.ts
+    calendar-setting.ts
+```
+
+Le module de tables des flux (`flows/lib/nsep/tables/`) reflète les mêmes groupes.
+
+## Simulateur (`nopspi_simulator`)
+
+Un appareil d'entraînement simulant le vol (FSTD). Il fusionne `cr161_simulatordevices` (le profil technique)
+et `cr161_simulators` (le cycle de certification et la base de qualification) de la v1. Appartient à l'organisation.
+Le suivi des modifications est activé : Dataverse devient la source de vérité pour les simulateurs lors de la mise en service,
+et une phase ultérieure mettra à jour le registre initial des simulateurs à partir de la v2 en lisant ce qui a changé (l'identifiant TC est la clé partagée).
+
+Raison du statut : **Actif** (intégré), **Proposé** (la réception crée un nouveau simulateur avec cette valeur),
+**Suspendu volontairement**, sous l'état Actif ; **Inactif** (intégré).
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_tcid` | texte 20, principale | oui | Identifiant TC ; clé secondaire `nopspi_Simulator_tcId`, donc unique. Valeur temporaire `NEW-` + numéro de demande pour un nouveau simulateur envoyé sans identifiant (voir les règles ci-dessous) |
+| `nopspi_name` | texte 200 | | Courte description, telle que l'exploitant et le type d'aéronef |
+| `nopspi_operatorid` | recherche vers entreprise | recommandé | L'exploitant |
+| `nopspi_sponsorid` | recherche vers entreprise | | Le commanditaire |
+| `nopspi_aircrafttypeid` | recherche vers type d'aéronef | | Aéronef que l'appareil simule |
+| `nopspi_manufacturer` | texte | | Fabricant du FSTD |
+| `nopspi_manufacturerserial` | texte | | Identifiant ou numéro de série du fabricant |
+| `nopspi_tcdesignator` | texte | | Indicatif de Transports Canada |
+| `nopspi_qualificationlevel` | choix Niveau de qualification | | Niveau A à D, Niveau 2 à 7 |
+| `nopspi_qualificationbasisid` | recherche vers base de qualification | | Norme en vertu de laquelle l'appareil est qualifié |
+| `nopspi_naaqualificationlevel` | texte | | Niveau attribué par l'autorité d'un autre pays |
+| `nopspi_initialapprovaldate` | date seule | | Jour de la première approbation |
+| `nopspi_datelastcertified` | date seule | | Jour de la dernière évaluation terminée |
+| `nopspi_evaluationfrequency` | choix | | Tous les 6 mois, Tous les 12 mois, Tous les 24 mois (à confirmer ; proposé par l'ancien outil de suivi, pas encore confirmé) |
+| `nopspi_nextevaluationdue` | date seule | | Jour d'échéance de la prochaine évaluation périodique : date de dernière certification + fréquence, stockée (et non une formule) et définie par le flux d'évaluation terminée |
+| `nopspi_location`, `nopspi_street`, `nopspi_cityprovince`, `nopspi_postalcode`, `nopspi_country` | texte | | Emplacement et adresse de l'appareil |
+| `nopspi_aerodynamicmodel`, `nopspi_enginedatarevision`, `nopspi_flightcontroldatarevision`, `nopspi_fmsmodel`, `nopspi_hostcomputer`, `nopspi_motionsystem`, `nopspi_primaryengine`, `nopspi_systemdisplay`, `nopspi_convertible`, `nopspi_approach1`, `nopspi_approach2` | texte | | Profil technique |
+| `nopspi_yearofmanufacture` | nombre entier 1950-2100 | | Année de fabrication de l'appareil (une année en texte dans la v1) |
+| `nopspi_fadecversion`, `nopspi_avionicssuite`, `nopspi_avionicsstandardrevision`, `nopspi_primarythrust`, `nopspi_alternateengine`, `nopspi_alternateenginethrust`, `nopspi_visualgroundsegment`, `nopspi_efbclass`, `nopspi_gpsmodel`, `nopspi_projector`, `nopspi_imagegenerator`, `nopspi_controlloadingsystem` | texte 200 | | Profil technique du profil de qualification (FADEC, avionique, poussée, moteur de rechange, segment visuel au sol, EFB, GPS, projecteur, générateur d'images, système d'effort aux commandes) |
+| `nopspi_operatorfstdid`, `nopspi_naafstdid`, `nopspi_naaname`, `nopspi_naaqualificationbasis`, `nopspi_tcpilottyperating`, `nopspi_alternatemeansofcompliance` | texte 200 | | Identifiants et approbations du profil de qualification : identifiants FSTD de l'exploitant et de la NAA, nom et base de la NAA, qualification de type de pilote TC, autre moyen de conformité |
+| `nopspi_naarecurrentdue` | date seule | | Jour d'échéance de l'évaluation périodique de la NAA |
+| `nopspi_airports`, `nopspi_additionalqualifications`, `nopspi_restrictions` | multiligne 4 000 | | Listes, un élément par ligne |
+
+**Indicateurs de capacité** (Oui/Non, Non par défaut ; les mêmes 38 colonnes figurent sur le rapport d'évaluation) :
+`nopspi_cati`, `nopspi_catii`, `nopspi_catiii`, `nopspi_autocoupledapproach`, `nopspi_autogoaround`,
+`nopspi_autoland`, `nopspi_rolloutguidance`, `nopspi_lnav`, `nopspi_barovnav`, `nopspi_lp`, `nopspi_lpv`,
+`nopspi_gls`, `nopspi_sbaswaas`, `nopspi_rnpapch`, `nopspi_rnpar` (RNP AR 0.3), `nopspi_ndb`,
+`nopspi_vordme`, `nopspi_circlingapproach`, `nopspi_steepapproach`, `nopspi_lowvisibility` (RVR 600),
+`nopspi_smgcs`, `nopspi_efis`, `nopspi_hudhgs`, `nopspi_evs`, `nopspi_svs`, `nopspi_nvg`, `nopspi_gpws`,
+`nopspi_egpwsraas`, `nopspi_taws`, `nopspi_tcas` (TCAS 7.1), `nopspi_wxradar`, `nopspi_windshear`,
+`nopspi_gustywind`, `nopspi_stalls`, `nopspi_uprt`, `nopspi_bouncedlanding`, `nopspi_extendedenvelope`,
+`nopspi_smoke`. Ils fusionnent les champs texte `cr161_*txt` de `cr161_simulatordevices` de la v1 et les colonnes Oui/Non
+de `nopspi_certificateandreport` ; HUD/HUG (un doublon de HUD/HGS), Exemption approval (qui n'est pas une
+capacité) et Convertible (un texte du profil) ne sont pas des indicateurs.
+
+Relations : des demandes et des évaluations pointent vers lui (la suppression d'un simulateur qui en possède est refusée).
+Ses contacts sont ses enfants (supprimés avec lui).
+
+## Personne-ressource du simulateur (`nopspi_simulatorcontact`)
+
+Une personne à contacter au sujet d'un simulateur, dans un rôle donné. Remplace les six groupes de personnes-ressources du
+profil de qualification de la v1 (quatre colonnes chacun, sur la ligne de l'appareil). Appartient à l'utilisateur.
+
+Le rôle est l'un des six suivants, avec une personne-ressource par rôle et par simulateur : Direction de l'exploitant,
+Technique de l'exploitant, Représentant TC de l'exploitant, Direction du commanditaire, Technique du commanditaire,
+Représentant TC du commanditaire.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | oui | Nom de la personne-ressource |
+| `nopspi_simulatorid` | recherche vers simulateur, parentale | oui | L'appareil ; la personne-ressource est supprimée avec lui |
+| `nopspi_role` | choix Rôle | oui | Le rôle que la personne joue pour le simulateur |
+| `nopspi_title` | texte 200 | | Titre du poste |
+| `nopspi_phone` | texte 50, téléphone | | Numéro de téléphone |
+| `nopspi_email` | texte 200, courriel | | Adresse courriel |
+
+La clé secondaire `nopspi_SimulatorContact_simulatorRole` (simulateur + rôle) impose une seule personne-ressource par rôle
+et par simulateur.
+
+## Type d'aéronef (`nopspi_aircrafttype`)
+
+Type d'aéronef qu'un simulateur représente. Données de référence, migrées telles quelles depuis
+`nopspi_simulatoraircrafttype` de acc (139 lignes, toutes utilisées par des simulateurs ; sa seule colonne est le nom).
+Appartient à l'organisation.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 100, principale | oui | Nom du type ; clé secondaire `nopspi_AircraftType_name`, donc unique (la réception et la migration font la correspondance dessus) |
+| `nopspi_icaotypeid` | recherche vers type d'aéronef OACI | non | Le type OACI que représente le nom ; vide pour un appareil d'entraînement générique (correspondance révisée par le responsable) |
+
+Relations : des simulateurs pointent vers lui (la suppression d'un type utilisé par un simulateur est refusée).
+
+## Type d'aéronef OACI (`nopspi_icaoaircrafttype`)
+
+Indicatif de type d'aéronef OACI du Registre d'immatriculation des aéronefs civils canadiens, une ligne par indicatif, chargé depuis Databricks
+(preuve de concept : `notes/aircraft-types-databricks.md` ; le chargement est dans [la page sur la migration](/docs/fr/nsep/operations/migration/)). Chaque
+type d'aéronef de la v1 pointe vers l'un d'eux (`nopspi_icaotypeid`) ; les simulateurs ne le font pas encore. Appartient à l'organisation.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_designator` | texte 10, principale | oui | Indicatif de type OACI, tel que B738 ; clé secondaire, donc unique |
+| `nopspi_manufacturer` | texte 200 | non | Le constructeur indiqué par la majorité des lignes du registre pour ce type |
+| `nopspi_models` | multiligne 4 000 | non | Constructeur, modèle et série de chaque ligne du registre, séparés par `; ` |
+| `nopspi_popularnames` | texte 1 000 | non | Noms courants, tels que DASH 8 Q400 |
+| `nopspi_category` | texte 50 | non | Aéronef à voilure fixe, giravion ou aérostat |
+| `nopspi_engines` | texte 10 | non | Nombre de moteurs |
+| `nopspi_enginetype` | texte 50 | non | Type de moteur |
+| `nopspi_wakecategory` | texte 50 | non | Catégorie de turbulence de sillage OACI |
+| `nopspi_typecertificates` | texte 1 000 | non | Numéros de certificat de type canadien, séparés par `; ` |
+| `nopspi_refreshedon` | date seule | non | Jour du dernier chargement de la ligne depuis Databricks |
+
+## Base de qualification (`nopspi_qualificationbasis`)
+
+Norme de qualification et édition en vertu desquelles un simulateur est qualifié. Données de référence, migrées depuis
+`nopspi_qualbasis` de la v1 (69 lignes, l'année 1033 corrigée). Appartient à l'organisation.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | oui | Titre affiché sur le simulateur |
+| `nopspi_standard` | choix | | TP 9685 (TCCA), 14 CFR Part 60 (FAA), AC 120 (FAA), CS-FSTD (EASA), JAR-FSTD (JAA/EASA), Autre |
+| `nopspi_issue` | texte 50 | | Édition ou révision |
+| `nopspi_year` | nombre entier 1950-2100 | | Année de publication de l'édition |
+
+## Période d'évaluation (`nopspi_evaluationperiod`)
+
+Règle indiquant la fréquence de réévaluation d'un simulateur : RAC 606.03, exemption nationale, entente BASA SIP ou
+exemption pour un appareil donné (décision 26 ; [Périodes d'évaluation](/docs/fr/nsep/lifecycle/evaluation-periods/)). Appartient à l'organisation,
+avec notes pour le document signé. Un simulateur pointe vers une ligne (`nopspi_evaluationperiodid`) et conserve la date d'expiration de l'autorité
+étrangère dans `nopspi_foreignvalidto`.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | oui | Affiché sur le simulateur |
+| `nopspi_reference` | texte 100 | oui | RAC 606.03, NCR-024-2026, FAA BASA SIP |
+| `nopspi_scope` | choix | oui | Tous les appareils de son genre, Un seul appareil |
+| `nopspi_devicekind` | choix | oui | Simulateur de vol, Appareil d'entraînement au vol, Tout appareil |
+| `nopspi_rule` | choix | oui | Mois après l'évaluation, Expiration de l'autorité étrangère |
+| `nopspi_months` | nombre entier 1-120 | | Mois entre les évaluations |
+| `nopspi_effectivefrom`, `nopspi_effectiveto` | date seule | | Période d'application de la règle |
+| `nopspi_standard` | Oui/Non | | La période attribuée à un nouveau simulateur de son genre |
+| `nopspi_reason` | mémo 4 000 | | Motif et conditions |
+
+## Prolongation de certificat (`nopspi_certificateextension`)
+
+Lettre de prolongation ou d'exemption sur le certificat d'un simulateur ; le flux de prolongation de certificat déplace la
+prochaine évaluation prévue du simulateur et la date de validité du rapport lorsqu'elle est ultérieure. Appartient à l'utilisateur, avec notes pour la lettre.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 100, principale | oui | Numéro de la lettre |
+| `nopspi_kind` | choix | oui | Prolongation, Exemption |
+| `nopspi_simulatorid` | recherche vers simulateur (restreindre) | oui | Le simulateur |
+| `nopspi_evaluationreportid` | recherche vers rapport d'évaluation (restreindre) | | Le certificat prolongé |
+| `nopspi_grantedon` | date seule | | Jour de signature de la lettre |
+| `nopspi_validtobefore` | date seule | | La date avant la lettre (remplie par le flux) |
+| `nopspi_validto` | date seule | oui | Le nouveau dernier jour en vigueur |
+| `nopspi_reason` | mémo 4 000 | | Motif de l'octroi |
+
+## Entreprise (`nopspi_enterprises`, existante)
+
+Organisation exploitante ou commanditaire. Détenue par la solution NOIR (SurveillancePlanningandTracking) :
+le schéma la déclare comme une table existante (`existingTable`, clé primaire `nopspi_enterprisesid`, jeu
+d'entités `nopspi_enterpriseses`) et ne fait que pointer des recherches vers elle ; il ne la crée ni ne la modifie jamais. NOIR doit
+être installée partout où NSEP l'est (décision ouverte 8 de la conception).
+
+## Demande (`nopspi_request`)
+
+Une demande adressée à NSEP. Fusionne `cr161_nseprequests` et `cr161_newsimulatorevaluationrequest` de la v1 ; aucune
+donnée migrée. Appartient à l'utilisateur.
+
+Raison du statut (conception, section 3), définie par les flux request-status et qtg-review :
+
+| Statut | État | Valeur |
+| --- | --- | --- |
+| Reçue | Actif | 897630000 |
+| En attente de QTG | Actif | 897630001 |
+| Révision QTG | Actif | 897630002 |
+| Modifications requises | Actif | 897630003 |
+| QTG accepté | Actif | 897630004 |
+| Planifiée | Actif | 897630005 |
+| Renseignements requis | Actif | 897630009 |
+| En attente | Actif | 897630010 |
+| Terminée | Inactif | 897630006 |
+| Rejetée | Inactif | 897630007 |
+| Retirée | Inactif | 897630008 |
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_number` | texte 20, principale, numérotation automatique `NSEP-{SEQNUM:5}` | | Numéro de demande, attribué par Dataverse à la création |
+| `nopspi_type` | choix Type de demande | oui | Nouveau simulateur, Périodique, Modification, Suspension volontaire, Rétablissement, Mise à niveau, Relocalisation |
+| `nopspi_simulatorid` | recherche vers simulateur | oui | L'appareil ; la réception crée un simulateur Proposé pour un nouveau simulateur |
+| `nopspi_operatorid` | recherche vers entreprise | recommandé | L'exploitant qui présente la demande |
+| `nopspi_contactname` | texte 200 | | Personne à qui écrire |
+| `nopspi_contactemail` | texte 200, courriel | | Reçoit l'accusé de réception |
+| `nopspi_contactphone` | texte 50, téléphone | | Numéro de téléphone de la personne-ressource |
+| `nopspi_sla` | Oui/Non | | L'exploitant possède une entente de niveau de service (SLA) |
+| `nopspi_receivedon` | date seule | oui | Jour d'arrivée de la demande |
+| `nopspi_leadid` | recherche vers utilisateur | | Responsable NSEP attitré |
+| `nopspi_inspectorid` | recherche vers utilisateur | | Inspecteur affecté par le responsable |
+| `nopspi_preliminaryevaluationdate` | date seule | | Définie lorsque le responsable accepte la demande |
+| `nopspi_onsitedate` | date seule | | Jour de début de l'évaluation sur place |
+| `nopspi_nextduedate` | date seule | | Le prochain jour où une action est due sur la demande, défini par les flux, jamais à la main (la vue En retard la lit) |
+| `nopspi_details` | multiligne 10 000 | | Ce que l'exploitant demande |
+| `nopspi_requestform` | fichier | | Le fichier reçu par la réception |
+| `nopspi_sladocument` | fichier | | L'entente signée |
+| `nopspi_refunddue` | Oui/Non | | Remboursement de 50 % dû après cinq révisions QTG |
+| `nopspi_paymentconfirmedon` | date seule | | Jour de confirmation du paiement |
+| `nopspi_rejectionreason` | choix (local) | | Révisions QTG épuisées (897630000), Inspection non concluante (897630001), Autre (897630002) |
+| `nopspi_intakeissues` | multiligne 10 000 | | Écrit par la réception : une ligne par vérification échouée (conception, section 4) ; lu par le responsable ; vide lorsque chaque vérification a réussi |
+| `nopspi_requestedevaluationdate` | date seule | | Jour demandé par l'exploitant |
+| `nopspi_priority` | choix | | Régulière, Accélérée |
+| `nopspi_prioritylevel` | choix | | Classement du responsable : 1 (plus urgent), 2, 3, 4, S/O lorsqu'il ne s'applique pas |
+| `nopspi_sponsorid` | recherche vers entreprise | | Le commanditaire nommé dans la lettre d'intention |
+| `nopspi_affectstraining` | Oui/Non | | Le changement touche la formation et les vérifications des pilotes |
+| `nopspi_trainingchanges` | multiligne 4 000 | | Façon dont la formation et les vérifications changent |
+| `nopspi_impactsmqtg` | Oui/Non | | Le changement a une incidence sur le MQTG |
+| `nopspi_dynamicschanges` | Oui/Non | | Le changement modifie la dynamique en vol ou au sol |
+| `nopspi_modificationdescription` | multiligne 4 000 | | Description de la modification ou de la mise à jour |
+| `nopspi_typerating` | texte 100 | | Qualification de type d'aéronef associée |
+| `nopspi_authorityid` | texte 100 | | Identifiant de l'appareil auprès de l'autorité locale ou étrangère |
+| `nopspi_approvalauthority` | texte 200 | | Autorité d'approbation opérationnelle de TCCA |
+| `nopspi_evaluationroute` | choix (local) | | Canada, Étranger, BASA SIP : choisit les documents demandés par les courriels ; vide équivaut à Canada |
+| `nopspi_deviceuse` | choix (local) | | Programme de formation approuvé, Location sans équipage seulement, Autres fins (recouvrement des coûts) |
+| `nopspi_qtgcommitment` | choix (local) | | Lieu d'exécution des essais QTG : Usine (45 jours avant) ou Sur place (30 jours avant) |
+| `nopspi_amcrequested` | multiligne 4 000 | | L'autre moyen de conformité demandé par l'exploitant |
+| `nopspi_airportscenes` | multiligne 4 000 | | BASA SIP : les scènes d'aéroports canadiens que l'appareil utilisera |
+| `nopspi_canadiancompanies` | multiligne 4 000 | | BASA SIP : les entreprises canadiennes qui utiliseront l'appareil |
+
+À partir de `nopspi_requestedevaluationdate`, les colonnes représentent les réponses de la lettre d'intention propres à la demande (le formulaire :
+`notes/v2-intake-form.md`) ; les six dernières sont les réponses de la demande issues de la décision 27 du responsable.
+Les réponses qui décrivent l'appareil (type d'aéronef, fabricant, type et niveau, emplacement, norme de qualification)
+ne sont pas copiées sur la demande : la réception les inscrit sur un nouveau simulateur Proposé et, pour un
+simulateur connu, énumère les différences dans Problèmes de réception (`nopspi_intakeissues`).
+
+Relations : les soumissions QTG sont ses enfants ; des évaluations peuvent pointer vers elle.
+
+## Soumission QTG (`nopspi_qtgsubmission`)
+
+Un QTG soumis pour une demande, et sa révision. Remplace le compteur de révisions de la v1, `cr161_temp`, les
+dates extraites des approbations et les cinq emplacements de fichiers MQTG. Appartient à l'utilisateur.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 100, principale | | Définie par le flux qtg-review : numéro de demande et numéro de soumission |
+| `nopspi_requestid` | recherche vers demande, parentale | oui | La demande ; la soumission est supprimée, partagée et attribuée avec elle |
+| `nopspi_number` | nombre entier 1-99 | oui | 1, 2, 3… ; clé secondaire `nopspi_QtgSubmission_requestNumber` (demande + numéro) |
+| `nopspi_receivedon` | date seule | oui | Jour d'arrivée du QTG |
+| `nopspi_reviewdue` | date seule | | Jour limite de la révision, selon la norme de service |
+| `nopspi_reviewerid` | recherche vers utilisateur | | Personne qui le révise |
+| `nopspi_outcome` | choix | | Accepté, Modifications requises ; vide tant que la révision est ouverte |
+| `nopspi_decidedon` | date seule | | Jour où le résultat a été défini (pour les jours en pause) |
+| `nopspi_comments` | multiligne 10 000 | | Commentaires du réviseur |
+| `nopspi_file` | fichier, jusqu'à 1 Go | | Le QTG tel que soumis |
+
+## Formulaire Formulaires GC (`nopspi_gcformsform`)
+
+Le registre des formulaires de Formulaires GC que lit la fonction de synchronisation : une ligne par formulaire, tenue par l'équipe Program
+Integration. Appartient à l'organisation.
+
+Les tables Formulaires GC et les documents de demande sont écrits par la fonction de synchronisation Formulaires GC
+(`functions/gcforms-sync/`, à venir) ; le flux intake-gcforms définit uniquement la demande associée à un document. La fonction écrit les informations de clé qu'elle lit
+dans les étiquettes du secret Key Vault et les résultats de ses exécutions ; elle ne stocke jamais ici de clé ni de réponse.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | | Le nom du formulaire pour l'équipe |
+| `nopspi_formid` | texte 100 | oui | L'identifiant de formulaire Formulaires GC ; clé secondaire `nopspi_GcFormsForm_formId`, donc une ligne par formulaire |
+| `nopspi_titleen`, `nopspi_titlefr` | texte 400 | | Le titre du formulaire dans chaque langue, tel que Formulaires GC l'affiche |
+| `nopspi_keyvaultsecretname` | texte 127 | oui | Nom du secret Key Vault qui contient la clé API du formulaire ; jamais la clé elle-même |
+| `nopspi_active` | Oui/Non, Oui par défaut | | La fonction lit uniquement les formulaires actifs ; l'équipe Program Integration le règle |
+| `nopspi_keyid` | texte 100 | | Écrit par la fonction à partir des étiquettes du secret : l'identifiant de la clé, et non le secret |
+| `nopspi_keyissuedon` | date seule | | Écrit par la fonction à partir de l'étiquette `issuedOn` du secret |
+| `nopspi_rotationperioddays` | nombre entier 30-730 | | Jours entre deux clés ; 365 si vide (le DSL n'a pas de valeur par défaut pour les nombres entiers). La fonction avertit avant l'échéance de la rotation |
+| `nopspi_rotationwarnedon` | date seule | | Dernier jour où la fonction a émis un avertissement au sujet de la rotation |
+| `nopspi_lastsuccesson` | date et heure, locales à l'utilisateur | | Dernière exécution ayant lu le formulaire sans erreur |
+| `nopspi_lastcheckedon` | date et heure, locales à l'utilisateur | | Dernière exécution vide : une exécution n'ayant trouvé aucune nouvelle soumission pour le formulaire, sans erreur |
+| `nopspi_lasterror` | multiligne 2 000 | | L'erreur de la dernière exécution en échec ; aucune réponse et aucune donnée personnelle |
+| `nopspi_lasterroron` | date et heure, locales à l'utilisateur | | Moment où la dernière erreur a été enregistrée |
+| `nopspi_documentelements` | multiligne 2 000 | | Correspondance JSON des éléments de fichier du formulaire : identifiant d'élément vers type de document (`Qtg`, `ModificationSheet`, `SlaAgreement`, `Other`). Un fichier provenant d'un élément absent de la liste est `Other`. Une correspondance invalide est ignorée, avec un avertissement dans le résumé de l'exécution, et chaque fichier devient `Other` |
+
+## Soumission Formulaires GC (`nopspi_gcformssubmission`)
+
+Une soumission Formulaires GC déchiffrée, placée en zone de transit par la fonction de synchronisation et transformée en demande par le
+flux intake-gcforms. Appartient à l'organisation.
+
+La fonction crée la ligne avec le statut En cours de réception, puis la passe à Reçue, ce qui démarre le flux. Le flux
+définit Traitée lorsque la demande existe, ou Échouée avec le motif. Une soumission dont la somme de contrôle échoue reçoit
+Intégrité Invalide et Statut Problème, et elle n'est jamais confirmée auprès de Formulaires GC. La fonction supprime les lignes
+Traitées, avec leurs réponses, après la période de rétention (90 jours par défaut). Aucun code de confirmation ni aucun élément
+de clé n'est conservé.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | | Définie par la fonction : le nom du formulaire et le nom de la soumission |
+| `nopspi_formid` | recherche vers formulaire Formulaires GC, restreindre | oui | Le formulaire ; restriction, pas parentale : la suppression d'un formulaire ne supprime pas ses soumissions en zone de transit |
+| `nopspi_gcformid` | texte 100 | oui | L'identifiant de formulaire Formulaires GC, copié depuis le formulaire ; première partie de la clé secondaire |
+| `nopspi_submissionname` | texte 100 | oui | Le nom de la soumission Formulaires GC, tel que `01-08-a571` ; deuxième partie de la clé secondaire |
+| `nopspi_createdat` | date et heure, locales à l'utilisateur | | L'instant où Formulaires GC a créé la soumission |
+| `nopspi_formversion` | nombre entier 1-10 000 | | La version Formulaires GC du formulaire sur laquelle les réponses ont été données |
+| `nopspi_answers` | multiligne 1 048 576 | | Les réponses déchiffrées au format JSON, indexées par identifiant d'élément |
+| `nopspi_requestid` | recherche vers demande | | La demande créée par la réception à partir de la soumission ; définie par le flux intake-gcforms |
+| `nopspi_integrity` | choix : Valide, Invalide | | Indique si les réponses correspondaient à leur somme de contrôle |
+| `nopspi_status` | choix : En cours de réception, Reçue, Traitée, Problème, Échouée | oui | Où en est la soumission dans la réception. Un choix simple, et non une raison du statut, afin que la fonction la définisse en une seule mise à jour |
+| `nopspi_errortext` | multiligne 4 000 | | L'erreur ou le problème détecté ; jamais le texte des réponses |
+| `nopspi_confirmedon` | date et heure, locales à l'utilisateur | | Moment où Formulaires GC a confirmé la soumission |
+| `nopspi_attachmentcount` | nombre entier 0-500 | | Nombre de fichiers joints à la soumission |
+
+Clés : `nopspi_GcFormsSubmission_formSubmission` (identifiant de formulaire Formulaires GC + nom de soumission) assure une ligne en zone de transit
+par soumission. La fonction crée les lignes en création seule, de sorte qu'une deuxième exécution trouve la ligne au lieu d'en créer une
+copie.
+
+## Journal de synchronisation Formulaires GC (`nopspi_gcformssynclog`)
+
+Une ligne par exécution de synchronisation ayant trouvé quelque chose ou échoué, et une par demande « Synchroniser Formulaires GC maintenant ». Appartient à
+l'organisation. Le champ Demandé par est la colonne `createdby` standard de la ligne : la personne qui a appuyé sur le bouton, pour une exécution
+manuelle.
+
+Le bouton manuel crée une ligne avec le statut Demandée et le déclencheur Manuel ; la fonction la passe à En cours d'exécution, puis à
+l'état final. Une exécution qui ne trouve rien et n'échoue sur rien n'écrit aucune ligne. Le flux gcforms-alerts lit les
+lignes : les lignes Échouée et Avertissement envoient un courriel à l'équipe Program Integration.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 20, principale, numérotation automatique `SYNC-{SEQNUM:6}` | | Attribué par Dataverse à la création |
+| `nopspi_trigger` | choix : Minuterie, Manuel | oui | Ce qui a démarré l'exécution |
+| `nopspi_formid` | recherche vers formulaire Formulaires GC | | L'unique formulaire demandé pour une exécution manuelle ; vide lorsque l'exécution a lu tous les formulaires |
+| `nopspi_status` | choix : Demandée, En cours d'exécution, Réussie, Partielle, Échouée, Ignorée (déjà en cours), Avertissement | oui | Où en est l'exécution ; Ignorée signifie qu'une autre exécution détenait le verrou |
+| `nopspi_startedon` | date et heure, locales à l'utilisateur | | Moment où l'exécution a commencé |
+| `nopspi_endedon` | date et heure, locales à l'utilisateur | | Moment où l'exécution s'est terminée |
+| `nopspi_formsread` | nombre entier 0-100 000 | | Nombre de formulaires actifs lus par l'exécution |
+| `nopspi_received` | nombre entier 0-100 000 | | Nombre de nouvelles soumissions valides placées en zone de transit par l'exécution |
+| `nopspi_confirmed` | nombre entier 0-100 000 | | Nombre de soumissions confirmées par l'exécution auprès de Formulaires GC |
+| `nopspi_problems` | nombre entier 0-100 000 | | Nombre de soumissions signalées comme invalides par Formulaires GC |
+| `nopspi_errors` | nombre entier 0-100 000 | | Nombre d'erreurs rencontrées par l'exécution |
+| `nopspi_summary` | multiligne 10 000 | | Ce que l'exécution a fait, en lignes courtes ; aucune réponse et aucune donnée personnelle |
+
+## Document de demande (`nopspi_requestdocument`)
+
+Fichier reçu avec une demande : depuis Formulaires GC maintenant, depuis les courriels plus tard. Appartient à l'utilisateur. Les documents forment une
+table enfant, et non des colonnes Fichier sur la demande : une soumission peut comporter jusqu'à 50 fichiers, et les documents
+doivent survivre à la soumission en zone de transit.
+
+La fonction de synchronisation crée les lignes, et le flux intake-gcforms définit uniquement la demande de chaque ligne. Un fichier que Formulaires GC a marqué comme
+potentiellement malveillant, ou dont la somme de contrôle a échoué, n'est pas conservé dans la colonne Fichier : la fonction le place dans
+le conteneur de quarantaine privé, et la ligne conserve son nom, sa somme de contrôle et son chemin. La ligne dans Problèmes de réception en informe
+le responsable, et l'on demande au requérant d'envoyer de nouveau le fichier.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 260, principale | | Le nom du fichier tel qu'envoyé par le requérant |
+| `nopspi_requestid` | recherche vers demande, parentale | | La demande avec laquelle le document est arrivé ; la suppression de la demande supprime ses documents |
+| `nopspi_submissionid` | recherche vers soumission Formulaires GC | | La soumission d'où il provient ; conservé lorsque la soumission est nettoyée |
+| `nopspi_attachmentid` | texte 100 | | L'identifiant de pièce jointe Formulaires GC ; vide pour un fichier provenant d'un courriel |
+| `nopspi_kind` | choix : QTG, Fiche de modification, Entente SLA, Autre | oui | L'élément de Formulaires GC dont provient le fichier |
+| `nopspi_file` | fichier, jusqu'à 32 Mo, non interrogeable | | Le fichier lui-même ; vide lorsque le fichier a été mis en quarantaine |
+| `nopspi_md5` | texte 32 | | Empreinte MD5 du fichier telle qu'envoyée par Formulaires GC ; la fonction vérifie le fichier par rapport à celle-ci |
+| `nopspi_sizebytes` | nombre entier 0-2 147 483 647 | | Taille du fichier en octets |
+| `nopspi_status` | choix : Stocké, En quarantaine, Échec d'intégrité | oui | Où se trouve le fichier |
+| `nopspi_quarantinepath` | texte 400 | | Chemin du fichier dans le conteneur de quarantaine ; uniquement pour les fichiers mis en quarantaine |
+| `nopspi_source` | choix : Formulaires GC, Courriel | oui | Comment le fichier est parvenu à NSEP |
+
+Clés : `nopspi_RequestDocument_submissionAttachment` (soumission + identifiant de pièce jointe) assure une ligne par fichier d'une
+soumission, de sorte qu'une nouvelle tentative de la fonction n'ajoute pas de copie.
+
+## Évaluation (`nopspi_evaluation`)
+
+Un événement d'évaluation d'un simulateur (`cr161_nsepcertification` de la v1). Ses évaluateurs sont ses entrées
+d'horaire de type Évaluation, une par personne. Appartient à l'utilisateur.
+
+Raison du statut : sous Actif, les étapes de planification reprises de l'ancienne liste de planification : **Planifiée** (date prévisionnelle, aucun
+contact encore, 897630000), **Proposée** (date offerte au commanditaire, 897630004), **Provisoire** (date en cours de coordination,
+897630005), **Fixée** (dates confirmées, 897630001), **Réservée** (déplacement réservé, 897630006), **En cours**
+(897630007) ; sous Inactif, **Terminée** (897630002) et **Annulée** (897630003). Les significations des étapes sont
+des valeurs par défaut jusqu'à ce que le gestionnaire NSEP les confirme.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | | Définie par les flux : identifiant TC, type et début prévu |
+| `nopspi_simulatorid` | recherche vers simulateur | oui | L'appareil évalué |
+| `nopspi_requestid` | recherche vers demande | | La demande à laquelle elle répond ; vide pour une évaluation périodique |
+| `nopspi_type` | choix | oui | Initiale, Périodique, Spéciale |
+| `nopspi_plannedstart` | date seule | oui | Premier jour ; source des dates de ses entrées d'horaire |
+| `nopspi_plannedend` | date seule | | Dernier jour |
+| `nopspi_completedon` | date seule | | Sa définition déclenche evaluation-completed |
+| `nopspi_certificatedue` | date seule | | Définie lorsque l'évaluation est terminée, d'après la norme de service Certificat |
+| `nopspi_result` | choix Résultat d'évaluation | | Qualifié, Qualifié avec restrictions, Non qualifié |
+| `nopspi_noirid` | texte 100 | | L'identifiant de l'activité dans NOIR, conservé en texte (`cr161_noirid` de la v1) |
+| `nopspi_traveldays` | nombre entier 0-5 | | Jours de déplacement avant et après : le calendrier dessine une bande et les compte comme occupés |
+| `nopspi_originalplannedstart` | date seule | | Premier début prévu avant toute modification ; défini lors de la première modification du début prévu |
+| `nopspi_visitid` | texte 50 | | L'identifiant de visite de l'ancien calendrier SharePoint (clé secondaire ; la clé de migration) |
+| `nopspi_source` | texte 200 | | Provenance d'une ligne migrée : la liste, ou le fichier planificateur et la version |
+| `nopspi_flags` | choix multiple Indicateur d'horaire | | Chevauchement, conflit avec des vacances ou un jour férié, fin de semaine, jour férié ; défini par le flux schedule-check |
+
+Relations : des rapports et des entrées d'horaire pointent vers elle (la suppression d'une évaluation qui en possède est
+refusée : annulez-la plutôt).
+
+## Rapport d'évaluation (`nopspi_evaluationreport`)
+
+Le certificat et le rapport d'une évaluation (`nopspi_certificateandreport` de la v1). Appartient à l'utilisateur.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | oui | Numéro de rapport ou de certificat |
+| `nopspi_evaluationid` | recherche vers évaluation | oui | L'évaluation visée par le rapport |
+| `nopspi_result` | choix Résultat d'évaluation | | Résultat énoncé dans le rapport |
+| `nopspi_issuedon` | date seule | | Jour de délivrance |
+| `nopspi_validto` | date seule | | Dernier jour de validité du certificat |
+| `nopspi_file` | fichier | | Le rapport et le certificat signés, avec le document du profil de qualification FSTD |
+| indicateurs de capacité | Oui/Non | | Les 38 indicateurs du simulateur : ce que cette évaluation a confirmé |
+
+## Entrée d'horaire (`nopspi_scheduleentry`)
+
+Une entrée au calendrier NSEP pour une personne (`nopspi_calendar` de la v1) ; le calendrier de la section 5 de la conception
+est une vue de cette table. Appartient à l'utilisateur, afin que les évaluateurs puissent modifier leurs propres entrées.
+
+Raison du statut : **Planifiée** sous Actif, **Annulée** sous Inactif (897630000, 897630001).
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | | Définie par les flux : le nom de l'évaluation, ou le type et la personne |
+| `nopspi_type` | choix | oui | Évaluation, Vacances, Jour férié, Réunion, Autre |
+| `nopspi_personid` | recherche vers utilisateur | | Personne au calendrier de qui elle figure ; vide pour un jour férié |
+| `nopspi_start` | date et heure, locales à l'utilisateur | oui | Début |
+| `nopspi_end` | date et heure, locales à l'utilisateur | oui | Fin |
+| `nopspi_evaluationid` | recherche vers évaluation | | L'évaluation à laquelle cette personne travaille |
+| `nopspi_personlabel` | texte 100 | | Initiales et nom d'un ancien membre qui n'a pas de compte utilisateur ; vide lorsque la personne est un utilisateur |
+| `nopspi_source` | texte 200 | | Provenance d'une entrée migrée |
+| `nopspi_flags` | choix multiple Indicateur d'horaire | | Chevauchement, conflit avec des vacances ou un jour férié, fin de semaine, jour férié ; défini par le flux schedule-check |
+
+## Modification de plan (`nopspi_planchange`)
+
+Une modification proposée à l'horaire, conservée à l'état de brouillon jusqu'à ce que « Enregistrer les modifications du plan » l'applique. L'ancienne liste de planification fonctionnait
+ainsi (les planificateurs modifiaient librement, un bouton appliquait les différences dans Dataverse) ; le calendrier conserve ce comportement avec
+ces lignes. Une ligne stocke les valeurs vues par le planificateur, afin que l'application puisse refuser une modification obsolète, et les lignes appliquées
+demeurent comme historique de qui a déplacé quoi. Appartient à l'utilisateur.
+
+Raison du statut : **Brouillon** sous Actif (897630000) ; **Appliquée**, **Ignorée**, **Obsolète** (périmée lors de l'application)
+sous Inactif (897630001 à 897630003).
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 200, principale | | Définie par le calendrier : l'évaluation et le type de modification ; pour Création, le nom de la nouvelle entrée |
+| `nopspi_evaluationid` | recherche vers évaluation | | L'évaluation visée par la modification ; vide pour une modification à une entrée de vacances, réunion, jour férié ou autre (la suppression d'une évaluation ayant des modifications est refusée) |
+| `nopspi_scheduleentryid` | recherche vers entrée d'horaire | | L'entrée visée par la modification, lorsqu'elle porte sur une entrée |
+| `nopspi_kind` | choix | oui | Déplacement, Redimensionnement, Affectation, Réaffectation, Désaffectation, Annulation, Création (nouvelle entrée qui n'est pas une évaluation) |
+| `nopspi_entrytype` | choix (type d'entrée) | | Le type d'entrée créé par une modification de type Création |
+| `nopspi_personid` | recherche vers utilisateur | | Personne à qui va l'entrée |
+| `nopspi_newstart`, `nopspi_newend` | date seule | | Premier et dernier jour après la modification |
+| `nopspi_previouspersonid` | recherche vers utilisateur | | Personne qui détenait l'entrée au moment de la modification |
+| `nopspi_previousstart`, `nopspi_previousend` | date seule | | Premier et dernier jour au moment de la modification |
+| `nopspi_newtravel`, `nopspi_previoustravel` | nombre entier 0 à 5 | | Jours de déplacement de chaque côté après la modification (vide lorsque la modification n'y touche pas) et au moment où elle a été faite |
+| `nopspi_batchid` | texte 50 | | Identifie l'enregistrement qui a appliqué la modification |
+| `nopspi_appliedon` | date et heure, locales à l'utilisateur | | Moment où elle a été appliquée |
+| `nopspi_appliedbyid` | recherche vers utilisateur | | Personne qui a enregistré le plan |
+| `nopspi_note` | texte 500 | | Motif de la modification |
+
+## Paramètre du calendrier (`nopspi_calendarsetting`)
+
+Les règles du calendrier, stockées en données pour pouvoir être modifiées sans code. Une ligne pour l'organisation ; la page la lit à
+l'ouverture. La page peut masquer une action, mais seuls les rôles de sécurité Dataverse peuvent refuser une écriture : une politique **Bloquer** s'applique dans la
+page, et le flux schedule-check se contente de poser un indicateur. Appartient à l'organisation.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 100, principale | oui | Nom de la ligne |
+| `nopspi_planningmode` | choix | | Brouillon (les modifications attendent Enregistrer les modifications du plan, par défaut) ou Immédiat |
+| `nopspi_overlappolicy`, `nopspi_weekendpolicy`, `nopspi_holidaypolicy` | choix Politique d'indicateur | | Autoriser, Avertir (par défaut) ou Bloquer lorsque deux entrées se chevauchent, qu'un jour d'évaluation tombe une fin de semaine ou un jour férié |
+| `nopspi_maxtraveldays` | nombre entier 0-10 | | Nombre maximal de jours de déplacement de chaque côté d'une évaluation |
+| `nopspi_plannerroles` | texte 500 | | Noms des rôles de sécurité autorisés à planifier, séparés par des points-virgules |
+| `nopspi_editothersroles` | texte 500 | | Noms des rôles autorisés à modifier les entrées d'autres personnes |
+| `nopspi_evaluatorseditownonly` | Oui/Non | | Un évaluateur modifie uniquement les entrées sur sa propre ligne |
+| `nopspi_showplaceholders` | Oui/Non | | Afficher les lignes non affectées dans la vue d'équipe |
+| `nopspi_defaultview` | choix | | Mois, Semaine, Jour ou Équipe : la vue sur laquelle s'ouvre le calendrier |
+| `nopspi_defaultcolourby` | choix | | Évaluation (par défaut), Personne, Statut ou Type : critère de coloration |
+
+## Norme de service (`nopspi_servicestandard`)
+
+Règle d'échéance, lue par les flux au lieu de nombres inscrits en dur dans ceux-ci (`nopspi_servicestandards` de la v1,
+SLA 60 et Autre 100, plus les règles de 30 jours codées en dur dans les flux v1 ; valeurs à confirmer par
+l'équipe métier, décision ouverte 7). Appartient à l'organisation.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 100, principale | oui | Nom de la règle |
+| `nopspi_requesttype` | choix Type de demande | | Type de demande auquel elle s'applique ; vide pour tout type |
+| `nopspi_deadline` | choix | oui | Évaluation préliminaire, Révision QTG, Évaluation sur place, Certificat |
+| `nopspi_sla` | Oui/Non | | S'applique aux demandes assorties d'une SLA |
+| `nopspi_workingdays` | nombre entier 0-1000 | oui | Jours ouvrables accordés (fins de semaine et entrées Jour férié sautés) |
+
+## Rétroaction (`nopspi_feedback`)
+
+Un problème, une question ou une idée envoyé par une personne depuis **Signaler un problème** du volet d'aide, avec l'endroit où elle se trouvait (page, enregistrement,
+statut). Appartient à l'utilisateur, avec notes ; créé par la personne, répondu par l'équipe Program Integration. Raison du statut : **Nouveau**
+et **En cours** (897630000, 897630001) sous Actif, **Répondu** (897630002) sous Inactif. Les colonnes et le
+flux qui envoie un courriel à l'équipe figurent dans [Signaler un problème](/docs/fr/nsep/foundation/feedback/).
+
+## Formulaire de réception (`nopspi_intakeform`, `nopspi_intakepage`, `nopspi_intakequestion`, `nopspi_intakechoice`, `nopspi_intakeroute`)
+
+Le formulaire de lettre d'intention sous forme de données. Un administrateur le modifie dans l'application NSEP ; le générateur transforme les lignes en fichier de
+formulaire Formulaires GC, un administrateur importe le fichier dans Formulaires GC, et la fonction vérifie les identifiants d'éléments par rapport à Formulaires GC. Appartient à
+l'organisation, afin que l'équipe modifie les mêmes lignes. Le flux de réception lit une question d'après son numéro de réponse (`nopspi_answernumber`).
+
+| Table | Ce qu'est une ligne | Les colonnes qui comptent |
+| --- | --- | --- |
+| Formulaire de réception | un formulaire (ses titres, textes, statut, fichier généré) | `nopspi_status` (Brouillon, Génération demandée, Généré, Vérifié dans Formulaires GC, Ne correspond pas à Formulaires GC, Échoué) ; `nopspi_lastelementid` (le plus grand identifiant d'élément attribué, pour n'en réutiliser aucun) ; `nopspi_generatedfile` ; `nopspi_privacyen` et `nopspi_privacyfr` (l'énoncé de confidentialité, requis pour générer) |
+| Page de réception | une page, dans l'ordre | `nopspi_groupid` : l'identifiant de la page dans le fichier Formulaires GC, défini une seule fois ; `nopspi_nextpageid` : la page suivante par défaut ; `nopspi_goestoreview` sur la dernière page |
+| Question de réception | une question sur une page | `nopspi_kind` (court, long, boutons radio, liste déroulante, nombre, date, fichier) ; `nopspi_required` ; `nopspi_answernumber` (1 à 32 pour la lettre d'intention) ; `nopspi_elementid` : l'identifiant d'élément Formulaires GC, défini une seule fois et jamais réutilisé |
+| Choix de réception | une option d'une question à boutons radio ou à liste déroulante | `nopspi_position` : son indice dans l'élément Formulaires GC, utilisé par les acheminements, donc jamais modifié |
+| Acheminement de réception | un acheminement à partir d'une page | `nopspi_frompageid` ; `nopspi_onchoiceid` (vide pour l'acheminement par défaut de la page) ; `nopspi_topageid` |
+
+Les colonnes de choix stockent 897630000 plus la position du choix (Généré vaut 897630002, Téléversement de fichier vaut 897630006). Le code et les
+flux doivent utiliser ces nombres, et non les positions. Consultez [Générateur de formulaire de réception](/docs/fr/nsep/intake/intake-form-generator/).
+
+Le générateur (validé avant d'écrire le fichier) vérifie que chaque page est accessible depuis la première, que chaque question à boutons radio
+et à liste déroulante possède un acheminement pour chaque option ou un acheminement par défaut, que les identifiants d'éléments ne sont pas réutilisés, que les deux langues
+sont remplies, et que les positions des choix sont uniques au sein d'une question. Une vérification qui échoue écrit son message dans
+`nopspi_problem` et n'écrit aucun fichier.
+
+## Choix globaux
+
+| Choix | Options (valeur) |
+| --- | --- |
+| `nopspi_requesttype` Type de demande | Nouveau simulateur (897630000), Périodique (897630001), Modification (897630002), Suspension volontaire (897630003), Rétablissement (897630004), Mise à niveau (897630005), Relocalisation (897630006) |
+| `nopspi_qualificationlevel` Niveau de qualification | Niveau A, B, C, D (897630000-897630003), Niveau 2 à 7 (897630004-897630009) |
+| `nopspi_evaluationresult` Résultat d'évaluation | Qualifié (897630000), Qualifié avec restrictions (897630001), Non qualifié (897630002) |
+| `nopspi_scheduleflag` Indicateur d'horaire | Chevauchement (897630000), Conflit avec des vacances ou un jour férié (897630001), Fin de semaine (897630002), Jour férié (897630003) |
+| `nopspi_flagpolicy` Politique d'indicateur | Autoriser (897630000), Avertir (897630001), Bloquer (897630002) |
+
+Les autres choix appartiennent chacun à une seule colonne et sont numérotés à partir de 897630000 dans l'ordre indiqué ci-dessus.
+
+## Règles que le schéma ne peut pas appliquer
+
+La propriété « obligatoire » de Dataverse comporte un seul niveau par colonne, et le DSL ne comporte pas de règles conditionnelles ; celles-ci sont donc
+assurées par les flux et par des règles métier sur les formulaires (à rédiger avec les formulaires, étape 4 de la conception) :
+
+| Règle | Endroit où elle est assurée |
+| --- | --- |
+| Une entrée d'horaire de type **Évaluation** possède une évaluation. | Règle métier sur le formulaire d'entrée d'horaire (évaluation obligatoire lorsque le type est Évaluation) ; le flux evaluation-schedule crée ces entrées avec la recherche définie. |
+| Une entrée d'horaire **Jour férié** n'a aucune personne. | Règle métier sur le formulaire (personne masquée et effacée pour Jour férié) ; calculate-working-days lit les jours fériés sans personne. |
+| **Un seul simulateur par identifiant TC.** | Appliquée : la clé secondaire sur `nopspi_tcid`. Les flux de réception recherchent le simulateur par identifiant TC avant d'en créer un Proposé, et la migration charge une ligne par identifiant TC (61 identifiants TC de la v1 sont en double : réglez-les avant le chargement). |
+| Une demande **Nouveau simulateur** peut arriver sans identifiant TC (NSEP l'attribue). | Réception : le simulateur Proposé reçoit l'identifiant TC temporaire `NEW-` + le numéro de demande (`NEW-NSEP-00001` : unique, il satisfait donc la clé secondaire), et une ligne dans Problèmes de réception demande au responsable de définir le véritable identifiant TC. |
+| Une seule soumission QTG par numéro pour une demande. | Appliquée : la clé secondaire sur demande + numéro ; le flux qtg-review les numérote et applique le plafond de cinq. |
+| **Une seule évaluation par identifiant de visite.** | Appliquée : la clé secondaire sur `nopspi_visitid` ; la migration est idempotente par identifiant de visite. |
+| Une politique **Bloquer** des paramètres du calendrier. | S'applique dans la page uniquement. Dataverse n'a aucun plugiciel ici, le flux schedule-check ne fait donc que poser un indicateur ; le véritable refus provient des rôles de sécurité. |
+| Une seule norme de service par type de demande, SLA et échéance. | Le responsable la maintient ; une colonne Oui/Non ne peut pas faire partie d'une clé secondaire. |
+| Les raisons du statut évoluent uniquement selon la section 3 de la conception. | Les flux request-status et qtg-review ; les utilisateurs ne modifient pas le statut à la main. |

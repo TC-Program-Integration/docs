@@ -1,57 +1,165 @@
 ---
-title: "Déployer et livrer"
+title: "Déployer"
 ---
 
-> **Pour :** pousser vos changements vers **dev**, vérifier le déploiement, promouvoir la solution en **test/prod**, analyser un flux en échec et produire l'archive officielle avec `pnpm release`.
-> **Résultat :** un déploiement reproductible sans intervention manuelle fragile en production.
+> **Pour :** déployer une fonctionnalité ou un flux dans dev, vérifier qu'il s'y trouve, puis le passer en prod.
+> **Prérequis :** le rôle System Customizer dans dev, `pac` connecté et les outils XrmToolBox installés.
+> **Résultat :** votre travail s'exécute dans dev et la prod le reçoit par importation de solution.
 
-## 1. Déployer dans l'environnement de développement (dev)
+Tout passe par la **solution non gérée du projet dans dev**. Test et prod reçoivent cette solution
+par exportation et importation (ou via le pipeline de votre organisation), jamais par des modifications manuelles.
 
-1. **Vérifier et compiler en local** :
+**Première fois ?** Les éléments n'existent pas encore dans Dataverse et quelques étapes ne se font qu'une
+seule fois. Suivez [La première fois](/docs/fr/guide/6-ship/deploy/01-first-time/) avec un mentor, puis revenez à cette boucle.
 
-   ```powershell
-   pnpm check
-   pnpm schema:build
-   pnpm build
-   pnpm flows:build
-   ```
-
-2. **Pousser vers dev avec XrmToolBox** (jamais vers prod) :
-   - **Schema as Code** : appliquez `schema/out/schema.json` dans votre solution non gérée.
-   - **Web Resources Manager** : téléversez et publiez `dist/` à partir de `webresources.links.xml`.
-   - **Command Buttons** : synchronisez `dist/deploy.json` (incluant `labelFr` et `tooltipFr` pour les utilisateurs francophones).
-   - **Flows as Code** : poussez `flows/out/*/flow.json` et liez les références de connexion une première fois.
-
-3. **Vérifier que dev correspond à votre compilation** :
-
-   ```powershell
-   pnpm dv:verify
-   ```
-
-   `pnpm dv:verify` compare en lecture seule via `pac` les ressources web et métadonnées présentes dans dev avec votre dossier `dist/`.
-
-## 2. Promouvoir vers test et production
-
-En **test** et en **prod**, ne poussez jamais de fichiers individuels :
-
-1. Exportez la solution depuis **dev** en mode **géré** (*Managed*) — ou utilisez le paquet généré dans `flows/out/` pour une solution de flux autonome.
-2. Importez la solution gérée dans **test** puis **prod**, en renseignant les variables d'environnement et références de connexion cibles lors de l'importation.
-3. Si les utilisateurs francophones voient encore l'anglais dans Power Apps, vérifiez que le pack de langue **Français (`1036`)** est activé dans *Paramètres > Langues* de l'environnement Dataverse cible.
-
-## 3. Diagnostiquer un échec d'exécution de flux
-
-Lorsqu'un flux échoue en dev ou test :
-
-- Ouvrez l'onglet **Runs** dans **Flows as Code** (XrmToolBox) ou l'historique d'exécution Power Automate.
-- Repérez l'action rouge à l'intérieur du bloc `Try` ou l'erreur capturée dans `Catch`.
-- Reproduisez l'entrée fautive dans un test unitaire sous `flows/tests/`, corrigez le script Python, relancez `pnpm check:flows` puis republiez.
-
-## 4. Produire une livraison vérifiée (`pnpm release`)
-
-Ne créez jamais un fichier `.zip` à la main :
-
-```powershell
-pnpm release
+```mermaid
+flowchart TB
+  b["1. Compiler<br/>pnpm build, pnpm flows:build"] --> w["2. Ressources web<br/>Web Resources Manager"]
+  w --> c["3. Boutons<br/>Command Buttons"]
+  c --> f["4. Flux<br/>Flows as Code"]
+  f --> v["5. Vérifier<br/>pnpm dv:verify"]
+  v --> t{"6. Essayer dans dev<br/>scénario principal, un scénario d'erreur"}
+  t -->|"fonctionne"| p["7. Prod<br/>exportation et importation de solution"]
+  t -->|"ne fonctionne pas"| fix["Corriger le code"] --> b
 ```
 
-`pnpm release` exporte une copie propre du dépôt, exécute l'ensemble des vérifications (`pnpm check`, vérification de mise à niveau du kit, tests navigateur Playwright, compilation complète) et produit l'archive prête à livrer accompagnée de ses notes de version.
+*La boucle de déploiement. Les étapes 2 à 4 poussent uniquement vers dev.*
+
+## Avant de commencer
+
+| Vérification | Comment |
+|---|---|
+| `pac` est connecté à **dev** | `pac org who` ([installer et se connecter](/docs/fr/guide/2-set-up/01-install/)) |
+| Vous pouvez y travailler | `pnpm dv:access` : votre compte existe, est activé, possède le rôle System Customizer, et l'éditeur ainsi que la solution du projet existent |
+| Les outils XrmToolBox sont installés | `tools\xrmtoolbox\install.cmd` ([outils XrmToolBox](/docs/fr/guide/8-reference/tools/overview/)) |
+| Le code est prêt | `pnpm check` réussit (les crochets git et l'intégration continue l'exécutent aussi) |
+
+`pnpm dv:access new.student@example.com` vérifie le compte d'une autre personne (il faut un accès en lecture
+aux utilisateurs et aux rôles), et `--roles "System Customizer,Basic User"` modifie les rôles attendus. Chaque
+commande `dv:` accepte `--env https://<org>.crm3.dynamics.com` pour cibler un autre environnement que celui
+sélectionné dans `pac`, et fonctionne uniquement en lecture seule. Si le problème concerne les accès, consultez
+[accès et sécurité](/docs/fr/guide/9-help/access-and-security/) avant d'essayer autre chose.
+
+## 1. Compiler
+
+```powershell
+pnpm build              # formatage, lint, vérification des types, puis dist/
+pnpm flows:build        # si vous avez modifié des flux
+```
+
+`pnpm build` génère `dist/`, `webresources.links.xml` (pour Web Resources Manager) et
+`dist/deploy.json` (pour Command Buttons et `dv:verify`). Elle affiche chaque ressource web ainsi que le
+point d'entrée de chaque bibliothèque de commandes, lu à partir du fichier `command.js` compilé :
+
+```text
+  pidev_quick_task_command.js
+  pidev_quick_task_page.js
+  pidev_quick_task_page.html
+  pidev_quick_task_page.css
+
+Command entry points (command designer: Library and Function):
+  Library  pidev_quick_task_command.js
+  Function QuickTask.open
+```
+
+`pnpm flows:build` écrit `flows/out/<key>/flow.json` pour chaque flux ainsi que `flows/out/flows.json`
+(pour `dv:verify`), et dresse la liste des références de connexion requises par chaque flux.
+
+## 2. Pousser les ressources web
+
+Dans XrmToolBox, connectez-vous à dev et ouvrez **Web Resources Manager**. **Push changes** exécute
+`pnpm build`, affiche ce qui a changé, pousse les fichiers et les publie.
+
+Cela nécessite le fichier de liens une seule fois par ordinateur : **Link files** > **Use a links file...** >
+`webresources.links.xml`. Si les ressources web d'une fonctionnalité n'existent pas encore, créez-les d'abord avec
+**Open > Local folder...** > `dist` ([la première fois](/docs/fr/guide/6-ship/deploy/03-web-resources-and-button/)).
+
+## 3. Créer ou mettre à jour les boutons
+
+Décrivez chaque bouton dans `webresources.config.mjs` (`buttons`) et compilez. Dans XrmToolBox, ouvrez
+**Command Buttons**, choisissez le dossier du projet, l'application et la solution, vérifiez l'état de chaque
+bouton (*Missing*, *Up to date*, *Different*...), puis cliquez sur **Publish selected**. L'outil crée ou met à jour
+les boutons et publie l'application ; il n'en supprime jamais
+([états et paramètres](/docs/fr/guide/8-reference/tools/overview/#boutons-de-commande--deployjson)).
+
+Un bouton ne change que lorsque son libellé, sa table ou son point d'entrée change. La plupart des déploiements sautent cette étape.
+
+## 4. Pousser les flux
+
+Dans XrmToolBox, ouvrez **Flows as Code**, choisissez la solution, puis cliquez sur **Push changes**. Chaque fichier lié
+`flows/out/<key>/flow.json` est vérifié, puis le flux est désactivé, mis à jour et réactivé.
+Lier un fichier, configurer `buildCommand` et créer un nouveau flux :
+[Construire un flux](/docs/fr/guide/5-flows/build-a-flow/#4-pousser-et-exécuter-en-dev).
+
+Si quelqu'un a modifié le flux dans le concepteur, reportez d'abord le changement dans `flow.py`, sinon la poussée
+l'écrasera.
+
+## Un même flux dans plusieurs solutions
+
+Un flux appartient à une solution par **appartenance**. Chaque solution possède son propre fichier zip, et le zip d'une
+solution contient les flux qui en sont membres. Un flux n'est pas copié : il est compilé une seule fois
+(`flows/out/<key>/flow.json`), et chaque zip qui l'inclut embarque ce même JSON. Dans l'environnement,
+le flux correspond à un seul workflow, doté d'un seul identifiant, présent dans chaque solution qui le contient.
+
+- **Solution d'origine et préfixe.** L'objet racine de `flows/solution.json` définit la solution d'origine. Chaque
+  flux est compilé avec le préfixe de cette solution, de sorte que ses références de connexion (`<prefix>_<Flow><Connector>`)
+  et ses variables d'environnement conservent ce préfixe dans toutes les solutions. Une solution supplémentaire peut avoir un autre
+  préfixe ; `build-all` affiche alors un avertissement, car le flux partagé garde le préfixe d'origine.
+- **Identifiant `workflow_id` fixe.** Un flux présent dans deux solutions ou plus doit définir `workflow_id` dans son `flow.py`.
+  Sans cela, son identifiant est dérivé du nom unique de la solution d'origine ; renommer cette solution,
+  ou déplacer le flux vers une autre solution d'origine, créerait un nouveau flux. `build-all` s'arrête et nomme les
+  solutions concernées.
+- **Appartenance dans le fichier.** Ajoutez le dossier du flux dans le tableau `flows` de chaque solution qui doit
+  le contenir, dans `flows/solution.json` ([configuration](/docs/fr/guide/8-reference/project/configuration/#flowssolutionjson)),
+  puis exécutez `pnpm flows:build`. Compilez une seule solution avec
+  `uv run python flows/build-all.py --only-solution <uniquename>`.
+- **Dans l'environnement.** Le fichier ne façonne que les archives zip. Pour modifier les solutions qui contiennent un flux dans
+  dev ou test, utilisez Flows as Code : clic droit > **Add to solution...** ou **Remove from this
+  solution** ([Solutions d'un flux](/docs/fr/guide/8-reference/tools/flows-as-code/#solutions-dun-flux)).
+  Déplacer un flux revient à faire les deux : l'ajouter à la nouvelle solution, puis le retirer de l'ancienne.
+
+## 5. Vérifier
+
+```powershell
+pnpm dv:verify
+```
+
+Cette commande lit `dist/deploy.json` et `flows/out/flows.json` issus des dernières compilations et vérifie que chaque
+ressource web existe exactement sous le nom compilé, que chaque bouton existe et que chaque flux existe et est activé :
+
+```text
+ok  Web resource    pidev_quick_task_command.js                 exists
+NO  Web resource    pidev_quick_task_page.css                   missing: upload it
+ok  Command button  Quick task (account)                         exists
+NO  Flow            Overdue task reminder                        exists but is off
+```
+
+Elle ne peut pas détecter si une ressource web a été **publiée**. Si tout existe et que vous voyez encore
+l'ancienne version : cliquez sur **Publish all customizations** (Publier toutes les personnalisations), puis faites Ctrl+F5.
+
+## 6. Essayer dans dev
+
+Ouvrez un enregistrement, appuyez sur Ctrl+F5, puis cliquez sur le bouton. Parcourez le scénario principal et un scénario d'erreur,
+et vérifiez l'enregistrement sauvegardé. Pour les flux, ouvrez l'onglet **Runs** de Flows as Code : vous y voyez chaque exécution, son état
+et son erreur ([quand un flux échoue](/docs/fr/guide/6-ship/when-a-flow-fails/)).
+
+Quelque chose ne va pas : corrigez le code et refaites un tour de boucle. Le tableau des symptômes se trouve dans
+[dépannage](/docs/fr/guide/9-help/troubleshooting/).
+
+## 7. Prod
+
+Les outils XrmToolBox refusent la production. La prod reçoit la solution :
+
+1. Vérifiez que la prod dispose de ce que le code utilise :
+   `$env:DATAVERSE_URL="https://<prod-org>.crm3.dynamics.com"; pnpm test:dataverse`
+2. Incrémentez la version de la solution dans dev (et `version` dans `flows/solution.json`).
+3. Exécutez **Publish all customizations**, exportez la solution (en mode géré, sauf avis contraire de votre
+   organisation), puis importez-la dans prod ou lancez le pipeline.
+4. Définissez les connexions de prod pour les flux et activez-les.
+5. Effectuez un test sommaire avec un enregistrement de test, puis supprimez-le. `pnpm dv:verify --env <prod url>` confirme
+   que chaque élément est bien arrivé.
+
+Solution gérée ou non gérée, ordre d'importation, test sommaire et marche arrière :
+[exporter, importer, revenir en arrière](/docs/fr/guide/6-ship/deploy/05-export-import/).
+
+**Suivant :** transmettre le projet avec [produire une version](/docs/fr/guide/6-ship/release/).

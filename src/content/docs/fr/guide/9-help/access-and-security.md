@@ -1,32 +1,78 @@
 ---
-title: "Accès, sécurité et dépannage"
+title: "Accès et sécurité"
 ---
 
-> **Pour :** connaître les règles de sécurité incontournables du projet et résoudre rapidement les erreurs courantes sur votre poste ou dans Dataverse.
-> **Résultat :** un environnement de travail conforme aux politiques d'accès et des solutions immédiates aux blocages fréquents.
+> **Pour :** tout le monde. **Résultat :** vous connaissez les seuls moyens dont dispose le projet pour joindre Dataverse, ce qu'il ne
+> faut jamais faire et les accès dont un nouveau coéquipier a besoin. Pour vous connecter étape par étape :
+> [installer et se connecter](/docs/fr/guide/2-set-up/01-install/).
 
-## 1. Règles d'accès et de sécurité
+## Comment les outils joignent Dataverse
 
-- **Lecture seule depuis le poste** : tous les outils en ligne de commande (`pnpm dv:*`) passent exclusivement par `pac` sous votre session interactive et n'effectuent que des lectures.
-- **Aucun contournement** : si une connexion Entra ID, MFA, pare-feu ou politique d'accès conditionnel bloque `pac` ou XrmToolBox, **arrêtez-vous et demandez l'accès approprié** — ne tentez jamais d'extraire un jeton du navigateur ni d'écrire un script contournant les contrôles.
-- **Zéro secret ni donnée personnelle dans Git** : ne commitez jamais de clé API, d'identifiant client ni de données réelles non anonymisées dans `mock-data.json`.
-- **Production protégée** : n'utilisez jamais XrmToolBox pour modifier directement **prod** ; passez toujours par l'importation d'une solution gérée.
+```mermaid
+flowchart LR
+  you["Vous, avec votre compte professionnel"] -->|"pac auth create"| pac["pac<br/>conserve la session dans votre profil Windows"]
+  cmd["pnpm dv:q, dv:pull, dv:verify,<br/>dv:access, test:dataverse"] --> pac
+  pac -->|"FetchXML en lecture seule"| dv[("Dataverse")]
+  xtb["Outils XrmToolBox<br/>votre connexion XrmToolBox"] -->|"poussent vers dev et test uniquement"| dv
+  app["Ressources web dans l'application"] -->|"en tant qu'utilisateur connecté, avec ses rôles"| dv
+  x["Jetons copiés, ID clients d'autres applis,<br/>scripts injectés dans une session navigateur"] -.->|"jamais"| dv
+```
 
-## 2. Services d'exécution locaux
+*Les seuls points d'entrée. Le dépôt ne voit jamais ni mot de passe ni jeton.*
 
-Lorsque vous lancez `pnpm dev`, trois processus tournent uniquement sur `localhost` :
-
-| Service | Adresse | Rôle |
+| Depuis | Comment | Droits |
 |---|---|---|
-| Serveur d'aperçu | [http://localhost:5600](http://localhost:5600) | Affiche les ressources web compilées avec `mock-xrm.js` et sélecteur de langue `1033` / `1036` |
+| `pnpm dv:*`, `pnpm test:dataverse` | écrivent du FetchXML dans un fichier temporaire et exécutent `pac org fetch` sous votre identité | **lecture seule**. `pac` n'a aucune commande de suppression de ligne, et le projet n'en ajoute aucune |
+| Web Resources Manager, Command Buttons, Flows as Code | votre connexion XrmToolBox | écrivent dans **dev et test uniquement** : chacun demande une fois si l'environnement est dev ou test, et refuse la production |
+| Ressources web dans l'application | la session de l'utilisateur connecté | ce que les rôles de sécurité de cet utilisateur autorisent |
 
-## 3. Dépannage rapide
+Test et prod ne changent que par [importation de solution](/docs/fr/guide/6-ship/deploy/05-export-import/), jamais à la main
+ni par un outil.
 
-| Symptôme | Cause probable et solution |
+## Services d'exécution
+
+Un projet peut aussi exécuter du code hors de Dataverse, par exemple une fonction Azure qui interroge un service
+externe selon un horaire. Un tel service dispose de sa propre identité et de ses propres secrets, conservés dans un coffre et jamais
+dans le dépôt. Qui est autorisé à les créer et à les renouveler est défini par projet :
+[services d'exécution](/docs/fr/guide/9-help/runtime-services/).
+
+## Ce qu'il ne faut pas faire
+
+L'accès conditionnel de l'organisation bloque la connexion par code d'appareil (« entrer un code ») ainsi que les applications
+non approuvées. Il s'agit d'un contrôle de sécurité, et non d'un obstacle à contourner. Ne faites jamais ceci :
+
+- copier ou réutiliser le jeton d'accès de `pac` (ou de toute autre application) ;
+- vous connecter avec l'identifiant client d'une autre application pour vous faire passer pour une application approuvée ;
+- injecter des scripts dans une session de navigateur connectée pour appeler l'API web ;
+- stocker des identifiants ou des jetons dans le dépôt, dans des fichiers `.env` qui sont commités, ou dans des flux ;
+- commiter de vraies lignes : `pnpm dv:pull --records` copie des données réelles ; remplacez donc les noms, courriels et numéros de téléphone
+  avant de commiter.
+
+Si une tâche nécessite un accès que les outils ne donnent pas, demandez-le. `pnpm dv:access [email]` indique ce qui
+manque (utilisateur, rôles, éditeur, solution), afin que vous puissiez demander exactement cela.
+
+## La bonne solution pour l'accès de l'équipe
+
+Pour éviter d'avoir besoin d'exceptions individuelles à chaque nouveau coéquipier, un administrateur configure une seule fois :
+
+1. Une **inscription d'application Entra ID** pour les outils de développement.
+2. Une règle d'**accès conditionnel** autorisant cette application pour un groupe de sécurité **« PI Developers »**.
+3. Une **équipe Dataverse** liée à ce groupe (*group team*) dotée des rôles de sécurité dont les développeurs ont
+   besoin dans dev (lecture dans prod).
+
+L'ajout d'une personne au groupe lui accorde alors l'accès partout où c'est nécessaire, et son retrait
+le lui enlève.
+
+## Autorisations à demander pour un nouveau coéquipier
+
+| Où | Accès |
 |---|---|
-| `setup.cmd` échoue sur un chemin avec `(` ou OneDrive | Déplacez le dépôt dans un chemin simple comme `C:\Dev\Mon-Projet`, hors de OneDrive, puis relancez `.\setup.cmd -Doctor` |
-| Les options de choix restent en anglais quand je passe en français dans Power Apps | Vérifiez que la langue **Français (`1036`)** est activée dans l'environnement Dataverse et que le composant recharge `Metadata.columnOptions(..., language)` quand `language` change |
-| `test/unit/file-length.test.ts` échoue | Un fichier de code, de test ou de flux dépasse **175 lignes** : découpez-le en modules cohérents |
-| `setup.cmd` échoue sur le téléchargement de Chromium (bloqué par les TI) | Choisissez d'utiliser Microsoft Edge à l'invite interactive, ou lancez `.\setup.cmd -SkipBrowser` (`playwright.config.ts` utilise Edge par défaut) |
-| Les greffons XrmToolBox de l'équipe sont ignorés durant `setup.cmd` | Connectez-vous au réseau permettant GitHub, exécutez `gh auth login`, puis lancez `pnpm xrm` |
-| `pac` retourne une erreur d'authentification sur `pnpm dv:q` / `pnpm dv:access` | Exécutez `pac auth list` puis `pac auth select` ou recréez le profil avec `pac auth create --environment <url>` |
+| Dev | un rôle permettant de personnaliser la solution (*System Customizer*), et la lecture sur les tables du projet |
+| Test | identique à dev s'il y déploie ; sinon lecture |
+| Prod | lecture, ou aucun accès ; les changements passent par l'importation de solution |
+| Table Flow Run | lecture, pour l'onglet Runs de Flows as Code |
+| SharePoint | les sites lus par les flux, s'il doit modifier ces flux |
+| Power Automate | une licence couvrant les connecteurs utilisés (premium pour Dataverse) |
+
+Vérifiez le résultat avec `pnpm dv:access new.teammate@example.com` (consulter le compte d'une autre personne exige l'accès en lecture
+aux utilisateurs et aux rôles).

@@ -43,5 +43,5 @@ N'écrivez jamais l'adresse d'un environnement, un identifiant d'enregistrement 
 nom ou le courriel d'une personne, une clé, ni la façon d'accéder à un système.
 :::
 
-Détails : [Write the docs](/docs/guide/7-maintain/write-the-docs/) et
-[Publish the docs](/docs/guide/7-maintain/publish-the-docs/).
+Détails : [Rédiger la documentation](/docs/fr/guide/7-maintain/write-the-docs/) et
+[Publier la documentation](/docs/fr/guide/7-maintain/publish-the-docs/).

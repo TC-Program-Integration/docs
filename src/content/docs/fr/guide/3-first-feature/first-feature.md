@@ -2,44 +2,68 @@
 title: "Votre première fonctionnalité"
 ---
 
-> **Pour :** chaque nouveau membre de l'équipe avant de prendre une tâche réelle.
-> **Résultat :** une fonctionnalité complète, un composant UI, des tests et un flux construits sur votre poste et validés par `pnpm first-feature:check`.
+> **Pour :** un nouvel étudiant qui a terminé l'[installation](/docs/fr/guide/2-set-up/01-install/).
+> **Résultat :** une boîte de dialogue **Demande de rappel** (*Callback request*) testée et le **flux** qui y réagit, construits par vous, et une
+> vérification qui affiche **READY**. **Durée :** environ une journée, avec un mentor à proximité.
 
-## Objectif de l'exercice
+L'exemple guidé dans [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) montre comment une fonctionnalité est
+construite. Cet exercice prouve que **vous** savez en construire une : une tâche différente, avec une description
+au lieu du code, et une commande qui vérifie le résultat. Lorsqu'elle affiche READY et que votre mentor a
+révisé le code, vous êtes prêt pour une vraie tâche.
 
-Sans toucher à Dataverse, vous allez construire de bout en bout une fonctionnalité **Callback request** (`callback-request`) :
+## La tâche en un paragraphe
 
-1. **Générer le squelette** :
+Sur le formulaire d'un **contact**, une commande ouvre une boîte de dialogue qui crée une **Demande de rappel** (*Callback request*) liée à ce
+contact : un sujet, une priorité, une date préférée, un numéro de téléphone (demandé uniquement pour une demande urgente) et des
+notes. Ses règles sont simples mais réalistes : des longueurs maximales, une date qui ne peut pas être dans le passé, un numéro de téléphone qui
+ressemble à un vrai numéro. Vous construisez aussi un petit élément pour le kit UI partagé : un compteur de caractères sous les
+notes. Ensuite, un **flux** envoie un courriel au propriétaire du contact lorsqu'une demande Urgente est créée. Tout fonctionne sur
+des données simulées et des tests, donc vous n'avez besoin d'aucune table dans Dataverse avant la dernière étape.
 
-   ```powershell
-   pnpm new:feature callback-request "Callback request"
-   ```
+```mermaid
+flowchart LR
+  a["1. L'installation<br/>est verte"] --> b["2. Squelette<br/>pnpm new:feature"]
+  b --> c["3. Noms, données simulées<br/>et le bouton"]
+  c --> d["4. Formulaire, règles<br/>et page"]
+  d --> e["5. Tests"]
+  e --> f["6. CharCounter<br/>pour le kit UI"]
+  f --> fl["7. Le flux<br/>d'alerte"]
+  fl --> g["8. pnpm<br/>first-feature:check"]
+  g --> h["9. Revue et<br/>déploiement en dev"]
+  g -.->|"lignes TODO"| c
+```
 
-   Le générateur crée `src/features/callback-request/` (déjà câblé avec `<LanguageProvider>` et `<LanguageSwitch />`),
-   ajoute le bouton dans `webresources.config.mjs` et crée le test unitaire `test/unit/callback-request.test.tsx`.
+*Les neuf étapes. La vérification vous renvoie à l'étape nommée par ses lignes TODO.*
 
-2. **Ajouter les champs et les règles métier** :
-   - Dans `config.ts`, définissez la table cible et les colonnes requises.
-   - Dans `page/fields.ts`, déclarez les champs avec des libellés bilingues `\{ en: "...", fr: "..." \}` (sujet, numéro de rappel, échéance, notes).
-   - Dans `logic/rules.ts`, validez les champs obligatoires avec `requiredError` et vérifiez le format du numéro de téléphone sans importer React.
+| # | Vous faites | Preuve que c'est terminé |
+|---|---|---|
+| 1 | Terminer l'installation | `setup.cmd -Doctor` n'affiche aucune ligne **FAIL** |
+| 2 | Créer la fonctionnalité | `pnpm test` passe sur le squelette généré |
+| 3 | La pointer vers votre table, ajouter les données simulées et le bouton | l'aperçu ouvre votre page depuis un contact |
+| 4 | Construire le formulaire, les règles et la page | l'aperçu se comporte comme l'indique le cahier des charges |
+| 5 | Écrire les tests | `pnpm test` et `pnpm test:e2e` passent, avec vos tests inclus |
+| 6 | Construire `CharCounter` | il se trouve dans `packages/power-kit/ui`, est testé et apparaît sous les notes |
+| 7 | Écrire le flux d'alerte et ses tests | `pnpm flows:build` et `pnpm test:flows` passent |
+| 8 | Exécuter la vérification | `pnpm first-feature:check` affiche **READY** |
+| 9 | Montrer à votre mentor, puis déployer | une revue, puis la fonctionnalité et le flux fonctionnent dans l'environnement dev |
 
-3. **Créer un petit composant UI réutilisable** :
-   - Ajoutez un compteur de caractères (ex. `CharCounter`) dans `packages/power-kit/ui/`, présentez-le dans `quick-task/page/showcase/` et couvrez-le par un test unitaire.
+## Comment travailler
 
-4. **Construire un flux d'alerte associé** :
-   - Dans `flows/`, écrivez un flux Python avec `flowkit` qui réagit aux demandes urgentes, accompagné de son test `pytest`.
+- Utilisez la documentation : [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) et
+  [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/) sont vos listes d'étapes, leurs exemples guidés montrent chaque
+  modèle, et la [référence](/docs/fr/guide/8-reference/web-resources/feature-files/) répond aux questions de détail. Copier un modèle
+  est l'objectif ; coller le code de *Site visit* ne correspond pas à cette tâche.
+- Travaillez par petites étapes et lancez `pnpm test` après chacune. Un test rouge que vous venez de provoquer est le plus facile à corriger.
+- Gardez `pnpm dev` en cours d'exécution et `http://localhost:5600/?feature=callback-request` ouvert : la page se
+  recharge à chaque enregistrement, et les tests unitaires se relancent dans le même terminal.
+- Bloqué pendant plus d'une demi-heure sur un point ? Demandez de l'aide. Indiquez ce que vous attendiez, ce qui s'est produit et collez
+  le message d'erreur.
 
-5. **Valider votre travail** :
+## Dans ce guide
 
-   ```powershell
-   pnpm first-feature:check
-   pnpm check
-   pnpm dv:preview callback-request
-   ```
-
-:::note[Pour le mentor]
-
-Lorsque `pnpm first-feature:check` et `pnpm check` passent sans erreur et que le candidat peut démontrer le
-dialogue en anglais et en français (`?lang=fr`) dans `pnpm dv:preview callback-request`, il maîtrise toute la boucle locale du projet.
-
-:::
+- [1. Le cahier des charges](/docs/fr/guide/3-first-feature/first-feature/01-brief/) : la table, les règles et ce que signifie « terminé »
+- [2. Construire](/docs/fr/guide/3-first-feature/first-feature/02-build/) : étapes 1 à 4, avec des indices
+- [3. Tester et construire le composant](/docs/fr/guide/3-first-feature/first-feature/03-tests-and-component/) : étapes 5 et 6
+- [4. Le flux d'alerte](/docs/fr/guide/3-first-feature/first-feature/04-alert-flow/) : étape 7
+- [5. Vérifier et montrer](/docs/fr/guide/3-first-feature/first-feature/05-check-and-show/) : étapes 8 et 9
+- [Pour le mentor](/docs/fr/guide/3-first-feature/first-feature/06-for-the-mentor/) : la revue et l'approbation
