@@ -7,8 +7,8 @@ The command reads the old schedule (the SharePoint list PlanFromApp, the frozen 
 Dataverse is reached read-only, so the command produces a report for the lead and CSV files that a reviewed step loads.
 
 ```text
-node tools/import-history/cli.ts --list list.json --tracker tracker.csv ^
-  --planner 2024:planner-2024.xlsx --planner 2025:planner-2025.xlsx ^
+node tools/import-history/cli.ts --list list.json --tracker tracker.csv `
+  --planner 2024:planner-2024.xlsx --planner 2025:planner-2025.xlsx `
   --initials initials.json --simulators simulators.csv
 ```
 
@@ -42,6 +42,23 @@ Totals, then one section per problem the lead must settle: initials with no user
 simulators, rows with no TC ID, unreadable dates (skipped), asymmetric travel, past visits that are not Complete, blocks
 that include a weekend day, duplicates, the same person on two evaluations the same day, a list and a planner that
 disagree on the dates, and list statuses the tool does not know.
+
+The shape of one section (the wording and the counts are made up):
+
+```text
+Totals: 412 rows read, 398 evaluations, 14 schedule entries, 3 skipped
+
+Placeholders (2)
+  Row 118, evaluation "To be determined": no entry made.
+  Row 203, inspector "New Inspector 1": no entry made.
+```
+
+The matching row of `evaluations.csv` shows the same problem, one row per entry. The column names here are illustrative; the real ones are in `tools/import-history/formats.ts`:
+
+```csv
+source,visitId,tcId,plannedStart,person,status
+planner-2025.xlsx,V-2025-0147,1234,2025-03-04,AB/CD,Scheduled
+```
 
 :::caution
 The header names of each format are in `tools/import-history/formats.ts` and come from the notes, not from the real

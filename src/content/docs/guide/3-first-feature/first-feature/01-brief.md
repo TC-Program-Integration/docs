@@ -56,6 +56,21 @@ The link is set when the record is created, with `"pidev_Contact@odata.bind": "/
 letter case of a navigation property matters. In the dev environment the real name may differ; look at
 the table's relationships in Power Apps, and change only `config.ts`.
 
+A finished request, as the page sends it to the Web API (the ids are made up):
+
+```json
+{
+  "pidev_topic": "Renewal of the training",
+  "pidev_preferreddate": "2026-12-15",
+  "pidev_priority": 2,
+  "pidev_phone": "613-555-0142",
+  "pidev_notes": "Asked about the Level 4 course.",
+  "pidev_Contact@odata.bind": "/contacts(3b1e0c9d-4f2a-4e6b-8a7c-5d9e1f0a2b3c)"
+}
+```
+
+The priority is the number `2`, not the text `Urgent`: the flow compares numbers too.
+
 ## The small UI component
 
 `CharCounter` shows `123 / 500` under a text field and turns red, with the words "too long", when the

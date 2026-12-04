@@ -7,7 +7,13 @@ title: "Web Resources Manager"
 > Son onglet **Help** couvre tout le reste.
 
 Il lit [`webresources.links.xml`](/docs/fr/guide/8-reference/project/configuration/#webresourceslinksxml), que `pnpm build`
-écrit à la racine du projet.
+écrit à la racine du projet. Chaque `<Link>` relie un fichier construit à son nom de ressource web :
+
+```xml
+<Link Name="pidev_quick_task_command.js" Path="dist/pidev_quick_task_command.js" />
+```
+
+L'élément `BuildCommand` est la commande que l'outil lance avant chaque envoi (`pnpm build`), pour que les fichiers envoyés ne soient jamais périmés.
 
 ## Ouvrir les ressources web
 

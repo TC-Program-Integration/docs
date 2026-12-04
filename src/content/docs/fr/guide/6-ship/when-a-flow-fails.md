@@ -42,6 +42,22 @@ a envoyé, ses **sorties** ce qui est revenu. Pour une étape Dataverse, la vér
 `body.error.message`. Une étape enveloppée avec `catch()` de flowkit ajoute ce message à une liste, et l'exécution
 peut se terminer par `terminate_failed()` qui énumère chaque problème : c'est cette erreur qu'affiche l'onglet Runs.
 
+La partie des sorties d'une étape Dataverse en échec qui compte est `body.error`. Réduite, elle ressemble à ceci (les identifiants et le message sont fictifs) :
+
+```json
+{
+  "statusCode": 400,
+  "body": {
+    "error": {
+      "code": "0x80040217",
+      "message": "'pidev_priority' is not a valid attribute of 'pidev_callbackrequest'."
+    }
+  }
+}
+```
+
+Lisez d'abord `body.error.message`. Le code sert aux pages d'aide de Microsoft ; le message indique la colonne ou la table que le flux a utilisée.
+
 ## 3. Les erreurs courantes
 
 | Symptôme ou message | Cause | Correctif |

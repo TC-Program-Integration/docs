@@ -30,6 +30,15 @@ RFC 4180, UTF-8, a header row, these columns:
 
 `employeeId, employeeName, employeeEmail, managerId, managerName, managerEmail, unit`
 
+A row looks like this (the GUIDs and names are made up):
+
+```csv
+employeeId,employeeName,employeeEmail,managerId,managerName,managerEmail,unit
+3b1e0c9d-4f2a-4e6b-8a7c-5d9e1f0a2b3c,"Doe, Jane",jane.doe@example.org,7f3c0e2a-1b2d-4e5f-8a9b-0c1d2e3f4a5b,Sam Roe,sam.roe@example.org,Example unit
+```
+
+The name is quoted because it contains a comma: read the file with a CSV reader, never by splitting on commas.
+
 `employeeId` and `managerId` are Dataverse `systemuserid` GUIDs; the other columns are for display and
 reports. Problems are listed first and those rows are skipped, never fixed silently:
 

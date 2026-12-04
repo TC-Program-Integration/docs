@@ -5,8 +5,8 @@ title: "Importation de l'historique"
 La commande lit l'ancien horaire (la liste SharePoint PlanFromApp, le suivi figé de 2025 et les classeurs de planification Excel de 2023 à 2026) et prépare des lignes pour `nopspi_evaluation` et `nopspi_scheduleentry`. Elle **n'écrit jamais dans Dataverse** : Dataverse est interrogé en lecture seule, donc la commande produit un rapport pour le responsable et des fichiers CSV qu'une étape vérifiée charge ensuite.
 
 ```text
-node tools/import-history/cli.ts --list list.json --tracker tracker.csv ^
-  --planner 2024:planner-2024.xlsx --planner 2025:planner-2025.xlsx ^
+node tools/import-history/cli.ts --list list.json --tracker tracker.csv `
+  --planner 2024:planner-2024.xlsx --planner 2025:planner-2025.xlsx `
   --initials initials.json --simulators simulators.csv
 ```
 
@@ -33,6 +33,23 @@ node tools/import-history/cli.ts --list list.json --tracker tracker.csv ^
 ## Le rapport
 
 Des totaux, puis une section par problème que le responsable doit régler : initiales sans utilisateur, valeurs provisoires, ID TC qui ne sont pas des simulateurs, lignes sans ID TC, dates illisibles (ignorées), déplacements asymétriques, visites passées qui ne sont pas à Complete, blocs qui incluent un jour de fin de semaine, doublons, même personne affectée à deux évaluations le même jour, liste et classeur en désaccord sur les dates, et statuts de liste inconnus de l'outil.
+
+La forme d'une section (le libellé et les totaux sont fictifs) :
+
+```text
+Totaux : 412 lignes lues, 398 évaluations, 14 entrées de calendrier, 3 ignorées
+
+Valeurs provisoires (2)
+  Ligne 118, évaluation « To be determined » : aucune entrée créée.
+  Ligne 203, inspecteur « New Inspector 1 » : aucune entrée créée.
+```
+
+La ligne correspondante de `evaluations.csv` montre le même problème, une ligne par entrée. Les noms de colonnes sont illustratifs ; les vrais se trouvent dans `tools/import-history/formats.ts` :
+
+```csv
+source,visitId,tcId,plannedStart,person,status
+planner-2025.xlsx,V-2025-0147,1234,2025-03-04,AB/CD,Scheduled
+```
 
 :::caution
 Les noms d'en-tête de chaque format se trouvent dans `tools/import-history/formats.ts` et proviennent des notes, et non des fichiers réels (question ouverte 3 des exigences du calendrier). Vérifiez-les par rapport aux vrais classeurs et ne modifiez que ce tableau.

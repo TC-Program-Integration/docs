@@ -52,6 +52,18 @@ flowchart LR
 | Écrans d'administration CRUD | **Application pilotée par modèle** | Formulaires, vues et navigation générés à partir des métadonnées de table. Vous configurez au lieu de coder. |
 | Fichiers statiques sur un CDN | **Ressources web** | HTML, JS, CSS, images stockés comme des lignes dans Dataverse et servis depuis l'URL de l'organisation. |
 | Le SDK navigateur | **API cliente Xrm** | `Xrm.WebApi`, `Xrm.Navigation`, `formContext`... disponibles à l'intérieur de l'application. |
+
+Une recherche dans les deux sens, avec des identifiants fictifs. Pour lire un enregistrement, l'identifiant revient dans une propriété nommée `_<colonne>_value` :
+
+```json
+{ "pidev_callbackrequestid": "9d2a7c4e-0b1f-4c3d-8e5a-6f7b8c9d0e1f", "_pidev_contact_value": "3b1e0c9d-4f2a-4e6b-8a7c-5d9e1f0a2b3c" }
+```
+
+Pour écrire le lien, le corps utilise la propriété de navigation et l'ensemble d'entités, avec `@odata.bind` :
+
+```json
+{ "pidev_Contact@odata.bind": "/contacts(3b1e0c9d-4f2a-4e6b-8a7c-5d9e1f0a2b3c)" }
+```
 | Tâches cron, webhooks, colle d'intégration | **Flux infonuagiques Power Automate** | Construits dans un concepteur (ou ici, en tant que code). Même moteur qu'Azure Logic Apps. |
 | Clients/identifiants OAuth pour une intégration | **Connexions** et **références de connexion** | Une connexion est un compte authentifié pour un connecteur ; une référence est un emplacement nommé utilisé par un flux, renseigné par environnement. |
 | Livraison Git / artéfact de déploiement | **Solution** | Une archive zip de personnalisations. Non gérée en dev (modifiable), gérée en prod (verrouillée). |

@@ -154,3 +154,43 @@ In PowerShell: `$env:DATAVERSE_URL="https://<org>.crm3.dynamics.com"; pnpm test:
 | `pac auth create --environment <url>` | signs in to an environment |
 | `pac auth list` / `pac auth select --index <n>` / `pac auth delete --index <n>` | lists, picks or removes sign-in profiles |
 | `pac org who` | shows the active user and environment |
+
+## Examples
+
+Run these from the project folder. Names and ids are made up.
+
+**Run a saved query, and a short inline one:**
+
+```powershell
+pnpm dv:q tools/queries/publishers.xml
+pnpm dv:q "<fetch top='5'><entity name='account'><attribute name='name'/></entity></fetch>" --env https://contoso-dev.crm3.dynamics.com
+```
+
+**Copy a table's columns and choices into the mock data, and print a `config.ts` block:**
+
+```powershell
+pnpm dv:pull pidev_callbackrequest --columns pidev_topic,pidev_priority --into tools/preview/mock-data.json
+```
+
+`--records 3` also copies three rows. Check them for personal data before you commit the file.
+
+**Send kit changes back to the starter: look first, then send.** The `--dry-run` run lists what would be copied and changes nothing:
+
+```powershell
+pnpm kit:push ..\Power-Platform-Starter --dry-run
+pnpm kit:push ..\Power-Platform-Starter
+```
+
+**Update the kit from a newer starter, when it is the first update:** `--base` names the starter the project was made from.
+
+```powershell
+pnpm kit:update ..\Power-Platform-Starter --dry-run --base ..\Power-Platform-Starter-v1.0.0
+pnpm kit:update ..\Power-Platform-Starter --base ..\Power-Platform-Starter-v1.0.0
+```
+
+**Make a release.** Run the checks first, then the release, which copies the project to a clean folder and builds the archive there:
+
+```powershell
+pnpm check
+pnpm release
+```

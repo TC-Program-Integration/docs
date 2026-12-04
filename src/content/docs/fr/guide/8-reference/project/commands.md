@@ -153,3 +153,43 @@ Dans PowerShell : `$env:DATAVERSE_URL="https://<org>.crm3.dynamics.com"; pnpm te
 | `pac auth create --environment <url>` | vous connecte à un environnement |
 | `pac auth list` / `pac auth select --index <n>` / `pac auth delete --index <n>` | liste, sélectionne ou supprime des profils de connexion |
 | `pac org who` | affiche l'utilisateur actif et l'environnement |
+
+## Exemples
+
+Lancez ces commandes depuis le dossier du projet. Les noms et identifiants sont fictifs.
+
+**Lancer une requête enregistrée, et une requête courte en ligne :**
+
+```powershell
+pnpm dv:q tools/queries/publishers.xml
+pnpm dv:q "<fetch top='5'><entity name='account'><attribute name='name'/></entity></fetch>" --env https://contoso-dev.crm3.dynamics.com
+```
+
+**Copier les colonnes et les choix d'une table dans les données simulées, et afficher un bloc `config.ts` :**
+
+```powershell
+pnpm dv:pull pidev_callbackrequest --columns pidev_topic,pidev_priority --into tools/preview/mock-data.json
+```
+
+`--records 3` copie aussi trois lignes. Vérifiez-les pour des données personnelles avant de valider le fichier.
+
+**Renvoyer des changements du kit au démarreur : d'abord vérifier, ensuite envoyer.** L'exécution avec `--dry-run` liste ce qui serait copié et ne change rien :
+
+```powershell
+pnpm kit:push ..\Power-Platform-Starter --dry-run
+pnpm kit:push ..\Power-Platform-Starter
+```
+
+**Mettre le kit à jour depuis un démarreur plus récent, lors de la première mise à jour :** `--base` nomme le démarreur à partir duquel le projet a été créé.
+
+```powershell
+pnpm kit:update ..\Power-Platform-Starter --dry-run --base ..\Power-Platform-Starter-v1.0.0
+pnpm kit:update ..\Power-Platform-Starter --base ..\Power-Platform-Starter-v1.0.0
+```
+
+**Faire une version.** Lancez d'abord les contrôles, puis la publication, qui copie le projet dans un dossier propre et y construit l'archive :
+
+```powershell
+pnpm check
+pnpm release
+```

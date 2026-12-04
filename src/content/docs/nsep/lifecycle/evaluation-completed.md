@@ -55,6 +55,18 @@ used before a generic one (no type), and only active standards count.
 When **no Certificate standard is found**, nothing is recorded and the flow carries on: the evaluation keeps an
 empty certificate due date, and the deadlines flow then has no date to watch for it. No error is raised.
 
+**A worked case.** The evaluation is completed on Friday 2026-11-27, and the standard is 5 working days, with no holiday in between:
+
+| Working day | Date |
+|---|---|
+| 1 | Monday 2026-11-30 |
+| 2 | Tuesday 2026-12-01 |
+| 3 | Wednesday 2026-12-02 |
+| 4 | Thursday 2026-12-03 |
+| 5 | Friday 2026-12-04 |
+
+The certificate due date is `2026-12-04`. A holiday in the same stretch moves it one working day later, as [Calculate working days](/docs/nsep/foundation/calculate-working-days/) does.
+
 The not qualified path never sets a certificate due date.
 
 ## Dates

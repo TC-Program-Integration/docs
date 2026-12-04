@@ -31,7 +31,11 @@ solution, with a fixed workflow id (set in `flows/solution.json`). Its definitio
 2. **If_not_received**: ends the run at once when the row is not **Received**. A row is Received once; after the run it is
    Processed or Failed, so a second modification does not create a second request.
 3. **Try_Intake** (a scope), with **Catch_Intake** after it:
-   1. **Parse_answers**: the row's `nopspi_answers` (a JSON object keyed by GC Forms element id), parsed once.
+   1. **Parse_answers**: the row's `nopspi_answers` (a JSON object keyed by GC Forms element id), parsed once. A made-up example of the object, with the element ids and values invented for illustration:
+
+      ```json
+      { "1001": "Yes", "1013": "TC-1234", "1008": { "YYYY": 2027, "MM": 3, "DD": 15 } }
+      ```
    2. **Answers**: the shared answers object. Each question is read by its element id. The choice answers are mapped to
       their English label (the form's text may be English or French), then to the v2 number through the choice lookup.
       The rules are those of the Letter of Intent answers in `notes/v2-intake-form.md`: the SLA question is true for Yes or Oui, the device questions

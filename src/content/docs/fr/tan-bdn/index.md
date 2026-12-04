@@ -78,6 +78,8 @@ Tests : `test/unit/tan-bdn-request/` (règles, charge utile, approbateur, plans,
 - Les réponses manquantes sont indiquées sous chaque champ en une fois, et le premier champ concerné reçoit le focus. Les
   règles allant au-delà de « obligatoire » : la date de retour n'est pas antérieure au départ, les montants ne sont pas
   négatifs, et un déplacement en véhicule personnel de moins de 16 km doit utiliser le module 1 de la Directive sur les voyages.
+
+Par exemple, un déplacement de 12 km en véhicule personnel doit utiliser le module 1 de la Directive sur les voyages, car il est sous 16 km. Le même trajet à 20 km n'est pas sous cette limite, donc la règle ne s'y applique pas.
 - La demande est créée, puis liée à ses modes de transport en une seule opération. Si la liaison
   échoue, la demande est de nouveau supprimée et la ligne d'état indique que rien n'a été enregistré.
 

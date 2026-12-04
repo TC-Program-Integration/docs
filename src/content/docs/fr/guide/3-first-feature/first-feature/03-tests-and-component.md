@@ -59,6 +59,36 @@ Suivez [Ajouter un composant UI](/docs/fr/guide/4-build/add-a-ui-component/), qu
 6. Ajoutez-lui une ligne dans [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/) dans la documentation, comme
    l'indique le guide d'ajout d'un composant.
 
+Le composant et son test ressemblent à ceci (les noms sont ceux de cette étape) :
+
+```tsx
+/** Un compteur de caractères sous un champ texte : « 5 / 500 », et « trop long » au-delà de la limite. */
+export function CharCounter({ value, max }: { value: string; max: number }) {
+  const over = value.length > max;
+  return (
+    <p className={over ? "pp-charcount pp-over" : "pp-charcount"} aria-live="polite">
+      {value.length} / {max}{over ? " (trop long)" : ""}
+    </p>
+  );
+}
+```
+
+```tsx
+// test/unit/ui/char-counter.test.tsx
+it("est rouge et affiche « trop long » à un caractère au-delà de la limite", () => {
+  const { container } = render(<CharCounter value={"x".repeat(501)} max={500} />);
+  expect(container.querySelector(".pp-over")).not.toBeNull();
+  expect(screen.getByText(/trop long/)).toBeInTheDocument();
+});
+
+it("reste neutre à la limite exacte", () => {
+  const { container } = render(<CharCounter value={"x".repeat(500)} max={500} />);
+  expect(container.querySelector(".pp-over")).toBeNull();
+});
+```
+
+Les tests aux limites prouvent la règle. Changez `>` en `>=` dans le composant, volontairement : le test « neutre à la limite exacte » doit passer au rouge. Remettez-le ensuite.
+
 `pnpm lint` applique les conventions (un commentaire de documentation sur chaque exportation, aucun `style` en ligne, aucun HTML dans les
 chaînes). Corrigez ce qu'il signale ; les messages indiquent quoi faire.
 

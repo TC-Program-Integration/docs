@@ -42,6 +42,22 @@ sent, its **outputs** what came back. For a Dataverse step, the real reason is i
 `body.error.message`. A step wrapped with flowkit's `catch()` adds that message to a list, and the
 run can end with `terminate_failed()` listing every problem: that is the error the Runs tab shows.
 
+The part of a failed Dataverse step's outputs that matters is `body.error`. Trimmed, it looks like this (the ids and the message are made up):
+
+```json
+{
+  "statusCode": 400,
+  "body": {
+    "error": {
+      "code": "0x80040217",
+      "message": "'pidev_priority' is not a valid attribute of 'pidev_callbackrequest'."
+    }
+  }
+}
+```
+
+Read `body.error.message` first. The code is for Microsoft's support pages; the message says which column or table the flow used.
+
 ## 3. The usual errors
 
 | Symptom or message | Cause | Fix |

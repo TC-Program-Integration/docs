@@ -79,6 +79,8 @@ Tests: `test/unit/tan-bdn-request/` (rules, payload, approver, plans, state, tes
 - Missing answers are marked under each field at once, and the first one gets the focus. The
   rules beyond "required": the return date is not before the departure, amounts are not
   negative, and a personal vehicle trip under 16 km must use Travel Directive Module 1.
+
+For example, a 12 km trip by personal vehicle must use Travel Directive Module 1, because it is under 16 km. The same trip at 20 km is not under that limit, so the rule does not apply to it.
 - The request is created, then linked to its transportation modes in one request. If linking
   fails, the request is deleted again and the status line says nothing was saved.
 

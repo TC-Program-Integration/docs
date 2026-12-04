@@ -47,6 +47,18 @@ les activités une fois activées, et le nom ou l'étiquette d'une clé. Pour re
 `previously: "<old schema name>"` : l'outil associe les deux lignes, crée la nouvelle colonne et ne vous laisse
 supprimer l'ancienne que lors d'une poussée ultérieure, une fois les données copiées.
 
+Le côté schéma d'un renommage, dans `schema/callback-request.ts` (noms fictifs) : la colonne garde son nouveau nom, et `previously` contient l'ancien.
+
+```ts
+phone: text("pidev_Telephone", {
+  display: { en: "Phone", fr: "Téléphone" },
+  previously: "pidev_Phone",
+  format: "phone",
+}),
+```
+
+Lancez d'abord `pnpm schema:build`, puis poussez : l'outil montre la paire comme un seul renommage, crée `pidev_Telephone`, et laisse `pidev_Phone` en place jusqu'à une poussée ultérieure.
+
 ## Pousser les éléments cochés
 
 1. Affiche exactement ce qui sera créé, modifié et supprimé.

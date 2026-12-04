@@ -51,6 +51,12 @@ item ID, the position, the person's name and email, and how many users the name 
 (`no user with this email, and 0 with this name`). Fix the email in SharePoint or the user in
 Dataverse and the next daily run picks the row up.
 
+One line of that warning, with made-up values:
+
+```text
+Not matched: item 42, position "Program lead", person "Jane Doe" <jane.doe@example.org>, no user with this email, and 0 with this name
+```
+
 In `flows/lib/acting_sync/steps/find_approver_and_user.py` the lookups are `find_user_by_email` and `find_user_by_name`; the
 Compose `Matched_user` holds the chosen row and `Matched_by` says `email`, `name` or `none`.
 

@@ -40,6 +40,16 @@ bouton contrôle uniquement les pages TAN/BDN personnalisées.
   le carrefour Support affichent le même `LanguageBar` (le sélecteur du kit) ; `mountPage` fournit la langue aux
   deux. Les demandes enregistrées existantes restent en lecture seule.
 
+Une clé de message et ses deux textes, tels que les fichiers `en/` et `fr/` les contiennent (une esquisse de la forme) :
+
+```ts
+// en/messages.ts
+export const messages = { "request.saved": "Your request was saved." };
+
+// fr/messages.ts
+export const messages = { "request.saved": "Votre demande a été enregistrée." };
+```
+
 Pour ajouter un texte, ajoutez la clé à `en/` et sa traduction française à `fr/`, puis utilisez-la. Pour ajouter un champ ou
 un choix, ajoutez son français à `fr/fields.ts` ou `fr/choices.ts`.
 

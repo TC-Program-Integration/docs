@@ -586,7 +586,7 @@ owned, so the team edits the same rows. The intake flow reads a question by its 
 
 | Table | What a row is | The columns that matter |
 | --- | --- | --- |
-| Intake form | one form (its titles, texts, status, generated file) | `nopspi_status` (Draft, Generation requested, Generated, Verified in GC Forms, Does not match GC Forms, Failed); `nopspi_lastelementid` (the highest element id given, so no id is reused); `nopspi_generatedfile`; `nopspi_privacyen` and `nopspi_privacyfr` (the privacy statement, required to generate) |
+| Intake form | one form (its titles, texts, status, generated file) | `nopspi_status` (Draft, Generation requested, Generated, Verification requested, Verified in GC Forms, Does not match GC Forms, Failed); `nopspi_lastelementid` (the highest element id given, so no id is reused); `nopspi_generatedfile`; `nopspi_privacyen` and `nopspi_privacyfr` (the privacy statement, required to generate) |
 | Intake page | a page, in order | `nopspi_groupid`: the page's id in the GC Forms file, set once; `nopspi_nextpageid`: the default next page; `nopspi_goestoreview` on the last page |
 | Intake question | a question on one page | `nopspi_kind` (short, long, radio, drop-down, number, date, file); `nopspi_required`; `nopspi_answernumber` (1 to 32 for the Letter of Intent); `nopspi_elementid`: the GC Forms element id, set once and never reused |
 | Intake choice | an option of a radio or drop-down question | `nopspi_position`: its index in the GC Forms element, which routes use, so it never changes |

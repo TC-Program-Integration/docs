@@ -48,6 +48,22 @@ team address (`nopspi_NsepGcFormsTeamEmail`, the GC Forms alerts' address: the P
 - the message, with `&`, `<` and `>` written as entities and line breaks kept;
 - a link to the feedback row, to write the answer and set it Answered.
 
+A sample of the email (made-up names, ids and addresses):
+
+```text
+Subject: NSEP feedback FB-00001: Problem
+
+From: Jane Doe <jane.doe@example.org>
+Page: Schedule
+Language: English
+Record: Evaluation 1234, status Planned (link to the record)
+
+Message:
+The schedule shows the 2nd evaluation twice & the save button does nothing.
+
+Open the feedback row to write the answer and set it to Answered.
+```
+
 A failed send is recorded and the run ends Failed. Its definition is `flow.json` (in the project repo), generated from the
 code; the steps are in `flows/lib/feedback_received/`.
 

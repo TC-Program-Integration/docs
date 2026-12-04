@@ -142,3 +142,86 @@ host installed by `mountPage`; the core contains no React components.
 Rules in [conventions](/docs/guide/8-reference/project/conventions/#the-core): no project table names, a doc comment saying
 when to use it, a unit test, exported from `index.ts`, and a line on this page.
 The core knows nothing about React or the DOM; the form components are in [UI components](/docs/guide/8-reference/web-resources/ui-components/).
+
+## Examples
+
+Table names and ids are made up. Each example uses the signatures above.
+
+**Create a record and its follow-up writes.** `createThen` rolls the new record back if `finish` fails:
+
+```ts
+import { createThen, associate } from "@core";
+
+const id = await createThen("pidev_callbackrequest", { pidev_topic: "Renewal" }, async (newId) => {
+  await associate({ table: "pidev_callbackrequest", id: newId }, "pidev_callbackrequest_tag", {
+    table: "pidev_tag",
+    ids: ["7f3c0e2a-1b2d-4e5f-8a9b-0c1d2e3f4a5b"],
+  });
+});
+```
+
+**Many writes, all or nothing.** `executeBatch` sends one transaction. If one operation fails, nothing is saved, and the error names the operation:
+
+```ts
+import { executeBatch } from "@core";
+
+const [newId] = await executeBatch([
+  { kind: "create", table: "pidev_callbackrequest", payload: { pidev_topic: "Renewal" } },
+  { kind: "update", table: "pidev_visit", id: "2c9e1f0a-5d6b-4a7c-8e9f-1a2b3c4d5e6f", payload: { pidev_status: 2 } },
+]);
+// newId is the id of the created row. A failure reads:
+// "Nothing was saved: operation 2 (update) failed: <Dataverse message>"
+```
+
+A batch takes at most 1000 operations. Split a larger job into several batches, knowing that each batch is atomic on its own, not the whole job.
+
+**Filter with user input.** Always quote the input with `odataString`, never by concatenating it:
+
+```ts
+import { odataString } from "@core";
+
+const term = userTypedText; // comes from the user
+const query = `?$select=pidev_callbackrequestid,pidev_topic&$filter=contains(pidev_topic,${odataString(term)})`;
+// A quote typed by the user, such as O'Brien, becomes 'O''Brien' and cannot change the query.
+```
+
+**Read a lookup from a retrieved record.** Select the `_<name>_value` property, then read it with `readLookup`:
+
+```ts
+import { lookupValueProperty, readLookup, textOf } from "@core";
+
+const select = `$select=${lookupValueProperty("ownerid")},name`; // "_ownerid_value"
+// ...retrieve the record with that select, then:
+const owner = readLookup(record, "ownerid"); // { id, name } or null
+const name = textOf(record, "name");
+```
+
+**Show a command only to some roles.** Use `currentUserHasRole` in the button's enable rule. The table's security roles still decide what the user can change:
+
+```ts
+import { currentUserHasRole } from "@core";
+
+export function canSeeEscalate(): boolean {
+  return currentUserHasRole("System Administrator", "Customer Service Manager");
+}
+```
+
+**Open a dialog with values, and read them in the dialog.** The caller sends the values in `extra`. The page reads them with `readDialogData()`:
+
+```ts
+// In the command (formContext comes from the form):
+import { openRecordDialog } from "@core";
+
+await openRecordDialog(formContext, "pidev_callback_dialog_page.html", {
+  title: { en: "Callback request", fr: "Demande de rappel" },
+  width: 50,
+  height: 60,
+  extra: { source: "contact" },
+});
+
+// In the dialog page:
+import { readDialogData, readSourceRecord } from "@core";
+
+const source = readSourceRecord();          // { table, id } of the record the dialog was opened for
+const from = readDialogData().get("source"); // "contact"
+```

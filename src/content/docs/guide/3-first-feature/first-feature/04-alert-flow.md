@@ -48,6 +48,42 @@ Flow name: *Urgent callback alert*. Key: `CallbackAlert`.
 7. **Build it often:** `pnpm flows:build` formats, lints, type-checks and **checks** the flow, and
    writes `flows/out/CallbackAlert/flow.json`. Read that file once: it is what Power Automate stores.
 
+## What the two files look like
+
+This is the shape, not the finished code. Compare it with `flows/examples/overdue-tasks/flow.py` for the exact calls.
+
+`flows/callback-alert/settings.py`: every Dataverse name, in one place. The names here are the ones from the brief.
+
+```python
+TABLE = "pidev_callbackrequest"       # logical name
+ENTITY_SET = "pidev_callbackrequests" # entity set name, for the reads
+PRIORITY_URGENT = 2                   # the Urgent value of the priority choice
+CONTACT_COLUMN = "pidev_contact"      # the lookup column
+```
+
+`flows/callback-alert/flow.py`: the trigger, the reads, the decision and the failure path.
+
+```python
+from lib.flowkit import Flow, dataverse_trigger, terminate_failed, try_catch
+from settings import PRIORITY_URGENT, TABLE
+
+def build() -> Flow:
+    trigger = dataverse_trigger(
+        TABLE,
+        "Added",
+        filter_expression=f"pidev_priority eq {PRIORITY_URGENT}",  # F1: only Urgent requests
+    )
+    work = {
+        # F2: read the contact, then its owner (see the example flow for dataverse("GetItem") calls)
+        # F3/F4: condition on the owner's email; the true branch sends the email,
+        # the false branch is terminate_failed("NoOwnerEmail", "The contact's owner has no email address.")
+    }
+    handle = {"Stop": terminate_failed("AlertFailed", "The alert could not be sent.")}
+    return Flow(name="Urgent callback alert", key="CallbackAlert", trigger=trigger, actions=try_catch("Alert", work, handle))
+```
+
+The `work` block is a placeholder: the reads and the condition are written as the example flow writes them.
+
 ## Tests
 
 `flows/tests/test_callback_alert.py`, with `unittest` as in

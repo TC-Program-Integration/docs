@@ -69,7 +69,7 @@ ressource web ; l'outil est plus rapide et évite les fautes de frappe.
 
 ```js
 buttons: {
-  "callback-request": { label: "New callback request", table: "contact" },
+  "callback-request": { label: "Callback request", table: "contact" },
 },
 ```
 

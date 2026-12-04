@@ -89,7 +89,7 @@ and `sourceBinding`, and add the two names the page needs:
   inspectors: { table: "systemuser", relationship: "pidev_sitevisit_inspectors" },
 
   /** The lookup that links the visit to the account the dialog was opened from. */
-  sourceBinding: "pidev_Account@odata.bind",
+  sourceBinding: () => "pidev_Account@odata.bind",
 ```
 
 - `statusCancelled` is the one option value the code compares against. The other options of

@@ -74,6 +74,34 @@ Chaque commande devient un enregistrement `appaction` de l'application :
 Définissez `sequence`, `icon` et `tooltip` sur le bouton dans `webresources.config.mjs` pour les inclure dans
 `deploy.json`. Sans `sequence`, déplacez le bouton dans le concepteur de commandes et l'outil conserve cet emplacement.
 
+Un bouton dans `webresources.config.mjs`, et l'entrée qu'il devient dans `dist/deploy.json` (noms fictifs) :
+
+```js
+// webresources.config.mjs
+buttons: {
+  "callback-request": { label: "Callback request", labelFr: "Demande de rappel", table: "contact", location: "form", function: "open" },
+},
+```
+
+```json
+{
+  "prefix": "pidev",
+  "commands": [{
+    "feature": "callback-request",
+    "uniqueName": "pidev_callbackrequest_open_contact",
+    "label": "Callback request",
+    "labelFr": "Demande de rappel",
+    "table": "contact",
+    "location": "form",
+    "library": "pidev_callback_request_command.js",
+    "function": "CallbackRequest.open",
+    "parameters": ["PrimaryControl"]
+  }]
+}
+```
+
+Publiez ensuite avec **Publier la sélection**. Le `uniqueName` doit être unique dans les applications de l'environnement (voir [Noms uniques](#noms-uniques)).
+
 ## Le format des paramètres (non vérifié)
 
 Microsoft ne documente pas comment le concepteur de commandes stocke les paramètres d'un bouton : une liste JSON avec

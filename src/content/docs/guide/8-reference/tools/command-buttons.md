@@ -74,6 +74,34 @@ Each command becomes an `appaction` record of the app:
 Set `sequence`, `icon` and `tooltip` on the button in `webresources.config.mjs` to have them in
 `deploy.json`. Without `sequence`, move the button in the command designer and the tool keeps that place.
 
+A button in `webresources.config.mjs`, and the entry it becomes in `dist/deploy.json` (names made up):
+
+```js
+// webresources.config.mjs
+buttons: {
+  "callback-request": { label: "Callback request", labelFr: "Demande de rappel", table: "contact", location: "form", function: "open" },
+},
+```
+
+```json
+{
+  "prefix": "pidev",
+  "commands": [{
+    "feature": "callback-request",
+    "uniqueName": "pidev_callbackrequest_open_contact",
+    "label": "Callback request",
+    "labelFr": "Demande de rappel",
+    "table": "contact",
+    "location": "form",
+    "library": "pidev_callback_request_command.js",
+    "function": "CallbackRequest.open",
+    "parameters": ["PrimaryControl"]
+  }]
+}
+```
+
+Then publish it with **Publish selected**. The `uniqueName` must be unique across the environment's apps (see [Unique names](#unique-names)).
+
 ## The parameter format (unverified)
 
 Microsoft does not document how the command designer stores a button's parameters: a JSON list with

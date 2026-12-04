@@ -46,6 +46,11 @@ Les entreprises de dev ne sont pas celles de acc : elles ont d'autres identifian
 - **Les simulateurs** proviennent de `cr161_simulators` dans acc, un par ID TC. Un ID TC qui n'est pas un nombre (la valeur provisoire) n'est pas migré. L'exploitant est apparié à l'entreprise de la cible par identifiant, puis par nom ; aucune correspondance ou plusieurs correspondances le laissent vide. Le niveau de qualification et la fréquence d'évaluation conservent leur ordre (v1 `632980000 + n` devient `897630000 + n`). Une date de dernière certification dans le futur est laissée vide.
 - **Tout ce qui est exclu ou vide** forme une ligne dans `issues.csv` (table, clé, type, détail).
 
+  ```csv
+  table,key,kind,detail
+  simulators,"TC ID ABC",tc-id-not-numeric,"Not migrated: the TC ID is not a number."
+  ```
+
 | Type de problème | Signification |
 |---|---|
 | `tc-id-not-numeric` | Non migré ; le responsable lui attribue un simulateur réel ou Proposed. |
@@ -66,7 +71,7 @@ Conception et décisions : `notes/migration-evaluations.md`. Les évaluations pr
 4. **Construire le paquet.**
 
    ```text
-   pnpm migrate --step evaluations --history flows/out/migration/history ^
+   pnpm migrate --step evaluations --history flows/out/migration/history `
      --target flows/out/migration/in/target-evaluations.zip --acc flows/out/migration/in/acc-certifications.zip --subset 5
    ```
 
@@ -105,8 +110,8 @@ Conception : `notes/migration-requests.md`. Les lignes du suivi deviennent des d
 3. **Construire le paquet.**
 
    ```text
-   pnpm migrate --step requests --tracker flows/out/migration/in/sharepoint/requests.json ^
-     --target flows/out/migration/in/target-evaluations.zip --people flows/out/migration/in/people.json ^
+   pnpm migrate --step requests --tracker flows/out/migration/in/sharepoint/requests.json `
+     --target flows/out/migration/in/target-evaluations.zip --people flows/out/migration/in/people.json `
      --history flows/out/migration/history --subset 5
    ```
 
@@ -129,7 +134,7 @@ Les types d'aéronefs OACI proviennent du Registre d'immatriculation des aérone
 2. **Construire le paquet.**
 
    ```text
-   pnpm migrate --step icao-types --register flows/out/migration/in/databricks/aircraft-types.csv ^
+   pnpm migrate --step icao-types --register flows/out/migration/in/databricks/aircraft-types.csv `
      --out flows/out/migration/icao-types
    ```
 

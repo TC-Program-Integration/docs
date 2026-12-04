@@ -9,13 +9,13 @@ title: "Commandes, configuration et conventions"
 
 | Commande | Rôle |
 |---|---|
-| `pnpm dev` | Lance en parallèle l'aperçu local (`localhost:5600`), la documentation (`localhost:5173`) et Vitest en mode surveillance |
+| `pnpm dev` | Lance en parallèle l'aperçu local (`localhost:5600`) et la documentation (`localhost:5173`). Les tests unitaires se lancent avec `pnpm test` ou `pnpm test:watch` |
 | `pnpm build` | Compile toutes les fonctionnalités dans `dist/`, écrit `dist/deploy.json` et `webresources.links.xml` |
 | `pnpm new:feature <kebab> "<Titre>"` | Génère une nouvelle fonctionnalité bilingue dans `src/features/<kebab>/` avec son bouton et son test unitaire |
 | `pnpm dv:preview [feature]` | Ouvre le serveur d'aperçu local sur données simulées (`?lang=fr` ou sélecteur **Français (1036)** pris en charge) |
-| `pnpm schema:build` | Valide et compile `schema/` vers `schema/out/schema.json` |
+| `pnpm schema:build` | Valide `schema/` et écrit `dist/schema.json` pour Schema as Code ([commandes](/docs/fr/guide/8-reference/project/commands/)) |
 | `pnpm flows:build` | Compile tous les flux Python vers `flows/out/` (`--solution-name-fr`, `--publisher-name-fr` pris en charge par `flows/build-all.py`) |
-| `pnpm check` | Exécute `check:web` (Prettier, ESLint, `tsc`, couverture Vitest), et `check:flows` (Ruff, `mypy`, `pytest`) |
+| `pnpm check` | Exécute `check:web` (Prettier, ESLint, TypeScript, couverture Vitest) et `check:flows` (Black, Ruff, Pyright, tests des flux). La liste complète est dans [commandes](/docs/fr/guide/8-reference/project/commands/) |
 | `pnpm check:all` | Exécute `pnpm check` suivi des tests navigateur Playwright (`pnpm test:e2e`) |
 | `pnpm dv:q` / `dv:access` / `dv:pull` / `dv:verify` | Commandes Dataverse en lecture seule via `pac` (voir aussi `pac org who`) |
 | `pnpm dv:pull` | Extrait des lignes et options (`1033` + `1036`) depuis Dataverse vers un format prêt pour `mock-data.json` |
@@ -27,8 +27,8 @@ title: "Commandes, configuration et conventions"
 
 | Fichier | Clés principales |
 |---|---|
-| `webresources.config.mjs` | `prefix`, `solution`, `tables` et `buttons` (`id`, `table`, `location`, `label`, `labelFr`, `tooltip`, `tooltipFr`, `command`, `functionName`, `icon`) |
-| `flows/solution.json` | `uniqueName`, `displayName`, `displayNameFr`, `publisherPrefix`, `publisherUniqueName`, `publisherDisplayName`, `publisherDisplayNameFr`, `version` |
+| `webresources.config.mjs` | `prefix`, `features` et `buttons` (`feature`, `label`, `labelFr`, `table`, `location`, `function`) ; détails dans [configuration](/docs/fr/guide/8-reference/project/configuration/#webresourcesconfigmjs) |
+| `flows/solution.json` | `uniqueName`, `displayName`, `displayNameFr`, `publisher`, `publisherDisplayName`, `publisherDisplayNameFr`, `prefix`, `optionPrefix`, `version` ; détails dans [configuration](/docs/fr/guide/8-reference/project/configuration/#flowssolutionjson) |
 | `kit.json` | Liste des fichiers et dossiers synchronisés par `pnpm kit:update` et `pnpm kit:push` |
 | `dist/deploy.json` | Manifeste généré par `pnpm build` consommé par **Command Buttons** (incluant `labelFr` et `tooltipFr`) |
 
@@ -46,7 +46,7 @@ title: "Commandes, configuration et conventions"
 | Model-driven app | Application pilotée par modèle | Power Apps / `Xrm` |
 | Web resource | Ressource web | `dist/<prefix>_/...` |
 | Command bar button | Bouton de barre de commandes | `buttons` (`label` / `labelFr`) |
-| Choice / Picklist | Choix / Liste déroulante | `Metadata.columnOptions`, `choiceSet` |
+| Choice / Picklist | Choix / Liste déroulante | `Metadata.columnOptions`, `globalChoice` |
 | Lookup | Recherche (clé étrangère) | `Metadata.recordOptions`, `@odata.bind` |
 | Environment variable | Variable d'environnement | `EnvironmentVariable` (`display_name_fr`) |
 | Language ID (LCID) | Identifiant de langue | `1033` (`ENGLISH_LANGUAGE_ID`), `1036` (`FRENCH_LANGUAGE_ID`) |

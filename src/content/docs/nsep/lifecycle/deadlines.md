@@ -16,6 +16,20 @@ when there is any, sends one email with six tables:
 
 With no rows in any of the six lists, no email is sent.
 
+A sample of the email's start, with made-up numbers. The subject is English then French, then today's date, and each list has a heading (the rows are invented):
+
+```text
+Subject: Upcoming NSEP deadlines / Échéances NSEP à venir - 2026-12-04
+
+1. Active requests due within 5 days
+   Number     SLA  Status          Preliminary   On-site
+   REQ-0411   Yes  QTG review      2026-12-07    (empty)
+   REQ-0415   No   Waiting for QTG (empty)       2026-12-09
+
+2. Preliminary dates forfeited
+   Nothing to list.
+```
+
 The fifth table watches the GC Forms intake. The sync Function records each successful run on its form's register
 row (`nopspi_gcformsform`, last success). A form that has not synced for an hour, or never has, is listed here. A failed
 run is reported at once by the GC Forms alerts flow (`flows/gcforms-alerts/`), so this table is for a Function that

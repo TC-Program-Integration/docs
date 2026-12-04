@@ -58,6 +58,16 @@ rien. Ce flux ne fait que lire les entrées.
 
 Dans la v1, un jour férié tombant un jour de semaine comptait comme un jour ouvrable. La v2 le saute.
 
+**Un cas détaillé.** Le départ est le jeudi 2026-12-03, le nombre est 2, et le vendredi 2026-12-04 est un jour férié :
+
+| Jour | Résultat |
+|---|---|
+| Jeudi 2026-12-03 | la date de départ, non comptée |
+| Vendredi 2026-12-04 | un jour férié : sauté |
+| Samedi et dimanche | sautés |
+| Lundi 2026-12-07 | jour ouvrable 1 |
+| Mardi 2026-12-08 | jour ouvrable 2 : `resultdate` vaut `2026-12-08` |
+
 ## Paramètres
 
 `flows/lib/calculate_working_days/settings.py` nomme les clés d'entrée et de sortie, le format de date, les

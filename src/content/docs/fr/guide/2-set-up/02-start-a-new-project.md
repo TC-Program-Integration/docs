@@ -76,6 +76,21 @@ vous sous `exclude`, avec [renvoyer les modifications du kit](/docs/fr/guide/7-m
 
 ## 4. Vos paramètres
 
+Un `flows/solution.json` avec les réglages remplis (noms fictifs) :
+
+```json
+{
+  "uniqueName": "pidev_callbacks",
+  "displayName": "Callbacks",
+  "publisher": "pidev_publisher",
+  "publisherDisplayName": "Example publisher",
+  "prefix": "pidev",
+  "optionPrefix": 10000,
+  "version": "1.0.0.0"
+}
+```
+
+
 | Fichier | Définir |
 |---|---|
 | `package.json` | `name` et `description` |

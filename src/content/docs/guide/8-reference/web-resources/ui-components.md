@@ -1,9 +1,7 @@
 ---
 title: "UI components (packages/power-kit/ui)"
----
-
-﻿---
-sidebarTitle: "UI components"
+sidebar:
+  label: "UI components"
 ---
 
 > **Reference.** The React kit: fields, layout, save bar, feedback. Lists, tables, charts, dialogs and tabs: [next page](/docs/guide/8-reference/web-resources/ui-components-data/).

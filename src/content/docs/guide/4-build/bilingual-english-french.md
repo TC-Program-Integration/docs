@@ -35,8 +35,39 @@ import { Field, Page, LanguageSwitch, Section, SaveBar, requiredError } from "@u
 
 For validation errors:
 
-- `errors` in `<FormProvider>` accepts `Localized` values (`Partial<Record<string, Localized>>`).
+- `errors` in the form's `FormContext.Provider` accepts `Localized` values (`Partial<Record<string, Localized>>`).
 - `requiredError(spec)` returns a `Localized` function tied to the field's bilingual `label` or `requiredMessage`. If the user triggers an error in English and then clicks **Français**, the message switches at once to *« Veuillez remplir le champ « Sujet ». »*.
+
+A field with its labels in both languages, a field whose label is a plain string, and a function that picks the text itself:
+
+```tsx
+import { text } from "@ui";
+
+const subject = text({
+  id: "subject",
+  label: { en: "Subject", fr: "Sujet" },
+  hint: { en: "Two or three words", fr: "Deux ou trois mots" },
+  requiredMessage: { en: "Enter the subject.", fr: "Saisissez le sujet." },
+});
+
+const code = text({
+  id: "code",
+  label: "Reference", // the same in both languages, so a plain string
+});
+
+const notes = text({
+  id: "notes",
+  label: (language) => (language === "fr" ? "Notes (facultatif)" : "Notes (optional)"),
+});
+```
+
+A command button needs its label in both languages in `webresources.config.mjs` (`label` for English, `labelFr` for French):
+
+```js
+buttons: {
+  "callback-request": { label: "Callback request", labelFr: "Demande de rappel", table: "contact" },
+},
+```
 
 ## 3. Dataverse choices and metadata (`1033` / `1036`)
 
@@ -64,7 +95,7 @@ In `tools/preview/mock-data.json` and `test/fixtures/mock-data.json`, every choi
 }
 ```
 
-The command `pnpm dv:pull --choices task.prioritycode` queries `stringmap` and pairs `langid = 1033` with `langid = 1036` automatically, in this form `[value, English, French]`.
+The command `pnpm dv:pull task --columns prioritycode` (a choice column among `--columns`) queries `stringmap` and pairs `langid = 1033` with `langid = 1036` automatically, in this form `[value, English, French]`.
 
 ## 4. `@core` dialogs, buttons, schemas and flows
 

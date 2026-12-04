@@ -56,6 +56,21 @@ Le lien est défini lors de la création de l'enregistrement, avec `"pidev_Conta
 casse d'une propriété de navigation est importante. Dans l'environnement dev, le vrai nom peut différer ; examinez
 les relations de la table dans Power Apps, et modifiez uniquement `config.ts`.
 
+Une demande complète, telle que la page l'envoie à l'API Web (les identifiants sont fictifs) :
+
+```json
+{
+  "pidev_topic": "Renouvellement de la formation",
+  "pidev_preferreddate": "2026-12-15",
+  "pidev_priority": 2,
+  "pidev_phone": "613-555-0142",
+  "pidev_notes": "A demandé des précisions sur le cours de niveau 4.",
+  "pidev_Contact@odata.bind": "/contacts(3b1e0c9d-4f2a-4e6b-8a7c-5d9e1f0a2b3c)"
+}
+```
+
+La priorité est le nombre `2`, et non le texte `Urgent` : le flux compare aussi des nombres.
+
 ## Le petit composant UI
 
 `CharCounter` affiche `123 / 500` sous un champ texte et passe en rouge, avec les mots `"too long"`, lorsque le

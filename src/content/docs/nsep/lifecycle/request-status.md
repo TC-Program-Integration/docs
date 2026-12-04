@@ -78,6 +78,8 @@ bad address does not stop the others. The run ends as Failed at the end when any
   is accepted on or before its preliminary date gets that date as its on-site date, confirmed to the contact.
 - **Forfeited preliminary date.** An SLA request whose QTG is accepted after its preliminary date gets no date; the lead
   team is asked to reschedule.
+
+  **Example.** An SLA request has a preliminary date of Wednesday 2026-12-09. QTG accepts it on Tuesday 2026-12-08: the on-site date is set to 2026-12-09. If QTG accepts it on Thursday 2026-12-10 instead, the preliminary date is forfeited and no date is written.
 - **Working days from the service standard.** The preliminary evaluation standard is the active row for the step, for
   the request's type or with no type, and for the request's SLA. The row for the request's type is used before a generic
   one.

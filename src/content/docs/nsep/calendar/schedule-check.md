@@ -44,6 +44,14 @@ solution. Its steps are in `flows/lib/schedule_check/`, and its rules are tested
 
 Each rule is for an **active Evaluation** entry. Every other entry has no flags, and a flag it still stores is cleared.
 
+**A worked case.** Person P has an evaluation on Monday 2026-12-07 to Wednesday 2026-12-09, with no travel days. On Tuesday 2026-12-08, P also has another active entry, of type Evaluation, which is not a vacation:
+
+- The evaluation's window is Monday 08:00 to Wednesday 17:00 Eastern. The Tuesday entry falls inside it, so **Overlap** is set on the first evaluation.
+- The Tuesday entry's window overlaps the first one, so **Overlap** is set on it too.
+- Neither evaluation is on a weekend or a holiday, so no other flag is set.
+
+If the Tuesday entry is moved to Saturday 2026-12-12, both overlaps are cleared, and **Weekend** is set on the moved entry only.
+
 - **Days.** An entry covers its Eastern days: from 08:00 (`DAY_START`) on its first day to 17:00 (`DAY_END`) on its last,
   the times an evaluation's entry has. Travel days widen the window by whole days before and after.
 - **Overlap.** Another active entry of the same person that is not a Vacation overlaps the window, travel days included.

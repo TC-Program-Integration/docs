@@ -58,6 +58,16 @@ nothing. This flow only reads the entries.
 
 In v1 a statutory holiday on a weekday counted as a working day. v2 skips it.
 
+**A worked case.** The start is Thursday 2026-12-03, the number is 2, and Friday 2026-12-04 is a holiday:
+
+| Day | Result |
+|---|---|
+| Thursday 2026-12-03 | the start date, not counted |
+| Friday 2026-12-04 | a holiday: skipped |
+| Saturday and Sunday | skipped |
+| Monday 2026-12-07 | working day 1 |
+| Tuesday 2026-12-08 | working day 2: `resultdate` is `2026-12-08` |
+
 ## Settings
 
 `flows/lib/calculate_working_days/settings.py` names the input and output keys, the date format, the

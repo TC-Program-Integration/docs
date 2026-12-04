@@ -87,6 +87,20 @@ yours under `exclude`, with [send kit changes back](/docs/guide/7-maintain/send-
 | `webresources.config.mjs` | `prefix`: the publisher's prefix |
 | `flows/solution.json` | `uniqueName` and `displayName` (the solution from step 1), `publisher` (the publisher's **unique name**), `publisherDisplayName`, `prefix`, `optionPrefix` |
 
+A `flows/solution.json` with the settings filled in (made-up names):
+
+```json
+{
+  "uniqueName": "pidev_callbacks",
+  "displayName": "Callbacks",
+  "publisher": "pidev_publisher",
+  "publisherDisplayName": "Example publisher",
+  "prefix": "pidev",
+  "optionPrefix": 10000,
+  "version": "1.0.0.0"
+}
+```
+
 Every setting is described in [configuration](/docs/guide/8-reference/project/configuration/).
 
 ## 5. First green run, and your access

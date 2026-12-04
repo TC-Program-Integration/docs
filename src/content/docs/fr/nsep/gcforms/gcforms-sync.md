@@ -158,7 +158,7 @@ importée avec sa date.
    **pas** dans un dépôt Git et **pas** synchronisé par OneDrive (pas dans Téléchargements, si ce dossier est synchronisé).
 2. Connectez-vous à Azure (`az login`) avec un compte possédant le rôle **Key Vault Secrets Officer** sur le coffre, et définissez
    `KEY_VAULT_URL` à l'adresse du coffre.
-3. Exécutez `pnpm gcforms:key:import <path to the file> --issued-on yyyy-mm-dd` (la date à laquelle Formulaires GC a délivré la clé ; aujourd'hui si
+3. Exécutez `pnpm gcforms:key:import <path to the file> --issued-on yyyy-mm-dd`, par exemple `pnpm gcforms:key:import C:\Users\you\GCForms\key.json --issued-on 2026-11-25` (la date à laquelle Formulaires GC a délivré la clé ; aujourd'hui si
    omis). La commande :
    1. **refuse** un fichier situé à l'intérieur de toute arborescence Git (le dépôt, un lien vers celui-ci ou un autre dépôt), avant même de
       lire le fichier ;

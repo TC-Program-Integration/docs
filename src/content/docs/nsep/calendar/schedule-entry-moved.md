@@ -45,6 +45,8 @@ the flow.
   nothing.
 - **The days are Eastern.** The entry's start and end are UTC; the day is the Eastern calendar day of each, so an entry
   at 08:00 Eastern is the same day as the planned start, not the day before.
+  For example, an entry that starts at 22:00 Eastern on Thursday 2026-12-03 is stored in UTC as 03:00 on Friday
+  2026-12-04. Its day is still Thursday 2026-12-03, because the day is read in Eastern time.
 - **Reassigning the entry to another person** is not handled here. The calendar control writes the person
   (`nopspi_personid`), which does not change the start or the end, so this flow does not start.
 

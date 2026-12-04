@@ -44,6 +44,14 @@ NSEP. Ses étapes se trouvent dans `flows/lib/schedule_check/`, et ses règles s
 
 Chaque règle vise une entrée **Évaluation active**. Toute autre entrée n'a aucun indicateur, et un indicateur qu'elle stocke encore est effacé.
 
+**Un cas détaillé.** La personne P a une évaluation du lundi 2026-12-07 au mercredi 2026-12-09, sans jours de déplacement. Le mardi 2026-12-08, P a aussi une autre entrée active, de type Évaluation, qui n'est pas une vacance :
+
+- La fenêtre de l'évaluation va du lundi 08 h au mercredi 17 h, heure de l'Est. L'entrée du mardi s'y trouve, donc **Chevauchement** est posé sur la première évaluation.
+- La fenêtre de l'entrée du mardi chevauche la première, donc **Chevauchement** est posé aussi sur elle.
+- Aucune des deux évaluations ne tombe un week-end ou un jour férié, donc aucun autre indicateur n'est posé.
+
+Si l'entrée du mardi est déplacée au samedi 2026-12-12, les deux chevauchements sont effacés, et **Fin de semaine** n'est posé que sur l'entrée déplacée.
+
 - **Jours.** Une entrée couvre ses jours de l'Est : de 08 h 00 (`DAY_START`) son premier jour à 17 h 00 (`DAY_END`) son dernier,
   les heures que possède l'entrée d'une évaluation. Les jours de déplacement élargissent la fenêtre de jours complets avant et après.
 - **Chevauchement.** Une autre entrée active de la même personne qui n'est pas des Vacances chevauche la fenêtre, jours de déplacement compris.

@@ -158,7 +158,7 @@ imported with its date.
    **not** in a git repository and **not** synced by OneDrive (not Downloads, if that is synced).
 2. Sign in to Azure (`az login`) with an account that has **Key Vault Secrets Officer** on the vault, and set
    `KEY_VAULT_URL` to the vault's address.
-3. Run `pnpm gcforms:key:import <path to the file> --issued-on yyyy-mm-dd` (the date GC Forms issued the key; today when
+3. Run `pnpm gcforms:key:import <path to the file> --issued-on yyyy-mm-dd`, for example `pnpm gcforms:key:import C:\Users\you\GCForms\key.json --issued-on 2026-11-25` (the date GC Forms issued the key; today when
    omitted). The command:
    1. **refuses** a file inside any git work tree (the repository, a link into it, or another repository), before it
       reads the file;
