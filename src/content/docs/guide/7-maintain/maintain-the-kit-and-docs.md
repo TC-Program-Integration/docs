@@ -24,7 +24,7 @@ If you fix a bug in `flows/lib/flowkit/`, a tool or a config inside a project:
 pnpm kit:push ..\Power-Platform-Starter --pr
 ```
 
-This command opens a branch and a pull request against the template repository, so every project benefits. A fix to the core or the UI kit is made in the starter itself, in `packages/power-kit/`: the package is not a file of your project.
+This command opens a branch and a pull request against the template repository, so every project benefits. A fix or an addition to the core or the UI kit is made in the starter itself, in `packages/power-kit/`, published, then taken with `kit:update`: the package is not a file of your project ([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)).
 
 ## 3. Write the documentation
 

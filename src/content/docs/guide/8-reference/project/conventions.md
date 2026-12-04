@@ -66,6 +66,7 @@ title: "Conventions"
 - Markup is JSX and styles are in `.css` files next to the component that uses them: one folder per UI component (`packages/power-kit/ui/<name>/`) or page part. No HTML in strings, no `innerHTML`, no `dangerouslySetInnerHTML`, no `style={...}`, no elements created by hand (`test/unit/conventions.test.ts` checks).
 - Import the core and the UI kit through the aliases `@core` and `@ui` (see [Configuration](/docs/guide/8-reference/project/configuration/#import-aliases)), not through `../`. Files inside a folder still import their neighbours with `./`.
 - A feature never imports another feature; a shared piece moves to `packages/power-kit/ui` or `packages/power-kit/core`.
+- The power-kit (`@core`, `@ui`, `@schema-dsl`) is changed only in the starter, then published and taken with `pnpm kit:update` ([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)). A project keeps no copy in `src/` and never patches the installed package; `test/unit/power-kit-boundary.test.ts` checks it.
 - Pure logic goes in the feature's `logic/` folder, e.g. `logic/rules.ts` (no React, no DOM, no Xrm). Loading and state changes that need no screen (`load.ts`, `formState.ts`) are plain TypeScript too, so they are tested without rendering.
 
 ## Tests

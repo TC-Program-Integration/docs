@@ -14,7 +14,8 @@ that more than one page could use. A piece used by one page only belongs in that
 
 `packages/power-kit/ui/` is the UI kit's source in the starter, published as the npm package
 `@tc-program-integration/power-kit`. A component every project could use is built there, in the
-starter, and reaches the projects with the next release and `pnpm kit:update`. A project does not
+starter, and reaches the projects with the next release and `pnpm kit:update`, even when your project
+is the first to need it ([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)). A project does not
 change the package: a component for your project alone goes in your feature (`page/<part>/`), or in
 your own `src/` folder when several of your features use it
 ([update the kit](/docs/guide/7-maintain/update-the-kit/),
