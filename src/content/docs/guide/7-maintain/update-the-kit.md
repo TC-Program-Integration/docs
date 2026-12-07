@@ -11,12 +11,12 @@ The **kit** is everything projects share with the starter, in three parts:
 
 - **The npm package** `@tc-program-integration/power-kit`: the core (`@core`), the UI kit (`@ui`) and
   the schema builders (`@schema-dsl`). It is a dependency in your `package.json`, installed in
-  `node_modules` like any package, and its source is `packages/power-kit/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit). You do not
+  `node_modules` like any package, and its source is the [power-kit repository](https://github.com/TC-Program-Integration/power-kit). You do not
   change it in your project: a change takes the road in
   [change the power-kit](/docs/guide/7-maintain/change-the-power-kit/) (starter, publish, update, use).
 - **The Python package** `power-flowkit`: flowkit, which your flows import as `flowkit`. It is pinned
   in your `pyproject.toml` (`power-flowkit==<version>`), installed by `uv sync`, and its source is
-  `packages/flowkit/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit). It takes the same road as the power-kit.
+  the [power-flowkit repository](https://github.com/TC-Program-Integration/power-flowkit). It takes the same road as the power-kit.
 - **The kit files**: the flow build (`flows/build-all.py`), `tools/`, the test helpers, the configs and the workflows.
   The starter's `kit.json` lists them (`include`, `exclude`). They live in your project like any
   other file: you can read and change them. Your `kit.json` remembers the version of each file you
@@ -135,6 +135,6 @@ node tools/kit.mjs update ..\pp-starter-react-new --base ..\pp-starter-react-old
 
 The starter is where the kit is made. Its `kit.json` has `include`, `exclude` and `packageJson`
 and no `files`. Change kit files there, and the core, UI kit and schema builders in
-`packages/power-kit/`; a new tool, script or package the kit uses goes in `kit.json` too. Run
+``; a new tool, script or package the kit uses goes in `kit.json` too. Run
 `pnpm check`, then [make a release](/docs/guide/6-ship/release/), which also publishes the package. A kit fix made in a
 project arrives as a pull request ([send kit changes back](/docs/guide/7-maintain/send-kit-changes-back/)): review it here.

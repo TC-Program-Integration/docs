@@ -1,5 +1,5 @@
 ---
-title: "Composants UI (packages/power-kit/ui)"
+title: "Composants UI (ui)"
 sidebar:
   label: "Composants UI"
 ---
@@ -35,7 +35,7 @@ const fieldSpecs = {
 
 ## Spécifications des champs
 
-Une spécification indique ce qu'est un champ. Les constructeurs dans `packages/power-kit/ui/form/specs.ts` ajoutent le `kind` et, pour ceux
+Une spécification indique ce qu'est un champ. Les constructeurs dans `ui/form/specs.ts` ajoutent le `kind` et, pour ceux
 qui s'appuient sur Dataverse, la fonction qui charge les options.
 
 | Constructeur | Affiche | Valeur conservée dans le formulaire | Typée avec |
@@ -110,8 +110,8 @@ via `mountPage`.
 
 | Composant | Fournit |
 |---|---|
-| `RecordPicker` (`packages/power-kit/ui/record-picker/RecordPicker.tsx`) | Un sélecteur modal interrogeable pour un enregistrement d'une table : résultats par pages de 25 avec « Plus de résultats » (`More results`), Annuler et le nom complet de la table dans son libellé. Props : `lookup` (un `StandaloneLookup`) et `onClose(records)`. Les réponses périmées après une nouvelle recherche sont écartées. |
-| `StandaloneLookupHost` (`packages/power-kit/ui/record-picker/StandaloneLookupHost.tsx`) | Écoute les requêtes de recherche provenant de `openStandaloneLookup` et affiche un `RecordPicker` à la fois. Une nouvelle requête annule celle ouverte. `mountPage` le monte, donc chaque page l'a. |
+| `RecordPicker` (`ui/record-picker/RecordPicker.tsx`) | Un sélecteur modal interrogeable pour un enregistrement d'une table : résultats par pages de 25 avec « Plus de résultats » (`More results`), Annuler et le nom complet de la table dans son libellé. Props : `lookup` (un `StandaloneLookup`) et `onClose(records)`. Les réponses périmées après une nouvelle recherche sont écartées. |
+| `StandaloneLookupHost` (`ui/record-picker/StandaloneLookupHost.tsx`) | Écoute les requêtes de recherche provenant de `openStandaloneLookup` et affiche un `RecordPicker` à la fois. Une nouvelle requête annule celle ouverte. `mountPage` le monte, donc chaque page l'a. |
 
 ## Langues
 
@@ -176,7 +176,7 @@ stateDiagram-v2
 Chaque composant est une fonction munie d'un commentaire de documentation, dans son propre dossier avec sa propre feuille de style :
 
 ```
-packages/power-kit/ui/
+ui/
   tokens.css                   couleurs et espacements sous forme de variables CSS
   index.ts                     ce qu'une page importe
   field/                       FieldShell, InputField (partagé par NumberField et DateField), TextField,
@@ -211,7 +211,7 @@ l'aspect Fluent de l'application pilotée par modèle ; définissez-les dans `pa
 Un guide étape par étape avec deux exemples complets (un composant d'affichage et un champ) se trouve dans
 [Ajouter un composant UI](/docs/fr/guide/4-build/add-a-ui-component/). En bref :
 
-1. Un dossier `packages/power-kit/ui/<name>/` contenant `<Name>.tsx` et, s'il a besoin de styles, `<name>.css`.
+1. Un dossier `ui/<name>/` contenant `<Name>.tsx` et, s'il a besoin de styles, `<name>.css`.
 2. Construire un champ étiqueté à l'intérieur de `FieldShell` et `controlA11y`.
 3. Aucun nom de table du projet (prenez-les en props) ; un test dans `test/unit/ui/`, avec Testing Library.
-4. L'exporter depuis `packages/power-kit/ui/index.ts`, ajouter un panneau de vitrine dans `quick-task` et une ligne dans une page de référence.
+4. L'exporter depuis `ui/index.ts`, ajouter un panneau de vitrine dans `quick-task` et une ligne dans une page de référence.

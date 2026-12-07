@@ -2,7 +2,7 @@
 title: "DSL de schéma"
 ---
 
-> **Référence.** Chaque constructeur de `@schema-dsl` (`packages/power-kit/schema-dsl/`) et ses options. Comment les utiliser :
+> **Référence.** Chaque constructeur de `@schema-dsl` (`schema-dsl/`) et ses options. Comment les utiliser :
 > [Définir le schéma en code](/docs/fr/guide/4-build/define-the-schema/). Le fichier qu'ils produisent :
 > [dist/schema.json](/docs/fr/guide/8-reference/project/configuration/#distschemajson).
 

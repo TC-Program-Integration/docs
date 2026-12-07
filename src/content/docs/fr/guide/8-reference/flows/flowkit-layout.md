@@ -2,7 +2,7 @@
 title: "Structure de flowkit"
 ---
 
-> **Référence.** Où se trouve chaque assistant de flowkit (`packages/flowkit/src/flowkit/` du [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit), publié comme `power-flowkit`), lorsque vous en ajoutez ou en modifiez un. Pour les utiliser :
+> **Référence.** Où se trouve chaque assistant de flowkit (`src/flowkit/` du [dépôt power-flowkit](https://github.com/TC-Program-Integration/power-flowkit), publié comme `power-flowkit`), lorsque vous en ajoutez ou en modifiez un. Pour les utiliser :
 > [flowkit](/docs/fr/guide/8-reference/flows/flowkit/) et [Options de flowkit](/docs/fr/guide/8-reference/flows/flowkit-options/). Un fichier de flux importe tout depuis
 > `flowkit` ; les paquets ci-dessous ne servent qu'à organiser le code.
 

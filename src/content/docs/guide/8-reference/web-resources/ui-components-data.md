@@ -4,7 +4,7 @@ sidebar:
   label: "UI components: data and dialogs"
 ---
 
-> **Reference.** More of the React kit in `packages/power-kit/ui`; import from `"@ui"`. The form fields, layout,
+> **Reference.** More of the React kit in `ui`; import from `"@ui"`. The form fields, layout,
 > save bar and feedback components (`Alert`, `Spinner`, `Badge`) are on [UI components](/docs/guide/8-reference/web-resources/ui-components/).
 > Tests in `test/unit/ui/`.
 
@@ -62,7 +62,7 @@ const datasets = useMemo(() => [{ label: "Tasks", data: byTeam.data }], [byTeam]
 - **Colours and size.** `--pp-chart-1` ... `--pp-chart-6` (they repeat when there are more series or
   slices) and `--pp-chart-height` (default 280px) are CSS variables; set them in the feature's
   `page.css` to restyle one page. Other kit variables the components use: `--pp-success`,
-  `--pp-warning` and `--pp-surface-alt`, next to those in `packages/power-kit/ui/tokens.css`.
+  `--pp-warning` and `--pp-surface-alt`, next to those in `ui/tokens.css`.
 - **Size of the page.** Only a page that draws a `Chart` bundles Chart.js (about 0.4 MB
   unminified; `pnpm build --minify` shrinks it). The other pages are unchanged.
 - **Tests.** jsdom has no canvas, so a test that renders a `Chart` replaces `chart.js` with a fake:
@@ -85,7 +85,7 @@ const datasets = useMemo(() => [{ label: "Tasks", data: byTeam.data }], [byTeam]
 Ids: keep the ids you give `Pagination`, `ConfirmDialog` and `Tabs` (and the ids they derive) unique
 on the page, like field ids.
 
-## Scheduler (`packages/power-kit/ui/scheduler`)
+## Scheduler (`ui/scheduler`)
 
 A planning calendar for whole-day entries. It knows nothing about Dataverse: the page owns the
 data, the date and the view, and answers the callbacks. Days are `"YYYY-MM-DD"` strings (the

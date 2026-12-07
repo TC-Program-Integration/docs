@@ -76,8 +76,8 @@ Tests : `test/unit/tan-bdn-hub.test.tsx` (les onglets, les listes, recommencer),
 ## En dehors d'un formulaire
 
 Ouverte depuis la navigation de l'application, la page n'a aucun formulaire parent. Le HTML charge
-`ClientGlobalContext.js.aspx` ; sans API de formulaire parent, la page utilise la session Web API Dataverse de même origine de l'utilisateur connecté (`packages/power-kit/core/standaloneClient.ts`) pour les lectures, les métadonnées, la création de demande
-et les liens de transport, et un sélecteur de plan consultable (`packages/power-kit/ui/record-picker/`) remplace le
+`ClientGlobalContext.js.aspx` ; sans API de formulaire parent, la page utilise la session Web API Dataverse de même origine de l'utilisateur connecté (`core/standaloneClient.ts`) pour les lectures, les métadonnées, la création de demande
+et les liens de transport, et un sélecteur de plan consultable (`ui/record-picker/`) remplace le
 sélecteur natif. Le chemin depuis le formulaire et la boîte de dialogue continue d'utiliser le client natif lorsqu'il est présent.
 
 ## Téléverser les ressources préparées

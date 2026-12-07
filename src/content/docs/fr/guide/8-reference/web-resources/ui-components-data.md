@@ -4,7 +4,7 @@ sidebar:
   label: "Composants UI : données et dialogues"
 ---
 
-> **Référence.** Suite du kit React dans `packages/power-kit/ui` ; importez depuis `"@ui"`. Les champs de formulaire, la mise en page,
+> **Référence.** Suite du kit React dans `ui` ; importez depuis `"@ui"`. Les champs de formulaire, la mise en page,
 > la barre d'enregistrement et les composants de rétroaction (`Alert`, `Spinner`, `Badge`) se trouvent dans [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/).
 > Tests dans `test/unit/ui/`.
 
@@ -62,7 +62,7 @@ const datasets = useMemo(() => [{ label: "Tasks", data: byTeam.data }], [byTeam]
 - **Couleurs et taille.** `--pp-chart-1` ... `--pp-chart-6` (qui se répètent lorsqu'il y a plus de séries ou de
   tranches) et `--pp-chart-height` (280px par défaut) sont des variables CSS ; définissez-les dans le
   `page.css` de la fonctionnalité pour restyler une page. Autres variables du kit utilisées par les composants : `--pp-success`,
-  `--pp-warning` et `--pp-surface-alt`, aux côtés de celles dans `packages/power-kit/ui/tokens.css`.
+  `--pp-warning` et `--pp-surface-alt`, aux côtés de celles dans `ui/tokens.css`.
 - **Taille de la page.** Seule une page qui affiche un `Chart` empaquette Chart.js (environ 0,4 Mo
   non minifié ; `pnpm build --minify` le réduit). Les autres pages sont inchangées.
 - **Tests.** jsdom n'a pas de canevas, donc un test qui rend un `Chart` remplace `chart.js` par un simulacre :
@@ -85,7 +85,7 @@ const datasets = useMemo(() => [{ label: "Tasks", data: byTeam.data }], [byTeam]
 Identifiants : gardez uniques sur la page les identifiants donnés à `Pagination`, `ConfirmDialog` et `Tabs` (ainsi que les identifiants qu'ils en dérivent),
 comme les identifiants de champs.
 
-## Planificateur (`packages/power-kit/ui/scheduler`)
+## Planificateur (`ui/scheduler`)
 
 Un calendrier de planification pour des entrées sur des journées entières. Il ignore tout de Dataverse : la page possède les
 données, la date et la vue, et répond aux fonctions de rappel. Les jours sont des chaînes `"YYYY-MM-DD"` (le

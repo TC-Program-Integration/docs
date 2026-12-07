@@ -132,4 +132,4 @@ call it directly. Required fields are checked by `checkRequired`, not here.
 - `page.html` is a shell: it references `page.css` and `page.js` by their plain names (the build
   rewrites these to the files' full `<prefix>_<name>_*` names so they resolve in Dataverse) and has
   `<div id="root">`, which React fills.
-- `page.css` holds only styles specific to this page; each component's styles are in its own folder (`packages/power-kit/ui/<name>/<name>.css`), and the build puts the ones the page uses in front of this file. Markup is JSX and styles belong in `.css` files, never in strings or `style` props.
+- `page.css` holds only styles specific to this page; each component's styles are in its own folder (`ui/<name>/<name>.css`), and the build puts the ones the page uses in front of this file. Markup is JSX and styles belong in `.css` files, never in strings or `style` props.

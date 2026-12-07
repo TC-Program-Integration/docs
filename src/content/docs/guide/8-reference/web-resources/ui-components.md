@@ -1,5 +1,5 @@
 ---
-title: "UI components (packages/power-kit/ui)"
+title: "UI components (ui)"
 sidebar:
   label: "UI components"
 ---
@@ -35,7 +35,7 @@ const fieldSpecs = {
 
 ## Field specs
 
-A spec says what a field is. Builders in `packages/power-kit/ui/form/specs.ts` add the `kind` and, for the
+A spec says what a field is. Builders in `ui/form/specs.ts` add the `kind` and, for the
 Dataverse-backed ones, the function that loads the options.
 
 | Builder | Draws | Value held in the form | Typed with |
@@ -110,8 +110,8 @@ through `mountPage`.
 
 | Component | Gives |
 |---|---|
-| `RecordPicker` (`packages/power-kit/ui/record-picker/RecordPicker.tsx`) | A modal, searchable picker for one record of a table: results in pages of 25 with "More results", Cancel, and the table's display name in its wording. Props: `lookup` (a `StandaloneLookup`) and `onClose(records)`. Stale responses after a new search are dropped. |
-| `StandaloneLookupHost` (`packages/power-kit/ui/record-picker/StandaloneLookupHost.tsx`) | Listens for lookup requests from `openStandaloneLookup` and shows one `RecordPicker` at a time. A new request cancels the open one. `mountPage` mounts it, so every page has it. |
+| `RecordPicker` (`ui/record-picker/RecordPicker.tsx`) | A modal, searchable picker for one record of a table: results in pages of 25 with "More results", Cancel, and the table's display name in its wording. Props: `lookup` (a `StandaloneLookup`) and `onClose(records)`. Stale responses after a new search are dropped. |
+| `StandaloneLookupHost` (`ui/record-picker/StandaloneLookupHost.tsx`) | Listens for lookup requests from `openStandaloneLookup` and shows one `RecordPicker` at a time. A new request cancels the open one. `mountPage` mounts it, so every page has it. |
 
 ## Languages
 
@@ -171,7 +171,7 @@ stateDiagram-v2
 Every component is a function with a doc comment, in its own folder with its own stylesheet:
 
 ```
-packages/power-kit/ui/
+ui/
   tokens.css                   colours and spacing as CSS variables
   index.ts                     what a page imports
   field/                       FieldShell, InputField (shared by NumberField and DateField), TextField,
@@ -206,7 +206,7 @@ model-driven app's Fluent look; set them in `page.css` to restyle one page.
 A step-by-step guide with two worked examples (a display component and a field) is
 [Add a UI component](/docs/guide/4-build/add-a-ui-component/). In short:
 
-1. A folder `packages/power-kit/ui/<name>/` with `<Name>.tsx` and, if it needs styles, `<name>.css`.
+1. A folder `ui/<name>/` with `<Name>.tsx` and, if it needs styles, `<name>.css`.
 2. Build a labelled input inside `FieldShell` and `controlA11y`.
 3. No project table names (take them as props); a test in `test/unit/ui/`, with Testing Library.
-4. Export it from `packages/power-kit/ui/index.ts`, add a showcase panel in `quick-task` and a row to a reference page.
+4. Export it from `ui/index.ts`, add a showcase panel in `quick-task` and a row to a reference page.

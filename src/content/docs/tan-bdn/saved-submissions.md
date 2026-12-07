@@ -77,8 +77,8 @@ Tests: `test/unit/tan-bdn-hub.test.tsx` (the tabs, the lists, Start over),
 
 Opened from the app's navigation, the page has no parent form. The HTML loads
 `ClientGlobalContext.js.aspx`; with no parent form API, the page uses the signed-in same-origin
-Dataverse Web API session (`packages/power-kit/core/standaloneClient.ts`) for reads, metadata, request creation
-and transportation links, and a searchable plan picker (`packages/power-kit/ui/record-picker/`) replaces the
+Dataverse Web API session (`core/standaloneClient.ts`) for reads, metadata, request creation
+and transportation links, and a searchable plan picker (`ui/record-picker/`) replaces the
 native one. The form and dialog path keeps using the native client when it is there.
 
 ## Upload the prepared resources

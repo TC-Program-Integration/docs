@@ -16,8 +16,8 @@ flowchart LR
   cfg --> fld["fields.ts<br/>le formulaire en données"]
   rules["rules.ts<br/>validation pure"] --> page
   fld --> page["SiteVisitPage.tsx<br/>état, chargement, enregistrement, disposition"]
-  kit["packages/power-kit/ui<br/>Field, Page, SaveBar..."] --> page
-  core["packages/power-kit/core<br/>createThen, associate, Metadata"] --> page
+  kit["ui<br/>Field, Page, SaveBar..."] --> page
+  core["core<br/>createThen, associate, Metadata"] --> page
   page --> idx["index.tsx<br/>monte le composant dans page.html"]
   cmd["command/index.ts<br/>ouvre page.html"] -.-> idx
 ```

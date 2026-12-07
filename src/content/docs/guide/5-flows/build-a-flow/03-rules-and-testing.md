@@ -55,8 +55,8 @@ before a flow goes to prod.
 ## Test it
 
 `pnpm test:flows` runs every `test_*.py` under `flows/` (the kit's in `flows/tests/`, the project's next to its flows): the flow build's tests, the snippets of
-[Flow patterns](/docs/guide/5-flows/flow-patterns/), and yours. flowkit's own tests run in the starter, where its source is
-(`packages/flowkit/`), and there `pnpm test:flows` also runs them. A test is found only in a folder Python can
+[Flow patterns](/docs/guide/5-flows/flow-patterns/), and yours. flowkit's own tests run in its own repository,
+[power-flowkit](https://github.com/TC-Program-Integration/power-flowkit). A test is found only in a folder Python can
 import: one with an `__init__.py` and no dash in its name, so not in a `flows/<my-flow>/` folder itself;
 `commands.test.ts` fails when a test file would be skipped.
 

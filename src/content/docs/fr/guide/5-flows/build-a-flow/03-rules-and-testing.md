@@ -55,8 +55,8 @@ avant qu'un flux ne passe en prod.
 ## Tester le flux
 
 `pnpm test:flows` exécute chaque `test_*.py` sous `flows/` (ceux du kit dans `flows/tests/`, ceux du projet près de ses flux) : les tests de la construction des flux, les extraits de
-[Modèles de flux](/docs/fr/guide/5-flows/flow-patterns/), et les vôtres. Les tests propres à flowkit s'exécutent dans le gabarit de départ, où se trouve
-son code source (`packages/flowkit/`), et `pnpm test:flows` les y exécute aussi. Un test n'est trouvé que dans un dossier que Python peut
+[Modèles de flux](/docs/fr/guide/5-flows/flow-patterns/), et les vôtres. Les tests propres à flowkit s'exécutent dans son propre dépôt,
+[power-flowkit](https://github.com/TC-Program-Integration/power-flowkit). Un test n'est trouvé que dans un dossier que Python peut
 importer : un dossier doté d'un fichier `__init__.py` et sans tiret dans son nom, donc pas directement dans un dossier `flows/<my-flow>/` ;
 `commands.test.ts` échoue lorsqu'un fichier de test risque d'être ignoré.
 

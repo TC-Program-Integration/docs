@@ -86,9 +86,9 @@ et poussez-la.
 ## 4. Les paquets du kit qu'utilise le gabarit de départ
 
 Le socle, le kit d'interface et les constructeurs de schéma (le paquet npm `@tc-program-integration/power-kit`) et
-flowkit (le paquet Python `power-flowkit`) ne sont pas publiés avec le gabarit de départ : ils ont leur propre dépôt,
-[power-kit](https://github.com/TC-Program-Integration/power-kit), leur propre version, et GitHub les publie lorsqu'une
-étiquette y est envoyée ([Change the power-kit](/docs/guide/7-maintain/change-the-power-kit/), en anglais).
+flowkit (le paquet Python `power-flowkit`) ne sont pas publiés avec le gabarit de départ : chacun a son propre dépôt,
+[power-kit](https://github.com/TC-Program-Integration/power-kit) et [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit), sa propre version, et GitHub le publie
+lorsqu'une étiquette y est envoyée ([Change the power-kit](/docs/guide/7-maintain/change-the-power-kit/), en anglais).
 
 Le gabarit de départ utilise des versions publiées, comme chaque projet : la plage dans `package.json` et la version
 fixée dans `pyproject.toml`. Une version du gabarit qui a besoin d'une nouvelle version d'un paquet relève d'abord ces

@@ -3,7 +3,7 @@ title: "Add a UI component"
 ---
 
 > **For:** when no existing component fits your page. **Result:** a tested component in
-> `packages/power-kit/ui/`, ready to use in any feature.
+> `ui/`, ready to use in any feature.
 
 First check [UI components](/docs/guide/8-reference/web-resources/ui-components/) and
 [lists, tables, charts, dialogs and tabs](/docs/guide/8-reference/web-resources/ui-components-data/): a field, list,
@@ -12,7 +12,7 @@ table, chart, dialog or tab component probably already does it, and most variati
 that more than one page could use. A piece used by one page only belongs in that feature, in
 `page/<part>/` (same shape: a `.tsx` and a `.css`).
 
-`packages/power-kit/ui/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit) is the UI kit's source, published as the npm package
+`ui/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit) is the UI kit's source, published as the npm package
 `@tc-program-integration/power-kit`. A component every project could use is built there, then shown in the
 starter's showcase, and reaches the projects with the next release and `pnpm kit:update`, even when your project
 is the first to need it ([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)). A project does not
@@ -30,7 +30,7 @@ by its relative path instead of `@ui`.
 flowchart LR
   tsx["Name.tsx<br/>a function component:<br/>props in, JSX out, doc comment"]
   css["name.css<br/>classes start with pp-<br/>colours from var(--pp-*)"]
-  idx["packages/power-kit/ui/index.ts<br/>the export"]
+  idx["ui/index.ts<br/>the export"]
   page["A feature page<br/>&lt;Name ... /&gt;"]
   shell["FieldShell + controlA11y<br/>(only for a labelled input)"]
   css -->|"imported by the .tsx"| tsx
@@ -42,20 +42,20 @@ flowchart LR
 
 | Rule | Why |
 |---|---|
-| A folder `packages/power-kit/ui/<name>/` with `<Name>.tsx` and, if it needs styles, `<name>.css` | markup and look stay separate and readable |
+| A folder `ui/<name>/` with `<Name>.tsx` and, if it needs styles, `<name>.css` | markup and look stay separate and readable |
 | Markup is JSX; styles only in the `.css`; no `style={...}`, no HTML strings | `test/unit/conventions.test.ts` fails the build otherwise |
 | Props describe what the component shows; the page holds the state | the component is a function of its props: easy to test, easy to reuse |
 | A labelled input is built inside `FieldShell` with `controlA11y` | label, hint, required marker, error and `aria-*` wiring come for free and look the same everywhere |
 | Class names start with `pp-`; colours and spacing are `var(--pp-*)` | a feature restyles a page by setting the variables |
 | No table or column names inside; take them as props | the kit stays project-independent |
 | A doc comment on every function, interface and type | ESLint fails the build when one is missing |
-| Export from `packages/power-kit/ui/index.ts`, test in `test/unit/ui/`, add a row to the reference | so others find it and it stays working |
+| Export from `ui/index.ts`, test in `test/unit/ui/`, add a row to the reference | so others find it and it stays working |
 
 ## The steps
 
 1. Write the `.css` (if any) and the `.tsx`; the `.tsx` imports the `.css`, which is how the build
    knows to ship it.
-2. Export it from `packages/power-kit/ui/index.ts`.
+2. Export it from `ui/index.ts`.
 3. Show it. In the starter, add a panel to the example feature, in
    `src/features/quick-task/page/showcase/`, and list it in the tabs of `Showcase.tsx`. In a project,
    use it in your own page; the example feature is not part of the kit, so whoever reviews the pull

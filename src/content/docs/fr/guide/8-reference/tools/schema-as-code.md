@@ -19,7 +19,7 @@ title: "Schema as Code"
 La solution et l'éditeur proviennent de `dist/schema.json` (`schema/project.ts`). L'éditeur
 doit exister ; la solution est créée si elle est manquante.
 
-Exécutez d'abord `pnpm build` (ou `pnpm schema:build`). Lorsqu'un fichier sous `schema/`, `packages/power-kit/schema-dsl/` ou
+Exécutez d'abord `pnpm build` (ou `pnpm schema:build`). Lorsqu'un fichier sous `schema/`, `schema-dsl/` ou
 `flows/solution.json` est plus récent que `dist/schema.json`, l'outil l'indique au-dessus de la liste.
 
 ## États

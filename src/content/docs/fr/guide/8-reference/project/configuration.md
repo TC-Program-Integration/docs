@@ -232,10 +232,10 @@ l'installateur en copie. La liste : [Outils XrmToolBox](/docs/fr/guide/8-referen
 Le code importe les dossiers partagés par nom, plutôt que par une chaîne de `../` :
 
 ```ts
-import { createThen, openRecord } from "@core";       // packages/power-kit/core
-import { checkRequired, Field, text } from "@ui";     // packages/power-kit/ui
+import { createThen, openRecord } from "@core";       // core
+import { checkRequired, Field, text } from "@ui";     // ui
 import type { FeatureSchema } from "@core/schema";    // un fichier à l'intérieur de l'un d'eux
-import { table, text } from "@schema-dsl";            // packages/power-kit/schema-dsl : les constructeurs de schéma (kit)
+import { table, text } from "@schema-dsl";            // schema-dsl : les constructeurs de schéma (kit)
 import { CallbackRequest } from "@schema";             // schema/index.ts : les propres tables du projet
 ```
 
