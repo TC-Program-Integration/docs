@@ -14,7 +14,7 @@ sidebar:
 une liste de deux valeurs : une expression (`"@..."`) et ce à quoi la comparer.
 
 ```python
-from lib.flowkit import Flow, chain, compose, condition, dataverse, dataverse_trigger
+from flowkit import Flow, chain, compose, condition, dataverse, dataverse_trigger
 
 owner = "outputs('Get_owner')?['body/internalemailaddress']"
 
@@ -49,7 +49,7 @@ Le `then` et le `otherwise` d'une condition constituent chacun leur propre port�
 **type** de la valeur : une colonne de choix est un nombre, donc les clés sont des entiers.
 
 ```python
-from lib.flowkit import Flow, chain, compose, dataverse_trigger, switch
+from flowkit import Flow, chain, compose, dataverse_trigger, switch
 
 flow = Flow(
     name="Route by priority",
@@ -86,7 +86,7 @@ de filtrer ou de transformer. À l'intérieur, l'élément est `item()`.
 jusqu'à ce qu'une limite l'arrête, et vous payez pour chaque tour.
 
 ```python
-from lib.flowkit import (
+from flowkit import (
     Flow, chain, condition, dataverse, delay, do_until, init_variable, manual_trigger, set_variable, terminate_failed,
 )
 

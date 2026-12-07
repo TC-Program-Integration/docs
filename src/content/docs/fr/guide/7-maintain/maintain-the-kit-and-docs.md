@@ -14,17 +14,17 @@ pnpm kit:update ..\Power-Platform-Starter
 pnpm check
 ```
 
-`kit:update` copie uniquement les chemins déclarés dans `kit.json` et fait passer le paquet npm `@tc-program-integration/power-kit` (le socle, le kit d'interface, les constructeurs de schéma) à la version du gabarit, sans écraser vos fonctionnalités métier (`src/features/`), votre configuration (`webresources.config.mjs`, `flows/solution.json`) ni votre schéma. La documentation ne fait pas partie du kit : elle vit dans le dépôt docs.
+`kit:update` copie uniquement les chemins déclarés dans `kit.json` et fait passer le paquet npm `@tc-program-integration/power-kit` (le socle, le kit d'interface, les constructeurs de schéma) à la version du gabarit et y fixe le paquet Python `power-flowkit` (flowkit), sans écraser vos fonctionnalités métier (`src/features/`), votre configuration (`webresources.config.mjs`, `flows/solution.json`) ni votre schéma. La documentation ne fait pas partie du kit : elle vit dans le dépôt docs.
 
 ## 2. Renvoyer un correctif au gabarit (`pnpm kit:push`)
 
-Si vous corrigez un bogue dans `flows/lib/flowkit/`, un outil ou une configuration au sein d'un projet :
+Si vous corrigez un bogue dans un outil ou une configuration au sein d'un projet :
 
 ```powershell
 pnpm kit:push ..\Power-Platform-Starter --pr
 ```
 
-Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif ou un ajout au socle ou au kit d'interface se fait dans le gabarit lui-même, dans `packages/power-kit/`, toujours dans cet ordre, même quand un seul projet en a besoin :
+Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif ou un ajout au socle, au kit d'interface ou à flowkit se fait dans le gabarit lui-même, dans `packages/power-kit/` ou `packages/flowkit/`, toujours dans cet ordre, même quand un seul projet en a besoin :
 
 1. modifier `packages/power-kit/` dans le gabarit (tests, panneau de vitrine, ligne de référence), puis demande de tirage ;
 2. publier une nouvelle version : `pnpm version`, `git push --follow-tags`, puis `pnpm --filter @tc-program-integration/power-kit publish` ;

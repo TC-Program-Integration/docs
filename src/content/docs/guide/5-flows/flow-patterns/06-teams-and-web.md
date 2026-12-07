@@ -14,7 +14,7 @@ connectors change their parameters from time to time. For a plain channel messag
 channel_id, message)` writes the first action for you; approvals have no helper.
 
 ```python
-from lib.flowkit import Flow, chain, connector, manual_trigger
+from flowkit import Flow, chain, connector, manual_trigger
 
 flow = Flow(
     name="Ask a manager",
@@ -61,7 +61,7 @@ runs or owns the flow needs a licence that includes them. Ask before you build o
 named values to read.
 
 ```python
-from lib.flowkit import Flow, chain, compose, http, manual_trigger, parse_json
+from flowkit import Flow, chain, compose, http, manual_trigger, parse_json
 
 flow = Flow(
     name="Look up a postcode",
@@ -104,9 +104,10 @@ history. Use a connection or an environment variable, and secure inputs and outp
 The helpers that do exist (triggers for SharePoint and Outlook, Outlook, Teams and Office 365 Users actions, Dataverse
 rows, condition builders, retry and other options) are in the [flowkit reference](/docs/guide/8-reference/flows/flowkit/).
 
-When you add a helper to `flows/lib/flowkit/` for something your team uses often, give it a test in
-the matching folder of `flows/tests/` (`actions/`, `connectors/` or `triggers/`) and a row in the
-[flowkit reference](/docs/guide/8-reference/flows/flowkit/). The layout is in [flowkit layout](/docs/guide/8-reference/flows/flowkit-layout/).
+A helper your team uses often belongs in flowkit: add it in the starter's `packages/flowkit/src/flowkit/`, with a test in
+the matching folder of `packages/flowkit/tests/` (`actions/`, `connectors/` or `triggers/`) and a row in the
+[flowkit reference](/docs/guide/8-reference/flows/flowkit/), then publish it and update your project
+([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)). The layout is in [flowkit layout](/docs/guide/8-reference/flows/flowkit-layout/).
 
 ---
 

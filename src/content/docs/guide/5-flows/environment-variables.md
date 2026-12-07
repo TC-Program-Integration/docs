@@ -15,7 +15,7 @@ Declare each variable once, next to the flow that reads it. The schema name star
 publisher's prefix (`prefix` in `flows/solution.json`) and an underscore.
 
 ```python
-from lib.flowkit import EnvironmentVariable, Flow, chain, compose, http_request_trigger
+from flowkit import EnvironmentVariable, Flow, chain, compose, http_request_trigger
 
 MAILBOX = EnvironmentVariable(
     schema_name="pidev_SharedMailbox",  # <prefix>_<name>

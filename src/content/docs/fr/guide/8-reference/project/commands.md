@@ -87,9 +87,9 @@ lire et ne manipulent jamais de mot de passe. Règles : [accès et sécurité](/
 | Commande | Rôle | Prérequis |
 |---|---|---|
 | `pnpm flows:build` | exécute `format:flows`, `lint:flows`, `type-check:flows`, puis `flows/build-all.py` : valide chaque flux ([vérifications](/docs/fr/guide/8-reference/flows/flowkit/#vérifications)) et écrit `flows/out/<key>/flow.json` (une fois par flux), `flows/out/flows.json` et un fichier `flows/out/<Solution>_<version>.zip` par solution dans [`flows/solution.json`](/docs/fr/guide/8-reference/project/configuration/#flowssolutionjson), puis ajoute les flux compilés dans [`flows/flows.links.json`](/docs/fr/guide/8-reference/project/configuration/#flowslinksjson) (uniquement avec le dossier de sortie par défaut). Un problème l'arrête. | uv |
-| `pnpm test:flows` | tests de flowkit et des flux (`flows/tests/`, dans des dossiers comme `flows/lib/flowkit/`, et les propres tests du projet à côté de ses flux) | uv |
-| `pnpm format:flows` / `pnpm format:flows:check` | Black (largeur 120) formate / vérifie uniquement `flows/` | uv |
-| `pnpm lint:flows` / `pnpm lint:flows --fix` | Ruff sur `flows/` : importations, bogues probables, une docstring sur chaque module, classe, fonction et méthode | uv |
+| `pnpm test:flows` | tests des flux (`flows/tests/`, et les propres tests du projet à côté de ses flux) ; dans le gabarit de départ, aussi les tests de flowkit (`packages/flowkit/tests/`) | uv |
+| `pnpm format:flows` / `pnpm format:flows:check` | Black (largeur 120) formate / vérifie uniquement `flows/` (et `packages/flowkit/` dans le gabarit de départ) | uv |
+| `pnpm lint:flows` / `pnpm lint:flows --fix` | Ruff sur `flows/` (et `packages/flowkit/` dans le gabarit de départ) : importations, bogues probables, une docstring sur chaque module, classe, fonction et méthode | uv |
 | `pnpm type-check:flows` | Pyright strict sur `flows/` | uv |
 
 `uv run python flows/build-all.py` accepte ces options (valeurs par défaut tirées de

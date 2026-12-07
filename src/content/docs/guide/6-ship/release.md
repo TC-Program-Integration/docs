@@ -83,7 +83,7 @@ Linux machine:
 It has 30 minutes. If it fails, the run's log shows the step; fix it, then make a new version (`pnpm version patch`)
 and push it.
 
-## 4. In the starter: publish the kit package
+## 4. In the starter: publish the kit packages
 
 The starter's core, UI kit and schema builders are the npm package `@tc-program-integration/power-kit`
 (`packages/power-kit/`). `pnpm version` gives it the starter's version, so the kit and the package
@@ -94,8 +94,17 @@ verification, as a member of the npm organization):
 pnpm --filter @tc-program-integration/power-kit publish
 ```
 
-The package is public: like these docs, it holds no environment addresses, ids, names or keys.
-Publish before projects run `pnpm kit:update`, since their `pnpm install` fetches that version.
+flowkit is the Python package `power-flowkit` (`packages/flowkit/`), which `pnpm version` gives the same
+version. Build it and publish it to PyPI (it needs a PyPI API token of a maintainer of the project; uv asks
+for it, or reads `UV_PUBLISH_TOKEN`):
+
+```powershell
+uv build --package power-flowkit --clear -o packages/flowkit/dist
+uv publish packages/flowkit/dist/*
+```
+
+The packages are public: like these docs, they hold no environment addresses, ids, names or keys.
+Publish both before projects run `pnpm kit:update`, since their `pnpm install` and `uv sync` fetch that version.
 A published version cannot be changed: a fix is a new version.
 
 ## When it fails

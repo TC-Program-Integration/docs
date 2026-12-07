@@ -18,7 +18,7 @@ Le schéma s'écrit avec les constructeurs de `@schema-dsl`. Leur liste complèt
 | `globalChoice(project, name, display, values)`, `localChoice(...)` | Jeux d'options partagés par des colonnes, ou propres à une colonne |
 | `validate(schema)`, `serialize(schema, generatedBy)` | Utilisés par le build pour vérifier le schéma et écrire `dist/schema.json` |
 
-## 2. `flowkit` (`flows/lib/flowkit/`)
+## 2. `flowkit` (`packages/flowkit/src/flowkit/`)
 
 | Élément | Paramètres bilingues et rôle |
 |---|---|
@@ -26,8 +26,8 @@ Le schéma s'écrit avec les constructeurs de `@schema-dsl`. Leur liste complèt
 | `EnvironmentVariable(schema_name, display_name, *, display_name_fr=None, description=None, description_fr=None, default_value=None)` | Définit une variable d'environnement typée avec étiquettes `1033` et `1036` |
 | `Solution(unique_name, display_name, *, display_name_fr=None, publisher_display_name_fr=None, ...)` | Empaquette les flux et variables en solution `.zip` non gérée et gérée avec `Solution.xml` bilingue |
 | `dataverse_trigger(...)` | Déclencheur sur création, modification ou suppression de ligne Dataverse (voir [Modèles de flux](/docs/fr/guide/5-flows/flow-patterns/)) |
-| `dataverse.*`, `office365.*`, `teams.*`, `http.*` | Actions typées des connecteurs standards (modules de connecteurs sous `flows/lib/flowkit/connectors/`) |
-| `condition`, `switch`, `foreach`, `do_until`, `scope`, `try_catch`, `terminate_failed` | Contrôle de flux et gestion structurée des erreurs (`flows/lib/flowkit/actions/control.py`, `errors.py`) |
+| `dataverse.*`, `office365.*`, `teams.*`, `http.*` | Actions typées des connecteurs standards (modules de connecteurs sous `packages/flowkit/src/flowkit/connectors/`) |
+| `condition`, `switch`, `foreach`, `do_until`, `scope`, `try_catch`, `terminate_failed` | Contrôle de flux et gestion structurée des erreurs (`packages/flowkit/src/flowkit/actions/control.py`, `errors.py`) |
 | `choice_lookup(columns, ...)` | Lecture des valeurs entières de choix sans nombres magiques ([Expressions de flux](/docs/fr/guide/8-reference/flows/flow-expressions/)) |
 | `.expression` / `.interpolated` sur une variable d'environnement | Lecture d'une variable d'environnement dans une expression de flux |
 

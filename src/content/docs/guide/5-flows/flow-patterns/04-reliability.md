@@ -20,7 +20,7 @@ and again, until the platform throttles it. Use both defences:
 2. **A condition on the state**, so a second run finds nothing to do (the status is already "Done").
 
 ```python
-from lib.flowkit import Flow, chain, condition, compose, dataverse, dataverse_trigger
+from flowkit import Flow, chain, condition, compose, dataverse, dataverse_trigger
 
 flow = Flow(
     name="Mark as reviewed",
@@ -53,7 +53,7 @@ Triggers can fire twice, and you will re-run a failed run by hand. A flow that *
 first look whether it is already there:
 
 ```python
-from lib.flowkit import Flow, chain, condition, dataverse, dataverse_trigger
+from flowkit import Flow, chain, condition, dataverse, dataverse_trigger
 
 flow = Flow(
     name="One welcome task per contact",

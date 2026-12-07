@@ -41,7 +41,7 @@ tous. `StateCode` est l'unique ensemble de nombres conservés comme constantes :
 environnement. Définir une raison du statut inactive définit `statecode` à 1 avec elle ; une raison active définit 0.
 
 ```python
-from lib.flowkit import chain, compose
+from flowkit import chain, compose
 from lib.nsep.values import RequestStatus, StateCode, lookup_for, value_expr
 
 actions = chain(
@@ -79,7 +79,7 @@ Les boîtes aux lettres, l'adresse de l'environnement et l'identifiant de l'appl
 [Variables d'environnement](/docs/fr/guide/5-flows/environment-variables/).
 
 ```python
-from lib.flowkit import Flow, compose, http_request_trigger
+from flowkit import Flow, compose, http_request_trigger
 from lib.nsep.environment import NSEP_SHARED_MAILBOX
 
 flow = Flow(
@@ -163,7 +163,7 @@ la date retournée par cet appel. L'appel utilise les clés d'entrée (`text`, `
 (`resultdate`) du flux enfant issues de `flows/lib/calculate_working_days/settings.py`.
 
 ```python
-from lib.flowkit import chain
+from flowkit import chain
 from lib.nsep.child_flow import WORKING_DAYS_ACTION, working_days_after, working_days_result
 
 actions = chain({WORKING_DAYS_ACTION: working_days_after("@utcNow()", 10)})

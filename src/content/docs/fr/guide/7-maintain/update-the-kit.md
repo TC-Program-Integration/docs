@@ -7,19 +7,22 @@ title: "Mettre à jour le kit"
 > [version livrée](/docs/fr/guide/6-ship/release/) décompressée). **Résultat :** le nouveau kit dans votre projet, tout en préservant vos propres modifications.
 > Dans l'autre sens, pour un correctif apporté au kit dans votre projet : [renvoyer les modifications du kit au gabarit de départ](/docs/fr/guide/7-maintain/send-kit-changes-back/).
 
-Le **kit** englobe tout ce que les projets partagent avec le gabarit de départ, en deux parties :
+Le **kit** englobe tout ce que les projets partagent avec le gabarit de départ, en trois parties :
 
 - **Le paquet npm** `@tc-program-integration/power-kit` : le socle (`@core`), le kit d'interface (`@ui`) et
   les constructeurs de schéma (`@schema-dsl`). C'est une dépendance dans votre `package.json`, installée dans
   `node_modules` comme tout paquet, et son code source réside dans `packages/power-kit/` du gabarit de départ. Vous ne le
   modifiez pas dans votre projet : un correctif passe par une demande de tirage vers le gabarit de départ.
-- **Les fichiers du kit** : `flows/lib/flowkit`, `tools/`, les utilitaires de test, les configurations et les workflows.
+- **Le paquet Python** `power-flowkit` : flowkit, que vos flux importent comme `flowkit`. Il est fixé
+  dans votre `pyproject.toml` (`power-flowkit==<version>`), installé par `uv sync`, et son code source réside dans
+  `packages/flowkit/` du gabarit de départ. Il suit le même chemin que le power-kit.
+- **Les fichiers du kit** : la construction des flux (`flows/build-all.py`), `tools/`, les utilitaires de test, les configurations et les workflows.
   Le fichier `kit.json` du gabarit de départ les énumère (`include`, `exclude`). Ils vivent dans votre projet comme
   n'importe quel autre fichier : vous pouvez les lire et les modifier. Votre `kit.json` mémorise la version de chaque fichier reçu
   (`files`), afin qu'une mise à jour sache ce que vous avez modifié.
 
-`pnpm kit:update` met à jour les deux : elle copie les fichiers du kit et ajuste la version du paquet dans
-`package.json` ; `pnpm install` télécharge ensuite cette version.
+`pnpm kit:update` met à jour les trois : elle copie les fichiers du kit, ajuste la version du paquet npm dans
+`package.json` et fixe `power-flowkit` dans `pyproject.toml` ; `pnpm install` et `uv sync` téléchargent ensuite ces versions.
 
 ## Vérifier ce que vous avez modifié
 

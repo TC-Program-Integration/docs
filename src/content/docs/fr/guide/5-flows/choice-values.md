@@ -15,7 +15,7 @@ statut dans un autre. À la place, le flux lit le numéro dans la table `stringm
 Ajoutez `choice_lookup` au début du flux, avec chaque colonne de choix utilisée par le flux sous forme `(table, column)` :
 
 ```python
-from lib.flowkit import Flow, chain, choice_lookup, choice_value_expr, compose, dataverse_trigger, require_choice_values
+from flowkit import Flow, chain, choice_lookup, choice_value_expr, compose, dataverse_trigger, require_choice_values
 
 STATUS_KEYS = [("account", "statuscode", "Active"), ("account", "statuscode", "Inactive")]
 

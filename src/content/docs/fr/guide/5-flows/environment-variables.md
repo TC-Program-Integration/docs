@@ -15,7 +15,7 @@ Déclarez chaque variable une seule fois, à côté du flux qui la lit. Le nom d
 préfixe de l'éditeur (`prefix` dans `flows/solution.json`) suivi d'un trait de soulignement.
 
 ```python
-from lib.flowkit import EnvironmentVariable, Flow, chain, compose, http_request_trigger
+from flowkit import EnvironmentVariable, Flow, chain, compose, http_request_trigger
 
 MAILBOX = EnvironmentVariable(
     schema_name="pidev_SharedMailbox",  # <prefix>_<name>

@@ -58,7 +58,7 @@ flowchart TD
 |---|---|
 | [flowkit](/docs/fr/guide/8-reference/flows/flowkit/) | DSL Python pour les flux infonuagiques Power Automate : `Flow`, `chain`, déclencheurs et actions de connecteurs |
 | [Options flowkit](/docs/fr/guide/8-reference/flows/flowkit-options/) | Options d'action (`retries`, `timeout`, `secure`), options de déclencheur et constructeurs de conditions |
-| [Structure de flowkit](/docs/fr/guide/8-reference/flows/flowkit-layout/) | Structure interne des modules de `flows/lib/flowkit/` pour les personnes contributrices et responsables |
+| [Structure de flowkit](/docs/fr/guide/8-reference/flows/flowkit-layout/) | Structure interne des modules de `packages/flowkit/src/flowkit/` pour les personnes contributrices et responsables |
 | [Expressions de flux](/docs/fr/guide/8-reference/flows/flow-expressions/) | Syntaxe des expressions de définition de flux de travail Power Automate et fonctions intégrées |
 
 ### [Outils](/docs/fr/guide/8-reference/tools/overview/)

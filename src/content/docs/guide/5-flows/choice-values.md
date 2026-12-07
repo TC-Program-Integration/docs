@@ -15,7 +15,7 @@ status in another. The flow reads the number from Dataverse's `stringmap` table 
 Add `choice_lookup` at the start of the flow, with each choice column the flow uses as `(table, column)`:
 
 ```python
-from lib.flowkit import Flow, chain, choice_lookup, choice_value_expr, compose, dataverse_trigger, require_choice_values
+from flowkit import Flow, chain, choice_lookup, choice_value_expr, compose, dataverse_trigger, require_choice_values
 
 STATUS_KEYS = [("account", "statuscode", "Active"), ("account", "statuscode", "Inactive")]
 

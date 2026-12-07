@@ -54,7 +54,7 @@ The example reads a new SharePoint item, finds its author's manager and emails t
 when the item has an author (`trigger_options`); a failed email is tried again twice (`with_options`).
 
 ```python
-from lib.flowkit import (
+from flowkit import (
     Flow, chain, get_manager, send_email, sharepoint_trigger, trigger_options, with_options,
 )
 
@@ -91,7 +91,7 @@ manager in Microsoft Entra ID; when that can happen, build the flow so that one 
 with `connector(...)`:
 
 ```python
-from lib.flowkit import Flow, chain, connector, manual_trigger
+from flowkit import Flow, chain, connector, manual_trigger
 
 flow = Flow(
     name="Send a note",
@@ -122,7 +122,7 @@ account, and tell recipients who it comes from.
 `table(source, {header: expression})` makes an HTML (or CSV) table from an array, ready for an email body:
 
 ```python
-from lib.flowkit import Flow, chain, connector, dataverse, manual_trigger, table
+from flowkit import Flow, chain, connector, dataverse, manual_trigger, table
 
 flow = Flow(
     name="Email the open tasks",

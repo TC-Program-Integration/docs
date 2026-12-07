@@ -43,7 +43,7 @@ problems = f"variables('{PROBLEMS}')"
 ```python
 """Step 1: the Planned visits that are older than the cutoff."""
 
-from lib.flowkit import dataverse, init_variable
+from flowkit import dataverse, init_variable
 
 from ..expressions import cutoff
 from ..settings import PROBLEMS, VISIT_SET
@@ -65,7 +65,7 @@ list_stale_visits = dataverse(
 ```python
 """Step 2: close each stale visit. A failed write is recorded and the loop carries on."""
 
-from lib.flowkit import catch, chain, dataverse, foreach
+from flowkit import catch, chain, dataverse, foreach
 
 from ..expressions import context, stale_rows, visit
 from ..settings import PROBLEMS, VISIT_SET
@@ -92,7 +92,7 @@ for_each_visit = foreach(
 ```python
 """Step 3: fail the run, listing every problem, when there was one."""
 
-from lib.flowkit import condition, terminate_with_list
+from flowkit import condition, terminate_with_list
 
 from ..expressions import problems
 from ..settings import PROBLEMS
@@ -108,7 +108,7 @@ if_any_problems = condition(
 ```python
 """Closes every Planned site visit older than 30 days, once a day."""
 
-from lib.flowkit import Flow, chain, recurrence
+from flowkit import Flow, chain, recurrence
 
 from .expressions import FOR_EACH_VISIT, LIST_STALE
 from .steps.close import for_each_visit
