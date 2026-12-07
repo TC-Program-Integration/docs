@@ -11,12 +11,12 @@ The **kit** is everything projects share with the starter, in three parts:
 
 - **The npm package** `@tc-program-integration/power-kit`: the core (`@core`), the UI kit (`@ui`) and
   the schema builders (`@schema-dsl`). It is a dependency in your `package.json`, installed in
-  `node_modules` like any package, and its source is `packages/power-kit/` in the starter. You do not
+  `node_modules` like any package, and its source is `packages/power-kit/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit). You do not
   change it in your project: a change takes the road in
   [change the power-kit](/docs/guide/7-maintain/change-the-power-kit/) (starter, publish, update, use).
 - **The Python package** `power-flowkit`: flowkit, which your flows import as `flowkit`. It is pinned
   in your `pyproject.toml` (`power-flowkit==<version>`), installed by `uv sync`, and its source is
-  `packages/flowkit/` in the starter. It takes the same road as the power-kit.
+  `packages/flowkit/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit). It takes the same road as the power-kit.
 - **The kit files**: the flow build (`flows/build-all.py`), `tools/`, the test helpers, the configs and the workflows.
   The starter's `kit.json` lists them (`include`, `exclude`). They live in your project like any
   other file: you can read and change them. Your `kit.json` remembers the version of each file you

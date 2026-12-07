@@ -12,16 +12,16 @@ table, chart, dialog or tab component probably already does it, and most variati
 that more than one page could use. A piece used by one page only belongs in that feature, in
 `page/<part>/` (same shape: a `.tsx` and a `.css`).
 
-`packages/power-kit/ui/` is the UI kit's source in the starter, published as the npm package
-`@tc-program-integration/power-kit`. A component every project could use is built there, in the
-starter, and reaches the projects with the next release and `pnpm kit:update`, even when your project
+`packages/power-kit/ui/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit) is the UI kit's source, published as the npm package
+`@tc-program-integration/power-kit`. A component every project could use is built there, then shown in the
+starter's showcase, and reaches the projects with the next release and `pnpm kit:update`, even when your project
 is the first to need it ([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)). A project does not
 change the package: a component for your project alone goes in your feature (`page/<part>/`), or in
 your own `src/` folder when several of your features use it
 ([update the kit](/docs/guide/7-maintain/update-the-kit/),
 [send kit changes back](/docs/guide/7-maintain/send-kit-changes-back/)).
 
-These steps are written for the starter. In your own `src/` folder the same rules apply; import it
+These steps are written for the power-kit repository (and, for the showcase, the starter). In your own `src/` folder the same rules apply; import it
 by its relative path instead of `@ui`.
 
 ## The rules a component follows

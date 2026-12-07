@@ -16,7 +16,7 @@ reviewed the code, you are ready for a real task.
 On a **contact**'s form, a command opens a dialog that creates a **Callback request** linked to that
 contact: a topic, a priority, a preferred date, a phone number (only asked for an urgent request) and
 notes. Its rules are small but real: lengths, a date that cannot be in the past, a phone number that
-looks like one. You also build one small piece for the shared UI kit: a character counter under the
+looks like one. You also build one small component of your own: a character counter under the
 notes. Then a **flow** emails the contact's owner when an Urgent request is created. Everything runs on
 mock data and tests, so you need no table in Dataverse until the last step.
 
@@ -26,7 +26,7 @@ flowchart LR
   b --> c["3. Names, mock data<br/>and the button"]
   c --> d["4. Form, rules<br/>and page"]
   d --> e["5. Tests"]
-  e --> f["6. CharCounter<br/>for the UI kit"]
+  e --> f["6. CharCounter<br/>a component"]
   f --> fl["7. The alert<br/>flow"]
   fl --> g["8. pnpm<br/>first-feature:check"]
   g --> h["9. Review and<br/>deploy to dev"]
@@ -42,7 +42,7 @@ flowchart LR
 | 3 | Point it at your table, add the mock data and the button | the preview opens your page from a contact |
 | 4 | Build the form, the rules and the page | the preview behaves as the brief says |
 | 5 | Write the tests | `pnpm test` and `pnpm test:e2e` pass, with your tests in them |
-| 6 | Build `CharCounter` | it is in `packages/power-kit/ui`, tested, and shown under the notes |
+| 6 | Build `CharCounter` | it is in the feature's `page/char-counter/`, tested, and shown under the notes |
 | 7 | Write the alert flow and its tests | `pnpm flows:build` and `pnpm test:flows` pass |
 | 8 | Run the check | `pnpm first-feature:check` prints **READY** |
 | 9 | Show your mentor, then deploy | a review, then the feature and the flow work in the dev environment |

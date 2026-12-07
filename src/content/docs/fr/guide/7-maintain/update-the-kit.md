@@ -11,11 +11,11 @@ Le **kit** englobe tout ce que les projets partagent avec le gabarit de départ,
 
 - **Le paquet npm** `@tc-program-integration/power-kit` : le socle (`@core`), le kit d'interface (`@ui`) et
   les constructeurs de schéma (`@schema-dsl`). C'est une dépendance dans votre `package.json`, installée dans
-  `node_modules` comme tout paquet, et son code source réside dans `packages/power-kit/` du gabarit de départ. Vous ne le
+  `node_modules` comme tout paquet, et son code source réside dans `packages/power-kit/` du [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit). Vous ne le
   modifiez pas dans votre projet : un correctif passe par une demande de tirage vers le gabarit de départ.
 - **Le paquet Python** `power-flowkit` : flowkit, que vos flux importent comme `flowkit`. Il est fixé
   dans votre `pyproject.toml` (`power-flowkit==<version>`), installé par `uv sync`, et son code source réside dans
-  `packages/flowkit/` du gabarit de départ. Il suit le même chemin que le power-kit.
+  `packages/flowkit/` du [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit). Il suit le même chemin que le power-kit.
 - **Les fichiers du kit** : la construction des flux (`flows/build-all.py`), `tools/`, les utilitaires de test, les configurations et les workflows.
   Le fichier `kit.json` du gabarit de départ les énumère (`include`, `exclude`). Ils vivent dans votre projet comme
   n'importe quel autre fichier : vous pouvez les lire et les modifier. Votre `kit.json` mémorise la version de chaque fichier reçu

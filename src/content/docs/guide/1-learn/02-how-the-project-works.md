@@ -125,9 +125,9 @@ names, unbalanced brackets, `items()` outside its loop...) and writes plain flow
 Every project made from the starter shares a **kit** with it, in three parts. The core (`@core`), the
 UI kit (`@ui`) and the schema builders (`@schema-dsl`) are the npm package
 `@tc-program-integration/power-kit`: a dependency, installed in `node_modules`, whose source is
-`packages/power-kit/` in the starter. flowkit, the library the flows are written with, is the Python
+`packages/power-kit/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit). flowkit, the library the flows are written with, is the Python
 package `power-flowkit` (imported as `flowkit`): a dependency in `pyproject.toml`, installed by `uv sync`,
-whose source is `packages/flowkit/` in the starter. The rest is copied into your project: the flow build
+whose source is `packages/flowkit/` in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit). The rest is copied into your project: the flow build
 (`flows/build-all.py`), `tools/`, the test helpers and the configs (`setup.cmd`, lint, test and TypeScript settings, CI
 workflows); `kit.json` lists those files. Your features, flows, mock data and settings are yours, not
 the kit's.

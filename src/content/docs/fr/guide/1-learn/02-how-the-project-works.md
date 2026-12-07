@@ -124,9 +124,9 @@ crochets ou parenthèses non équilibrés, `items()` hors de sa boucle...) et g�
 Chaque projet créé à partir du gabarit de départ partage un **kit** avec celui-ci, en trois parties. Le socle (`@core`), le
 kit UI (`@ui`) et les constructeurs de schéma (`@schema-dsl`) forment le paquet npm
 `@tc-program-integration/power-kit` : une dépendance, installée dans `node_modules`, dont le code source est
-`packages/power-kit/` dans le gabarit de départ. flowkit, la bibliothèque avec laquelle les flux sont écrits, est le paquet
+`packages/power-kit/` dans le [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit). flowkit, la bibliothèque avec laquelle les flux sont écrits, est le paquet
 Python `power-flowkit` (importé comme `flowkit`) : une dépendance dans `pyproject.toml`, installée par `uv sync`, dont le
-code source est `packages/flowkit/` dans le gabarit de départ. Le reste est copié dans votre projet : la construction des
+code source est `packages/flowkit/` dans le [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit). Le reste est copié dans votre projet : la construction des
 flux (`flows/build-all.py`), `tools/`, les utilitaires de test et les configurations (`setup.cmd`, paramètres de lint, de test et de TypeScript, workflows
 CI) ; `kit.json` énumère ces fichiers. Vos fonctionnalités, flux, données simulées et paramètres vous appartiennent, pas
 au kit.

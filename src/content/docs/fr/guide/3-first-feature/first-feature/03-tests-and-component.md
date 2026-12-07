@@ -46,18 +46,20 @@ par `101`) et vérifiez que le test passe au rouge ; puis remettez la bonne vale
 Suivez [Ajouter un composant UI](/docs/fr/guide/4-build/add-a-ui-component/), qui construit deux autres composants étape par
 étape. Le vôtre :
 
-1. `packages/power-kit/ui/char-counter/char-counter.css` : l'apparence. Les noms de classes commencent par `pp-`, les couleurs proviennent de
+1. `src/features/callback-request/page/char-counter/char-counter.css` : l'apparence. Les noms de classes commencent par `pp-`, les couleurs proviennent de
    `var(--pp-*)`. Texte atténué normalement ; la couleur d'erreur en cas de dépassement de limite.
-2. `packages/power-kit/ui/char-counter/CharCounter.tsx` : propriétés `value: string` et `max: number`, toutes deux documentées.
+2. `src/features/callback-request/page/char-counter/CharCounter.tsx` : propriétés `value: string` et `max: number`, toutes deux documentées.
    Affiche `5 / 500` ; au-delà de la limite, il ajoute les mots `"too long"` et le style de dépassement de limite. Il
    annonce le changement aux lecteurs d'écran (`aria-live="polite"`).
-3. Exportez-le depuis `packages/power-kit/ui/index.ts`.
+3. Importez-y sa feuille de style (`import "./char-counter.css";`), comme le font les composants du kit.
 4. Utilisez-le dans la page sous le champ des notes : `<CharCounter value=... max=... />`. La limite est le
    même nombre que celui utilisé par la règle : exportez-le depuis `rules.ts` au lieu d'écrire 500 deux fois.
-5. `test/unit/ui/char-counter.test.tsx` : affiche la longueur et la limite ; normal exactement à la limite ;
+5. `test/unit/callback-request-char-counter.test.tsx` : affiche la longueur et la limite ; normal exactement à la limite ;
    rouge et `"too long"` un caractère au-dessus.
-6. Ajoutez-lui une ligne dans [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/) dans la documentation, comme
-   l'indique le guide d'ajout d'un composant.
+
+Un composant que seule cette fonctionnalité utilise reste dans la fonctionnalité. Un composant dont plusieurs projets ont
+besoin va dans le kit UI partagé, dans le [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit)
+([Ajouter un composant UI](/docs/fr/guide/4-build/add-a-ui-component/)).
 
 Le composant et son test ressemblent à ceci (les noms sont ceux de cette étape) :
 
@@ -74,7 +76,7 @@ export function CharCounter({ value, max }: { value: string; max: number }) {
 ```
 
 ```tsx
-// test/unit/ui/char-counter.test.tsx
+// test/unit/callback-request-char-counter.test.tsx
 it("est rouge et affiche « trop long » à un caractère au-delà de la limite", () => {
   const { container } = render(<CharCounter value={"x".repeat(501)} max={500} />);
   expect(container.querySelector(".pp-over")).not.toBeNull();

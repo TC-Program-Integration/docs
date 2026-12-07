@@ -31,7 +31,7 @@ Elle ne peut pas juger votre code. Elle relève ce qui manque ou reste identique
 | `config.ts` pointant vers une autre table que celle du squelette ; cette table dans les deux fichiers de données simulées | 3 |
 | `rules.ts`, `fields.ts` et la page modifiés par rapport au squelette de plus de quelques lignes de code | 4 |
 | au moins 5 tests unitaires de plus que ceux du squelette ; un test navigateur qui vous est propre | 5 |
-| `CharCounter` dans `packages/power-kit/ui/char-counter/`, exporté, utilisé par la page, avec son propre test | 6 |
+| `CharCounter` dans `page/char-counter/` de la fonctionnalité, utilisé par la page, avec son propre test | 6 |
 | `flows/callback-alert/flow.py` avec le déclencheur sur votre table et son filtre, les deux lectures, le courriel et un try/catch ; au moins 5 tests dans `flows/tests/test_callback_alert.py` | 7 |
 
 Corrigez d'abord les lignes TODO.

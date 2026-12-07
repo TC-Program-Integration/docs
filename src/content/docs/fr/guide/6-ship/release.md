@@ -83,36 +83,16 @@ vierge :
 Il dispose de 30 minutes. S'il échoue, le journal d'exécution montre l'étape en cause ; corrigez-la, puis créez une nouvelle version (`pnpm version patch`)
 et poussez-la.
 
-## 4. Dans le gabarit de départ : publier les paquets du kit
+## 4. Les paquets du kit qu'utilise le gabarit de départ
 
-Le gabarit de départ publie deux paquets : le socle (`@core`), le kit d'interface (`@ui`) et les constructeurs de schéma
-(`@schema-dsl`) forment le paquet npm `@tc-program-integration/power-kit` (`packages/power-kit/`), et flowkit est le paquet
-Python `power-flowkit` (`packages/flowkit/`). `pnpm version` leur attribue la version du gabarit de départ, de sorte que le kit
-et les paquets partagent le même numéro.
+Le socle, le kit d'interface et les constructeurs de schéma (le paquet npm `@tc-program-integration/power-kit`) et
+flowkit (le paquet Python `power-flowkit`) ne sont pas publiés avec le gabarit de départ : ils ont leur propre dépôt,
+[power-kit](https://github.com/TC-Program-Integration/power-kit), leur propre version, et GitHub les publie lorsqu'une
+étiquette y est envoyée ([Change the power-kit](/docs/guide/7-maintain/change-the-power-kit/), en anglais).
 
-GitHub les publie : lorsque le workflow Release réussit sur l'étiquette, le workflow **Publish packages**
-(`.github/workflows/publish-packages.yml`) publie les deux, par publication de confiance (*trusted publishing*) : npm et
-PyPI font confiance à ce workflow du dépôt du gabarit de départ, si bien qu'aucun jeton n'est conservé. Vérifiez-les
-quelques minutes après l'envoi :
-
-```powershell
-npm view @tc-program-integration/power-kit version
-(irm https://pypi.org/pypi/power-flowkit/json).info.version
-```
-
-Une version déjà publiée est ignorée, de sorte que le workflow peut être relancé (Actions > Publish packages > Run
-workflow, sur l'étiquette). Si GitHub ne peut pas publier, une personne responsable peut publier depuis son poste
-(`npm login` avec validation en deux étapes ; un jeton d'API PyPI) :
-
-```powershell
-pnpm --filter @tc-program-integration/power-kit publish
-uv build --package power-flowkit --clear -o packages/flowkit/dist
-uv publish packages/flowkit/dist/*
-```
-
-Les paquets sont publics : comme cette documentation, ils ne renferment aucune adresse d'environnement, aucun identifiant, aucun nom ni aucune clé.
-Publiez-les avant que les projets exécutent `pnpm kit:update`, puisque leurs `pnpm install` et `uv sync` téléchargent cette version.
-Une version publiée ne peut pas être modifiée : tout correctif exige une nouvelle version.
+Le gabarit de départ utilise des versions publiées, comme chaque projet : la plage dans `package.json` et la version
+fixée dans `pyproject.toml`. Une version du gabarit qui a besoin d'une nouvelle version d'un paquet relève d'abord ces
+deux valeurs, puis `kit:update` donne les mêmes versions aux projets.
 
 ## En cas d'échec
 

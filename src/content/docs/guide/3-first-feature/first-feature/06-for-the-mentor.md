@@ -55,7 +55,7 @@ READY output pasted, review comments fixed, dev test done. Record the date and t
 whatever your team uses for onboarding. The student's feature is an exercise, not part of the
 project: do not merge it. Keep the branch for reference, or delete it; on a shared branch, remove
 `callback-request` from `features` and `buttons` in `webresources.config.mjs`, its folders in
-`src/features/`, `test/` and `flows/`, and `packages/power-kit/ui/char-counter/`.
+`src/features/`, `test/` and `flows/`.
 
 ---
 
