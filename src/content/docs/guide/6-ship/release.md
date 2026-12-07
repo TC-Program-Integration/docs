@@ -85,20 +85,25 @@ and push it.
 
 ## 4. In the starter: publish the kit packages
 
-The starter's core, UI kit and schema builders are the npm package `@tc-program-integration/power-kit`
-(`packages/power-kit/`). `pnpm version` gives it the starter's version, so the kit and the package
-share a number. After the tag, publish it from your machine (it needs `npm login`, with two-step
-verification, as a member of the npm organization):
+The starter publishes two packages: the core, UI kit and schema builders as the npm package
+`@tc-program-integration/power-kit` (`packages/power-kit/`), and flowkit as the Python package `power-flowkit`
+(`packages/flowkit/`). `pnpm version` gives both the starter's version, so the kit and the packages share a number.
+
+GitHub publishes them: when the Release workflow passes on the tag, the **Publish packages** workflow
+(`.github/workflows/publish-packages.yml`) publishes both, with trusted publishing (npm and PyPI trust that
+workflow of the starter's repository, so no token is stored). Check them a few minutes after the push:
+
+```powershell
+npm view @tc-program-integration/power-kit version
+(irm https://pypi.org/pypi/power-flowkit/json).info.version
+```
+
+A version already published is skipped, so the workflow can be run again (Actions > Publish packages >
+Run workflow, on the tag). If GitHub cannot publish, a maintainer can publish from their machine
+(`npm login` with two-step verification; a PyPI API token):
 
 ```powershell
 pnpm --filter @tc-program-integration/power-kit publish
-```
-
-flowkit is the Python package `power-flowkit` (`packages/flowkit/`), which `pnpm version` gives the same
-version. Build it and publish it to PyPI (it needs a PyPI API token of a maintainer of the project; uv asks
-for it, or reads `UV_PUBLISH_TOKEN`):
-
-```powershell
 uv build --package power-flowkit --clear -o packages/flowkit/dist
 uv publish packages/flowkit/dist/*
 ```

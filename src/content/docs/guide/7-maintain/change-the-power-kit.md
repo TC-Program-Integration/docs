@@ -4,8 +4,7 @@ title: "Change the power-kit"
 
 > **For:** anyone whose project needs something new or fixed in the core (`@core`), the UI kit
 > (`@ui`), the schema builders (`@schema-dsl`) or flowkit (`flowkit`, for the flows). **Needs:** a
-> checkout of the starter beside your project, and for the publish step, a maintainer of the npm
-> organization and of the PyPI project. **Result:** the change is in a published version of
+> checkout of the starter beside your project, and for the release step, the right to push a tag to the starter. **Result:** the change is in a published version of
 > `@tc-program-integration/power-kit` or `power-flowkit`, and your project uses it.
 
 The core, the UI kit and the schema builders are one npm package, `@tc-program-integration/power-kit`.
@@ -49,16 +48,15 @@ On a branch of the starter:
 In the starter, on `main` with the change merged:
 
 ```powershell
-pnpm version minor                                          # or patch for a fix; runs the upgrade check
-git push --follow-tags                                      # the kit and its v* tag
-pnpm --filter @tc-program-integration/power-kit publish     # asks for your npm two-step code
-npm view @tc-program-integration/power-kit version          # the new version
-uv build --package power-flowkit --clear -o packages/flowkit/dist   # the flowkit wheel and source
-uv publish packages/flowkit/dist/*                          # asks for your PyPI token
+pnpm version minor                                   # or patch for a fix; runs the upgrade check
+git push --follow-tags                               # the kit and its v* tag; GitHub publishes the packages
+npm view @tc-program-integration/power-kit version   # a few minutes later: the new version
+(irm https://pypi.org/pypi/power-flowkit/json).info.version   # the same for flowkit
 ```
 
 `pnpm version` gives both packages the starter's version, so the kit and the packages always share
-a number. Details in [release](/docs/guide/6-ship/release/#4-in-the-starter-publish-the-kit-packages).
+a number. Once the Release workflow passes on the tag, the Publish packages workflow publishes both to npm
+and PyPI. Details in [release](/docs/guide/6-ship/release/#4-in-the-starter-publish-the-kit-packages).
 A published version cannot be changed: a mistake is fixed with the next version.
 
 ## 3. Take it in your project

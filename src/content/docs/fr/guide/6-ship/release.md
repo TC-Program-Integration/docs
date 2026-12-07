@@ -85,20 +85,27 @@ et poussez-la.
 
 ## 4. Dans le gabarit de départ : publier les paquets du kit
 
-Le socle (`@core`), le kit d'interface (`@ui`) et les constructeurs de schéma (`@schema-dsl`) du gabarit de départ constituent le paquet npm
-`@tc-program-integration/power-kit` (`packages/power-kit/`). `pnpm version` lui attribue la version du gabarit de départ, de sorte que le kit et le paquet
-partagent le même numéro. Après la création de l'étiquette, publiez-le depuis votre poste (cela requiert `npm login`, avec validation en deux étapes,
-en tant que membre de l'organisation npm) :
+Le gabarit de départ publie deux paquets : le socle (`@core`), le kit d'interface (`@ui`) et les constructeurs de schéma
+(`@schema-dsl`) forment le paquet npm `@tc-program-integration/power-kit` (`packages/power-kit/`), et flowkit est le paquet
+Python `power-flowkit` (`packages/flowkit/`). `pnpm version` leur attribue la version du gabarit de départ, de sorte que le kit
+et les paquets partagent le même numéro.
+
+GitHub les publie : lorsque le workflow Release réussit sur l'étiquette, le workflow **Publish packages**
+(`.github/workflows/publish-packages.yml`) publie les deux, par publication de confiance (*trusted publishing*) : npm et
+PyPI font confiance à ce workflow du dépôt du gabarit de départ, si bien qu'aucun jeton n'est conservé. Vérifiez-les
+quelques minutes après l'envoi :
+
+```powershell
+npm view @tc-program-integration/power-kit version
+(irm https://pypi.org/pypi/power-flowkit/json).info.version
+```
+
+Une version déjà publiée est ignorée, de sorte que le workflow peut être relancé (Actions > Publish packages > Run
+workflow, sur l'étiquette). Si GitHub ne peut pas publier, une personne responsable peut publier depuis son poste
+(`npm login` avec validation en deux étapes ; un jeton d'API PyPI) :
 
 ```powershell
 pnpm --filter @tc-program-integration/power-kit publish
-```
-
-flowkit est le paquet Python `power-flowkit` (`packages/flowkit/`), auquel `pnpm version` attribue la même version.
-Construisez-le et publiez-le sur PyPI (cela requiert un jeton d'API PyPI d'une personne responsable du projet ; uv le demande,
-ou le lit dans `UV_PUBLISH_TOKEN`) :
-
-```powershell
 uv build --package power-flowkit --clear -o packages/flowkit/dist
 uv publish packages/flowkit/dist/*
 ```
