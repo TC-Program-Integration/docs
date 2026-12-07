@@ -9,11 +9,14 @@ sidebar:
 ## Étape 8. Exécuter la vérification
 
 ```powershell
-pnpm first-feature:check
+pnpm first-feature:check          # les deux parties (32 vérifications)
+pnpm first-feature:check --web    # partie 1 seule : boîte de dialogue, composant, tests web et compilation (21 vérifications)
+pnpm first-feature:check --flow   # partie 2 seule : flux d'alerte, vérifications et compilation des flux (11 vérifications)
 ```
 
 (`pnpm first-feature:check some-other-name` vérifie une fonctionnalité portant un autre nom ; le dossier du flux est
-toujours `flows/callback-alert/`.) Elle fait deux choses, dans l'ordre.
+toujours `flows/callback-alert/`. `--flow` fonctionne sans la partie 1 : il utilise `<prefix>_callbackrequest`
+depuis `flows/solution.json`, ou passez `--table <name>`.) Elle fait deux choses, dans l'ordre.
 
 **1. Vos fichiers.** Elle examine les fichiers et affiche `ok` ou `TODO` avec ce qu'il faut faire :
 
@@ -75,6 +78,16 @@ ou `NOT READY: 2 of 32 checks left.` READY signifie « rien ne manque ni n'est c
 
 Vous avez terminé lorsque la vérification affiche READY, que la revue est terminée et que les trois demandes ci-dessus fonctionnent
 en dev, flux compris. Prévenez votre mentor ; votre première vraie tâche suit ensuite.
+
+:::note[Partie 2 seule (sans boîte de dialogue)]
+Si vous avez uniquement construit le flux d'alerte :
+1. Créez la table avec `pnpm schema:init`, `pnpm schema:build` et **Schema as Code** (ou à la main),
+   puis lancez `pnpm test:dataverse` (la commande vérifie `dist/schema.json` même sans dossier de fonctionnalité).
+2. Poussez le flux et vérifiez-le avec `pnpm dv:verify --flows`.
+3. Testez-le en direct en ajoutant des lignes *Callback request* directement dans Power Apps (liées à un contact) :
+   une demande Normal (aucune exécution), une demande Urgent (courriel au propriétaire), et une demande Urgent
+   pour un contact dont le propriétaire n'a pas de courriel (exécution Failed avec `NoOwnerEmail`).
+:::
 
 ## Lorsque cela ne fonctionne pas
 

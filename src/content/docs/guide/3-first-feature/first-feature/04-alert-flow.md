@@ -14,6 +14,13 @@ Read first: [Build a flow](/docs/guide/5-flows/build-a-flow/) (the whole path, a
 [Flow patterns](/docs/guide/5-flows/flow-patterns/) (each building block with a snippet) and
 [Write the steps of a flow](/docs/guide/5-flows/build-a-flow/01-write-the-steps/) (the craft).
 
+:::tip[Doing Part 2 without Part 1?]
+You do not need `src/features/callback-request/`. Read the table and column names in
+[1. The brief](/docs/guide/3-first-feature/first-feature/01-brief/#where-the-data-goes), write
+`flows/callback-alert/` and its tests, and check your work with `pnpm first-feature:check --flow`
+(add `--table <logical-name>` if your table differs from `<prefix>_callbackrequest`).
+:::
+
 ## The brief
 
 | # | The flow must |

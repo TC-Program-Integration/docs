@@ -14,6 +14,13 @@ Lisez d'abord : [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/) (tout
 [Modèles de flux](/docs/fr/guide/5-flows/flow-patterns/) (chaque bloc de construction avec un extrait) et
 [Écrire les étapes d'un flux](/docs/fr/guide/5-flows/build-a-flow/01-write-the-steps/) (le savoir-faire).
 
+:::tip[Vous faites la partie 2 sans la partie 1 ?]
+Vous n'avez pas besoin de `src/features/callback-request/`. Lisez les noms de la table et des colonnes dans
+[1. Le cahier des charges](/docs/fr/guide/3-first-feature/first-feature/01-brief/#où-vont-les-données),
+écrivez `flows/callback-alert/` et ses tests, puis vérifiez votre travail avec `pnpm first-feature:check --flow`
+(ajoutez `--table <nom-logique>` si votre table diffère de `<prefix>_callbackrequest`).
+:::
+
 ## Le cahier des charges
 
 | # | Le flux doit |

@@ -8,7 +8,9 @@ sidebar:
 
 The check proves that nothing is missing and everything passes. Your review decides whether the
 student understood what they built. About an hour: read the code with them, ask four questions,
-watch the dev test, flow included.
+watch the dev test, flow included. If the student completed only Part 1 (`--web`) or only Part 2
+(`--flow`), cover only that part's code rows and questions (questions 1, 2 and 4 for Part 1;
+question 3 for Part 2).
 
 ## Read the code
 
@@ -48,6 +50,9 @@ none does, the tests are not testing that rule.
 - the command button is on the contact form and opens the dialog;
 - a normal request, an Urgent request with a phone, and a refused one (no phone; past date) behave as
   the brief says, and the saved records are linked to the contact.
+- **Part 2 only (no dialog):** `pnpm dv:verify --flows` checks the flow without web resources,
+  `pnpm test:dataverse` checks `dist/schema.json` (when created with Schema as Code), and the live
+  test rows above can be added directly on the *Callback request* table in Power Apps.
 
 ## Sign-off
 

@@ -8,7 +8,9 @@ sidebar:
 
 La vérification prouve que rien ne manque et que tout passe. Votre revue détermine si l'étudiant
 a compris ce qu'il a construit. Environ une heure : lisez le code avec lui, posez quatre questions,
-observez le test en dev, flux compris.
+observez le test en dev, flux compris. Si l'étudiant n'a réalisé que la partie 1 (`--web`) ou que la
+partie 2 (`--flow`), examinez uniquement les lignes et questions de cette partie (questions 1, 2 et 4
+pour la partie 1 ; question 3 pour la partie 2).
 
 ## Lire le code
 
@@ -48,6 +50,9 @@ aucun n'échoue, les tests ne testent pas cette règle.
 - le bouton de commande se trouve sur le formulaire de contact et ouvre la boîte de dialogue ;
 - une demande normale, une demande Urgent avec un téléphone et une demande refusée (sans téléphone ; date passée) se comportent comme
   l'indique le cahier des charges, et les enregistrements sauvegardés sont liés au contact.
+- **Partie 2 seule (sans boîte de dialogue) :** `pnpm dv:verify --flows` vérifie le flux sans ressources web,
+  `pnpm test:dataverse` vérifie `dist/schema.json` (si la table est créée avec Schema as Code), et les
+  lignes d'essai ci-dessus peuvent être ajoutées directement dans la table *Callback request* sur Power Apps.
 
 ## Approbation
 

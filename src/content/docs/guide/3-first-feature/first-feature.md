@@ -44,8 +44,15 @@ flowchart LR
 | 5 | Write the tests | `pnpm test` and `pnpm test:e2e` pass, with your tests in them |
 | 6 | Build `CharCounter` | it is in the feature's `page/char-counter/`, tested, and shown under the notes |
 | 7 | Write the alert flow and its tests | `pnpm flows:build` and `pnpm test:flows` pass |
-| 8 | Run the check | `pnpm first-feature:check` prints **READY** |
+| 8 | Run the check | `pnpm first-feature:check` prints **READY** (or `--web` / `--flow` for one part) |
 | 9 | Show your mentor, then deploy | a review, then the feature and the flow work in the dev environment |
+
+:::note[Doing part 1 and part 2 separately]
+You can build both parts together or complete either part on its own:
+- **Part 1 only** (steps 1–6: dialog, `CharCounter`, web tests): check with `pnpm first-feature:check --web`.
+- **Part 2 only** (steps 1 and 7: alert flow, no dialog needed): read the table names in [1. The brief](/docs/guide/3-first-feature/first-feature/01-brief/#where-the-data-goes), build `flows/callback-alert/` and its tests, and check with `pnpm first-feature:check --flow`.
+- **Both parts together:** `pnpm first-feature:check`.
+:::
 
 ## How to work
 

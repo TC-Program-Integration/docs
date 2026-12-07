@@ -29,7 +29,7 @@ pnpm.
 | `pnpm dev` | starts together, in one terminal: the preview (`http://localhost:5600`) and the docs website (`http://localhost:5173`). Each output line is marked with its name. Ctrl+C stops both. Run the unit tests with `pnpm test` (or `pnpm test:watch` in its own terminal). | uv |
 | `pnpm dv:preview [feature] [--port <n>] [--data <file>]` | the preview alone: every feature on mock data, rebuilt and reloaded on save; `/?feature=<name>` switches. Default port 5600, default data `tools/preview/mock-data.json`. Writes are logged, never sent. | |
 | `pnpm watch` | rebuilds `dist/` on save, without format, lint or type checks | |
-| `pnpm first-feature:check [name]` | checks the [first-feature exercise](/docs/guide/3-first-feature/first-feature/): the files are your own work, then format, lint, types, tests with coverage, the feature's browser test, the flow checks, `flows:build` and the build pass. Prints `READY` or what is left. Default name `callback-request`. | Edge, uv |
+| `pnpm first-feature:check [name] [--web \| --flow] [--table <table>]` | checks the [first-feature exercise](/docs/guide/3-first-feature/first-feature/): `--web` checks part 1 only (dialog, `CharCounter`, web checks, tests and build), `--flow` checks part 2 only (alert flow, flow checks and `flows:build`, without needing part 1), and neither checks both. `--table <table>` overrides the expected logical table name (default: `config.ts`, else `<prefix>_callbackrequest` from `flows/solution.json`). Prints `READY` or what is left. Default name `callback-request`. | Edge (unless `--flow`), uv (unless `--web`) |
 
 ## Schema
 
@@ -80,7 +80,7 @@ read and never handle a password. Rules: [access and security](/docs/guide/9-hel
 | `pnpm dv:q <file.xml \| "<fetch>…</fetch>"> [--env <url>]` | runs a query and prints the rows; also saves them to `tools/.out/last-query.txt`. A `top` attribute is turned into `count`. Ready-made queries: `tools/queries/*.xml`. | pac |
 | `pnpm dv:pull <table> --columns a,b [--records <n>] [--into <mock.json>] [--name-field <c>] [--id-field <c>] [--env <url>]` | reads the table's entity set and the options of its choice columns, prints a `config.ts` block, saves `tools/.out/pull-<table>.json`. `--records` also takes n rows (check them for personal data). `--into` adds the table and choices to that mock data file. `--id-field` defaults to `<table>id` (activities such as `task` use `activityid`). | pac |
 | `pnpm dv:access [email] [--roles "A,B"] [--env <url>]` | checks a user (default: you): exists, enabled, has the roles directly or through a team (default `System Customizer`), and the project's publisher and solution exist | pac |
-| `pnpm dv:verify [--env <url>]` | checks that every web resource and button of `dist/deploy.json` and every flow of `flows/out/flows.json` exists, and that the flows are on. Exits 1 when something is missing. Cannot see whether a web resource was published. See [Deploy: verify](/docs/guide/6-ship/deploy/#5-verify). | pac |
+| `pnpm dv:verify [--flows] [--env <url>]` | checks that every web resource and button of `dist/deploy.json` and every flow of `flows/out/flows.json` exists, and that the flows are on. `--flows` checks only the flows of `flows/out/flows.json`, without requiring `dist/deploy.json` or web resources. Exits 1 when something is missing. Cannot see whether a web resource was published. See [Deploy: verify](/docs/guide/6-ship/deploy/#5-verify). | pac |
 | `pnpm test:dataverse` | checks every feature's `schema.ts` against the environment | pac |
 
 ## Flows

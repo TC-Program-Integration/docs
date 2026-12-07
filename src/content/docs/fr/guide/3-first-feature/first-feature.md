@@ -44,8 +44,15 @@ flowchart LR
 | 5 | Écrire les tests | `pnpm test` et `pnpm test:e2e` passent, avec vos tests inclus |
 | 6 | Construire `CharCounter` | il se trouve dans `page/char-counter/` de la fonctionnalité, est testé et apparaît sous les notes |
 | 7 | Écrire le flux d'alerte et ses tests | `pnpm flows:build` et `pnpm test:flows` passent |
-| 8 | Exécuter la vérification | `pnpm first-feature:check` affiche **READY** |
+| 8 | Exécuter la vérification | `pnpm first-feature:check` affiche **READY** (ou `--web` / `--flow` pour une seule partie) |
 | 9 | Montrer à votre mentor, puis déployer | une revue, puis la fonctionnalité et le flux fonctionnent dans l'environnement dev |
+
+:::note[Faire la partie 1 et la partie 2 séparément]
+Vous pouvez réaliser les deux parties ensemble ou l'une sans l'autre :
+- **Partie 1 seule** (étapes 1 à 6 : boîte de dialogue, `CharCounter`, tests web) : vérifiez avec `pnpm first-feature:check --web`.
+- **Partie 2 seule** (étapes 1 et 7 : flux d'alerte, sans boîte de dialogue) : lisez les noms de table dans [1. Le cahier des charges](/docs/fr/guide/3-first-feature/first-feature/01-brief/#où-vont-les-données), écrivez `flows/callback-alert/` et ses tests, puis vérifiez avec `pnpm first-feature:check --flow`.
+- **Les deux parties ensemble :** `pnpm first-feature:check`.
+:::
 
 ## Comment travailler
 

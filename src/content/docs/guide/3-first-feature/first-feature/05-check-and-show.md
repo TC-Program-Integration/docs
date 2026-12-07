@@ -9,11 +9,14 @@ sidebar:
 ## Step 8. Run the check
 
 ```powershell
-pnpm first-feature:check
+pnpm first-feature:check          # both parts (32 checks)
+pnpm first-feature:check --web    # part 1 only: dialog, component, web tests and build (21 checks)
+pnpm first-feature:check --flow   # part 2 only: alert flow, flow checks and flow build (11 checks)
 ```
 
 (`pnpm first-feature:check some-other-name` checks a feature with a different name; the flow folder is
-always `flows/callback-alert/`.) It does two things, in order.
+always `flows/callback-alert/`. `--flow` works without Part 1: it uses `<prefix>_callbackrequest`
+from `flows/solution.json`, or pass `--table <name>`.) It does two things, in order.
 
 **1. Your files.** It looks at the files and prints `ok` or `TODO` with what to do:
 
@@ -75,6 +78,16 @@ or `NOT READY: 2 of 32 checks left.` READY means "nothing is missing or broken".
 
 You are done when the check says READY, the review is finished, and the three requests above work
 in dev, flow included. Tell your mentor; then your first real task is next.
+
+:::note[Part 2 only (no dialog)]
+If you built only the alert flow:
+1. Create the table with `pnpm schema:init`, `pnpm schema:build` and **Schema as Code** (or by hand),
+   then run `pnpm test:dataverse` (it checks `dist/schema.json` even without a feature folder).
+2. Push the flow and verify it with `pnpm dv:verify --flows`.
+3. Test it live by adding *Callback request* rows directly in Power Apps (linked to a contact): a
+   Normal request (no run), an Urgent request (emails the owner), and an Urgent request for a
+   contact whose owner has no email (Failed run with `NoOwnerEmail`).
+:::
 
 ## When it does not work
 
