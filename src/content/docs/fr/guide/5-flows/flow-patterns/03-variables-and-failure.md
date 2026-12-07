@@ -24,7 +24,7 @@ Lisez une variable avec `@variables('Name')`. `pnpm flows:build` refuse toute va
 Les tours d'une boucle qui modifient une même variable doivent utiliser `concurrency=1`, sinon ils s'écrasent mutuellement.
 
 ```python
-from lib.flowkit import (
+from flowkit import (
     Flow, append_to_string, chain, compose, dataverse, foreach, increment_variable, init_variable, manual_trigger,
 )
 
@@ -61,7 +61,7 @@ possède déjà un `runAfter`. `parallel(ok("Start"), {"Branch_A": ..., "Branch_
 à chaque branche ; décompactez-le dans la chaîne avec `**`.
 
 ```python
-from lib.flowkit import Flow, chain, compose, manual_trigger, ok, parallel
+from flowkit import Flow, chain, compose, manual_trigger, ok, parallel
 
 flow = Flow(
     name="Two things at once",
@@ -85,7 +85,7 @@ handle, finally_=None)` construit les trois portées : `Try_<name>`, `Catch_<nam
 et `Finally_<name>` (s'exécute quoi qu'il arrive).
 
 ```python
-from lib.flowkit import (
+from flowkit import (
     Flow, compose, dataverse, dataverse_trigger, query, terminate_failed, try_catch,
 )
 

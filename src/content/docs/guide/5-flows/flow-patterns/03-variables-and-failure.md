@@ -24,7 +24,7 @@ Read one with `@variables('Name')`. `pnpm flows:build` refuses a variable used b
 Rounds of a loop that change one variable need `concurrency=1`, or they overwrite each other.
 
 ```python
-from lib.flowkit import (
+from flowkit import (
     Flow, append_to_string, chain, compose, dataverse, foreach, increment_variable, init_variable, manual_trigger,
 )
 
@@ -61,7 +61,7 @@ already has a `runAfter` where it is. `parallel(ok("Start"), {"Branch_A": ..., "
 same `after` to every branch for you; spread it into the chain with `**`.
 
 ```python
-from lib.flowkit import Flow, chain, compose, manual_trigger, ok, parallel
+from flowkit import Flow, chain, compose, manual_trigger, ok, parallel
 
 flow = Flow(
     name="Two things at once",
@@ -85,7 +85,7 @@ handle, finally_=None)` builds the three scopes: `Try_<name>`, `Catch_<name>` (r
 out) and `Finally_<name>` (runs whatever happened).
 
 ```python
-from lib.flowkit import (
+from flowkit import (
     Flow, compose, dataverse, dataverse_trigger, query, terminate_failed, try_catch,
 )
 

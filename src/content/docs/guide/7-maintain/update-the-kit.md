@@ -7,20 +7,24 @@ title: "Update the kit"
 > [release](/docs/guide/6-ship/release/)). **Result:** the new kit in your project, your own changes kept.
 > The other direction, a kit fix made in your project: [send kit changes back](/docs/guide/7-maintain/send-kit-changes-back/).
 
-The **kit** is everything projects share with the starter, in two parts:
+The **kit** is everything projects share with the starter, in three parts:
 
 - **The npm package** `@tc-program-integration/power-kit`: the core (`@core`), the UI kit (`@ui`) and
   the schema builders (`@schema-dsl`). It is a dependency in your `package.json`, installed in
   `node_modules` like any package, and its source is `packages/power-kit/` in the starter. You do not
   change it in your project: a change takes the road in
   [change the power-kit](/docs/guide/7-maintain/change-the-power-kit/) (starter, publish, update, use).
-- **The kit files**: `flows/lib/flowkit`, `tools/`, the test helpers, the configs and the workflows.
+- **The Python package** `power-flowkit`: flowkit, which your flows import as `flowkit`. It is pinned
+  in your `pyproject.toml` (`power-flowkit==<version>`), installed by `uv sync`, and its source is
+  `packages/flowkit/` in the starter. It takes the same road as the power-kit.
+- **The kit files**: the flow build (`flows/build-all.py`), `tools/`, the test helpers, the configs and the workflows.
   The starter's `kit.json` lists them (`include`, `exclude`). They live in your project like any
   other file: you can read and change them. Your `kit.json` remembers the version of each file you
   got (`files`), so an update knows what you changed.
 
-`pnpm kit:update` updates both: it copies the kit files and sets the package's version in
-`package.json`; `pnpm install` then fetches that version.
+`pnpm kit:update` updates all three: it copies the kit files, sets the npm package's version in
+`package.json` and pins `power-flowkit` in `pyproject.toml`; `pnpm install` and `uv sync` then fetch
+those versions.
 
 ## Check what you changed
 

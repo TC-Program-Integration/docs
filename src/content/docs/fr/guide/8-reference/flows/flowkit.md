@@ -2,11 +2,11 @@
 title: "flowkit"
 ---
 
-> **Référence.** Chaque assistant dans `flows/lib/flowkit/` ([où chacun se trouve](/docs/fr/guide/8-reference/flows/flowkit-layout/)). Un fichier de flux, `flows/<name>/flow.py`, importe
-> ce qu'il utilise (`from lib.flowkit import Flow, chain, recurrence`) et définit `flow = Flow(...)`.
+> **Référence.** Chaque assistant dans `packages/flowkit/src/flowkit/` ([où chacun se trouve](/docs/fr/guide/8-reference/flows/flowkit-layout/)). Un fichier de flux, `flows/<name>/flow.py`, importe
+> ce qu'il utilise (`from flowkit import Flow, chain, recurrence`) et définit `flow = Flow(...)`.
 > Comment en écrire un : [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/).
 
-Le XML de la solution se trouve dans `flows/templates/*.xml` (rempli avec des `${placeholders}`), et non en Python ;
+Le XML de la solution se trouve dans `packages/flowkit/src/flowkit/templates/*.xml` (rempli avec des `${placeholders}`), et non en Python ;
 modifiez ces fichiers pour changer ce que contient le paquet.
 
 Chaque assistant d'action retourne un dictionnaire simple au format de définition de Power Automate. Les assistants qui
@@ -136,7 +136,7 @@ filtre OData dont les apostrophes sont échappées. Les expressions elles-mêmes
 
 ## Vérifications
 
-`check(definition)` retourne une liste triée de problèmes (`flows/lib/flowkit/check/`) ;
+`check(definition)` retourne une liste triée de problèmes (`packages/flowkit/src/flowkit/check/`) ;
 `Solution.build` lève `FlowCheckError` avec ceux-ci et `pnpm flows:build` s'arrête. Chaque règle détecte
 une erreur que Power Automate ne signalerait qu'à l'enregistrement ou à l'exécution :
 
@@ -159,7 +159,7 @@ une erreur que Power Automate ne signalerait qu'à l'enregistrement ou à l'exé
 | `items('<Loop>')` utilisé en dehors de cette boucle | `items('<Loop>'): used outside the '<Loop>' loop` |
 
 Les expressions sont toute chaîne commençant par `@` (sauf `@@`) et tout `@{...}` à l'intérieur d'une chaîne.
-Les fonctions connues se trouvent dans `flows/lib/flowkit/check/functions.py` ; si Power Automate en ajoute une, ajoutez-la
+Les fonctions connues se trouvent dans `packages/flowkit/src/flowkit/check/functions.py` ; si Power Automate en ajoute une, ajoutez-la
 à cet endroit. Comment corriger chaque problème : [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/#3-compiler-et-vérifier).
 
 ## Variables d'environnement

@@ -18,7 +18,7 @@ The schema is written with the builders of `@schema-dsl`. Their full list and op
 | `globalChoice(project, name, display, values)`, `localChoice(...)` | Option sets shared by columns, or owned by one column |
 | `validate(schema)`, `serialize(schema, generatedBy)` | Used by the build to check the schema and write `dist/schema.json` |
 
-## 2. `flowkit` (`flows/lib/flowkit/`)
+## 2. `flowkit` (`packages/flowkit/src/flowkit/`)
 
 | Element | Bilingual parameters and role |
 |---|---|
@@ -26,8 +26,8 @@ The schema is written with the builders of `@schema-dsl`. Their full list and op
 | `EnvironmentVariable(schema_name, display_name, *, display_name_fr=None, description=None, description_fr=None, default_value=None)` | Defines a typed environment variable with `1033` and `1036` labels |
 | `Solution(unique_name, display_name, *, display_name_fr=None, publisher_display_name_fr=None, ...)` | Packages the flows and variables into an unmanaged and a managed solution `.zip`, with a bilingual `Solution.xml` |
 | `dataverse_trigger(...)` | The trigger on row creation, update or deletion in Dataverse (see [Flow patterns](/docs/guide/5-flows/flow-patterns/)) |
-| `dataverse.*`, `office365.*`, `teams.*`, `http.*` | Typed actions for the standard connectors (the connector modules under `flows/lib/flowkit/connectors/`) |
-| `condition`, `switch`, `foreach`, `do_until`, `scope`, `try_catch`, `terminate_failed` | Flow control and structured error handling (`flows/lib/flowkit/actions/control.py`, `errors.py`) |
+| `dataverse.*`, `office365.*`, `teams.*`, `http.*` | Typed actions for the standard connectors (the connector modules under `packages/flowkit/src/flowkit/connectors/`) |
+| `condition`, `switch`, `foreach`, `do_until`, `scope`, `try_catch`, `terminate_failed` | Flow control and structured error handling (`packages/flowkit/src/flowkit/actions/control.py`, `errors.py`) |
 | `choice_lookup(columns, ...)` | Reads the integer values of choices without magic numbers ([Flow expressions](/docs/guide/8-reference/flows/flow-expressions/)) |
 | `.expression` / `.interpolated` on an environment variable | Reads an environment variable in a flow expression |
 

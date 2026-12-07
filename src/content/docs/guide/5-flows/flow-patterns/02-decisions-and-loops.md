@@ -14,7 +14,7 @@ sidebar:
 a list of two values: an expression (`"@..."`) and what to compare it with.
 
 ```python
-from lib.flowkit import Flow, chain, compose, condition, dataverse, dataverse_trigger
+from flowkit import Flow, chain, compose, condition, dataverse, dataverse_trigger
 
 owner = "outputs('Get_owner')?['body/internalemailaddress']"
 
@@ -49,7 +49,7 @@ action outside, and `chain()` orders each side separately.
 value's **type**: a Choice column is a number, so the keys are integers.
 
 ```python
-from lib.flowkit import Flow, chain, compose, dataverse_trigger, switch
+from flowkit import Flow, chain, compose, dataverse_trigger, switch
 
 flow = Flow(
     name="Route by priority",
@@ -86,7 +86,7 @@ filters or maps. Inside them the element is `item()`.
 until a limit stops it, and you pay for every round.
 
 ```python
-from lib.flowkit import (
+from flowkit import (
     Flow, chain, condition, dataverse, delay, do_until, init_variable, manual_trigger, set_variable, terminate_failed,
 )
 

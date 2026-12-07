@@ -54,7 +54,7 @@ L'exemple lit un nouvel élément SharePoint, trouve le gestionnaire de son aute
 que lorsque l'élément a un auteur (`trigger_options`) ; un courriel en échec est réessayé deux fois (`with_options`).
 
 ```python
-from lib.flowkit import (
+from flowkit import (
     Flow, chain, get_manager, send_email, sharepoint_trigger, trigger_options, with_options,
 )
 
@@ -91,7 +91,7 @@ gestionnaire dans Microsoft Entra ID ; lorsque cela peut arriver, concevez le fl
 avec `connector(...)` :
 
 ```python
-from lib.flowkit import Flow, chain, connector, manual_trigger
+from flowkit import Flow, chain, connector, manual_trigger
 
 flow = Flow(
     name="Send a note",
@@ -122,7 +122,7 @@ de service, et indiquez aux destinataires de qui il provient.
 `table(source, {header: expression})` crée un tableau HTML (ou CSV) à partir d'un tableau de données, prêt pour le corps d'un courriel :
 
 ```python
-from lib.flowkit import Flow, chain, connector, dataverse, manual_trigger, table
+from flowkit import Flow, chain, connector, dataverse, manual_trigger, table
 
 flow = Flow(
     name="Email the open tasks",

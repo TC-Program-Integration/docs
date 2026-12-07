@@ -43,7 +43,7 @@ problems = f"variables('{PROBLEMS}')"
 ```python
 """Étape 1 : les visites planifiées qui sont plus anciennes que la date limite."""
 
-from lib.flowkit import dataverse, init_variable
+from flowkit import dataverse, init_variable
 
 from ..expressions import cutoff
 from ..settings import PROBLEMS, VISIT_SET
@@ -65,7 +65,7 @@ list_stale_visits = dataverse(
 ```python
 """Étape 2 : fermer chaque visite périmée. Une écriture échouée est consignée et la boucle continue."""
 
-from lib.flowkit import catch, chain, dataverse, foreach
+from flowkit import catch, chain, dataverse, foreach
 
 from ..expressions import context, stale_rows, visit
 from ..settings import PROBLEMS, VISIT_SET
@@ -92,7 +92,7 @@ for_each_visit = foreach(
 ```python
 """Étape 3 : faire échouer l'exécution en listant chaque problème lorsqu'il y en a eu un."""
 
-from lib.flowkit import condition, terminate_with_list
+from flowkit import condition, terminate_with_list
 
 from ..expressions import problems
 from ..settings import PROBLEMS
@@ -108,7 +108,7 @@ if_any_problems = condition(
 ```python
 """Ferme une fois par jour toutes les visites de site planifiées de plus de 30 jours."""
 
-from lib.flowkit import Flow, chain, recurrence
+from flowkit import Flow, chain, recurrence
 
 from .expressions import FOR_EACH_VISIT, LIST_STALE
 from .steps.close import for_each_visit

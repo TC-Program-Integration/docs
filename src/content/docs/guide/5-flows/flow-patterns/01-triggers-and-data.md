@@ -26,7 +26,7 @@ A flow has exactly one trigger. It decides **when a run starts** and what the fi
 the default is Eastern. `hours` and `minutes` pin the time of a daily or weekly run.
 
 ```python
-from lib.flowkit import Flow, chain, compose, recurrence
+from flowkit import Flow, chain, compose, recurrence
 
 flow = Flow(
     name="Monday digest",
@@ -40,7 +40,7 @@ flow = Flow(
 starts no run at all, so the run history and the request quota only count real work.
 
 ```python
-from lib.flowkit import Flow, chain, compose, dataverse_trigger
+from flowkit import Flow, chain, compose, dataverse_trigger
 
 flow = Flow(
     name="Escalated case",
@@ -75,7 +75,7 @@ The trigger takes the **logical** name (`contact`). Look both up with `pnpm dv:q
 | `GetItem` | `entityName`, `recordId`, `$select`, `$expand` | `@outputs('Name')?['body/<column>']` is one value |
 
 ```python
-from lib.flowkit import Flow, chain, compose, dataverse, foreach, manual_trigger
+from flowkit import Flow, chain, compose, dataverse, foreach, manual_trigger
 
 flow = Flow(
     name="Open tasks of an account",
@@ -118,7 +118,7 @@ What to remember when reading:
   switch on pagination, which the helper does not set: pass it on the action itself.
 
 ```python
-from lib.flowkit import connector
+from flowkit import connector
 
 list_all = connector(
     "shared_commondataserviceforapps",
@@ -143,7 +143,7 @@ SharePoint lists are read with `sharepoint_items(site, list_id)`, which already 
 ([flowkit](/docs/guide/8-reference/flows/flowkit/#connector-actions)); `update_row` is `UpdateOnlyRecord`.
 
 ```python
-from lib.flowkit import Flow, chain, dataverse, dataverse_trigger
+from flowkit import Flow, chain, dataverse, dataverse_trigger
 
 flow = Flow(
     name="Follow-up task",

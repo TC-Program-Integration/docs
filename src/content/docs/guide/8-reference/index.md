@@ -58,7 +58,7 @@ flowchart TD
 |---|---|
 | [flowkit](/docs/guide/8-reference/flows/flowkit/) | Python DSL for Power Automate cloud flows: `Flow`, `chain`, triggers, and connector actions |
 | [flowkit options](/docs/guide/8-reference/flows/flowkit-options/) | Action options (`retries`, `timeout`, `secure`), trigger options, and condition builders |
-| [flowkit layout](/docs/guide/8-reference/flows/flowkit-layout/) | Internal module structure of `flows/lib/flowkit/` for contributors and maintainers |
+| [flowkit layout](/docs/guide/8-reference/flows/flowkit-layout/) | Internal module structure of `packages/flowkit/src/flowkit/` for contributors and maintainers |
 | [Flow expressions](/docs/guide/8-reference/flows/flow-expressions/) | Power Automate workflow definition expressions syntax and built-in functions |
 
 ### [Tools](/docs/guide/8-reference/tools/overview/)

@@ -64,7 +64,7 @@ CONTACT_COLUMN = "pidev_contact"      # the lookup column
 `flows/callback-alert/flow.py`: the trigger, the reads, the decision and the failure path.
 
 ```python
-from lib.flowkit import Flow, dataverse_trigger, terminate_failed, try_catch
+from flowkit import Flow, dataverse_trigger, terminate_failed, try_catch
 from settings import PRIORITY_URGENT, TABLE
 
 def build() -> Flow:

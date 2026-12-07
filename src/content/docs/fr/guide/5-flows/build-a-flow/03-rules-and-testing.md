@@ -54,23 +54,23 @@ avant qu'un flux ne passe en prod.
 
 ## Tester le flux
 
-`pnpm test:flows` exécute chaque `test_*.py` sous `flows/` (ceux du kit dans `flows/tests/`, ceux du projet près de ses flux) : les tests propres au kit, les extraits de
-[Modèles de flux](/docs/fr/guide/5-flows/flow-patterns/), et les vôtres. Lorsque vous modifiez flowkit (`flows/lib/flowkit/`),
-ces tests vérifient également que les exemples continuent de passer `check()`. Un test n'est trouvé que dans un dossier que Python peut
+`pnpm test:flows` exécute chaque `test_*.py` sous `flows/` (ceux du kit dans `flows/tests/`, ceux du projet près de ses flux) : les tests de la construction des flux, les extraits de
+[Modèles de flux](/docs/fr/guide/5-flows/flow-patterns/), et les vôtres. Les tests propres à flowkit s'exécutent dans le gabarit de départ, où se trouve
+son code source (`packages/flowkit/`), et `pnpm test:flows` les y exécute aussi. Un test n'est trouvé que dans un dossier que Python peut
 importer : un dossier doté d'un fichier `__init__.py` et sans tiret dans son nom, donc pas directement dans un dossier `flows/<my-flow>/` ;
 `commands.test.ts` échoue lorsqu'un fichier de test risque d'être ignoré.
 
 Lorsque votre flux comporte une logique qui mérite d'être figée par des tests, ajoutez un test dans `flows/tests/`, nommé `test_<your flow>.py`. Chargez le
 flux et vérifiez ce qui compte : qu'il passe `check()`, le déclencheur et son filtre, l'ordre des étapes, les champs
 d'un courriel, le chemin d'échec. `FLOWS` (depuis `tests.helpers`) désigne le dossier `flows/`. Les tests sont exécutés depuis
-`flows/`, de sorte que `lib.flowkit` et `tests.helpers` s'importent sans aucune configuration.
+`flows/`, de sorte que `tests.helpers` et vos modules `lib` s'importent sans aucune configuration ; `flowkit` est un paquet installé.
 
 ```python
 """Tests pour le flux my-flow (flows/tests/test_my_flow.py)."""
 
 import unittest
 
-from lib.flowkit import check, load_flow
+from flowkit import check, load_flow
 from tests.helpers import FLOWS
 
 class MyFlowTest(unittest.TestCase):

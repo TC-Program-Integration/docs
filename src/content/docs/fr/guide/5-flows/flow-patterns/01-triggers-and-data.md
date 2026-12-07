@@ -26,7 +26,7 @@ Un flux possède exactement un déclencheur. Il détermine **quand une exécutio
 la valeur par défaut est l'heure de l'Est. `hours` et `minutes` fixent l'heure d'une exécution quotidienne ou hebdomadaire.
 
 ```python
-from lib.flowkit import Flow, chain, compose, recurrence
+from flowkit import Flow, chain, compose, recurrence
 
 flow = Flow(
     name="Monday digest",
@@ -40,7 +40,7 @@ flow = Flow(
 ne démarre aucune exécution, de sorte que l'historique des exécutions et le quota de requêtes ne comptabilisent que le travail réel.
 
 ```python
-from lib.flowkit import Flow, chain, compose, dataverse_trigger
+from flowkit import Flow, chain, compose, dataverse_trigger
 
 flow = Flow(
     name="Escalated case",
@@ -75,7 +75,7 @@ Le déclencheur prend le nom **logique** (`contact`). Recherchez les deux avec `
 | `GetItem` | `entityName`, `recordId`, `$select`, `$expand` | `@outputs('Name')?['body/<column>']` est une seule valeur |
 
 ```python
-from lib.flowkit import Flow, chain, compose, dataverse, foreach, manual_trigger
+from flowkit import Flow, chain, compose, dataverse, foreach, manual_trigger
 
 flow = Flow(
     name="Open tasks of an account",
@@ -118,7 +118,7 @@ flow = Flow(
   activez la pagination, ce que l'assistant ne règle pas : passez-la directement sur l'action.
 
 ```python
-from lib.flowkit import connector
+from flowkit import connector
 
 list_all = connector(
     "shared_commondataserviceforapps",
@@ -143,7 +143,7 @@ Les listes SharePoint se lisent avec `sharepoint_items(site, list_id)`, qui gèr
 ([flowkit](/docs/fr/guide/8-reference/flows/flowkit/#actions-de-connecteur)) ; `update_row` correspond à `UpdateOnlyRecord`.
 
 ```python
-from lib.flowkit import Flow, chain, dataverse, dataverse_trigger
+from flowkit import Flow, chain, dataverse, dataverse_trigger
 
 flow = Flow(
     name="Follow-up task",

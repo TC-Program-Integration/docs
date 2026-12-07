@@ -20,7 +20,7 @@ et encore, jusqu'à ce que la plateforme limite son débit. Utilisez les deux d�
 2. **Une condition sur l'état**, afin qu'une deuxième exécution ne trouve rien à faire (le statut est déjà « Done »).
 
 ```python
-from lib.flowkit import Flow, chain, condition, compose, dataverse, dataverse_trigger
+from flowkit import Flow, chain, condition, compose, dataverse, dataverse_trigger
 
 flow = Flow(
     name="Mark as reviewed",
@@ -53,7 +53,7 @@ Les déclencheurs peuvent se déclencher deux fois, et vous relancerez parfois �
 d'abord vérifier si l'élément existe déjà :
 
 ```python
-from lib.flowkit import Flow, chain, condition, dataverse, dataverse_trigger
+from flowkit import Flow, chain, condition, dataverse, dataverse_trigger
 
 flow = Flow(
     name="One welcome task per contact",

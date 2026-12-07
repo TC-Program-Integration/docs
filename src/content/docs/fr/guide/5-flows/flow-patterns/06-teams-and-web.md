@@ -14,7 +14,7 @@ les connecteurs modifient leurs paramètres de temps à autre. Pour un simple me
 channel_id, message)` écrit la première action pour vous ; les approbations n'ont pas d'assistant.
 
 ```python
-from lib.flowkit import Flow, chain, connector, manual_trigger
+from flowkit import Flow, chain, connector, manual_trigger
 
 flow = Flow(
     name="Ask a manager",
@@ -61,7 +61,7 @@ exécute ou possède le flux a besoin d'une licence qui les inclut. Renseignez-v
 des valeurs nommées à lire.
 
 ```python
-from lib.flowkit import Flow, chain, compose, http, manual_trigger, parse_json
+from flowkit import Flow, chain, compose, http, manual_trigger, parse_json
 
 flow = Flow(
     name="Look up a postcode",
@@ -104,9 +104,10 @@ exécutions. Utilisez une connexion ou une variable d'environnement, et sécuris
 Les assistants existants (déclencheurs pour SharePoint et Outlook, actions Outlook, Teams et Office 365 Users, lignes
 Dataverse, constructeurs de conditions, nouvelles tentatives et autres options) figurent dans la [référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/).
 
-Lorsque vous ajoutez un assistant à `flows/lib/flowkit/` pour quelque chose que votre équipe utilise souvent, accompagnez-le d'un test dans
-le dossier correspondant de `flows/tests/` (`actions/`, `connectors/` ou `triggers/`) et d'une ligne dans la
-[référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/). La disposition est décrite dans [disposition de flowkit](/docs/fr/guide/8-reference/flows/flowkit-layout/).
+Un assistant que votre équipe utilise souvent a sa place dans flowkit : ajoutez-le dans `packages/flowkit/src/flowkit/` du gabarit de départ, avec un test dans
+le dossier correspondant de `packages/flowkit/tests/` (`actions/`, `connectors/` ou `triggers/`) et une ligne dans la
+[référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/), puis publiez-le et mettez votre projet à jour
+([Change the power-kit](/docs/guide/7-maintain/change-the-power-kit/), en anglais). La disposition est décrite dans [disposition de flowkit](/docs/fr/guide/8-reference/flows/flowkit-layout/).
 
 ---
 

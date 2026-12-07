@@ -2,11 +2,11 @@
 title: "flowkit"
 ---
 
-> **Reference.** Every helper in `flows/lib/flowkit/` ([where each one lives](/docs/guide/8-reference/flows/flowkit-layout/)). A flow file, `flows/<name>/flow.py`, imports
-> what it uses (`from lib.flowkit import Flow, chain, recurrence`) and defines `flow = Flow(...)`.
+> **Reference.** Every helper in `packages/flowkit/src/flowkit/` ([where each one lives](/docs/guide/8-reference/flows/flowkit-layout/)). A flow file, `flows/<name>/flow.py`, imports
+> what it uses (`from flowkit import Flow, chain, recurrence`) and defines `flow = Flow(...)`.
 > How to write one: [Build a flow](/docs/guide/5-flows/build-a-flow/).
 
-The solution's XML is in `flows/templates/*.xml` (filled with `${placeholders}`), not in Python;
+The solution's XML is in `packages/flowkit/src/flowkit/templates/*.xml` (filled with `${placeholders}`), not in Python;
 edit those files to change what the package contains.
 
 Every action helper returns a plain dict in Power Automate's definition format. Helpers that
@@ -136,7 +136,7 @@ OData filter with its quotes escaped. The expressions themselves are Power Autom
 
 ## Checks
 
-`check(definition)` returns a sorted list of problems (`flows/lib/flowkit/check/`);
+`check(definition)` returns a sorted list of problems (`packages/flowkit/src/flowkit/check/`);
 `Solution.build` raises `FlowCheckError` with them and `pnpm flows:build` stops. Each rule catches
 a mistake Power Automate would only report at save or run time:
 
@@ -159,7 +159,7 @@ a mistake Power Automate would only report at save or run time:
 | `items('<Loop>')` used outside that for each | `items('<Loop>'): used outside the '<Loop>' loop` |
 
 Expressions are every string that starts with `@` (not `@@`) and every `@{...}` inside a string.
-The known functions are in `flows/lib/flowkit/check/functions.py`; if Power Automate adds one, add it
+The known functions are in `packages/flowkit/src/flowkit/check/functions.py`; if Power Automate adds one, add it
 there. How to fix each problem: [Build a flow](/docs/guide/5-flows/build-a-flow/#3-build-and-check).
 
 ## Environment variables

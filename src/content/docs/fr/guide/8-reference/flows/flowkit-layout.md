@@ -2,9 +2,9 @@
 title: "Structure de flowkit"
 ---
 
-> **Référence.** Où se trouve chaque assistant de `flows/lib/flowkit/`, lorsque vous en ajoutez ou en modifiez un. Pour les utiliser :
+> **Référence.** Où se trouve chaque assistant de flowkit (`packages/flowkit/src/flowkit/` du gabarit de départ, publié comme `power-flowkit`), lorsque vous en ajoutez ou en modifiez un. Pour les utiliser :
 > [flowkit](/docs/fr/guide/8-reference/flows/flowkit/) et [Options de flowkit](/docs/fr/guide/8-reference/flows/flowkit-options/). Un fichier de flux importe tout depuis
-> `lib.flowkit` ; les paquets ci-dessous ne servent qu'à organiser le code.
+> `flowkit` ; les paquets ci-dessous ne servent qu'à organiser le code.
 
 | Paquet | Contient |
 |---|---|

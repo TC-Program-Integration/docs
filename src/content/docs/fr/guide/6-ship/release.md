@@ -83,7 +83,7 @@ vierge :
 Il dispose de 30 minutes. S'il échoue, le journal d'exécution montre l'étape en cause ; corrigez-la, puis créez une nouvelle version (`pnpm version patch`)
 et poussez-la.
 
-## 4. Dans le gabarit de départ : publier le paquet du kit
+## 4. Dans le gabarit de départ : publier les paquets du kit
 
 Le socle (`@core`), le kit d'interface (`@ui`) et les constructeurs de schéma (`@schema-dsl`) du gabarit de départ constituent le paquet npm
 `@tc-program-integration/power-kit` (`packages/power-kit/`). `pnpm version` lui attribue la version du gabarit de départ, de sorte que le kit et le paquet
@@ -94,8 +94,17 @@ en tant que membre de l'organisation npm) :
 pnpm --filter @tc-program-integration/power-kit publish
 ```
 
-Le paquet est public : comme cette documentation, il ne renferme aucune adresse d'environnement, aucun identifiant, aucun nom ni aucune clé.
-Publiez-le avant que les projets exécutent `pnpm kit:update`, puisque leur `pnpm install` télécharge cette version.
+flowkit est le paquet Python `power-flowkit` (`packages/flowkit/`), auquel `pnpm version` attribue la même version.
+Construisez-le et publiez-le sur PyPI (cela requiert un jeton d'API PyPI d'une personne responsable du projet ; uv le demande,
+ou le lit dans `UV_PUBLISH_TOKEN`) :
+
+```powershell
+uv build --package power-flowkit --clear -o packages/flowkit/dist
+uv publish packages/flowkit/dist/*
+```
+
+Les paquets sont publics : comme cette documentation, ils ne renferment aucune adresse d'environnement, aucun identifiant, aucun nom ni aucune clé.
+Publiez-les avant que les projets exécutent `pnpm kit:update`, puisque leurs `pnpm install` et `uv sync` téléchargent cette version.
 Une version publiée ne peut pas être modifiée : tout correctif exige une nouvelle version.
 
 ## En cas d'échec

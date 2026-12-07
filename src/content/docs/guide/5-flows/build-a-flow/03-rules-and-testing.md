@@ -54,23 +54,23 @@ before a flow goes to prod.
 
 ## Test it
 
-`pnpm test:flows` runs every `test_*.py` under `flows/` (the kit's in `flows/tests/`, the project's next to its flows): the kit's own tests, the snippets of
-[Flow patterns](/docs/guide/5-flows/flow-patterns/), and yours. When you change flowkit (`flows/lib/flowkit/`),
-these tests also check that the examples still pass `check()`. A test is found only in a folder Python can
+`pnpm test:flows` runs every `test_*.py` under `flows/` (the kit's in `flows/tests/`, the project's next to its flows): the flow build's tests, the snippets of
+[Flow patterns](/docs/guide/5-flows/flow-patterns/), and yours. flowkit's own tests run in the starter, where its source is
+(`packages/flowkit/`), and there `pnpm test:flows` also runs them. A test is found only in a folder Python can
 import: one with an `__init__.py` and no dash in its name, so not in a `flows/<my-flow>/` folder itself;
 `commands.test.ts` fails when a test file would be skipped.
 
 When your flow has logic worth pinning, add a test in `flows/tests/`, named `test_<your flow>.py`. Load the
 flow and assert what matters: that it passes `check()`, the trigger and its filter, the order of steps, the fields
 of an email, the failure path. `FLOWS` (from `tests.helpers`) is the `flows/` folder. The tests are run from
-`flows/`, so `lib.flowkit` and `tests.helpers` import without any setup.
+`flows/`, so `tests.helpers` and your `lib` modules import without any setup; `flowkit` is an installed package.
 
 ```python
 """Tests for the my-flow flow (flows/tests/test_my_flow.py)."""
 
 import unittest
 
-from lib.flowkit import check, load_flow
+from flowkit import check, load_flow
 from tests.helpers import FLOWS
 
 class MyFlowTest(unittest.TestCase):

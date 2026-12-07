@@ -2,7 +2,7 @@
 title: "flowkit options"
 ---
 
-> **Reference.** Run options for actions and triggers, and the condition builders, of `flows/lib/flowkit/`.
+> **Reference.** Run options for actions and triggers, and the condition builders, of `packages/flowkit/src/flowkit/`.
 > The other helpers: [flowkit](/docs/guide/8-reference/flows/flowkit/).
 
 ## Action options
