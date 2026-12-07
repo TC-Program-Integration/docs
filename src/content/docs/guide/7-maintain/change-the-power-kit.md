@@ -59,7 +59,7 @@ npm view @tc-program-integration/power-kit version   # a few minutes later: the 
 
 # power-flowkit
 uv version --bump patch                              # or minor
-git commit -am "x.y.z"; git tag vx.y.z               # the version uv printed
+git commit -am "x.y.z"; git tag -a vx.y.z -m x.y.z  # the version uv printed; annotated, so it is pushed
 git push --follow-tags                               # GitHub checks, then publishes to PyPI
 (irm https://pypi.org/pypi/power-flowkit/json).info.version
 ```
