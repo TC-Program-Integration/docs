@@ -18,7 +18,7 @@ means you can start; otherwise run `setup.cmd` again, or send the report to your
 ## Step 2. Create the feature
 
 ```powershell
-pnpm new:feature callback-request "Callback request"
+pnpm new:feature callback-request "Callback request" "Demande de rappel"
 pnpm test
 pnpm dev
 ```
@@ -47,13 +47,19 @@ Dataverse names live in `config.ts` and nowhere else.
    ```ts
    export const CallbackRequestConfig = {
      pageWebResource: `${WEB_RESOURCE_PREFIX}_callback_request_page.html`, // prefix injected by the build
-     dialogTitle: "Callback request",
+     dialogTitle: { en: "Callback request", fr: "Demande de rappel" },
      target: {
        table: "pidev_callbackrequest",
-       columns: { topic: "pidev_topic", priority: "pidev_priority", preferredDate: "pidev_preferreddate", phone: "pidev_phone", notes: "pidev_notes" },
+       columns: {
+         topic: "pidev_topic",
+         priority: "pidev_priority",
+         preferredDate: "pidev_preferreddate",
+         phone: "pidev_phone",
+         notes: "pidev_notes",
+       },
      },
      // The lookup that links the request to the contact, as "<NavigationProperty>@odata.bind"
-     sourceBinding: (sourceTable: string) => "pidev_Contact@odata.bind",
+     sourceBinding: (_sourceTable: string) => "pidev_Contact@odata.bind",
      priority: { urgent: 2 }, // the Urgent value, named here, never a bare 2 in the rules
    } as const;
    ```
@@ -83,8 +89,8 @@ Dataverse names live in `config.ts` and nowhere else.
    ```
 
 4. **The button**: in `webresources.config.mjs`, add
-   `"callback-request": { label: "Callback request", table: "contact" }` to `buttons`
-   ([how](/docs/guide/4-build/build-a-feature/#6-describe-the-command-button)). The build turns it into
+   `"callback-request": { label: "Callback request", labelFr: "Demande de rappel", table: "contact" }`
+   to `buttons` ([how](/docs/guide/4-build/build-a-feature/#6-describe-the-command-button)). The build turns it into
    the button you create in dev in step 9.
 5. Reload the preview. If the priority list says "Loading..." forever, the mock choice key
    (`"<table>.<column>"`) does not match `config.ts`.
@@ -96,14 +102,22 @@ they still test a *task*. You rewrite them in [step 5](/docs/guide/3-first-featu
 
 Work in this order; the preview shows each step working before the next.
 
-1. **`page/fields.ts`**: describe the five fields with the builders (`text`, `choice`, `date`). Ids:
-   `topic`, `priority`, `preferredDate`, `phone`, `notes`. The notes field has `rows` but no
-   `maxLength` (see rule 5). The phone is `required`; the page decides when it counts.
-2. **`logic/rules.ts`**: the values interface, then `validate(values, today)` returning the first
-   problem as `{ field, message }`, or `null`. Pass today's date in as a parameter, so a test can pin
-   it. Put the phone check in its own small exported function; it is easy to test alone.
+1. **`page/fields.ts`**: describe the five fields with the builders (`text`, `choice`, `date`), keeping
+   bilingual `{ en, fr }` labels and placeholders. Ids: `topic`, `priority`, `preferredDate`, `phone`,
+   `notes`. The notes field has `rows` but no `maxLength` (see rule 5). The phone is `required`; the
+   page decides when it counts.
+2. **`logic/rules.ts`**: the values interface, exported length constants (`MAX_TOPIC = 100`,
+   `MAX_NOTES = 500`), then `validate(values, today, language)` returning the first problem as
+   `{ field, message }`, or `null`. Pass today's date in as a parameter, so a test can pin it, and
+   keep the `language: RuleLanguage = "en"` parameter from the scaffold so error messages switch
+   with the language switch. Put the phone check in its own small exported function; it is easy to
+   test alone.
 3. **`page/CallbackRequestPage.tsx`**:
    - `toValues` and `toPayload` map the form to the rules' values and to the columns;
+   - every code and test file must stay at or below the [175-line limit](/docs/guide/8-reference/project/conventions/)
+     (`test/unit/file-length.test.ts` checks this). Because the scaffold page starts around 153
+     lines, move `toValues` and `toPayload` into a sibling `page/payload.ts` (or extract a small
+     form component in `page/`) before adding the new fields and `isVisible`;
    - one `isVisible(name)` function says whether a field is shown. Give it to **both**
      `FormContext` (then `<Field name="phone" />` draws nothing while it is hidden) and
      `checkRequired`, so a hidden field is never required

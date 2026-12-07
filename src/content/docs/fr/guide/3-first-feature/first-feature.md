@@ -3,8 +3,8 @@ title: "Votre première fonctionnalité"
 ---
 
 > **Pour :** un nouvel étudiant qui a terminé l'[installation](/docs/fr/guide/2-set-up/01-install/).
-> **Résultat :** une boîte de dialogue **Demande de rappel** (*Callback request*) testée et le **flux** qui y réagit, construits par vous, et une
-> vérification qui affiche **READY**. **Durée :** environ une journée, avec un mentor à proximité.
+> **Résultat :** une boîte de dialogue bilingue **Demande de rappel** (*Callback request*) testée et le **flux** qui y réagit, construits par vous, et une
+> vérification qui affiche **READY**. **Durée :** deux à trois jours, avec un mentor à proximité (partie 1 : boîte de dialogue, composant et tests ; partie 2 : flux d'alerte et déploiement en dev).
 
 L'exemple guidé dans [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) montre comment une fonctionnalité est
 construite. Cet exercice prouve que **vous** savez en construire une : une tâche différente, avec une description
@@ -13,7 +13,7 @@ révisé le code, vous êtes prêt pour une vraie tâche.
 
 ## La tâche en un paragraphe
 
-Sur le formulaire d'un **contact**, une commande ouvre une boîte de dialogue qui crée une **Demande de rappel** (*Callback request*) liée à ce
+Sur le formulaire d'un **contact**, une commande ouvre une boîte de dialogue bilingue (anglais et français) qui crée une **Demande de rappel** (*Callback request*) liée à ce
 contact : un sujet, une priorité, une date préférée, un numéro de téléphone (demandé uniquement pour une demande urgente) et des
 notes. Ses règles sont simples mais réalistes : des longueurs maximales, une date qui ne peut pas être dans le passé, un numéro de téléphone qui
 ressemble à un vrai numéro. Vous construisez aussi un petit composant à vous : un compteur de caractères sous les
@@ -55,7 +55,7 @@ flowchart LR
   est l'objectif ; coller le code de *Site visit* ne correspond pas à cette tâche.
 - Travaillez par petites étapes et lancez `pnpm test` après chacune. Un test rouge que vous venez de provoquer est le plus facile à corriger.
 - Gardez `pnpm dev` en cours d'exécution et `http://localhost:5600/?feature=callback-request` ouvert : la page se
-  recharge à chaque enregistrement, et les tests unitaires se relancent dans le même terminal.
+  recharge à chaque enregistrement. Exécutez `pnpm test:watch` dans un deuxième terminal si vous souhaitez que les tests unitaires se relancent aussi à l'enregistrement.
 - Bloqué pendant plus d'une demi-heure sur un point ? Demandez de l'aide. Indiquez ce que vous attendiez, ce qui s'est produit et collez
   le message d'erreur.
 

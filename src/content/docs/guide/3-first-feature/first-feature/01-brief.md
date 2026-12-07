@@ -8,16 +8,18 @@ sidebar:
 
 ## What the user sees
 
-A command button **Callback request** on a contact's form opens a dialog titled **Callback request**.
-The user fills it in and saves; the dialog says it is saved and offers to open the new record.
+A command button **Callback request** (*Demande de rappel*) on a contact's form opens a bilingual
+(English and French) dialog titled **Callback request** (*Demande de rappel*), keeping the
+scaffold's language switch. The user fills it in and saves; the dialog says it is saved and offers
+to open the new record.
 
-| Field | Kind | Required | Notes |
-|---|---|---|---|
-| Topic | text | yes | up to 100 characters |
-| Priority | choice | no | Low, Normal, Urgent |
-| Preferred date | date | no | |
-| Phone | text | **only** for an Urgent request | shown only when the priority is Urgent |
-| Notes | text area, 4 rows | no | up to 500 characters; a character counter is shown under it |
+| Field | French label | Kind | Required | Notes |
+|---|---|---|---|---|
+| Topic | Sujet | text | yes | up to 100 characters |
+| Priority | Priorité | choice | no | Low / Basse, Normal / Normale, Urgent / Urgente |
+| Preferred date | Date souhaitée | date | no | |
+| Phone | Téléphone | text | **only** for an Urgent request | shown only when the priority is Urgent |
+| Notes | Notes | text area, 4 rows | no | up to 500 characters; a character counter is shown under it |
 
 ## The rules
 
@@ -71,16 +73,24 @@ A finished request, as the page sends it to the Web API (the ids are made up):
 
 The priority is the number `2`, not the text `Urgent`: the flow compares numbers too.
 
+:::note[Schema as Code]
+`pnpm schema:init` creates `schema/callback-request.ts` with this exact table (including the `0, 1, 2`
+priority values and French labels). In step 9 you can either push it with **Schema as Code** in
+XrmToolBox or create the table by hand in the maker portal.
+:::
+
 ## The small UI component
 
-`CharCounter` shows `123 / 500` under a text field and turns red, with the words "too long", when the
-text is longer than the limit. It takes two props, the text and the maximum, and knows nothing about
-notes or Dataverse. It lives in your feature, in `page/char-counter/`: built like a UI kit component, so it could
-move to the shared kit later if other pages need it.
+`CharCounter` shows `123 / 500` under a text field and turns red, adding ` (too long)` in English or
+` (trop long)` in French (via `useLanguage()` from `@ui`), when the text is longer than the limit.
+It takes two props, the text and the maximum, and knows nothing about notes or Dataverse. It lives in
+your feature, in `page/char-counter/`: built like a UI kit component, so it could move to the
+shared kit later if other pages need it.
 
 ## Done means
 
-- every rule above works in the preview;
+- every rule above works in the preview, and switching between English and French updates the title,
+  labels, choices, validation messages and `CharCounter` warning;
 - the unit tests cover each rule at its boundary (100 and 101 characters, today and yesterday, 6 and 7
   digits, 500 and 501 characters) and the page's behaviour;
 - one browser test follows an Urgent request from opening to saved;

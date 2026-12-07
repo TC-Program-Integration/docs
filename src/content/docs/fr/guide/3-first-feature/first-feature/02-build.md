@@ -18,7 +18,7 @@ signifie que vous pouvez commencer ; sinon, relancez `setup.cmd`, ou envoyez le 
 ## Étape 2. Créer la fonctionnalité
 
 ```powershell
-pnpm new:feature callback-request "Callback request"
+pnpm new:feature callback-request "Callback request" "Demande de rappel"
 pnpm test
 pnpm dev
 ```
@@ -46,13 +46,19 @@ Les noms Dataverse vivent dans `config.ts` et nulle part ailleurs.
    ```ts
    export const CallbackRequestConfig = {
      pageWebResource: `${WEB_RESOURCE_PREFIX}_callback_request_page.html`, // préfixe injecté par le build
-     dialogTitle: "Callback request",
+     dialogTitle: { en: "Callback request", fr: "Demande de rappel" },
      target: {
        table: "pidev_callbackrequest",
-       columns: { topic: "pidev_topic", priority: "pidev_priority", preferredDate: "pidev_preferreddate", phone: "pidev_phone", notes: "pidev_notes" },
+       columns: {
+         topic: "pidev_topic",
+         priority: "pidev_priority",
+         preferredDate: "pidev_preferreddate",
+         phone: "pidev_phone",
+         notes: "pidev_notes",
+       },
      },
      // La recherche qui lie la demande au contact, sous la forme "<NavigationProperty>@odata.bind"
-     sourceBinding: (sourceTable: string) => "pidev_Contact@odata.bind",
+     sourceBinding: (_sourceTable: string) => "pidev_Contact@odata.bind",
      priority: { urgent: 2 }, // la valeur Urgente, nommée ici, jamais un 2 nu dans les règles
    } as const;
    ```
@@ -82,8 +88,8 @@ Les noms Dataverse vivent dans `config.ts` et nulle part ailleurs.
    ```
 
 4. **Le bouton** : dans `webresources.config.mjs`, ajoutez
-   `"callback-request": { label: "Callback request", table: "contact" }` à `buttons`
-   ([comment faire](/docs/fr/guide/4-build/build-a-feature/#6-décrire-le-bouton-de-commande)). La compilation le transforme en
+   `"callback-request": { label: "Callback request", labelFr: "Demande de rappel", table: "contact" }`
+   à `buttons` ([comment faire](/docs/fr/guide/4-build/build-a-feature/#6-décrire-le-bouton-de-commande)). La compilation le transforme en
    bouton que vous créerez en dev à l'étape 9.
 5. Rechargez l'aperçu. Si la liste de priorités affiche « Loading... » indéfiniment, la clé de choix simulée
    (`"<table>.<column>"`) ne correspond pas à `config.ts`.
@@ -95,14 +101,15 @@ ils testent encore une *tâche*. Vous les réécrirez à l'[étape 5](/docs/fr/g
 
 Travaillez dans cet ordre ; l'aperçu montre chaque étape fonctionner avant la suivante.
 
-1. **`page/fields.ts`** : décrivez les cinq champs avec les constructeurs (`text`, `choice`, `date`). Identifiants :
+1. **`page/fields.ts`** : décrivez les cinq champs avec les constructeurs (`text`, `choice`, `date`), en conservant des libellés et des textes indicatifs bilingues `{ en, fr }`. Identifiants :
    `topic`, `priority`, `preferredDate`, `phone`, `notes`. Le champ des notes possède `rows`, mais pas
    `maxLength` (voir la règle 5). Le téléphone est `required` ; la page décide quand cela compte.
-2. **`logic/rules.ts`** : l'interface des valeurs, puis `validate(values, today)` qui retourne le premier
+2. **`logic/rules.ts`** : l'interface des valeurs, les constantes de longueur exportées (`MAX_TOPIC = 100`, `MAX_NOTES = 500`), puis `validate(values, today, language)` qui retourne le premier
    problème sous la forme `{ field, message }`, ou `null`. Passez la date du jour en paramètre, afin qu'un test puisse la
-   fixer. Placez la vérification du téléphone dans sa propre petite fonction exportée ; elle est facile à tester isolément.
+   fixer, et conservez le paramètre `language: RuleLanguage = "en"` du squelette pour que les messages suivent le sélecteur de langue. Placez la vérification du téléphone dans sa propre petite fonction exportée ; elle est facile à tester isolément.
 3. **`page/CallbackRequestPage.tsx`** :
    - `toValues` et `toPayload` font correspondre le formulaire aux valeurs des règles et aux colonnes ;
+   - chaque fichier de code et de test doit rester à ou sous la [limite de 175 lignes](/docs/fr/guide/8-reference/project/conventions/) (`test/unit/file-length.test.ts` le vérifie). Comme la page du squelette commence autour de 153 lignes, déplacez `toValues` et `toPayload` dans un fichier voisin `page/payload.ts` (ou extrayez un petit composant de formulaire dans `page/`) avant d'ajouter les nouveaux champs et `isVisible` ;
    - une seule fonction `isVisible(name)` indique si un champ est affiché. Passez-la **à la fois** à
      `FormContext` (ainsi `<Field name="phone" />` ne dessine rien tant qu'il est masqué) et à
      `checkRequired`, afin qu'un champ masqué ne soit jamais obligatoire

@@ -3,8 +3,8 @@ title: "Your first feature"
 ---
 
 > **For:** a new student who has finished the [setup](/docs/guide/2-set-up/01-install/).
-> **Result:** a tested **Callback request** dialog and the **flow** that reacts to it, built by you, and a
-> check that prints **READY**. **Time:** about a day, with a mentor nearby.
+> **Result:** a tested, bilingual **Callback request** dialog and the **flow** that reacts to it, built by you, and a
+> check that prints **READY**. **Time:** two to three days, with a mentor nearby (part 1: dialog, component and tests; part 2: alert flow and dev deploy).
 
 The worked example in [Build a feature](/docs/guide/4-build/build-a-feature/) shows how a feature is
 built. This exercise proves that **you** can build one: a different task, with a description
@@ -13,7 +13,7 @@ reviewed the code, you are ready for a real task.
 
 ## The task in one paragraph
 
-On a **contact**'s form, a command opens a dialog that creates a **Callback request** linked to that
+On a **contact**'s form, a command opens a bilingual (English and French) dialog that creates a **Callback request** linked to that
 contact: a topic, a priority, a preferred date, a phone number (only asked for an urgent request) and
 notes. Its rules are small but real: lengths, a date that cannot be in the past, a phone number that
 looks like one. You also build one small component of your own: a character counter under the
@@ -55,7 +55,8 @@ flowchart LR
   is the point; pasting the Site visit code does not fit this task.
 - Work in small steps and run `pnpm test` after each one. A red test you just caused is the easiest to fix.
 - Keep `pnpm dev` running and `http://localhost:5600/?feature=callback-request` open: the page
-  reloads on every save, and the unit tests rerun in the same terminal.
+  reloads on every save. Run `pnpm test:watch` in a second terminal if you want the unit tests to
+  rerun on save too.
 - Stuck for more than half an hour on one thing? Ask. Say what you expected, what happened, and paste
   the message.
 

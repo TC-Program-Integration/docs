@@ -15,14 +15,14 @@ watch the dev test, flow included.
 | Look at | Good |
 |---|---|
 | `config.ts` | every Dataverse name is here; the Urgent value is a named constant; no names elsewhere |
-| `logic/rules.ts` | pure functions; today's date is a parameter; messages say what to do; the limits are exported and used by the page |
-| `page/fields.ts` | specs only, no logic; `notes` has no `maxLength` (rule 5); ids are the ones the tests use |
-| `CallbackRequestPage.tsx` | one `isVisible` used by the layout and by `checkRequired`; `toPayload` is the only place columns are mapped; no `style={...}`, no HTML strings |
+| `logic/rules.ts` | pure functions; today's date is a parameter; bilingual EN/FR messages (`language` parameter); the limits are exported and used by the page |
+| `page/fields.ts` | specs only, no logic; bilingual `{ en, fr }` labels; `notes` has no `maxLength` (rule 5); ids are the ones the tests use |
+| `CallbackRequestPage.tsx` | one `isVisible` used by the layout and by `checkRequired`; `toPayload` (here or in `page/payload.ts` to stay under 175 lines) is the only place columns are mapped; no `style={...}`, no HTML strings |
 | unit tests | boundaries on both sides; names read as sentences; no test repeats the implementation |
 | the browser test | follows one user journey; reads the payload, not only the screen |
-| `flows/callback-alert/` | the filter is in the trigger; names only in `settings.py`; a condition, not a hope, for the missing email; every step inside the try scope; the catch ends with a Terminate |
+| `flows/callback-alert/` | the filter is in the trigger; names only in `settings.py`; relative `from .settings import ...` and module-level `flow = Flow(...)`; a condition, not a hope, for the missing email; every step inside the try scope; the catch ends with a Terminate |
 | `flows/tests/test_callback_alert.py` | order, trigger filter, email fields and both failure paths are asserted; it does not just re-read the flow's own constants |
-| `CharCounter` | knows nothing about notes or Dataverse; documented props; announced to screen readers; its own test |
+| `CharCounter` | knows nothing about notes or Dataverse; documented props; bilingual warning via `useLanguage()`; announced to screen readers; its own test |
 
 Ask the student to break one rule on purpose (change `100` to `101`) and show which test fails. If
 none does, the tests are not testing that rule.
@@ -55,7 +55,7 @@ READY output pasted, review comments fixed, dev test done. Record the date and t
 whatever your team uses for onboarding. The student's feature is an exercise, not part of the
 project: do not merge it. Keep the branch for reference, or delete it; on a shared branch, remove
 `callback-request` from `features` and `buttons` in `webresources.config.mjs`, its folders in
-`src/features/`, `test/` and `flows/`.
+`src/features/`, `test/` and `flows/` (and `schema/` if `pnpm schema:init` was run only for the exercise).
 
 ---
 

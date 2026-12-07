@@ -28,11 +28,11 @@ It cannot judge your code. It notices what is missing or still the scaffold:
 | It looks for | Step |
 |---|---|
 | all the feature's files, and the feature in `features` of `webresources.config.mjs` | 2 |
-| `config.ts` pointing at a table other than the scaffold's; that table in both mock data files | 3 |
+| the button in `buttons` of `webresources.config.mjs`; `config.ts` pointing at a table other than the scaffold's; that table in both mock data files | 3 |
 | `rules.ts`, `fields.ts` and the page changed from the scaffold by more than a few lines of code | 4 |
-| at least 5 more unit tests than the scaffold has; a browser test of your own | 5 |
+| at least 5 more unit tests than the scaffold has (counted across `test/unit/<name>*.test.ts(x)`, excluding `CharCounter`); a browser test of your own | 5 |
 | `CharCounter` in the feature's `page/char-counter/`, used by the page, with its own test | 6 |
-| `flows/callback-alert/flow.py` with the trigger on your table and its filter, the two reads, the email and a try/catch; at least 5 tests in `flows/tests/test_callback_alert.py` | 7 |
+| `flows/callback-alert/flow.py` with the trigger on your table and its filter, both `GetItem` reads, the email, `NoOwnerEmail`, and a try/catch; at least 5 tests in `flows/tests/test_callback_alert.py` | 7 |
 
 Fix the TODO lines first.
 
@@ -44,10 +44,10 @@ end of its output; fix it and run the check again.
 It ends with one line:
 
 ```text
-READY. 31 checks passed.
+READY. 32 checks passed.
 ```
 
-or `NOT READY: 2 of 31 checks left.` READY means "nothing is missing or broken". It does not mean
+or `NOT READY: 2 of 32 checks left.` READY means "nothing is missing or broken". It does not mean
 "good": that is the review. Copy the whole output for your mentor.
 
 ## Step 9. Review, then dev
@@ -55,9 +55,12 @@ or `NOT READY: 2 of 31 checks left.` READY means "nothing is missing or broken".
 1. **Review.** Your mentor reads the code with you ([what they look at](/docs/guide/3-first-feature/first-feature/06-for-the-mentor/)). Expect
    comments; fixing them is part of the exercise. Run the check again after each fix.
 2. **Deploy to dev.** Follow [Deploy your first solution](/docs/guide/6-ship/deploy/01-first-time/): it
-   uses this exercise as its example. With your mentor you create the *Callback request* table as
-   [the brief](/docs/guide/3-first-feature/first-feature/01-brief/#where-the-data-goes) says, push the web resources with the links file
-   that `pnpm build` wrote, create the button from `dist/deploy.json`, and push the flow.
+   uses this exercise as its example. With your mentor you create the *Callback request* table — either
+   from code (`pnpm schema:init`, `pnpm build` and **Schema as Code** in XrmToolBox,
+   [how](/docs/guide/6-ship/deploy/02-solution-and-table/#or-the-solution-and-the-table-as-code)) or by
+   hand as [the brief](/docs/guide/3-first-feature/first-feature/01-brief/#where-the-data-goes) says — then
+   push the web resources with the links file that `pnpm build` wrote, create the button from
+   `dist/deploy.json`, and push the flow.
 3. **Compare the names.** Now that the table exists, `pnpm dv:pull pidev_callbackrequest --columns
    pidev_topic,pidev_priority,pidev_preferreddate,pidev_phone,pidev_notes` shows the real names and
    options, and `pnpm test:dataverse` checks your `schema.ts`. If a real name differs from your
@@ -78,7 +81,8 @@ in dev, flow included. Tell your mentor; then your first real task is next.
 | Symptom | Look at |
 |---|---|
 | The check says a file is "not your own" but you changed it | it counts new lines of code (not comments); a real change of rules, fields or page is more than a few lines |
-| The linter says a doc comment is missing | every exported function, interface and type needs one |
+| `test/unit/file-length.test.ts` fails over 175 lines | split `toValues`/`toPayload` into `page/payload.ts` or move pure rule tests into `test/unit/callback-request-rules.test.ts` |
+| The linter says a doc comment is missing | every function, interface and type in `src/` needs one |
 | The tests pass but the browser test fails | the preview shows a field the test does not fill, or the test uses an id that changed |
 | The coverage check fails | a branch of your rules or page is not tested: open `test/.coverage/index.html` after `pnpm test:coverage` |
 | `pnpm flows:build` lists problems | an action waits on one outside its scope, or an expression names an action that does not exist: [rules and testing](/docs/guide/5-flows/build-a-flow/03-rules-and-testing/) |

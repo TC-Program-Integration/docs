@@ -8,16 +8,16 @@ sidebar:
 
 ## Ce que voit l'utilisateur
 
-Un bouton de commande **Callback request** sur le formulaire d'un contact ouvre une boîte de dialogue intitulée **Callback request**.
+Un bouton de commande **Callback request** (*Demande de rappel*) sur le formulaire d'un contact ouvre une boîte de dialogue bilingue (anglais et français) intitulée **Callback request** (*Demande de rappel*), en conservant le sélecteur de langue du squelette.
 L'utilisateur la remplit et enregistre ; la boîte de dialogue indique que c'est enregistré et propose d'ouvrir le nouvel enregistrement.
 
-| Champ | Type | Obligatoire | Notes |
-|---|---|---|---|
-| Topic | texte | oui | jusqu'à 100 caractères |
-| Priority | choix | non | Low, Normal, Urgent |
-| Preferred date | date | non | |
-| Phone | texte | **uniquement** pour une demande Urgent | affiché uniquement lorsque la priorité est Urgent |
-| Notes | zone de texte, 4 lignes | non | jusqu'à 500 caractères ; un compteur de caractères s'affiche en dessous |
+| Champ | Libellé français | Type | Obligatoire | Notes |
+|---|---|---|---|---|
+| Topic | Sujet | texte | oui | jusqu'à 100 caractères |
+| Priority | Priorité | choix | non | Low / Basse, Normal / Normale, Urgent / Urgente |
+| Preferred date | Date souhaitée | date | non | |
+| Phone | Téléphone | texte | **uniquement** pour une demande Urgent | affiché uniquement lorsque la priorité est Urgent |
+| Notes | Notes | zone de texte, 4 lignes | non | jusqu'à 500 caractères ; un compteur de caractères s'affiche en dessous |
 
 ## Les règles
 
@@ -71,16 +71,19 @@ Une demande complète, telle que la page l'envoie à l'API Web (les identifiants
 
 La priorité est le nombre `2`, et non le texte `Urgent` : le flux compare aussi des nombres.
 
+:::note[Schema as Code]
+`pnpm schema:init` crée `schema/callback-request.ts` avec cette table exacte (y compris les valeurs de priorité `0, 1, 2` et les libellés français). À l'étape 9, vous pouvez la pousser avec **Schema as Code** dans XrmToolBox ou créer la table à la main dans le portail.
+:::
+
 ## Le petit composant UI
 
-`CharCounter` affiche `123 / 500` sous un champ texte et passe en rouge, avec les mots `"too long"`, lorsque le
-texte dépasse la limite. Il accepte deux propriétés (*props*), le texte et le maximum, et ne sait rien des
+`CharCounter` affiche `123 / 500` sous un champ texte et passe en rouge, en ajoutant ` (too long)` en anglais ou ` (trop long)` en français (via `useLanguage()` depuis `@ui`), lorsque le texte dépasse la limite. Il accepte deux propriétés (*props*), le texte et le maximum, et ne sait rien des
 notes ni de Dataverse. Il vit dans votre fonctionnalité, dans `page/char-counter/` : construit comme un composant du kit UI, il
 pourrait rejoindre le kit partagé plus tard si d'autres pages en ont besoin.
 
 ## Ce que signifie « terminé »
 
-- chaque règle ci-dessus fonctionne dans l'aperçu ;
+- chaque règle ci-dessus fonctionne dans l'aperçu, et le passage entre l'anglais et le français met à jour le titre, les libellés, les choix, les messages de validation et l'avertissement de `CharCounter` ;
 - les tests unitaires couvrent chaque règle à sa limite (100 et 101 caractères, aujourd'hui et hier, 6 et 7
   chiffres, 500 et 501 caractères) ainsi que le comportement de la page ;
 - un test navigateur suit une demande Urgent de l'ouverture jusqu'à l'enregistrement ;

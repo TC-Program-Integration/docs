@@ -35,6 +35,9 @@ Flow name: *Urgent callback alert*. Key: `CallbackAlert`.
 2. **Write the settings.** Table, columns, the priority value, the lookup column and the entity set
    names. A lookup column is read from a record as `_<column>_value`: look at the real names with
    `pnpm dv:q` when you have the table in dev; until then use the names from [the brief](/docs/guide/3-first-feature/first-feature/01-brief/).
+   Each flow folder is loaded as its own Python package, so `flow.py` imports from `settings.py`
+   with a relative import (`from .settings import ...`), and every `.py` file starts with a
+   docstring (enforced by Ruff).
 3. **The trigger** (F1): `dataverse_trigger(table, "Added", filter_expression="...")`. The table is the
    **logical** name; the filter is an OData condition on the column.
 4. **The reads** (F2): two `dataverse("GetItem", {...})` actions. `entityName` is the entity **set** name;
@@ -55,31 +58,45 @@ This is the shape, not the finished code. Compare it with `flows/examples/overdu
 `flows/callback-alert/settings.py`: every Dataverse name, in one place. The names here are the ones from the brief.
 
 ```python
+"""Dataverse names and constants for the urgent callback alert flow."""
+
 TABLE = "pidev_callbackrequest"       # logical name
 ENTITY_SET = "pidev_callbackrequests" # entity set name, for the reads
+PRIORITY_COLUMN = "pidev_priority"    # priority choice column
 PRIORITY_URGENT = 2                   # the Urgent value of the priority choice
 CONTACT_COLUMN = "pidev_contact"      # the lookup column
 ```
 
-`flows/callback-alert/flow.py`: the trigger, the reads, the decision and the failure path.
+`flows/callback-alert/flow.py`: the trigger, the reads, the decision and the failure path (module-level `flow = Flow(...)`).
 
 ```python
-from flowkit import Flow, dataverse_trigger, terminate_failed, try_catch
-from settings import PRIORITY_URGENT, TABLE
+"""Emails the contact's owner when an Urgent callback request is added."""
 
-def build() -> Flow:
-    trigger = dataverse_trigger(
-        TABLE,
-        "Added",
-        filter_expression=f"pidev_priority eq {PRIORITY_URGENT}",  # F1: only Urgent requests
-    )
-    work = {
+from flowkit import Flow, chain, dataverse_trigger, terminate_failed, try_catch
+
+from .settings import PRIORITY_COLUMN, PRIORITY_URGENT, TABLE
+
+trigger = dataverse_trigger(
+    TABLE,
+    "Added",
+    filter_expression=f"{PRIORITY_COLUMN} eq {PRIORITY_URGENT}",  # F1: only Urgent requests
+)
+work = chain(
+    {
         # F2: read the contact, then its owner (see the example flow for dataverse("GetItem") calls)
         # F3/F4: condition on the owner's email; the true branch sends the email,
         # the false branch is terminate_failed("NoOwnerEmail", "The contact's owner has no email address.")
     }
-    handle = {"Stop": terminate_failed("AlertFailed", "The alert could not be sent.")}
-    return Flow(name="Urgent callback alert", key="CallbackAlert", trigger=trigger, actions=try_catch("Alert", work, handle))
+)
+handle = {"Stop": terminate_failed("AlertFailed", "The alert could not be sent.")}
+flow = Flow(
+    name="Urgent callback alert",
+    name_fr="Alerte de rappel urgent",
+    key="CallbackAlert",
+    description="Emails the contact's owner when an Urgent callback request is created.",
+    trigger=trigger,
+    actions=try_catch("Alert", attempt=work, handle=handle),
+)
 ```
 
 The `work` block is a placeholder: the reads and the condition are written as the example flow writes them.

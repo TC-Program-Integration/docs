@@ -35,6 +35,9 @@ Nom du flux : *Urgent callback alert*. Clé : `CallbackAlert`.
 2. **Écrivez les paramètres.** Table, colonnes, valeur de priorité, colonne de recherche et noms de jeux
    d'entités. Une colonne de recherche se lit depuis un enregistrement sous la forme `_<column>_value` : vérifiez les vrais noms avec
    `pnpm dv:q` lorsque vous aurez la table en dev ; jusque-là, utilisez les noms du [cahier des charges](/docs/fr/guide/3-first-feature/first-feature/01-brief/).
+   Chaque dossier de flux est chargé comme son propre paquet Python, donc `flow.py` importe depuis
+   `settings.py` avec une importation relative (`from .settings import ...`), et chaque fichier `.py`
+   commence par une docstring (exigée par Ruff).
 3. **Le déclencheur** (F1) : `dataverse_trigger(table, "Added", filter_expression="...")`. La table est le
    nom **logique** ; le filtre est une condition OData sur la colonne.
 4. **Les lectures** (F2) : deux actions `dataverse("GetItem", {...})`. `entityName` est le nom de **jeu** d'entités ;
@@ -55,31 +58,45 @@ C'est la forme, pas le code final. Comparez avec `flows/examples/overdue-tasks/f
 `flows/callback-alert/settings.py` : chaque nom Dataverse, au même endroit. Les noms sont ceux du cahier des charges.
 
 ```python
+"""Noms Dataverse et constantes du flux d'alerte de rappel urgent."""
+
 TABLE = "pidev_callbackrequest"       # nom logique
 ENTITY_SET = "pidev_callbackrequests" # nom de l'ensemble d'entités, pour les lectures
+PRIORITY_COLUMN = "pidev_priority"    # colonne de choix de priorité
 PRIORITY_URGENT = 2                   # la valeur Urgente du choix de priorité
 CONTACT_COLUMN = "pidev_contact"      # la colonne de recherche
 ```
 
-`flows/callback-alert/flow.py` : le déclencheur, les lectures, la décision et le chemin d'échec.
+`flows/callback-alert/flow.py` : le déclencheur, les lectures, la décision et le chemin d'échec (variable `flow = Flow(...)` au niveau du module).
 
 ```python
-from flowkit import Flow, dataverse_trigger, terminate_failed, try_catch
-from settings import PRIORITY_URGENT, TABLE
+"""Envoie un courriel au propriétaire du contact lorsqu'une demande de rappel Urgent est ajoutée."""
 
-def build() -> Flow:
-    trigger = dataverse_trigger(
-        TABLE,
-        "Added",
-        filter_expression=f"pidev_priority eq {PRIORITY_URGENT}",  # F1 : seulement les demandes Urgentes
-    )
-    work = {
+from flowkit import Flow, chain, dataverse_trigger, terminate_failed, try_catch
+
+from .settings import PRIORITY_COLUMN, PRIORITY_URGENT, TABLE
+
+trigger = dataverse_trigger(
+    TABLE,
+    "Added",
+    filter_expression=f"{PRIORITY_COLUMN} eq {PRIORITY_URGENT}",  # F1 : seulement les demandes Urgentes
+)
+work = chain(
+    {
         # F2 : lire le contact, puis son propriétaire (voir l'exemple de flux pour les appels dataverse("GetItem"))
         # F3/F4 : condition sur l'adresse courriel du propriétaire ; la branche vraie envoie le courriel,
         # la branche fausse est terminate_failed("NoOwnerEmail", "Le propriétaire du contact n'a pas d'adresse courriel.")
     }
-    handle = {"Stop": terminate_failed("AlertFailed", "L'alerte n'a pas pu être envoyée.")}
-    return Flow(name="Urgent callback alert", key="CallbackAlert", trigger=trigger, actions=try_catch("Alert", work, handle))
+)
+handle = {"Stop": terminate_failed("AlertFailed", "L'alerte n'a pas pu être envoyée.")}
+flow = Flow(
+    name="Urgent callback alert",
+    name_fr="Alerte de rappel urgent",
+    key="CallbackAlert",
+    description="Envoie un courriel au propriétaire du contact lorsqu'une demande de rappel Urgent est créée.",
+    trigger=trigger,
+    actions=try_catch("Alert", attempt=work, handle=handle),
+)
 ```
 
 Le bloc `work` est un espace réservé : les lectures et la condition s'écrivent comme les écrit l'exemple de flux.

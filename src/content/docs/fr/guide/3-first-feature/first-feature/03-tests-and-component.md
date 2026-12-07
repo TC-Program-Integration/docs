@@ -9,9 +9,16 @@ sidebar:
 ## Étape 5. Tests
 
 Le squelette a créé `test/unit/callback-request.test.tsx` et `test/e2e/callback-request.spec.ts`
-pour une tâche. Réécrivez-les pour une demande de rappel. [Écrire des tests](/docs/fr/guide/4-build/test-and-check/01-write-tests/) explique les outils.
+pour une tâche. Réécrivez-les pour une demande de rappel, en conservant le test de bascule vers le français.
+[Écrire des tests](/docs/fr/guide/4-build/test-and-check/01-write-tests/) explique les outils.
 
-**Règles, testées directement** (aucune page, aucune simulation) : un test par ligne, nommé comme une phrase.
+Comme chaque fichier de test doit rester à ou sous la [limite de 175 lignes](/docs/fr/guide/8-reference/project/conventions/)
+(et que le squelette commence près de 150 lignes), séparez les tests de règles dans
+`test/unit/callback-request-rules.test.ts` et gardez les tests de schéma, de page et de commande
+dans `test/unit/callback-request.test.tsx`. `pnpm first-feature:check` additionne les tests dans tous
+les fichiers `test/unit/callback-request*.test.ts(x)` (à l'exclusion de `callback-request-char-counter.test.tsx`).
+
+**Règles, testées directement** (dans `test/unit/callback-request-rules.test.ts`, aucune page, aucune simulation) : un test par ligne, nommé comme une phrase.
 
 | Test | Pourquoi c'est important |
 |---|---|
@@ -48,14 +55,14 @@ Suivez [Ajouter un composant UI](/docs/fr/guide/4-build/add-a-ui-component/), qu
 
 1. `src/features/callback-request/page/char-counter/char-counter.css` : l'apparence. Les noms de classes commencent par `pp-`, les couleurs proviennent de
    `var(--pp-*)`. Texte atténué normalement ; la couleur d'erreur en cas de dépassement de limite.
-2. `src/features/callback-request/page/char-counter/CharCounter.tsx` : propriétés `value: string` et `max: number`, toutes deux documentées.
-   Affiche `5 / 500` ; au-delà de la limite, il ajoute les mots `"too long"` et le style de dépassement de limite. Il
+2. `src/features/callback-request/page/char-counter/CharCounter.tsx` : interface `CharCounterProps` documentée avec `value: string` et `max: number`.
+   Affiche `5 / 500` ; au-delà de la limite, il lit `useLanguage()` depuis `@ui` et ajoute ` (too long)` en anglais ou ` (trop long)` en français, avec le style de dépassement de limite. Il
    annonce le changement aux lecteurs d'écran (`aria-live="polite"`).
 3. Importez-y sa feuille de style (`import "./char-counter.css";`), comme le font les composants du kit.
 4. Utilisez-le dans la page sous le champ des notes : `<CharCounter value=... max=... />`. La limite est le
    même nombre que celui utilisé par la règle : exportez-le depuis `rules.ts` au lieu d'écrire 500 deux fois.
 5. `test/unit/callback-request-char-counter.test.tsx` : affiche la longueur et la limite ; normal exactement à la limite ;
-   rouge et `"too long"` un caractère au-dessus.
+   rouge et `"too long"` en anglais (ou `"trop long"` en français) un caractère au-dessus.
 
 Un composant que seule cette fonctionnalité utilise reste dans la fonctionnalité. Un composant dont plusieurs projets ont
 besoin va dans le kit UI partagé, dans le [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit)
@@ -64,12 +71,26 @@ besoin va dans le kit UI partagé, dans le [dépôt power-kit](https://github.co
 Le composant et son test ressemblent à ceci (les noms sont ceux de cette étape) :
 
 ```tsx
-/** Un compteur de caractères sous un champ texte : « 5 / 500 », et « trop long » au-delà de la limite. */
-export function CharCounter({ value, max }: { value: string; max: number }) {
+import { useLanguage } from "@ui";
+import "./char-counter.css";
+
+/** Propriétés de {@link CharCounter}. */
+export interface CharCounterProps {
+  /** Texte dont on compte les caractères. */
+  value: string;
+  /** Longueur maximale autorisée avant l'avertissement. */
+  max: number;
+}
+
+/** Un compteur de caractères sous un champ texte : « 5 / 500 », et « too long » / « trop long » au-delà de la limite. */
+export function CharCounter({ value, max }: CharCounterProps) {
+  const { language } = useLanguage();
   const over = value.length > max;
+  const warning = language === "fr" ? " (trop long)" : " (too long)";
   return (
     <p className={over ? "pp-charcount pp-over" : "pp-charcount"} aria-live="polite">
-      {value.length} / {max}{over ? " (trop long)" : ""}
+      {value.length} / {max}
+      {over ? warning : ""}
     </p>
   );
 }
@@ -77,9 +98,22 @@ export function CharCounter({ value, max }: { value: string; max: number }) {
 
 ```tsx
 // test/unit/callback-request-char-counter.test.tsx
-it("est rouge et affiche « trop long » à un caractère au-delà de la limite", () => {
+import { render, screen } from "@testing-library/react";
+import { LanguageProvider } from "@ui";
+import { CharCounter } from "../../src/features/callback-request/page/char-counter/CharCounter";
+
+it("est rouge et affiche 'too long' à un caractère au-delà de la limite", () => {
   const { container } = render(<CharCounter value={"x".repeat(501)} max={500} />);
   expect(container.querySelector(".pp-over")).not.toBeNull();
+  expect(screen.getByText(/too long/)).toBeInTheDocument();
+});
+
+it("affiche l'avertissement en français lorsque la langue est le français", () => {
+  render(
+    <LanguageProvider initial="fr">
+      <CharCounter value={"x".repeat(501)} max={500} />
+    </LanguageProvider>,
+  );
   expect(screen.getByText(/trop long/)).toBeInTheDocument();
 });
 

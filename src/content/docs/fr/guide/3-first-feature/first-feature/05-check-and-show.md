@@ -28,11 +28,11 @@ Elle ne peut pas juger votre code. Elle relève ce qui manque ou reste identique
 | Elle vérifie | Étape |
 |---|---|
 | tous les fichiers de la fonctionnalité, et la fonctionnalité dans `features` de `webresources.config.mjs` | 2 |
-| `config.ts` pointant vers une autre table que celle du squelette ; cette table dans les deux fichiers de données simulées | 3 |
+| le bouton dans `buttons` de `webresources.config.mjs` ; `config.ts` pointant vers une autre table que celle du squelette ; cette table dans les deux fichiers de données simulées | 3 |
 | `rules.ts`, `fields.ts` et la page modifiés par rapport au squelette de plus de quelques lignes de code | 4 |
-| au moins 5 tests unitaires de plus que ceux du squelette ; un test navigateur qui vous est propre | 5 |
+| au moins 5 tests unitaires de plus que ceux du squelette (comptés sur tous les `test/unit/<name>*.test.ts(x)`, hors `CharCounter`) ; un test navigateur qui vous est propre | 5 |
 | `CharCounter` dans `page/char-counter/` de la fonctionnalité, utilisé par la page, avec son propre test | 6 |
-| `flows/callback-alert/flow.py` avec le déclencheur sur votre table et son filtre, les deux lectures, le courriel et un try/catch ; au moins 5 tests dans `flows/tests/test_callback_alert.py` | 7 |
+| `flows/callback-alert/flow.py` avec le déclencheur sur votre table et son filtre, les deux lectures `GetItem`, le courriel, `NoOwnerEmail` et un try/catch ; au moins 5 tests dans `flows/tests/test_callback_alert.py` | 7 |
 
 Corrigez d'abord les lignes TODO.
 
@@ -44,10 +44,10 @@ fin de sa sortie ; corrigez-la et relancez la vérification.
 Elle se termine par une ligne :
 
 ```text
-READY. 31 checks passed.
+READY. 32 checks passed.
 ```
 
-ou `NOT READY: 2 of 31 checks left.` READY signifie « rien ne manque ni n'est cassé ». Cela ne signifie pas
+ou `NOT READY: 2 of 32 checks left.` READY signifie « rien ne manque ni n'est cassé ». Cela ne signifie pas
 « bon » : c'est le rôle de la revue. Copiez toute la sortie pour votre mentor.
 
 ## Étape 9. Revue, puis dev
@@ -55,9 +55,12 @@ ou `NOT READY: 2 of 31 checks left.` READY signifie « rien ne manque ni n'est c
 1. **Revue.** Votre mentor lit le code avec vous ([ce qu'il examine](/docs/fr/guide/3-first-feature/first-feature/06-for-the-mentor/)). Attendez-vous à des
    commentaires ; les corriger fait partie de l'exercice. Relancez la vérification après chaque correction.
 2. **Déployer en dev.** Suivez [Déployer votre première solution](/docs/fr/guide/6-ship/deploy/01-first-time/) : ce guide
-   utilise cet exercice comme exemple. Avec votre mentor, vous créez la table *Callback request* comme l'indique
-   [le cahier des charges](/docs/fr/guide/3-first-feature/first-feature/01-brief/#où-vont-les-données), poussez les ressources web avec le fichier de liens
-   que `pnpm build` a généré, créez le bouton à partir de `dist/deploy.json` et poussez le flux.
+   utilise cet exercice comme exemple. Avec votre mentor, vous créez la table *Callback request* — soit
+   en code (`pnpm schema:init`, `pnpm build` et **Schema as Code** dans XrmToolBox,
+   [comment faire](/docs/fr/guide/6-ship/deploy/02-solution-and-table/#ou--la-solution-et-la-table-en-code)), soit
+   à la main comme l'indique [le cahier des charges](/docs/fr/guide/3-first-feature/first-feature/01-brief/#où-vont-les-données) — puis
+   vous poussez les ressources web avec le fichier de liens que `pnpm build` a généré, créez le bouton à
+   partir de `dist/deploy.json` et poussez le flux.
 3. **Comparer les noms.** Maintenant que la table existe, `pnpm dv:pull pidev_callbackrequest --columns
    pidev_topic,pidev_priority,pidev_preferreddate,pidev_phone,pidev_notes` affiche les vrais noms et
    options, et `pnpm test:dataverse` vérifie votre `schema.ts`. Si un vrai nom diffère de votre
@@ -78,7 +81,8 @@ en dev, flux compris. Prévenez votre mentor ; votre première vraie tâche suit
 | Symptôme | À consulter |
 |---|---|
 | La vérification dit qu'un fichier n'est « pas le vôtre » alors que vous l'avez modifié | elle compte les nouvelles lignes de code (pas les commentaires) ; une vraie modification des règles, des champs ou de la page dépasse quelques lignes |
-| Le linter signale qu'un commentaire de documentation manque | chaque fonction, interface et type exporté en exige un |
+| `test/unit/file-length.test.ts` échoue au-delà de 175 lignes | déplacez `toValues`/`toPayload` dans `page/payload.ts` ou déplacez les tests de règles pures dans `test/unit/callback-request-rules.test.ts` |
+| Le linter signale qu'un commentaire de documentation manque | chaque fonction, interface et type dans `src/` en exige un |
 | Les tests passent mais le test navigateur échoue | l'aperçu affiche un champ que le test ne remplit pas, ou le test utilise un identifiant qui a changé |
 | La vérification de couverture échoue | une branche de vos règles ou de votre page n'est pas testée : ouvrez `test/.coverage/index.html` après `pnpm test:coverage` |
 | `pnpm flows:build` liste des problèmes | une action attend une action hors de sa portée, ou une expression nomme une action qui n'existe pas : [règles et tests](/docs/fr/guide/5-flows/build-a-flow/03-rules-and-testing/) |
