@@ -55,7 +55,7 @@ Sortie READY collée, commentaires de revue corrigés, test en dev effectué. Co
 l'outil que votre équipe utilise pour l'intégration. La fonctionnalité de l'étudiant est un exercice, pas une partie du
 projet : ne la fusionnez pas. Gardez la branche comme référence, ou supprimez-la ; sur une branche partagée, retirez
 `callback-request` de `features` et `buttons` dans `webresources.config.mjs`, ses dossiers dans
-`src/features/`, `test/` et `flows/`, ainsi que `packages/power-kit/ui/char-counter/`.
+`src/features/`, `test/` et `flows/`.
 
 ---
 

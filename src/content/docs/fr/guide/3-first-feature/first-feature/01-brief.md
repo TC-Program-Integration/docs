@@ -75,8 +75,8 @@ La priorité est le nombre `2`, et non le texte `Urgent` : le flux compare aussi
 
 `CharCounter` affiche `123 / 500` sous un champ texte et passe en rouge, avec les mots `"too long"`, lorsque le
 texte dépasse la limite. Il accepte deux propriétés (*props*), le texte et le maximum, et ne sait rien des
-notes ni de Dataverse. Il appartient au kit partagé dans `packages/power-kit/ui/char-counter/`, car n'importe quelle page pourrait
-l'utiliser.
+notes ni de Dataverse. Il vit dans votre fonctionnalité, dans `page/char-counter/` : construit comme un composant du kit UI, il
+pourrait rejoindre le kit partagé plus tard si d'autres pages en ont besoin.
 
 ## Ce que signifie « terminé »
 

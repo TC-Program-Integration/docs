@@ -31,7 +31,7 @@ It cannot judge your code. It notices what is missing or still the scaffold:
 | `config.ts` pointing at a table other than the scaffold's; that table in both mock data files | 3 |
 | `rules.ts`, `fields.ts` and the page changed from the scaffold by more than a few lines of code | 4 |
 | at least 5 more unit tests than the scaffold has; a browser test of your own | 5 |
-| `CharCounter` in `packages/power-kit/ui/char-counter/`, exported, used by the page, with its own test | 6 |
+| `CharCounter` in the feature's `page/char-counter/`, used by the page, with its own test | 6 |
 | `flows/callback-alert/flow.py` with the trigger on your table and its filter, the two reads, the email and a try/catch; at least 5 tests in `flows/tests/test_callback_alert.py` | 7 |
 
 Fix the TODO lines first.

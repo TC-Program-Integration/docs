@@ -46,18 +46,20 @@ to `101`) and check that the test goes red; then put it back.
 Follow [Add a UI component](/docs/guide/4-build/add-a-ui-component/), which builds two other components step by
 step. Yours:
 
-1. `packages/power-kit/ui/char-counter/char-counter.css`: the look. Class names start with `pp-`, colours come from
+1. `src/features/callback-request/page/char-counter/char-counter.css`: the look. Class names start with `pp-`, colours come from
    `var(--pp-*)`. Muted text normally; the error colour when over the limit.
-2. `packages/power-kit/ui/char-counter/CharCounter.tsx`: props `value: string` and `max: number`, both documented.
+2. `src/features/callback-request/page/char-counter/CharCounter.tsx`: props `value: string` and `max: number`, both documented.
    Shows `5 / 500`; over the limit it adds the words "too long" and the over-the-limit style. It
    announces the change to screen readers (`aria-live="polite"`).
-3. Export it from `packages/power-kit/ui/index.ts`.
+3. Import its stylesheet in it (`import "./char-counter.css";`), as the kit's components do.
 4. Use it in the page under the notes field: `<CharCounter value=... max=... />`. The limit is the
    same number the rule uses: export it from `rules.ts` instead of writing 500 twice.
-5. `test/unit/ui/char-counter.test.tsx`: shows the length and the limit; plain at exactly the limit;
+5. `test/unit/callback-request-char-counter.test.tsx`: shows the length and the limit; plain at exactly the limit;
    red and "too long" one character over.
-6. Add a row for it to [UI components](/docs/guide/8-reference/web-resources/ui-components/) in the documentation, as
-   the add-a-component guide says.
+
+A component only this feature uses stays in the feature. One that several projects need goes to the shared UI kit,
+in the [power-kit repository](https://github.com/TC-Program-Integration/power-kit)
+([Add a UI component](/docs/guide/4-build/add-a-ui-component/)).
 
 What the component and its test look like (the names are the ones this step gives):
 
@@ -74,7 +76,7 @@ export function CharCounter({ value, max }: { value: string; max: number }) {
 ```
 
 ```tsx
-// test/unit/ui/char-counter.test.tsx
+// test/unit/callback-request-char-counter.test.tsx
 it("is red and says 'too long' one character over the limit", () => {
   const { container } = render(<CharCounter value={"x".repeat(501)} max={500} />);
   expect(container.querySelector(".pp-over")).not.toBeNull();

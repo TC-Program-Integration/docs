@@ -83,34 +83,16 @@ Linux machine:
 It has 30 minutes. If it fails, the run's log shows the step; fix it, then make a new version (`pnpm version patch`)
 and push it.
 
-## 4. In the starter: publish the kit packages
+## 4. The kit packages the starter uses
 
-The starter publishes two packages: the core, UI kit and schema builders as the npm package
-`@tc-program-integration/power-kit` (`packages/power-kit/`), and flowkit as the Python package `power-flowkit`
-(`packages/flowkit/`). `pnpm version` gives both the starter's version, so the kit and the packages share a number.
+The core, UI kit and schema builders (the npm package `@tc-program-integration/power-kit`) and flowkit (the Python
+package `power-flowkit`) are not released with the starter: they have their own repository,
+[power-kit](https://github.com/TC-Program-Integration/power-kit), their own version, and GitHub publishes them when a
+tag is pushed there ([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)).
 
-GitHub publishes them: when the Release workflow passes on the tag, the **Publish packages** workflow
-(`.github/workflows/publish-packages.yml`) publishes both, with trusted publishing (npm and PyPI trust that
-workflow of the starter's repository, so no token is stored). Check them a few minutes after the push:
-
-```powershell
-npm view @tc-program-integration/power-kit version
-(irm https://pypi.org/pypi/power-flowkit/json).info.version
-```
-
-A version already published is skipped, so the workflow can be run again (Actions > Publish packages >
-Run workflow, on the tag). If GitHub cannot publish, a maintainer can publish from their machine
-(`npm login` with two-step verification; a PyPI API token):
-
-```powershell
-pnpm --filter @tc-program-integration/power-kit publish
-uv build --package power-flowkit --clear -o packages/flowkit/dist
-uv publish packages/flowkit/dist/*
-```
-
-The packages are public: like these docs, they hold no environment addresses, ids, names or keys.
-Publish both before projects run `pnpm kit:update`, since their `pnpm install` and `uv sync` fetch that version.
-A published version cannot be changed: a fix is a new version.
+The starter uses published versions, like every project: the range in `package.json` and the pin in
+`pyproject.toml`. A starter release that needs a new package version raises those two first, and `kit:update` then
+gives projects the same versions.
 
 ## When it fails
 

@@ -75,8 +75,8 @@ The priority is the number `2`, not the text `Urgent`: the flow compares numbers
 
 `CharCounter` shows `123 / 500` under a text field and turns red, with the words "too long", when the
 text is longer than the limit. It takes two props, the text and the maximum, and knows nothing about
-notes or Dataverse. It belongs to the shared kit in `packages/power-kit/ui/char-counter/`, because any page could
-use it.
+notes or Dataverse. It lives in your feature, in `page/char-counter/`: built like a UI kit component, so it could
+move to the shared kit later if other pages need it.
 
 ## Done means
 

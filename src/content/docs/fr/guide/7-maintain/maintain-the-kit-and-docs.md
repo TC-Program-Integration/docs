@@ -24,12 +24,13 @@ Si vous corrigez un bogue dans un outil ou une configuration au sein d'un projet
 pnpm kit:push ..\Power-Platform-Starter --pr
 ```
 
-Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif ou un ajout au socle, au kit d'interface ou à flowkit se fait dans le gabarit lui-même, dans `packages/power-kit/` ou `packages/flowkit/`, toujours dans cet ordre, même quand un seul projet en a besoin :
+Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif ou un ajout au socle, au kit d'interface ou à flowkit se fait dans leur propre dépôt, [power-kit](https://github.com/TC-Program-Integration/power-kit), toujours dans cet ordre, même quand un seul projet en a besoin :
 
-1. modifier `packages/power-kit/` dans le gabarit (tests, panneau de vitrine, ligne de référence), puis demande de tirage ;
-2. publier une nouvelle version : `pnpm version`, `git push --follow-tags`, puis `pnpm --filter @tc-program-integration/power-kit publish` ;
-3. dans le projet : `pnpm kit:update ..\Power-Platform-Starter`, puis `pnpm install` ;
-4. l'utiliser dans la fonctionnalité.
+1. modifier `packages/power-kit/` ou `packages/flowkit/` dans power-kit (avec ses tests), puis demande de tirage ;
+2. publier une nouvelle version : `pnpm version`, puis `git push --follow-tags` (GitHub publie les deux paquets) ;
+3. dans le gabarit de départ : utiliser la nouvelle version (panneau de vitrine, ligne de référence) ;
+4. dans le projet : `pnpm kit:update ..\Power-Platform-Starter`, puis `pnpm install` et `uv sync` ;
+5. l'utiliser dans la fonctionnalité.
 
 Aucune copie dans `src/core`, `src/ui` ou `src/schema-dsl`, et aucun correctif du paquet installé : le test `test/unit/power-kit-boundary.test.ts` échoue dans ces cas. Détails : [Change the power-kit](/docs/guide/7-maintain/change-the-power-kit/) (en anglais).
 

@@ -16,7 +16,7 @@ révisé le code, vous êtes prêt pour une vraie tâche.
 Sur le formulaire d'un **contact**, une commande ouvre une boîte de dialogue qui crée une **Demande de rappel** (*Callback request*) liée à ce
 contact : un sujet, une priorité, une date préférée, un numéro de téléphone (demandé uniquement pour une demande urgente) et des
 notes. Ses règles sont simples mais réalistes : des longueurs maximales, une date qui ne peut pas être dans le passé, un numéro de téléphone qui
-ressemble à un vrai numéro. Vous construisez aussi un petit élément pour le kit UI partagé : un compteur de caractères sous les
+ressemble à un vrai numéro. Vous construisez aussi un petit composant à vous : un compteur de caractères sous les
 notes. Ensuite, un **flux** envoie un courriel au propriétaire du contact lorsqu'une demande Urgente est créée. Tout fonctionne sur
 des données simulées et des tests, donc vous n'avez besoin d'aucune table dans Dataverse avant la dernière étape.
 
@@ -26,7 +26,7 @@ flowchart LR
   b --> c["3. Noms, données simulées<br/>et le bouton"]
   c --> d["4. Formulaire, règles<br/>et page"]
   d --> e["5. Tests"]
-  e --> f["6. CharCounter<br/>pour le kit UI"]
+  e --> f["6. CharCounter<br/>un composant"]
   f --> fl["7. Le flux<br/>d'alerte"]
   fl --> g["8. pnpm<br/>first-feature:check"]
   g --> h["9. Revue et<br/>déploiement en dev"]
@@ -42,7 +42,7 @@ flowchart LR
 | 3 | La pointer vers votre table, ajouter les données simulées et le bouton | l'aperçu ouvre votre page depuis un contact |
 | 4 | Construire le formulaire, les règles et la page | l'aperçu se comporte comme l'indique le cahier des charges |
 | 5 | Écrire les tests | `pnpm test` et `pnpm test:e2e` passent, avec vos tests inclus |
-| 6 | Construire `CharCounter` | il se trouve dans `packages/power-kit/ui`, est testé et apparaît sous les notes |
+| 6 | Construire `CharCounter` | il se trouve dans `page/char-counter/` de la fonctionnalité, est testé et apparaît sous les notes |
 | 7 | Écrire le flux d'alerte et ses tests | `pnpm flows:build` et `pnpm test:flows` passent |
 | 8 | Exécuter la vérification | `pnpm first-feature:check` affiche **READY** |
 | 9 | Montrer à votre mentor, puis déployer | une revue, puis la fonctionnalité et le flux fonctionnent dans l'environnement dev |

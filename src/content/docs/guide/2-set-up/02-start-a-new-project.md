@@ -64,11 +64,11 @@ pnpm kit:status                          # "Kit <version> from pp-starter-react.
 ```
 
 The **kit** is the part every project shares with the starter. The core, the UI kit and the schema
-builders are the npm package `@tc-program-integration/power-kit`: your copy of the starter came with
-its source in `packages/power-kit/`, and this first update removes it (`remove packages/power-kit/`)
-and sets the published version in `package.json`, so `pnpm install` takes it from npm. A project
-never changes it: see [change the power-kit](/docs/guide/7-maintain/change-the-power-kit/). The rest
-of the kit (flowkit, `tools/`, the test helpers, the configs) stays copied in your project, and
+builders are the npm package `@tc-program-integration/power-kit`, and flowkit is the Python package
+`power-flowkit`: their source is the [power-kit repository](https://github.com/TC-Program-Integration/power-kit), `pnpm install` and `uv sync` take
+them from npm and PyPI at the versions the starter uses. A project
+never changes them: see [change the power-kit](/docs/guide/7-maintain/change-the-power-kit/). The rest
+of the kit (the flow build, `tools/`, the test helpers, the configs) stays copied in your project, and
 `kit.json` records the version of each file, so a later `pnpm kit:update` brings in the starter's
 fixes without losing your changes. That is why this first update runs before any edit: apart from
 the package, it only records. Later updates:
