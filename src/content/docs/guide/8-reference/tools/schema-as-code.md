@@ -19,7 +19,7 @@ title: "Schema as Code"
 The solution and the publisher come from `dist/schema.json` (`schema/project.ts`). The publisher
 must exist; the solution is created when it is missing.
 
-Run `pnpm build` (or `pnpm schema:build`) first. When a file under `schema/`, `packages/power-kit/schema-dsl/` or
+Run `pnpm build` (or `pnpm schema:build`) first. When a file under `schema/`, `schema-dsl/` or
 `flows/solution.json` is newer than `dist/schema.json`, the tool says so above the list.
 
 ## States

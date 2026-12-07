@@ -86,9 +86,9 @@ and push it.
 ## 4. The kit packages the starter uses
 
 The core, UI kit and schema builders (the npm package `@tc-program-integration/power-kit`) and flowkit (the Python
-package `power-flowkit`) are not released with the starter: they have their own repository,
-[power-kit](https://github.com/TC-Program-Integration/power-kit), their own version, and GitHub publishes them when a
-tag is pushed there ([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)).
+package `power-flowkit`) are not released with the starter: each has its own repository,
+[power-kit](https://github.com/TC-Program-Integration/power-kit) and [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit), its own version, and GitHub
+publishes it when a tag is pushed there ([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)).
 
 The starter uses published versions, like every project: the range in `package.json` and the pin in
 `pyproject.toml`. A starter release that needs a new package version raises those two first, and `kit:update` then

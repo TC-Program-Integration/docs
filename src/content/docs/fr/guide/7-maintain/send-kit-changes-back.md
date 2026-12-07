@@ -14,7 +14,7 @@ de la copie ; vous révisez et fusionnez. Rien n'atteint la branche `main` du ga
 :::note
 Le socle, le kit d'interface et les constructeurs de schéma ne sont pas des fichiers du kit : ils font partie du paquet npm
 `@tc-program-integration/power-kit`, dans `node_modules`, et `kit:push` ne les envoie pas. Effectuez la
-modification dans `packages/power-kit/` du [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit) et ouvrez-y la demande de tirage ; les projets la recevront à
+modification dans le [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit) et ouvrez-y la demande de tirage ; les projets la recevront à
 la version suivante.
 :::
 

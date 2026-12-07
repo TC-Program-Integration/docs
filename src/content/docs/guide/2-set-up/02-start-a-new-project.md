@@ -65,7 +65,7 @@ pnpm kit:status                          # "Kit <version> from pp-starter-react.
 
 The **kit** is the part every project shares with the starter. The core, the UI kit and the schema
 builders are the npm package `@tc-program-integration/power-kit`, and flowkit is the Python package
-`power-flowkit`: their source is the [power-kit repository](https://github.com/TC-Program-Integration/power-kit), `pnpm install` and `uv sync` take
+`power-flowkit`: their sources are the [power-kit](https://github.com/TC-Program-Integration/power-kit) and [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit) repositories, `pnpm install` and `uv sync` take
 them from npm and PyPI at the versions the starter uses. A project
 never changes them: see [change the power-kit](/docs/guide/7-maintain/change-the-power-kit/). The rest
 of the kit (the flow build, `tools/`, the test helpers, the configs) stays copied in your project, and

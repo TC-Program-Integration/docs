@@ -5,7 +5,7 @@ title: "API @core, composants @ui et Dataverse simulé"
 > **Pour :** connaître les signatures exactes du socle `@core`, des composants de formulaire et de visualisation `@ui`, ainsi que du format `mock-data.json`.
 > **Résultat :** utilisation directe des briques partagées en anglais et en français sans réinventer l'existant.
 
-## 1. Socle `@core` (`packages/power-kit/core/`)
+## 1. Socle `@core` (`core/`)
 
 | Export | Description |
 |---|---|
@@ -18,7 +18,7 @@ title: "API @core, composants @ui et Dataverse simulé"
 | `openDialog`, `openRecordDialog`, `openPage`, `closeDialog` | Ouvrent ou ferment un dialogue Power Apps ; `title` et `unsavedMessage` acceptent `string \| \{ en, fr \}` |
 | `executeBatch(operations)` | Applique plusieurs écritures dans une seule transaction, tout ou rien. Voir [API core](/docs/fr/guide/8-reference/web-resources/core-api/) |
 
-## 2. Internationalisation et formulaires `@ui` (`packages/power-kit/ui/`)
+## 2. Internationalisation et formulaires `@ui` (`ui/`)
 
 | Export | Description |
 |---|---|

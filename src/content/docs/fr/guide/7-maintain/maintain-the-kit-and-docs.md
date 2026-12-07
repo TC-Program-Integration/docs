@@ -24,10 +24,10 @@ Si vous corrigez un bogue dans un outil ou une configuration au sein d'un projet
 pnpm kit:push ..\Power-Platform-Starter --pr
 ```
 
-Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif ou un ajout au socle, au kit d'interface ou à flowkit se fait dans leur propre dépôt, [power-kit](https://github.com/TC-Program-Integration/power-kit), toujours dans cet ordre, même quand un seul projet en a besoin :
+Cette commande ouvre une branche et une demande de tirage (*pull request*) vers le dépôt gabarit afin que tous les projets en bénéficient. Un correctif ou un ajout au socle, au kit d'interface ou à flowkit se fait dans le dépôt propre au paquet, [power-kit](https://github.com/TC-Program-Integration/power-kit) ou [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit), toujours dans cet ordre, même quand un seul projet en a besoin :
 
-1. modifier `packages/power-kit/` ou `packages/flowkit/` dans power-kit (avec ses tests), puis demande de tirage ;
-2. publier une nouvelle version : `pnpm version`, puis `git push --follow-tags` (GitHub publie les deux paquets) ;
+1. modifier le dépôt [power-kit](https://github.com/TC-Program-Integration/power-kit) ou [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit) (avec ses tests), puis demande de tirage ;
+2. publier une nouvelle version en y envoyant une étiquette de version (GitHub publie le paquet) ;
 3. dans le gabarit de départ : utiliser la nouvelle version (panneau de vitrine, ligne de référence) ;
 4. dans le projet : `pnpm kit:update ..\Power-Platform-Starter`, puis `pnpm install` et `uv sync` ;
 5. l'utiliser dans la fonctionnalité.

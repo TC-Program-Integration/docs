@@ -60,7 +60,7 @@ Le code qui ne dessine rien est du TypeScript pur, sans aucune importation de Re
 
 | Dossier | Pourquoi il n'utilise pas React |
 |---|---|
-| `packages/power-kit/core/` | Xrm, API Web, métadonnées, enregistrement avec annulation, navigation. Un test échoue s'il importe React. |
+| `core/` | Xrm, API Web, métadonnées, enregistrement avec annulation, navigation. Un test échoue s'il importe React. |
 | `src/features/<name>/logic/` | Règles et charges utiles (*payloads*). Les fonctions pures constituent le code le plus facile à tester et à déplacer. |
 | `src/features/<name>/page/load.ts`, `formState.ts`, `testData.ts` | Chargement et transitions d'état en tant que fonctions sur des données simples ; les composants ne font que les appeler. Une petite fonctionnalité n'a aucun de ces fichiers ; une plus grande les ajoute. |
 
@@ -71,7 +71,7 @@ Le code qui ne dessine rien est du TypeScript pur, sans aucune importation de Re
 | **PCF** (Power Apps component framework) | Le bon outil pour un contrôle personnalisé qui remplace un champ ou une grille *à l'intérieur* d'un formulaire. Ce projet ouvre un dialogue depuis un bouton de commande, ce qu'une ressource web fait avec beaucoup moins d'empaquetage. |
 | **Vue, Svelte, Solid** | Ils s'empaquettent de la même façon. React a été choisi pour son écosystème et ses outils de test ; la structure ici (état, spécifications, crochets) se transpose directement. |
 | **Une bibliothèque d'état** (Redux, Zustand) | Une boîte de dialogue contient un seul formulaire. `useReducer` suffit, et un réducteur est une fonction pure testée sans React. |
-| **Une bibliothèque UI** (Fluent UI, MUI) | Elles ajoutent des centaines de Ko et leur propre style. Le petit kit dans `packages/power-kit/ui/` s'harmonise avec l'application pilotée par modèle grâce à quelques variables CSS. |
+| **Une bibliothèque UI** (Fluent UI, MUI) | Elles ajoutent des centaines de Ko et leur propre style. Le petit kit dans `ui/` s'harmonise avec l'application pilotée par modèle grâce à quelques variables CSS. |
 | **Vite** | esbuild empaquette déjà les ressources web en une seule étape ; le serveur de développement de Vite ne connaît ni les noms `PREFIX_feature_` ni le Xrm simulé. |
 
 ## Règles des crochets (*hooks*) en pratique

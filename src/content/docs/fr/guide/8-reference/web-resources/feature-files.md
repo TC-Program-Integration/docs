@@ -132,4 +132,4 @@ l'appellent directement. Les champs obligatoires sont vérifiés par `checkRequi
 - `page.html` est une coquille : elle référence `page.css` et `page.js` par leurs noms simples (la compilation
   réécrit ceux-ci avec les noms complets `<prefix>_<name>_*` afin qu'ils se résolvent dans Dataverse) et contient
   `<div id="root">`, que React remplit.
-- `page.css` ne contient que les styles propres à cette page ; les styles de chaque composant se trouvent dans son propre dossier (`packages/power-kit/ui/<name>/<name>.css`), et la compilation place ceux utilisés par la page devant ce fichier. Le balisage est en JSX et les styles appartiennent aux fichiers `.css`, jamais dans des chaînes ou des props `style`.
+- `page.css` ne contient que les styles propres à cette page ; les styles de chaque composant se trouvent dans son propre dossier (`ui/<name>/<name>.css`), et la compilation place ceux utilisés par la page devant ce fichier. Le balisage est en JSX et les styles appartiennent aux fichiers `.css`, jamais dans des chaînes ou des props `style`.

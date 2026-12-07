@@ -8,7 +8,7 @@ sidebar:
 
 Un champ possède un libellé, un indice, un message d'erreur et une valeur. Le libellé, l'indice et l'erreur proviennent de `FieldShell` ; vous ne fournissez que le contrôle. La page conserve le texte tel que saisi, et `digitsOf` le réduit aux chiffres seulement lorsque la valeur est utilisée, de sorte que `(613) 555-0100` est enregistré comme `6135550100`.
 
-**1. Le composant**, `packages/power-kit/ui/phone-field/PhoneField.tsx` :
+**1. Le composant**, `ui/phone-field/PhoneField.tsx` :
 
 ```tsx
 /**

@@ -1,5 +1,5 @@
 ---
-title: "API Core (packages/power-kit/core)"
+title: "API Core (core)"
 sidebar:
   label: "API Core"
 ---

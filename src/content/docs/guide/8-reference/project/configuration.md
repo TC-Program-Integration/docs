@@ -232,10 +232,10 @@ installer copies from it. The list: [XrmToolBox tools](/docs/guide/8-reference/t
 Code imports the shared folders by name, not by a chain of `../`:
 
 ```ts
-import { createThen, openRecord } from "@core";       // packages/power-kit/core
-import { checkRequired, Field, text } from "@ui";     // packages/power-kit/ui
+import { createThen, openRecord } from "@core";       // core
+import { checkRequired, Field, text } from "@ui";     // ui
 import type { FeatureSchema } from "@core/schema";    // a file inside one of them
-import { table, text } from "@schema-dsl";            // packages/power-kit/schema-dsl: the schema builders (kit)
+import { table, text } from "@schema-dsl";            // schema-dsl: the schema builders (kit)
 import { CallbackRequest } from "@schema";             // schema/index.ts: the project's own tables
 ```
 

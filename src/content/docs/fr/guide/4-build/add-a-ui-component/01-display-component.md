@@ -6,7 +6,7 @@ sidebar:
 
 > Partie 1 de 2 de [Ajouter un composant UI](/docs/fr/guide/4-build/add-a-ui-component/). **Exemple :** `Notice`, un message mis en évidence à placer au-dessus ou entre des champs.
 
-**1. L'apparence**, `packages/power-kit/ui/notice/notice.css` :
+**1. L'apparence**, `ui/notice/notice.css` :
 
 ```css
 .pp-notice {
@@ -23,7 +23,7 @@ sidebar:
 }
 ```
 
-**2. Le composant**, `packages/power-kit/ui/notice/Notice.tsx` :
+**2. Le composant**, `ui/notice/Notice.tsx` :
 
 ```tsx
 /**
@@ -56,7 +56,7 @@ export function Notice({ title, warning, children }: NoticeProps) {
 
 Trois choses à retenir : le `.tsx` importe le `.css` (c'est ainsi que la compilation sait qu'il faut l'inclure), les props forment une interface exportée et documentée, et le message est passé dans `children`, de sorte qu'il peut contenir plus que du texte.
 
-**3. Exportez-le**, dans `packages/power-kit/ui/index.ts` :
+**3. Exportez-le**, dans `ui/index.ts` :
 
 ```ts
 export { Notice, type NoticeProps } from "./notice/Notice";

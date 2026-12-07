@@ -63,7 +63,7 @@ pnpm kit:status                          # "Kit <version> from pp-starter-react.
 ```
 
 Le **kit** est la partie que chaque projet partage avec le gabarit de départ : les paquets `@tc-program-integration/power-kit` (npm) et
-`power-flowkit` (PyPI), dont la source est le [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit), puis `tools/`, la construction des flux, les utilitaires de test et les configurations. `kit.json` en dresse la liste. Votre projet
+`power-flowkit` (PyPI), dont les sources sont les dépôts [power-kit](https://github.com/TC-Program-Integration/power-kit) et [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit), puis `tools/`, la construction des flux, les utilitaires de test et les configurations. `kit.json` en dresse la liste. Votre projet
 conserve sa propre copie de ces fichiers, et `kit.json` enregistre la version de chacun d'entre eux, de sorte qu'un
 `pnpm kit:update` ultérieur importe les correctifs du gabarit de départ sans perdre vos modifications. C'est pourquoi cette
 première mise à jour s'exécute avant toute modification : elle ne fait qu'enregistrer et ne change rien. Mises à jour ultérieures :

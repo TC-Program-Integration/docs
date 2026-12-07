@@ -11,11 +11,11 @@ Le **kit** englobe tout ce que les projets partagent avec le gabarit de départ,
 
 - **Le paquet npm** `@tc-program-integration/power-kit` : le socle (`@core`), le kit d'interface (`@ui`) et
   les constructeurs de schéma (`@schema-dsl`). C'est une dépendance dans votre `package.json`, installée dans
-  `node_modules` comme tout paquet, et son code source réside dans `packages/power-kit/` du [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit). Vous ne le
+  `node_modules` comme tout paquet, et son code source réside dans le [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit). Vous ne le
   modifiez pas dans votre projet : un correctif passe par une demande de tirage vers le gabarit de départ.
 - **Le paquet Python** `power-flowkit` : flowkit, que vos flux importent comme `flowkit`. Il est fixé
   dans votre `pyproject.toml` (`power-flowkit==<version>`), installé par `uv sync`, et son code source réside dans
-  `packages/flowkit/` du [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit). Il suit le même chemin que le power-kit.
+  le [dépôt power-flowkit](https://github.com/TC-Program-Integration/power-flowkit). Il suit le même chemin que le power-kit.
 - **Les fichiers du kit** : la construction des flux (`flows/build-all.py`), `tools/`, les utilitaires de test, les configurations et les workflows.
   Le fichier `kit.json` du gabarit de départ les énumère (`include`, `exclude`). Ils vivent dans votre projet comme
   n'importe quel autre fichier : vous pouvez les lire et les modifier. Votre `kit.json` mémorise la version de chaque fichier reçu
@@ -133,6 +133,6 @@ node tools/kit.mjs update ..\pp-starter-react-new --base ..\pp-starter-react-old
 
 C'est dans le gabarit de départ que le kit est élaboré. Son `kit.json` contient `include`, `exclude` et `packageJson`,
 sans section `files`. Modifiez-y les fichiers du kit, ainsi que le socle, le kit d'interface et les constructeurs de schéma dans
-`packages/power-kit/` ; tout nouvel outil, script ou paquet utilisé par le kit s'ajoute également dans `kit.json`. Exécutez
+`` ; tout nouvel outil, script ou paquet utilisé par le kit s'ajoute également dans `kit.json`. Exécutez
 `pnpm check`, puis [produisez une version](/docs/fr/guide/6-ship/release/), ce qui publie également le paquet. Un correctif au kit réalisé dans un
 projet arrive sous forme de demande de tirage ([renvoyer les modifications du kit au gabarit de départ](/docs/fr/guide/7-maintain/send-kit-changes-back/)) : révisez-la ici.

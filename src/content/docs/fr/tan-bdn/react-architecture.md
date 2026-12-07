@@ -17,12 +17,12 @@ flowchart TB
   subgraph draw["Dessine (React)"]
     page["page/dialog/RequestLayout.tsx<br/>la mise en page : sections, rangées, &lt;Field name=...&gt;"]
     help["page/dialog/approver-help/ApproverHelp.tsx<br/>l'indice et l'infobulle (i)"]
-    kit["packages/power-kit/ui<br/>Field, SaveBar, Page, Section, Row, TestDataBox"]
+    kit["ui<br/>Field, SaveBar, Page, Section, Row, TestDataBox"]
   end
   subgraph behave["Gère le comportement (hooks)"]
     hook["page/dialog/useTanBdnRequest.ts<br/>chargement, enregistrement, câblage de tout"]
     ahook["page/dialog/approver-help/useApproverHelp.ts<br/>détection de l'approbateur"]
-    sb["packages/power-kit/ui useSaveBar<br/>Enregistrement..., Enregistré, Échec de l'enregistrement"]
+    sb["ui useSaveBar<br/>Enregistrement..., Enregistré, Échec de l'enregistrement"]
   end
   subgraph plain["TypeScript pur (sans React)"]
     fields["page/dialog/fields/<br/>les 33 champs sous forme de données"]
@@ -30,7 +30,7 @@ flowchart TB
     load["page/dialog/load.ts<br/>lit le plan, l'utilisateur, les options"]
     td["page/dialog/testData.ts<br/>réponses valides aléatoires"]
     logic["logic/<br/>rules, plans, request, approver"]
-    core["packages/power-kit/core<br/>Xrm, Web API, métadonnées, createThen"]
+    core["core<br/>Xrm, Web API, métadonnées, createThen"]
   end
   page --> hook
   page --> kit

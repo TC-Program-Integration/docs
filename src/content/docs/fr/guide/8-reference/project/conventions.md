@@ -56,15 +56,15 @@ title: "Conventions"
 
 ## Le socle (core)
 
-- Une fonctionnalité n'accède à Dataverse que par `packages/power-kit/core`. Aucun `Xrm.` ni `fetch` dans les fonctionnalités.
+- Une fonctionnalité n'accède à Dataverse que par `core`. Aucun `Xrm.` ni `fetch` dans les fonctionnalités.
 - Le socle ne nomme jamais une table du projet.
-- Les formulaires sont construits avec les composants de `packages/power-kit/ui` ; le socle n'importe pas React.
+- Les formulaires sont construits avec les composants de `ui` ; le socle n'importe pas React.
 - Une fonction utilitaire ou un élément UI utilisé par deux fonctionnalités passe dans le socle, avec un commentaire de documentation indiquant
   quand l'utiliser, un test unitaire, une exportation depuis son `index.ts` et une ligne dans
   [API Core](/docs/fr/guide/8-reference/web-resources/core-api/) ou [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/).
-- Le balisage est en JSX et les styles se trouvent dans des fichiers `.css` à côté du composant qui les utilise : un dossier par composant UI (`packages/power-kit/ui/<name>/`) ou partie de page. Aucun HTML dans des chaînes, aucun `innerHTML`, aucun `dangerouslySetInnerHTML`, aucun `style={...}`, aucun élément créé à la main (`test/unit/conventions.test.ts` le vérifie).
+- Le balisage est en JSX et les styles se trouvent dans des fichiers `.css` à côté du composant qui les utilise : un dossier par composant UI (`ui/<name>/`) ou partie de page. Aucun HTML dans des chaînes, aucun `innerHTML`, aucun `dangerouslySetInnerHTML`, aucun `style={...}`, aucun élément créé à la main (`test/unit/conventions.test.ts` le vérifie).
 - Importez le socle et le kit UI via les alias `@core` et `@ui` (voir [Configuration](/docs/fr/guide/8-reference/project/configuration/#alias-dimportation)), et non via `../`. Les fichiers d'un même dossier importent tout de même leurs voisins avec `./`.
-- Une fonctionnalité n'importe jamais une autre fonctionnalité ; un élément partagé va dans `packages/power-kit/ui` ou `packages/power-kit/core`.
+- Une fonctionnalité n'importe jamais une autre fonctionnalité ; un élément partagé va dans `ui` ou `core`.
 - La logique pure va dans le dossier `logic/` de la fonctionnalité, p. ex. `logic/rules.ts` (aucun React, aucun DOM, aucun Xrm). Le chargement et les changements d'état qui ne requièrent aucun écran (`load.ts`, `formState.ts`) sont aussi en TypeScript pur, afin d'être testés sans rendu.
 
 ## Tests

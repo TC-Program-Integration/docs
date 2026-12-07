@@ -22,7 +22,7 @@ button controls the custom TAN/BDN pages only.
 ## How the text is translated
 
 - **Kit words** (Next, Loading, Required, the switch itself) come from the UI kit's language
-  system in `packages/power-kit/ui/i18n/`, so the same words are used in every feature.
+  system in `ui/i18n/`, so the same words are used in every feature.
 - **This feature's messages** are two typed catalogues in `src/features/tan-bdn-request/i18n/`:
   `en/` holds the English, `fr/` the French, and the French has the English's type. A missing
   key or a wrong parameter is a compile error, and a test checks that no French message is empty.

@@ -2,7 +2,7 @@
 title: "flowkit layout"
 ---
 
-> **Reference.** Where each helper of flowkit lives (power-kit's `packages/flowkit/src/flowkit/`, published as `power-flowkit`), for when you add or change one. Using them:
+> **Reference.** Where each helper of flowkit lives (power-flowkit's `src/flowkit/`, published as `power-flowkit`), for when you add or change one. Using them:
 > [flowkit](/docs/guide/8-reference/flows/flowkit/) and [flowkit options](/docs/guide/8-reference/flows/flowkit-options/). A flow file imports everything from
 > `flowkit`; the packages below are only how the code is organized.
 

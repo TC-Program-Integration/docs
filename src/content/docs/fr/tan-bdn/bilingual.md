@@ -22,7 +22,7 @@ bouton contrôle uniquement les pages TAN/BDN personnalisées.
 ## Comment le texte est traduit
 
 - **Les mots du kit** (Suivant, Chargement, Obligatoire, le bouton de bascule lui-même) proviennent du système linguistique
-  du kit UI dans `packages/power-kit/ui/i18n/`, si bien que les mêmes mots sont utilisés dans chaque fonctionnalité.
+  du kit UI dans `ui/i18n/`, si bien que les mêmes mots sont utilisés dans chaque fonctionnalité.
 - **Les messages de cette fonctionnalité** sont deux catalogues typés dans `src/features/tan-bdn-request/i18n/` :
   `en/` contient l'anglais, `fr/` le français, et le français possède le type de l'anglais. Une clé
   manquante ou un mauvais paramètre provoque une erreur de compilation, et un test vérifie qu'aucun message français n'est vide.

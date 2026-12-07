@@ -2,7 +2,7 @@
 title: "Options de flowkit"
 ---
 
-> **Référence.** Options d'exécution des actions et des déclencheurs, ainsi que les constructeurs de conditions, de `packages/flowkit/src/flowkit/`.
+> **Référence.** Options d'exécution des actions et des déclencheurs, ainsi que les constructeurs de conditions, de `src/flowkit/`.
 > Les autres assistants : [flowkit](/docs/fr/guide/8-reference/flows/flowkit/).
 
 ## Options d'action
