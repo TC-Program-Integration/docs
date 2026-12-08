@@ -223,6 +223,7 @@ file are internal and stay out of the repository.
 | Edition | The `--edition` name (default `TP 9685 Rev 3`) with a fixed id from the name, standard TP 9685, issue from the source. |
 | Values | Titles with their source, the texts, the levels (`B (R), C`) and their filter key (`\|B\|C\|`), the appendix and kind from the table id, whether the item is a requirement (nothing under it), the TP's entry and every correction with its status. |
 | Issues | `no-title`: an item the source left without a title. |
+| Re-import | The package leaves empty values out, so a value that became empty (a text split into sub-items, a correction no longer needed) keeps its old content: clear it in the app. An item id the source no longer has stays as a row: delete it once no QTG review item uses it. |
 
 ## Backfill: what the app's views read
 
