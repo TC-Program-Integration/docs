@@ -208,22 +208,27 @@ file are internal and stay out of the repository.
 
    ```text
    pnpm migrate --step qps --source "TP9685 QPS Rev 3 source (all tables).xml" --out flows/out/migration/qps
+     [--target flows/out/migration/in/qps.zip]
    ```
 
-   The edition's qualification basis (TP 9685 Rev 3) and one row of `nopspi_qpsrequirement` per item (4,057 for
-   Rev 3), parents before children. No target export is needed.
+   The edition's qualification basis (TP 9685 Rev 3) and one row of `nopspi_qpsrequirement` per item (4,157 for
+   Rev 3), parents before children. A first load needs no target export. To load an edition again, first export the
+   target with `target-qps.xml` (the edition's rows and the QTG review items) and pass it as `--target`: issues.csv
+   then lists what the import will leave behind (see Re-import below).
 3. **Import** after the schema with the table is pushed, with CMT or with `pac data import --data <zip>
-   --environment <url>`. `pac data` is only in the Windows (.NET Framework) build of pac, such as the one the Power
-   Platform Tools extension for VS Code installs, not in the cross-platform `pac` tool; it runs CMT underneath. No
-   flow reads this table.
+   --environment <url>` (and `pac data export --schemaFile <schema> --dataFile <zip>` for the target export).
+   `pac data` is only in the Windows (.NET Framework) build of pac, such as the one the Power Platform Tools
+   extension for VS Code installs, not in the cross-platform `pac` tool; it runs CMT underneath. No flow reads this
+   table.
+4. **Clean up** after a re-import: delete each `stale-row` and clear each `stale-value` of issues.csv in the app.
 
 | Rule | |
 |---|---|
 | Key | The edition and the item id: the id comes from both and CMT matches on the item id, so a re-import of an edition updates its rows. |
 | Edition | The `--edition` name (default `TP 9685 Rev 3`) with a fixed id from the name, standard TP 9685, issue from the source. |
-| Values | Titles with their source, the texts, the levels (`B (R), C`) and their filter key (`\|B\|C\|`), the appendix and kind from the table id, whether the item is a requirement (nothing under it), the TP's entry and every correction with its status. |
-| Issues | `no-title`: an item the source left without a title. |
-| Re-import | The package leaves empty values out, so a value that became empty (a text split into sub-items, a correction no longer needed) keeps its old content: clear it in the app. An item id the source no longer has stays as a row: delete it once no QTG review item uses it. |
+| Values | Titles with their source, the texts, the levels (`B (R), C`) and their filter key (`\|B\|C\|`), the appendix and kind from the table id, whether the item is a requirement (it states something to check) or a heading, the TP's entry and every correction with its status. |
+| Issues | `no-title`: an item the source left without a title. With `--target`: `stale-row` (a row of the edition the source no longer has, with how many QTG review items point to it) and `stale-value` (a column with a value in the target that the source now leaves empty). |
+| Re-import | CMT adds and updates but never deletes, and the package leaves empty values out, so a value that became empty (a text split into sub-items, a correction no longer needed) keeps its old content, and an item id the source no longer has stays as a row. The `--target` report lists both; move a stale row's QTG review items before deleting it. |
 
 ## Backfill: what the app's views read
 
