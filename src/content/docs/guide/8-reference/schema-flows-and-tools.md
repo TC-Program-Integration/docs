@@ -33,10 +33,13 @@ The schema is written with the builders of `@schema-dsl`. Their full list and op
 
 ## 3. XrmToolBox tool contracts
 
+Full tool & CLI documentation: [Open-source tools](/docs/tools/).
+
 | Tool | Input produced by the repository | What is pushed to dev/test |
 |---|---|---|
-| **Schema as Code** | `dist/schema.json` (`pnpm schema:build`) | Tables, columns, relationships and `1033`/`1036` choices |
-| **Web Resources Manager** | `dist/` + `webresources.links.xml` (`pnpm build`) | `.html`, `.js`, `.css` and `.svg` web resources linked to the solution |
-| **Command Buttons** | `dist/deploy.json` (`pnpm build`) | Command bar buttons with English (`1033`) and French (`1036`) labels and tooltips |
-| **Flows as Code** | `flows/out/*/flow.json` and `flows/out/flows.json` (`pnpm flows:build`) | Power Automate cloud flows and run tracking |
-| **OrgChart Manager Sync** | Entra ID → Dataverse hierarchy sync | Controlled update of user managers |
+| [**Schema as Code**](/docs/tools/plugins/schema-as-code/) | `dist/schema.json` (`pnpm schema:build`) | Tables, columns, relationships and `1033`/`1036` choices |
+| [**Web Resources Manager**](/docs/tools/plugins/web-resources-manager/) | `dist/` + `webresources.links.xml` (`pnpm build`) | `.html`, `.js`, `.css` and `.svg` web resources linked to the solution |
+| [**Command Buttons**](/docs/tools/plugins/command-buttons/) | `dist/deploy.json` (`pnpm build`) | Command bar buttons with English (`1033`) and French (`1036`) labels and tooltips |
+| [**Flows as Code**](/docs/tools/plugins/flows-as-code/) | `flows/out/*/flow.json` and `flows/out/flows.json` (`pnpm flows:build`) | Power Automate cloud flows and run tracking |
+| [**Solution Delta**](/docs/tools/plugins/solution-delta/) | `pac`-unpacked solution git folder | Git-changed forms (`systemform`) and views (`savedquery`) |
+| [**OrgChart Manager Sync**](/docs/guide/8-reference/tools/orgchart-manager-sync/) | Entra ID → Dataverse hierarchy sync | Controlled update of user managers |

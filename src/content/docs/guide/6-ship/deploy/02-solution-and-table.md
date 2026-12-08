@@ -23,7 +23,7 @@ added to it; a table created outside it has to be added later, by hand.
 
 ## Or: the solution and the table as code
 
-Instead of step 2 of the solution and all of section 2, the [Schema as Code](/docs/guide/8-reference/tools/schema-as-code/)
+Instead of step 2 of the solution and all of section 2, the [Schema as Code](/docs/tools/plugins/schema-as-code/)
 tool can make them from code. The publisher (step 1) must exist either way.
 
 1. `pnpm schema:init`: writes `schema/` with this exact table, the choice numbers 0, 1, 2 and the

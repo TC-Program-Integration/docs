@@ -56,7 +56,7 @@ somehow opens the dialog without the Create privilege still cannot start a sync.
 
 Both are the **Sync GC Forms now** button, with the library `nopspi_gcforms_sync_command.js` (the prefix is the one in
 `webresources.config.mjs`) and the enable rule `GcformsSync.canSync` (no parameter). `pnpm build` writes them to
-`dist/deploy.json`; the [Command Buttons tool](/docs/guide/8-reference/tools/command-buttons/) creates them in the app. The
+`dist/deploy.json`; the [Command Buttons tool](/docs/tools/plugins/command-buttons/) creates them in the app. The
 command's PascalCase name comes from the feature name (`gcforms-sync`), so it is `GcformsSync`, not `GcFormsSync`.
 
 ## Register it in the app

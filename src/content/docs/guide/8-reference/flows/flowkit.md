@@ -219,7 +219,7 @@ prefix of 2 to 8 lowercase letters or digits, version `a.b.c.d`, distinct flow k
 flow, then writes `<out>/<key>/flow.json`, `<out>/flows.json` and `<out>/<UniqueName>_<version>.zip`
 (dots in the version become `_`): an unmanaged solution with the flows and their connection
 references. The zip is for the first import of a flow; after that the
-[Flows as Code tool](/docs/guide/8-reference/tools/flows-as-code/) pushes `flow.json`. Options: [commands](/docs/guide/8-reference/project/commands/#flows).
+[Flows as Code tool](/docs/tools/plugins/flows-as-code/) pushes `flow.json`. Options: [commands](/docs/guide/8-reference/project/commands/#flows).
 
 With several solutions, build-all calls the functions below instead. A flow can be in more than one
 solution: it is checked and written once, and each solution's zip holds its own flows.

@@ -61,15 +61,17 @@ flowchart TD
 | [flowkit layout](/docs/guide/8-reference/flows/flowkit-layout/) | Internal module structure of `src/flowkit/` for contributors and maintainers |
 | [Flow expressions](/docs/guide/8-reference/flows/flow-expressions/) | Power Automate workflow definition expressions syntax and built-in functions |
 
-### [Tools](/docs/guide/8-reference/tools/overview/)
+### [Tools](/docs/tools/)
 
 | Page | What it covers |
 |---|---|
-| [XrmToolBox tools](/docs/guide/8-reference/tools/overview/) | Overview of deployment tools and the safety model for dev and test environments |
-| [Schema as Code](/docs/guide/8-reference/tools/schema-as-code/) | Synchronizes `dist/schema.json` table and column definitions to Dataverse |
-| [Web Resources Manager](/docs/guide/8-reference/tools/web-resources-manager/) | Pushes and publishes compiled web resource bundles from `webresources.links.xml` |
-| [Command Buttons](/docs/guide/8-reference/tools/command-buttons/) | Synchronizes command bar buttons defined in `dist/deploy.json` into model-driven apps |
-| [Flows as Code](/docs/guide/8-reference/tools/flows-as-code/) | Pushes cloud flow definitions from `flows.links.json`, creates connections, and views run history |
+| [Open-source tools](/docs/tools/) | All open-source repositories: XrmToolBox CLI fork, GUI/CLI plugins, `XrmTools.UI`, `power-kit`, and `power-flowkit` |
+| [XrmToolBox tools](/docs/guide/8-reference/tools/overview/) | Team starter integration, setup commands, and shared safety rules for dev and test |
+| [Schema as Code](/docs/tools/plugins/schema-as-code/) | Synchronizes `dist/schema.json` table and column definitions to Dataverse |
+| [Web Resources Manager](/docs/tools/plugins/web-resources-manager/) | Pushes, creates, and publishes compiled web resource bundles from `webresources.links.xml` |
+| [Command Buttons](/docs/tools/plugins/command-buttons/) | Synchronizes command bar buttons defined in `dist/deploy.json` into model-driven apps |
+| [Flows as Code](/docs/tools/plugins/flows-as-code/) | Pushes cloud flow definitions from `flows.links.json`, creates connections, and views run history |
+| [Solution Delta](/docs/tools/plugins/solution-delta/) | Pushes git-changed forms and views from a `pac`-unpacked solution folder |
 | [OrgChart Manager Sync](/docs/guide/8-reference/tools/orgchart-manager-sync/) | Previews and applies user manager hierarchy from company OrgChart into Dataverse |
 | [OrgChart Sync (CLI)](/docs/guide/8-reference/tools/orgchart-sync/) | Command-line crawler and sync plan generator behind OrgChart Manager Sync |
 

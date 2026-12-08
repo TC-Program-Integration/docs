@@ -14,7 +14,7 @@ Un flux atteint Dataverse de deux façons. Vous utilisez la première une seule 
 
 | | Première fois | Chaque fois par la suite |
 |---|---|---|
-| Quoi | **créer** le flux à partir de son fichier avec [Flows as Code](/docs/fr/guide/8-reference/tools/flows-as-code/) (**More > Create new flows...**). Le zip de solution produit par `pnpm flows:build` est l'autre option | **pousser** `flow.json` avec Flows as Code |
+| Quoi | **créer** le flux à partir de son fichier avec [Flows as Code](/docs/fr/tools/plugins/flows-as-code/) (**More > Create new flows...**). Le zip de solution produit par `pnpm flows:build` est l'autre option | **pousser** `flow.json` avec Flows as Code |
 | Pourquoi | Flows as Code ne crée un flux qu'à partir d'un fichier lié ; la fenêtre crée les références de connexion et les variables d'environnement requises | rapide : aucune exportation ni importation |
 | Ce qu'elle crée | le flux, désactivé | rien ; elle remplace les étapes du flux |
 

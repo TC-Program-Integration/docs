@@ -276,7 +276,7 @@ the address (`view`, `date`, `person`, `type`, ...) in the page's `data` paramet
 then writes its own address, so a link copied afterwards is the usual one.
 
 `pnpm build` writes the buttons to `dist/deploy.json`; the [Command Buttons
-tool](/docs/guide/8-reference/tools/command-buttons/) creates them in the app. Register them as for
+tool](/docs/tools/plugins/command-buttons/) creates them in the app. Register them as for
 [Sync GC Forms](/docs/nsep/gcforms/gcforms-sync-button/): push the web resources, publish the buttons, reload the app, open an evaluation
 and press **Open in calendar**; sign in as a user without any of the roles and check the button is not shown.
 

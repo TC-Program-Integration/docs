@@ -4,20 +4,20 @@ sidebar:
   label: "Outils XrmToolBox"
 ---
 
-> **Pour :** installer, mettre à jour ou réparer les quatre outils XrmToolBox de l'équipe. **Résultat :** ils
-> s'affichent dans la liste **Tools** de XrmToolBox, connectés à dev et pointés vers le projet.
+> **Pour :** installer, mettre à jour ou réparer les greffons XrmToolBox du projet. **Résultat :** ils
+> s'affichent dans la liste **Tools** de XrmToolBox et dans `xtb plugin list`, connectés à dev et pointés vers le projet.
 
-Les outils de l'équipe ne se trouvent pas dans la Tool Library de XrmToolBox. Ce sont des fichiers DLL que vous placez dans le
-**dossier Plugins** de XrmToolBox ; XrmToolBox charge chaque outil qu'il y trouve au démarrage.
+Les greffons s'installent dans le **dossier Plugins** de XrmToolBox ; XrmToolBox charge chaque DLL qu'il y trouve au démarrage (les quatre greffons originaux publient également des paquets `.nupkg` pour NuGet et la Tool Library).
 
 | Outil | Page des versions | Fichiers qui vont dans le dossier Plugins |
 |---|---|---|
-| Web Resources Manager | [TC-Program-Integration/WebResourcesManager](https://github.com/TC-Program-Integration/WebResourcesManager/releases/latest) | `MscrmTools.WebresourcesManager.dll`, `Fizzler.dll`, `Yahoo.Yui.Compressor.dll`, `Svg.dll`, `EcmaScript.NET.dll` |
-| Command Buttons | [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) | `CommandButtons.dll` |
-| Flows as Code | [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) | `FlowsAsCode.dll` |
-| Schema as Code | [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) | `SchemaAsCode.dll` |
+| [Web Resources Manager](/docs/fr/tools/plugins/web-resources-manager/) | [TC-Program-Integration/WebResourcesManager](https://github.com/TC-Program-Integration/WebResourcesManager/releases/latest) | `MscrmTools.WebresourcesManager.dll`, `Fizzler.dll`, `Yahoo.Yui.Compressor.dll`, `Svg.dll`, `EcmaScript.NET.dll` |
+| [Command Buttons](/docs/fr/tools/plugins/command-buttons/) | [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) | `CommandButtons.dll` |
+| [Flows as Code](/docs/fr/tools/plugins/flows-as-code/) | [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) | `FlowsAsCode.dll` |
+| [Schema as Code](/docs/fr/tools/plugins/schema-as-code/) | [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) | `SchemaAsCode.dll` |
+| [Solution Delta](/docs/fr/tools/plugins/solution-delta/) | [TC-Program-Integration/SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta/releases/latest) | `SolutionDelta.dll` |
 
-La liste correspond à `tools/xrmtoolbox/tools.json` ([configuration](/docs/fr/guide/8-reference/project/configuration/#toolsxrmtoolboxtoolsjson)).
+La liste du projet se trouve dans `tools/xrmtoolbox/tools.json` ([configuration](/docs/fr/guide/8-reference/project/configuration/#toolsxrmtoolboxtoolsjson)). Les greffons publics (`"private": false`) se téléchargent sans connexion GitHub ; les outils internes privés (`OrgChartManagerSync`) utilisent `gh auth login` ou `$env:GH_TOKEN`. Des surcharges locales peuvent être placées dans le fichier ignoré par Git `tools/xrmtoolbox/tools.local.json`.
 
 ## 1. Trouver le dossier Plugins
 
@@ -69,9 +69,9 @@ Chaque outil mémorise ses paramètres par ordinateur, vous ne faites donc cela 
 
 | Outil | Première fois | Page |
 |---|---|---|
-| Web Resources Manager | **Open > Solution...** (votre solution), puis **Link files** (flèche) > **Use a links file...** > le fichier `webresources.links.xml` du projet | [Web Resources Manager](/docs/fr/guide/8-reference/tools/web-resources-manager/) |
-| Command Buttons | le dossier du projet (ou son dossier `dist`), l'application et la solution | [Command Buttons](/docs/fr/guide/8-reference/tools/command-buttons/) |
-| Flows as Code | **Load flows > Flows of a solution...**, puis **Folder...** > le dossier `flows` du projet | [Flows as Code](/docs/fr/guide/8-reference/tools/flows-as-code/) |
+| Web Resources Manager | **Open > Solution...** (votre solution), puis **Link files** (flèche) > **Use a links file...** > le fichier `webresources.links.xml` du projet | [Web Resources Manager](/docs/fr/tools/plugins/web-resources-manager/) |
+| Command Buttons | le dossier du projet (ou son dossier `dist`), l'application et la solution | [Command Buttons](/docs/fr/tools/plugins/command-buttons/) |
+| Flows as Code | **Load flows > Flows of a solution...**, puis **Folder...** > le dossier `flows` du projet | [Flows as Code](/docs/fr/tools/plugins/flows-as-code/) |
 
 Exécutez `pnpm build` auparavant : il génère `webresources.links.xml` et `dist/deploy.json`, que les deux premiers
 outils lisent.

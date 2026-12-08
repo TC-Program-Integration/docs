@@ -115,7 +115,7 @@ the flow is one workflow, with one id, in each solution that holds it.
   `uv run python flows/build-all.py --only-solution <uniquename>`.
 - **In the environment.** The file only shapes the zips. To change which solutions hold a flow in
   dev or test, use Flows as Code: right-click > **Add to solution...** or **Remove from this
-  solution** ([Solutions of a flow](/docs/guide/8-reference/tools/flows-as-code/#solutions-of-a-flow)).
+  solution** ([Solutions of a flow](/docs/tools/plugins/flows-as-code/#solutions-of-a-flow)).
   Moving a flow is both: add it to the new solution, then remove it from the old one.
 
 ## 5. Verify

@@ -219,7 +219,7 @@ préfixe de 2 à 8 lettres minuscules ou chiffres, version `a.b.c.d`, clés de f
 flux, puis écrit `<out>/<key>/flow.json`, `<out>/flows.json` et `<out>/<UniqueName>_<version>.zip`
 (les points dans la version deviennent `_`) : une solution non gérée contenant les flux et leurs références de
 connexion. Le zip sert à la première importation d'un flux ; par la suite, l'outil
-[Flows as Code](/docs/fr/guide/8-reference/tools/flows-as-code/) pousse `flow.json`. Options : [commandes](/docs/fr/guide/8-reference/project/commands/#flux).
+[Flows as Code](/docs/fr/tools/plugins/flows-as-code/) pousse `flow.json`. Options : [commandes](/docs/fr/guide/8-reference/project/commands/#flux).
 
 Lorsqu'il y a plusieurs solutions, `build-all` appelle plutôt les fonctions ci-dessous. Un flux peut appartenir à plus d'une
 solution : il est vérifié et écrit une seule fois, et le zip de chaque solution contient ses propres flux.
