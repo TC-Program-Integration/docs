@@ -14,7 +14,7 @@ A flow reaches Dataverse in two ways. You use the first once, the second every d
 
 | | First time | Every time after |
 |---|---|---|
-| What | **create** the flow from its file with [Flows as Code](/docs/guide/8-reference/tools/flows-as-code/) (**More > Create new flows...**). The solution zip that `pnpm flows:build` makes is the alternative | **push** `flow.json` with Flows as Code |
+| What | **create** the flow from its file with [Flows as Code](/docs/tools/plugins/flows-as-code/) (**More > Create new flows...**). The solution zip that `pnpm flows:build` makes is the alternative | **push** `flow.json` with Flows as Code |
 | Why | Flows as Code creates a flow only from a linked file; the window creates the connection references and environment variables it needs | fast: no export or import |
 | Creates | the flow, off | nothing; it replaces the flow's steps |
 

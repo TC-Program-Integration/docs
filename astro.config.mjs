@@ -40,6 +40,7 @@ export default defineConfig({
         starlightSidebarTopics(
           [
             { label: { en: "Guide", fr: "Guide" }, link: "/guide/", icon: "open-book", items: sidebars.guide },
+            { label: { en: "Tools", fr: "Outils" }, link: "/tools/", icon: "setting", items: sidebars.tools },
             { label: { en: "NSEP", fr: "NSEP" }, link: "/nsep/", icon: "puzzle", items: sidebars.nsep },
             { label: { en: "TAN-BDN", fr: "TAN-BDN" }, link: "/tan-bdn/", icon: "document", items: sidebars.tanbdn },
           ],

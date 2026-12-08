@@ -23,7 +23,7 @@ ajouté automatiquement ; une table créée à l'extérieur doit y être ajouté
 
 ## Ou : la solution et la table en code
 
-Au lieu de l'étape 2 de la solution et de toute la section 2, l'outil [Schema as Code](/docs/fr/guide/8-reference/tools/schema-as-code/)
+Au lieu de l'étape 2 de la solution et de toute la section 2, l'outil [Schema as Code](/docs/fr/tools/plugins/schema-as-code/)
 peut les créer à partir du code. L'éditeur (étape 1) doit exister dans les deux cas.
 
 1. `pnpm schema:init` : écrit `schema/` avec cette table exacte, les valeurs numériques de choix 0, 1, 2 et les

@@ -6,7 +6,7 @@ title: "Glossary"
 
 | Term | Meaning |
 |---|---|
-| **appaction** | The Dataverse table that stores a modern command bar button of a model-driven app. The [Command Buttons tool](/docs/guide/8-reference/tools/command-buttons/) writes these rows. |
+| **appaction** | The Dataverse table that stores a modern command bar button of a model-driven app. The [Command Buttons tool](/docs/tools/plugins/command-buttons/) writes these rows. |
 | **Associate / Disassociate** | Link or unlink two rows through an N:N relationship (`associate()` in the core). |
 | **Business rule** | No-code logic on a form or table (show/hide, set value, validate). Runs alongside your scripts. |
 | **Business unit** | A node in the organization tree; security role depth ("Business Unit", "Organization") is measured against it. |
@@ -24,7 +24,7 @@ title: "Glossary"
 | **Entity** | Old name for table. Still in APIs (`EntityDefinitions`, `entityName`). |
 | **Environment** | One Dataverse org with its own URL, data and apps (dev, test, prod). |
 | **FetchXML** | Dataverse's XML query language; views are stored as FetchXML. `pnpm dv:q` runs it. |
-| **Flow Run** | The Dataverse table (`flowrun`) that keeps the runs of solution flows, 28 days by default. The Runs tab of [Flows as Code](/docs/guide/8-reference/tools/flows-as-code/#runs-tab) reads it. |
+| **Flow Run** | The Dataverse table (`flowrun`) that keeps the runs of solution flows, 28 days by default. The Runs tab of [Flows as Code](/docs/tools/plugins/flows-as-code/#runs-tab) reads it. |
 | **Form** | A record's edit screen in a model-driven app, designed in the form designer. Forms have OnLoad/OnSave and column OnChange events. |
 | **formContext** | The current form in the Client API: its record, columns and controls. Commands receive it as `PrimaryControl`. |
 | **Hook (React)** | A function whose name starts with `use` (`useState`, `useEffect`, `useSaveBar`). Components call hooks to keep state or to talk to the outside. |

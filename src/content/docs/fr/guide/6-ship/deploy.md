@@ -115,7 +115,7 @@ le flux correspond à un seul workflow, doté d'un seul identifiant, présent da
   `uv run python flows/build-all.py --only-solution <uniquename>`.
 - **Dans l'environnement.** Le fichier ne façonne que les archives zip. Pour modifier les solutions qui contiennent un flux dans
   dev ou test, utilisez Flows as Code : clic droit > **Add to solution...** ou **Remove from this
-  solution** ([Solutions d'un flux](/docs/fr/guide/8-reference/tools/flows-as-code/#solutions-dun-flux)).
+  solution** ([Solutions d'un flux](/docs/fr/tools/plugins/flows-as-code/#solutions-dun-flux)).
   Déplacer un flux revient à faire les deux : l'ajouter à la nouvelle solution, puis le retirer de l'ancienne.
 
 ## 5. Vérifier

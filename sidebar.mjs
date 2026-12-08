@@ -226,10 +226,6 @@ export const sidebars = {
           "collapsed": true,
           "items": [
             "guide/8-reference/tools/overview",
-            "guide/8-reference/tools/schema-as-code",
-            "guide/8-reference/tools/web-resources-manager",
-            "guide/8-reference/tools/command-buttons",
-            "guide/8-reference/tools/flows-as-code",
             "guide/8-reference/tools/orgchart-manager-sync",
             "guide/8-reference/tools/orgchart-sync"
           ]
@@ -243,6 +239,45 @@ export const sidebars = {
         "guide/9-help/access-and-security",
         "guide/9-help/runtime-services",
         "guide/9-help/troubleshooting"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "label": "Overview",
+      "translations": { "fr": "Vue d'ensemble" },
+      "items": [
+        "tools"
+      ]
+    },
+    {
+      "label": "XrmToolBox CLI",
+      "translations": { "fr": "CLI XrmToolBox" },
+      "items": [
+        "tools/xrmtoolbox-cli/overview",
+        "tools/xrmtoolbox-cli/commands",
+        "tools/xrmtoolbox-cli/building-cli-plugins"
+      ]
+    },
+    {
+      "label": "XrmToolBox Plugins & UI Kit",
+      "translations": { "fr": "Greffons XrmToolBox et kit UI" },
+      "items": [
+        "tools/plugins/install-and-safety",
+        "tools/plugins/flows-as-code",
+        "tools/plugins/command-buttons",
+        "tools/plugins/schema-as-code",
+        "tools/plugins/solution-delta",
+        "tools/plugins/web-resources-manager",
+        "tools/plugins/xrmtools-ui"
+      ]
+    },
+    {
+      "label": "Libraries",
+      "translations": { "fr": "Bibliothèques" },
+      "items": [
+        "tools/libraries/power-kit",
+        "tools/libraries/power-flowkit"
       ]
     }
   ],

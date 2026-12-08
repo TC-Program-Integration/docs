@@ -56,7 +56,7 @@ ouvrirait autrement la boîte de dialogue sans le privilège Création ne peut t
 
 Les deux correspondent au bouton **Sync GC Forms now**, avec la bibliothèque `nopspi_gcforms_sync_command.js` (le préfixe est celui indiqué dans
 `webresources.config.mjs`) et la règle d'activation `GcformsSync.canSync` (aucun paramètre). `pnpm build` les écrit dans
-`dist/deploy.json` ; l'[outil Command Buttons](/docs/fr/guide/8-reference/tools/command-buttons/) les crée dans l'application. Le
+`dist/deploy.json` ; l'[outil Command Buttons](/docs/fr/tools/plugins/command-buttons/) les crée dans l'application. Le
 nom PascalCase de la commande provient du nom de la fonctionnalité (`gcforms-sync`), c'est donc `GcformsSync`, et non `GcFormsSync`.
 
 ## L'enregistrer dans l'application

@@ -124,7 +124,7 @@ explique les règles.
 
 ### webresources.links.xml
 
-À la racine du projet. Web Resources Manager le lit ([Web Resources Manager](/docs/fr/guide/8-reference/tools/web-resources-manager/)).
+À la racine du projet. Web Resources Manager le lit ([Web Resources Manager](/docs/fr/tools/plugins/web-resources-manager/)).
 
 ```xml
 <?xml version="1.0"?>
@@ -160,7 +160,7 @@ compilés et conserve `<Folders>` ainsi que tout autre lien ajouté dans l'outil
 `type` vaut `js`, `html` ou `css`. `function` est `<Global>.<function>`, où le global correspond au nom de la fonctionnalité
 en PascalCase. `parameters` vaut toujours `["PrimaryControl"]`. `icon`, `tooltip` et `sequence`
 ne sont écrits que lorsque le bouton les définit dans `webresources.config.mjs`. Comment l'outil utilise chaque
-champ : [Command Buttons](/docs/fr/guide/8-reference/tools/command-buttons/).
+champ : [Command Buttons](/docs/fr/tools/plugins/command-buttons/).
 
 ### flows/out/flows.json
 
@@ -217,9 +217,9 @@ que lorsque son contenu change.
 ```
 
 `file` est relatif au fichier de liens. `description` (facultatif) est attribuée à un flux que
-[Créer de nouveaux flux](/docs/fr/guide/8-reference/tools/flows-as-code/#créer-de-nouveaux-flux) crée à partir du lien. `buildCommand`
+[Créer de nouveaux flux](/docs/fr/tools/plugins/flows-as-code/#créer-de-nouveaux-flux) crée à partir du lien. `buildCommand`
 (facultatif) s'exécute dans ce dossier avant chaque poussée, une fois que vous l'autorisez. Voir
-[Flows as Code](/docs/fr/guide/8-reference/tools/flows-as-code/).
+[Flows as Code](/docs/fr/tools/plugins/flows-as-code/).
 
 ## tools/xrmtoolbox/tools.json
 

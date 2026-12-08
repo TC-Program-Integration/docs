@@ -278,7 +278,7 @@ les privilèges Dataverse et le paramètre du calendrier. La page s'ouvre en ple
 l'adresse (`view`, `date`, `person`, `type`, ...) dans le paramètre `data` de la page ; la page le lit comme l'adresse puis
 écrit sa propre adresse, de sorte qu'un lien copié ensuite est le lien habituel.
 
-`pnpm build` écrit les boutons dans `dist/deploy.json` ; l'[outil Command Buttons](/docs/fr/guide/8-reference/tools/command-buttons/) les crée dans l'application. Enregistrez-les comme pour
+`pnpm build` écrit les boutons dans `dist/deploy.json` ; l'[outil Command Buttons](/docs/fr/tools/plugins/command-buttons/) les crée dans l'application. Enregistrez-les comme pour
 [Synchroniser Formulaires GC](/docs/fr/nsep/gcforms/gcforms-sync-button/) : poussez les ressources web, publiez les boutons, rechargez l'application, ouvrez une évaluation
 et appuyez sur **Ouvrir dans le calendrier** ; connectez-vous avec un utilisateur dépourvu de l'un de ces rôles et vérifiez que le bouton n'est pas affiché.
 

@@ -124,7 +124,7 @@ explains the rules.
 
 ### webresources.links.xml
 
-At the project root. The Web Resources Manager reads it ([Web Resources Manager](/docs/guide/8-reference/tools/web-resources-manager/)).
+At the project root. The Web Resources Manager reads it ([Web Resources Manager](/docs/tools/plugins/web-resources-manager/)).
 
 ```xml
 <?xml version="1.0"?>
@@ -160,7 +160,7 @@ files and keeps `<Folders>` and any other link added in the tool. Commit it.
 `type` is `js`, `html` or `css`. `function` is `<Global>.<function>`, the global being the feature
 name in PascalCase. `parameters` is always `["PrimaryControl"]`. `icon`, `tooltip` and `sequence`
 are written only when the button sets them in `webresources.config.mjs`. How the tool uses each
-field: [Command Buttons](/docs/guide/8-reference/tools/command-buttons/).
+field: [Command Buttons](/docs/tools/plugins/command-buttons/).
 
 ### flows/out/flows.json
 
@@ -217,9 +217,9 @@ only when its content changes.
 ```
 
 `file` is relative to the links file. `description` (optional) is given to a flow that
-[Create new flows](/docs/guide/8-reference/tools/flows-as-code/#create-new-flows) creates from the link. `buildCommand`
+[Create new flows](/docs/tools/plugins/flows-as-code/#create-new-flows) creates from the link. `buildCommand`
 (optional) runs in that folder before each push, once you allow it. See
-[Flows as Code](/docs/guide/8-reference/tools/flows-as-code/).
+[Flows as Code](/docs/tools/plugins/flows-as-code/).
 
 ## tools/xrmtoolbox/tools.json
 

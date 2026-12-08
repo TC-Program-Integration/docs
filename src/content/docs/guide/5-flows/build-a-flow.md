@@ -98,7 +98,7 @@ zips, so it is one flow in the environment. Setting up several solutions:
 
 ## 4. Push and run in dev
 
-The [Flows as Code plugin](/docs/guide/8-reference/tools/flows-as-code/) for XrmToolBox pushes
+The [Flows as Code plugin](/docs/tools/plugins/flows-as-code/) for XrmToolBox pushes
 `flow.json` to the flow in Dataverse, without exporting or importing a solution.
 `tools\xrmtoolbox\install.cmd` installs it.
 
