@@ -155,6 +155,27 @@ Chaque type d'aéronef v1 pointe vers son type OACI (`nopspi_icaotypeid`). La co
 2. `pnpm migrate --step type-mapping --out flows/out/migration/type-mapping` écrit le paquet : les types OACI absents du registre (E170, E190, E290, A20N, CRJ7, marqués « not in the Canadian register; added by hand »), puis les liens, appariés sur le nom du type d'aéronef. Les lignes `check` sont exclues et listées dans `issues.csv` (`mapping-to-check`).
 3. Importez-le avec CMT après le paquet des types OACI.
 
+## Exigences des QPS du TP 9685
+
+Les exigences des QPS viennent de la source structurée des QPS, pas d'acc : le XML que `flows/qps.py source` écrit à partir du fichier Word du TP, avec les décisions du responsable du PNES appliquées (`notes/lead-tp9685-material.md`). La source et le fichier Word sont internes et restent hors du dépôt.
+
+1. **Construire la source.** `uv run python flows/qps.py source --docx <fichier Word du TP 9685> --lead <classeur QPS du responsable> --edition 3 --tables all --decisions <classeur de révision rempli> --titles <titres proposés>` écrit le XML et son classeur de révision.
+2. **Construire le paquet.**
+
+   ```text
+   pnpm migrate --step qps --source "TP9685 QPS Rev 3 source (all tables).xml" --out flows/out/migration/qps
+   ```
+
+   La base de qualification de l'édition (TP 9685 Rev 3) et une ligne de `nopspi_qpsrequirement` par élément (3 914 pour la Rev 3), les parents avant les enfants. Aucune exportation de la cible n'est nécessaire.
+3. **Importer** avec CMT après la publication du schéma qui contient la table. Aucun flux ne lit cette table.
+
+| Règle | |
+|---|---|
+| Clé | L'édition et l'ID de l'élément : l'id vient des deux et CMT apparie sur l'ID de l'élément, donc une nouvelle importation d'une édition met à jour ses lignes. |
+| Édition | Le nom `--edition` (par défaut `TP 9685 Rev 3`) avec un id fixe tiré du nom, norme TP 9685, édition tirée de la source. |
+| Valeurs | Les titres avec leur source, les textes, les niveaux (`B (R), C`) et leur clé de filtre (`\|B\|C\|`), l'appendice et le genre tirés de l'id du tableau, le numéro du TP et toute correction avec son statut. |
+| Problèmes | `no-title` : un élément que la source a laissé sans titre. |
+
 ## Rattrapage : ce que lisent les vues de l'application
 
 La revue de l'application du 2026-11-25 a révélé des pages vides parce que les étapes précédentes laissent vides des colonnes que les flux remplissent plus tard. Cette étape les remplit en une seule fois, comme le feraient les flux, à partir d'une seule exportation en lecture seule de la cible.

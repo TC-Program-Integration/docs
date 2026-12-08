@@ -195,6 +195,32 @@ Each v1 aircraft type points to its ICAO type (`nopspi_icaotypeid`). The mapping
    matched on the aircraft type's name. `check` rows are left out and listed in `issues.csv` (`mapping-to-check`).
 3. Import it with CMT after the ICAO types package.
 
+## TP 9685 QPS requirements
+
+The QPS requirements come from the structured QPS source, not from acc: the XML that `flows/qps.py source` writes from
+the TP's Word file, with the NSEP lead's decisions applied (`notes/lead-tp9685-material.md`). The source and the Word
+file are internal and stay out of the repository.
+
+1. **Build the source.** `uv run python flows/qps.py source --docx <TP 9685 Word file> --lead <lead's QPS workbook>
+   --edition 3 --tables all --decisions <filled review workbook> --titles <proposed titles>` writes the XML and its
+   review workbook.
+2. **Build the package.**
+
+   ```text
+   pnpm migrate --step qps --source "TP9685 QPS Rev 3 source (all tables).xml" --out flows/out/migration/qps
+   ```
+
+   The edition's qualification basis (TP 9685 Rev 3) and one row of `nopspi_qpsrequirement` per item (3,914 for
+   Rev 3), parents before children. No target export is needed.
+3. **Import** with CMT after the schema with the table is pushed. No flow reads this table.
+
+| Rule | |
+|---|---|
+| Key | The edition and the item id: the id comes from both and CMT matches on the item id, so a re-import of an edition updates its rows. |
+| Edition | The `--edition` name (default `TP 9685 Rev 3`) with a fixed id from the name, standard TP 9685, issue from the source. |
+| Values | Titles with their source, the texts, the levels (`B (R), C`) and their filter key (`\|B\|C\|`), the appendix and kind from the table id, the TP's number and any correction with its status. |
+| Issues | `no-title`: an item the source left without a title. |
+
 ## Backfill: what the app's views read
 
 The app review of 2026-11-25 found pages empty because the earlier steps leave columns the flows fill later. This step

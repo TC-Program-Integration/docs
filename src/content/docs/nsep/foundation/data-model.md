@@ -206,6 +206,33 @@ A qualification standard and issue a simulator is qualified under. Reference dat
 | `nopspi_issue`    | text 50                |          | Issue or revision                                                                              |
 | `nopspi_year`     | whole number 1950-2100 |          | Year the issue was published                                                                   |
 
+Relationships: simulators point to it; QPS requirements point to the TP 9685 edition they belong to.
+
+## QPS requirement (`nopspi_qpsrequirement`)
+
+One item of a TP 9685 QPS table: a section, a heading, a requirement or an objective test, from the structured QPS
+source (`flows/qps.py source`, reviewed by the NSEP lead). The items form a tree (`nopspi_parentid`), in the manner
+of the Justice Laws XML of the regulations. Loaded with `pnpm migrate --step qps`
+([migration](/docs/nsep/operations/migration/)); read only in the app. Organization owned.
+
+| Column                 | Type                                  | Required | Meaning                                                                           |
+| ---------------------- | ------------------------------------- | -------- | --------------------------------------------------------------------------------- |
+| `nopspi_itemid`        | text 50, primary                      | yes      | The table and label, such as `A2A-1.b.4`; alternate key with the edition          |
+| `nopspi_editionid`     | lookup to qualification basis         | yes      | The TP 9685 edition, such as TP 9685 Rev 3                                        |
+| `nopspi_qpstable`      | text 10                               |          | The QPS table, such as A2A (a part numbered again from 1 is `D1B-2`)              |
+| `nopspi_appendix`      | choice (QPS appendix)                 |          | The device and aircraft of the table (A to F)                                     |
+| `nopspi_kind`          | choice                                |          | General requirements, Objective tests, Functions and subjective tests             |
+| `nopspi_label`         | text 50                               |          | The item's number, unique among its siblings, such as 1.b.4                       |
+| `nopspi_parentid`      | lookup to QPS requirement             |          | The item it is under                                                              |
+| `nopspi_title`         | text 400                              |          | The short title (marginal note)                                                   |
+| `nopspi_titlesource`   | choice                                |          | TP, Lead, Other table, Proposed, Draft                                            |
+| `nopspi_text`, `nopspi_testdetails`, `nopspi_tolerance`, `nopspi_conditions`, `nopspi_notes` | multiple lines 10,000 | | The texts of the item, as in the TP |
+| `nopspi_levels`        | text 200                              |          | The levels it applies to, a mark after its level: `B (R), C, D`                   |
+| `nopspi_levelskey`     | text 100                              |          | The levels between bars, `\|B\|C\|D\|`, to filter by level                        |
+| `nopspi_soc`, `nopspi_heading`, `nopspi_reserved` | yes/no      |          | A statement of compliance is needed; a section or heading; a reserved number      |
+| `nopspi_depth`, `nopspi_order` | whole number                  |          | 1 for a section, 2 for 1.a…; the item's place in its table                        |
+| `nopspi_tpentry`, `nopspi_correction` | text 50, text 400      |          | The number the TP prints, and how the source corrected it (with the lead's decision) |
+
 ## Evaluation period (`nopspi_evaluationperiod`)
 
 A rule for how often a simulator is re-evaluated: CARs 606.03, a national exemption, a BASA SIP agreement or an
@@ -334,7 +361,27 @@ dates parsed from approvals and the five MQTG file slots. User owned.
 | `nopspi_outcome`    | choice                      |          | Accepted, Changes required; empty while the review is open                      |
 | `nopspi_decidedon`  | date only                   |          | Day the outcome was set (for the paused days)                                   |
 | `nopspi_comments`   | multiple lines 10,000       |          | Reviewer's comments                                                             |
+| `nopspi_appendix`   | choice (QPS appendix)       |          | The TP 9685 appendix the review checks (A to F); the checklist button sets it from the simulator |
 | `nopspi_file`       | file, up to 1 GB            |          | The QTG as submitted                                                            |
+
+Relationships: its QTG review items are its children (the checklist of the review).
+
+## QTG review item (`nopspi_qtgreviewitem`)
+
+One QPS objective test checked in the review of a QTG submission. The **Build review checklist** button of the
+submission adds one per test of its appendix at its simulator's level ([QTG review](/docs/nsep/lifecycle/qtg-review/));
+together they are the compliance matrix of the review. User owned.
+
+| Column                  | Type                                   | Required | Meaning                                                                    |
+| ----------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------- |
+| `nopspi_name`           | text 450, primary                      |          | The item id and title, such as `A2A-1.b.4 Normal take-off`; set by the button |
+| `nopspi_submissionid`   | lookup to QTG submission, parental     | yes      | The submission reviewed                                                    |
+| `nopspi_requirementid`  | lookup to QPS requirement, restrict    | yes      | The test checked; alternate key with the submission, so a test is there once |
+| `nopspi_status`         | choice                                 |          | Compliant, Compliant with observation, Non-compliant or insufficient evidence, Not applicable; empty until reviewed |
+| `nopspi_qtgreference`   | text 200                               |          | Where the QTG shows the test (section, page)                               |
+| `nopspi_evidence`       | multiple lines 4,000                   |          | What the QTG shows                                                         |
+| `nopspi_finding`        | multiple lines 4,000                   |          | What is missing or wrong, for the operator                                 |
+| `nopspi_order`          | whole number                           |          | The test's place in its QPS table, to sort the checklist                   |
 
 ## GC Forms form (`nopspi_gcformsform`)
 
@@ -609,6 +656,7 @@ are filled in, and that choice positions are unique within a question. A check t
 | `nopspi_evaluationresult` Evaluation result     | Qualified (897630000), Qualified with restrictions (897630001), Not qualified (897630002)                                         |
 | `nopspi_scheduleflag` Schedule flag             | Overlap (897630000), Vacation or holiday clash (897630001), Weekend (897630002), Holiday (897630003)                              |
 | `nopspi_flagpolicy` Flag policy                 | Allow (897630000), Warn (897630001), Block (897630002)                                                                            |
+| `nopspi_qpsappendix` QPS appendix               | A Aeroplane FFS (897630000), B Rotorcraft FFS, C Aeroplane type-specific FTD, D Rotorcraft type-specific FTD, E Aeroplane non-type-specific FTD, F Rotorcraft non-type-specific FTD (897630005) |
 
 The other choices belong to one column each and are numbered from 897630000 in the order listed above.
 

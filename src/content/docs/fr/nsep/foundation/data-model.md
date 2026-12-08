@@ -207,6 +207,34 @@ Norme de qualification et édition en vertu desquelles un simulateur est qualifi
 | `nopspi_issue` | texte 50 | | Édition ou révision |
 | `nopspi_year` | nombre entier 1950-2100 | | Année de publication de l'édition |
 
+Relations : les simulateurs pointent vers elle ; les exigences des QPS pointent vers l'édition du TP 9685 dont elles
+font partie.
+
+## Exigence des QPS (`nopspi_qpsrequirement`)
+
+Un élément d'un tableau des QPS du TP 9685 : une section, un en-tête, une exigence ou un essai objectif, tiré de la
+source structurée des QPS (`flows/qps.py source`, révisée par le responsable du PNES). Les éléments forment un arbre
+(`nopspi_parentid`), à la manière du XML de Justice Laws des règlements. Chargés avec `pnpm migrate --step qps`
+([migration](/docs/fr/nsep/operations/migration/)) ; en lecture seule dans l'application. Appartient à l'organisation.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_itemid` | texte 50, principale | oui | Le tableau et le numéro, par exemple `A2A-1.b.4` ; clé secondaire avec l'édition |
+| `nopspi_editionid` | recherche vers base de qualification | oui | L'édition du TP 9685, par exemple TP 9685 Rev 3 |
+| `nopspi_qpstable` | texte 10 | | Le tableau des QPS, par exemple A2A (une partie numérotée de nouveau à partir de 1 est `D1B-2`) |
+| `nopspi_appendix` | choix (appendice des QPS) | | Le dispositif et l'aéronef du tableau (A à F) |
+| `nopspi_kind` | choix | | Exigences générales, Essais objectifs, Fonctions et essais subjectifs |
+| `nopspi_label` | texte 50 | | Le numéro de l'élément, unique parmi ses voisins, par exemple 1.b.4 |
+| `nopspi_parentid` | recherche vers exigence des QPS | | L'élément sous lequel il se trouve |
+| `nopspi_title` | texte 400 | | Le titre court (note marginale) |
+| `nopspi_titlesource` | choix | | TP, Responsable, Autre tableau, Proposé, Ébauche |
+| `nopspi_text`, `nopspi_testdetails`, `nopspi_tolerance`, `nopspi_conditions`, `nopspi_notes` | multiligne 10 000 | | Les textes de l'élément, comme dans le TP |
+| `nopspi_levels` | texte 200 | | Les niveaux visés, une marque après son niveau : `B (R), C, D` |
+| `nopspi_levelskey` | texte 100 | | Les niveaux entre barres, `\|B\|C\|D\|`, pour filtrer par niveau |
+| `nopspi_soc`, `nopspi_heading`, `nopspi_reserved` | oui/non | | Un énoncé de conformité est requis ; une section ou un en-tête ; un numéro réservé |
+| `nopspi_depth`, `nopspi_order` | nombre entier | | 1 pour une section, 2 pour 1.a… ; la place de l'élément dans son tableau |
+| `nopspi_tpentry`, `nopspi_correction` | texte 50, texte 400 | | Le numéro imprimé dans le TP, et comment la source l'a corrigé (avec la décision du responsable) |
+
 ## Période d'évaluation (`nopspi_evaluationperiod`)
 
 Règle indiquant la fréquence de réévaluation d'un simulateur : RAC 606.03, exemption nationale, entente BASA SIP ou
@@ -336,7 +364,28 @@ dates extraites des approbations et les cinq emplacements de fichiers MQTG. Appa
 | `nopspi_outcome` | choix | | Accepté, Modifications requises ; vide tant que la révision est ouverte |
 | `nopspi_decidedon` | date seule | | Jour où le résultat a été défini (pour les jours en pause) |
 | `nopspi_comments` | multiligne 10 000 | | Commentaires du réviseur |
+| `nopspi_appendix` | choix (appendice des QPS) | | L'appendice du TP 9685 que la révision vérifie (A à F) ; le bouton de la liste le définit d'après le simulateur |
 | `nopspi_file` | fichier, jusqu'à 1 Go | | Le QTG tel que soumis |
+
+Relations : ses éléments d'examen du QTG sont ses enfants (la liste de la révision).
+
+## Élément d'examen du QTG (`nopspi_qtgreviewitem`)
+
+Un essai objectif des QPS vérifié lors de la révision d'une soumission QTG. Le bouton **Créer la liste d'examen** de
+la soumission en ajoute un par essai de son appendice au niveau de son simulateur
+([révision du QTG](/docs/fr/nsep/lifecycle/qtg-review/)) ; ensemble, ils forment la matrice de conformité de la
+révision. Appartient à l'utilisateur.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 450, principale | | L'ID et le titre de l'élément, par exemple `A2A-1.b.4 Normal take-off` ; défini par le bouton |
+| `nopspi_submissionid` | recherche vers soumission QTG, parentale | oui | La soumission révisée |
+| `nopspi_requirementid` | recherche vers exigence des QPS, restreinte | oui | L'essai vérifié ; clé secondaire avec la soumission, pour qu'un essai n'y figure qu'une fois |
+| `nopspi_status` | choix | | Conforme, Conforme avec observation, Non conforme ou preuve insuffisante, Sans objet ; vide jusqu'à l'examen |
+| `nopspi_qtgreference` | texte 200 | | Où le QTG présente l'essai (section, page) |
+| `nopspi_evidence` | multiligne 4 000 | | Ce que présente le QTG |
+| `nopspi_finding` | multiligne 4 000 | | Ce qui manque ou est incorrect, pour l'exploitant |
+| `nopspi_order` | nombre entier | | La place de l'essai dans son tableau des QPS, pour trier la liste |
 
 ## Formulaire Formulaires GC (`nopspi_gcformsform`)
 
@@ -611,6 +660,7 @@ sont remplies, et que les positions des choix sont uniques au sein d'une questio
 | `nopspi_evaluationresult` Résultat d'évaluation | Qualifié (897630000), Qualifié avec restrictions (897630001), Non qualifié (897630002) |
 | `nopspi_scheduleflag` Indicateur d'horaire | Chevauchement (897630000), Conflit avec des vacances ou un jour férié (897630001), Fin de semaine (897630002), Jour férié (897630003) |
 | `nopspi_flagpolicy` Politique d'indicateur | Autoriser (897630000), Avertir (897630001), Bloquer (897630002) |
+| `nopspi_qpsappendix` Appendice des QPS | A Simulateur de vol, avion (897630000), B Simulateur de vol, giravion, C FTD propre au type, avion, D FTD propre au type, giravion, E FTD non propre au type, avion, F FTD non propre au type, giravion (897630005) |
 
 Les autres choix appartiennent chacun à une seule colonne et sont numérotés à partir de 897630000 dans l'ordre indiqué ci-dessus.
 
