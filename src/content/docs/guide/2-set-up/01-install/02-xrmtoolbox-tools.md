@@ -4,20 +4,20 @@ sidebar:
   label: "XrmToolBox tools"
 ---
 
-> **For:** installing, updating or repairing the team's four XrmToolBox tools. **Result:** they
-> show in XrmToolBox's **Tools** list, connected to dev and pointed at the project.
+> **For:** installing, updating or repairing the project's XrmToolBox plugins. **Result:** they
+> show in XrmToolBox's **Tools** list and `xtb plugin list`, connected to dev and pointed at the project.
 
-The team's tools are not in XrmToolBox's Tool Library. They are DLL files that you put in
-XrmToolBox's **Plugins folder**; XrmToolBox loads every tool it finds there when it starts.
+The plugins are installed directly into XrmToolBox's **Plugins folder**; XrmToolBox loads every plugin DLL it finds there at startup (and the four original plugins also ship `.nupkg` assets for NuGet / the XrmToolBox Tool Library).
 
 | Tool | Release page | Files that go in the Plugins folder |
 |---|---|---|
-| Web Resources Manager | [TC-Program-Integration/WebResourcesManager](https://github.com/TC-Program-Integration/WebResourcesManager/releases/latest) | `MscrmTools.WebresourcesManager.dll`, `Fizzler.dll`, `Yahoo.Yui.Compressor.dll`, `Svg.dll`, `EcmaScript.NET.dll` |
-| Command Buttons | [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) | `CommandButtons.dll` |
-| Flows as Code | [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) | `FlowsAsCode.dll` |
-| Schema as Code | [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) | `SchemaAsCode.dll` |
+| [Web Resources Manager](/docs/tools/plugins/web-resources-manager/) | [TC-Program-Integration/WebResourcesManager](https://github.com/TC-Program-Integration/WebResourcesManager/releases/latest) | `MscrmTools.WebresourcesManager.dll`, `Fizzler.dll`, `Yahoo.Yui.Compressor.dll`, `Svg.dll`, `EcmaScript.NET.dll` |
+| [Command Buttons](/docs/tools/plugins/command-buttons/) | [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) | `CommandButtons.dll` |
+| [Flows as Code](/docs/tools/plugins/flows-as-code/) | [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) | `FlowsAsCode.dll` |
+| [Schema as Code](/docs/tools/plugins/schema-as-code/) | [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) | `SchemaAsCode.dll` |
+| [Solution Delta](/docs/tools/plugins/solution-delta/) | [TC-Program-Integration/SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta/releases/latest) | `SolutionDelta.dll` |
 
-The list is `tools/xrmtoolbox/tools.json` ([configuration](/docs/guide/8-reference/project/configuration/#toolsxrmtoolboxtoolsjson)).
+The project manifest is `tools/xrmtoolbox/tools.json` ([configuration](/docs/guide/8-reference/project/configuration/#toolsxrmtoolboxtoolsjson)). Public tools (`"private": false`) download without GitHub sign-in; private internal plugins (such as `OrgChartManagerSync`) use `gh auth login` or `$env:GH_TOKEN`. Local developer overrides can be added in gitignored `tools/xrmtoolbox/tools.local.json`.
 
 ## 1. Find the Plugins folder
 
@@ -69,9 +69,9 @@ Each tool remembers its settings per computer, so you do this once.
 
 | Tool | First time | Page |
 |---|---|---|
-| Web Resources Manager | **Open > Solution...** (your solution), then **Link files** (arrow) > **Use a links file...** > the project's `webresources.links.xml` | [Web Resources Manager](/docs/guide/8-reference/tools/web-resources-manager/) |
-| Command Buttons | the project folder (or its `dist` folder), the app and the solution | [Command Buttons](/docs/guide/8-reference/tools/command-buttons/) |
-| Flows as Code | **Load flows > Flows of a solution...**, then **Folder...** > the project's `flows` folder | [Flows as Code](/docs/guide/8-reference/tools/flows-as-code/) |
+| Web Resources Manager | **Open > Solution...** (your solution), then **Link files** (arrow) > **Use a links file...** > the project's `webresources.links.xml` | [Web Resources Manager](/docs/tools/plugins/web-resources-manager/) |
+| Command Buttons | the project folder (or its `dist` folder), the app and the solution | [Command Buttons](/docs/tools/plugins/command-buttons/) |
+| Flows as Code | **Load flows > Flows of a solution...**, then **Folder...** > the project's `flows` folder | [Flows as Code](/docs/tools/plugins/flows-as-code/) |
 
 Run `pnpm build` before: it writes `webresources.links.xml` and `dist/deploy.json`, which the first
 two read.

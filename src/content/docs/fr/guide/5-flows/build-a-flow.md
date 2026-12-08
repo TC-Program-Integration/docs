@@ -98,7 +98,7 @@ les deux archives zip, de sorte qu'il constitue un seul flux dans l'environnemen
 
 ## 4. Pousser et exécuter en dev
 
-Le [greffon Flows as Code](/docs/fr/guide/8-reference/tools/flows-as-code/) pour XrmToolBox pousse
+Le [greffon Flows as Code](/docs/fr/tools/plugins/flows-as-code/) pour XrmToolBox pousse
 `flow.json` vers le flux dans Dataverse, sans exporter ni importer de solution.
 `tools\xrmtoolbox\install.cmd` l'installe.
 

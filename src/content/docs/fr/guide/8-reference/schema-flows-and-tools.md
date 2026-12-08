@@ -33,10 +33,13 @@ Le schéma s'écrit avec les constructeurs de `@schema-dsl`. Leur liste complèt
 
 ## 3. Contrats des outils XrmToolBox
 
+Documentation complète des outils et du CLI : [Outils libres](/docs/fr/tools/).
+
 | Outil | Entrée produite par le dépôt | Ce qui est poussé en dev/test |
 |---|---|---|
-| **Schema as Code** | `dist/schema.json` (`pnpm schema:build`) | Tables, colonnes, relations et choix `1033`/`1036` |
-| **Web Resources Manager** | `dist/` + `webresources.links.xml` (`pnpm build`) | Ressources web `.html`, `.js`, `.css`, `.svg` liées à la solution |
-| **Command Buttons** | `dist/deploy.json` (`pnpm build`) | Boutons de barre de commandes avec libellés et info-bulles anglais (`1033`) et français (`1036`) |
-| **Flows as Code** | `flows/out/*/flow.json` et `flows/out/flows.json` (`pnpm flows:build`) | Flux infonuagiques Power Automate et suivi des exécutions |
-| **OrgChart Manager Sync** | Synchronisation hiérarchique Entra ID -> Dataverse | Mise à jour contrôlée des gestionnaires d'utilisateurs |
+| [**Schema as Code**](/docs/fr/tools/plugins/schema-as-code/) | `dist/schema.json` (`pnpm schema:build`) | Tables, colonnes, relations et choix `1033`/`1036` |
+| [**Web Resources Manager**](/docs/fr/tools/plugins/web-resources-manager/) | `dist/` + `webresources.links.xml` (`pnpm build`) | Ressources web `.html`, `.js`, `.css`, `.svg` liées à la solution |
+| [**Command Buttons**](/docs/fr/tools/plugins/command-buttons/) | `dist/deploy.json` (`pnpm build`) | Boutons de barre de commandes avec libellés et info-bulles anglais (`1033`) et français (`1036`) |
+| [**Flows as Code**](/docs/fr/tools/plugins/flows-as-code/) | `flows/out/*/flow.json` et `flows/out/flows.json` (`pnpm flows:build`) | Flux infonuagiques Power Automate et suivi des exécutions |
+| [**Solution Delta**](/docs/fr/tools/plugins/solution-delta/) | Dossier de solution dépaqueté `pac` sous Git | Formulaires (`systemform`) et vues (`savedquery`) modifiés |
+| [**OrgChart Manager Sync**](/docs/fr/guide/8-reference/tools/orgchart-manager-sync/) | Synchronisation hiérarchique Entra ID -> Dataverse | Mise à jour contrôlée des gestionnaires d'utilisateurs |

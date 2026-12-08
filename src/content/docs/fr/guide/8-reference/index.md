@@ -61,15 +61,17 @@ flowchart TD
 | [Structure de flowkit](/docs/fr/guide/8-reference/flows/flowkit-layout/) | Structure interne des modules de `src/flowkit/` pour les personnes contributrices et responsables |
 | [Expressions de flux](/docs/fr/guide/8-reference/flows/flow-expressions/) | Syntaxe des expressions de définition de flux de travail Power Automate et fonctions intégrées |
 
-### [Outils](/docs/fr/guide/8-reference/tools/overview/)
+### [Outils](/docs/fr/tools/)
 
 | Page | Contenu |
 |---|---|
-| [Outils XrmToolBox](/docs/fr/guide/8-reference/tools/overview/) | Vue d'ensemble des outils de déploiement et du modèle de sécurité pour les environnements de dev et de test |
-| [Schema as Code](/docs/fr/guide/8-reference/tools/schema-as-code/) | Synchronise les définitions de tables et de colonnes de `dist/schema.json` vers Dataverse |
-| [Web Resources Manager](/docs/fr/guide/8-reference/tools/web-resources-manager/) | Pousse et publie les lots de ressources web compilées à partir de `webresources.links.xml` |
-| [Command Buttons](/docs/fr/guide/8-reference/tools/command-buttons/) | Synchronise les boutons de barre de commandes définis dans `dist/deploy.json` vers les applications pilotées par modèle |
-| [Flows as Code](/docs/fr/guide/8-reference/tools/flows-as-code/) | Pousse les définitions de flux infonuagiques depuis `flows.links.json`, crée les connexions et affiche l'historique d'exécution |
+| [Outils libres](/docs/fr/tools/) | Tous les dépôts publics : fork CLI de XrmToolBox, greffons GUI/CLI, `XrmTools.UI`, `power-kit` et `power-flowkit` |
+| [Outils XrmToolBox](/docs/fr/guide/8-reference/tools/overview/) | Intégration dans le modèle de projet, installation et règles de sécurité pour dev et test |
+| [Schema as Code](/docs/fr/tools/plugins/schema-as-code/) | Synchronise les définitions de tables et de colonnes de `dist/schema.json` vers Dataverse |
+| [Web Resources Manager](/docs/fr/tools/plugins/web-resources-manager/) | Pousse, crée et publie les ressources web compilées depuis `webresources.links.xml` |
+| [Command Buttons](/docs/fr/tools/plugins/command-buttons/) | Synchronise les boutons de barre de commandes définis dans `dist/deploy.json` vers les applications pilotées par modèle |
+| [Flows as Code](/docs/fr/tools/plugins/flows-as-code/) | Pousse les définitions de flux infonuagiques depuis `flows.links.json`, crée les connexions et affiche l'historique d'exécution |
+| [Solution Delta](/docs/fr/tools/plugins/solution-delta/) | Pousse les formulaires et vues modifiés dans Git depuis un dossier dépaqueté `pac` |
 | [OrgChart Manager Sync](/docs/fr/guide/8-reference/tools/orgchart-manager-sync/) | Prévisualise et applique la hiérarchie des gestionnaires d'utilisateurs depuis l'organigramme d'entreprise dans Dataverse |
 | [OrgChart Sync (CLI)](/docs/fr/guide/8-reference/tools/orgchart-sync/) | Outil d'exploration en ligne de commande et générateur de plan de synchronisation derrière OrgChart Manager Sync |
 

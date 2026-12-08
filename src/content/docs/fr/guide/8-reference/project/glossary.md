@@ -7,7 +7,7 @@ title: "Glossaire"
 | Terme | Signification |
 |---|---|
 | **API cliente / Xrm** (*Client API / Xrm*) | L'API JavaScript disponible dans les applications pilotées par modèle : `Xrm.WebApi`, `Xrm.Navigation`, `Xrm.Utility`, `formContext`. |
-| **appaction** | La table Dataverse qui stocke un bouton moderne de barre de commandes d'une application pilotée par modèle. L'[outil Command Buttons](/docs/fr/guide/8-reference/tools/command-buttons/) écrit ces lignes. |
+| **appaction** | La table Dataverse qui stocke un bouton moderne de barre de commandes d'une application pilotée par modèle. L'[outil Command Buttons](/docs/fr/tools/plugins/command-buttons/) écrit ces lignes. |
 | **Application pilotée par modèle** (*Model-driven app*) | Une application dont les écrans sont générés à partir des métadonnées des tables (formulaires, vues, plan de site). |
 | **Associer / Dissocier** (*Associate / Disassociate*) | Lier ou délier deux lignes via une relation N:N (`associate()` dans le socle `@core`). |
 | **Barre de commandes / commande** (*Command bar / command*) | Les boutons au-dessus d'un formulaire ou d'une vue. Une commande exécute une fonction JavaScript issue d'une ressource web (ou Power Fx). |
@@ -24,7 +24,7 @@ title: "Glossaire"
 | **Environnement** (*Environment*) | Une organisation Dataverse avec sa propre URL, ses propres données et applications (dev, test, prod). |
 | **Équipe (propriétaire / équipe de groupe)** (*Team*) | Un groupe d'utilisateurs pouvant posséder des lignes et détenir des rôles de sécurité. Une équipe de groupe reflète un groupe Entra ID. |
 | **État (React)** (*State*) | Ce qu'un composant retient entre les rendus (`useState`, `useReducer`). L'écran est dessiné à partir de lui. |
-| **Exécution de flux** (*Flow Run*) | La table Dataverse (`flowrun`) qui conserve les exécutions des flux de solution, 28 jours par défaut. L'onglet Runs de [Flows as Code](/docs/fr/guide/8-reference/tools/flows-as-code/#onglet-runs) la lit. |
+| **Exécution de flux** (*Flow Run*) | La table Dataverse (`flowrun`) qui conserve les exécutions des flux de solution, 28 jours par défaut. L'onglet Runs de [Flows as Code](/docs/fr/tools/plugins/flows-as-code/#onglet-runs) la lit. |
 | **FetchXML** | Le langage de requête XML de Dataverse ; les vues sont stockées en FetchXML. `pnpm dv:q` l'exécute. |
 | **Fichier de liens** (*Links file*) | Un fichier du dépôt qui relie les fichiers locaux à ce qu'ils deviennent dans Dataverse, avec des chemins relatifs, afin que l'équipe le partage : `webresources.links.xml` (ressources web) et `flows.links.json` (flux). |
 | **formContext** | Le formulaire courant dans l'API cliente : son enregistrement, ses colonnes et ses contrôles. Les commandes le reçoivent sous forme de `PrimaryControl`. |

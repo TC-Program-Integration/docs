@@ -86,7 +86,7 @@ export function open(primaryControl: Xrm.FormContext): Promise<void> {
 ```
 
 Le bouton l'exécute avec la bibliothèque `<prefix>_<name>_command.js`, la fonction `<Name>.open`, le paramètre
-`PrimaryControl` : l'[outil Command Buttons](/docs/fr/guide/8-reference/tools/command-buttons/) écrit cela à partir de `buttons`
+`PrimaryControl` : l'[outil Command Buttons](/docs/fr/tools/plugins/command-buttons/) écrit cela à partir de `buttons`
 dans `webresources.config.mjs`. Les gestionnaires d'événements de formulaire sont exportés de la même façon.
 
 ## fields.ts
