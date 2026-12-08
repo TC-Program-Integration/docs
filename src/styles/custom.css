@@ -3,6 +3,14 @@
   --sl-color-accent-low: #dbe6fd;
   --sl-color-accent: #2563eb;
   --sl-color-accent-high: #1e3a8a;
+
+  /* Responsive layout tokens: maximize usable width from phones to ultrawide displays. */
+  --sl-content-width: 100%;
+  --sl-content-pad-x: clamp(1rem, 2.2vw, 2.5rem);
+  --sl-sidebar-width: clamp(14.5rem, 22vw, 17.5rem);
+  --sl-sidebar-pad-x: 0.875rem;
+  --sl-toc-width: clamp(13rem, 14vw, 16.5rem);
+  --sl-nav-gap: 1rem;
 }
 :root[data-theme="dark"] {
   --sl-color-accent-low: #1e2a4a;
@@ -10,12 +18,184 @@
   --sl-color-accent-high: #c7d7fb;
 }
 
-/* The Transport Canada wordmark is wide: keep it short, and on a phone show it without the site title. */
+/* Override Starlight's unlayered `html:not([data-has-sidebar]) { --sl-content-width: 67.5rem; }`
+   with higher specificity (0,2,1) so landing/splash pages scale cleanly on wide displays. */
+html:root:not([data-has-sidebar]) {
+  --sl-content-width: min(100%, 96rem);
+}
+
+/* Prevent accidental page-level horizontal scroll on narrow screens. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* The Transport Canada wordmark is wide: keep it short, and on phones/tablets hide the site title text. */
+.site-title {
+  min-width: 0;
+}
 .site-title img {
   height: 1.5rem;
+  flex-shrink: 0;
 }
-@media (max-width: 50rem) {
+.site-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media screen and (max-width: 30rem) {
+  :root {
+    --sl-nav-pad-x: 0.75rem;
+    --sl-content-pad-x: 0.875rem;
+  }
+  .site-title img {
+    height: 1.35rem;
+  }
+}
+
+@media screen and (max-width: 50rem) {
+  .content-panel {
+    padding: 1rem var(--sl-content-pad-x);
+  }
+}
+
+@media screen and (max-width: 71.999rem) {
   .site-title span {
     display: none;
+  }
+}
+
+/* Tablet and desktop header: keep title, search, and controls balanced across all widths. */
+@media screen and (min-width: 50rem) {
+  header.header > .header {
+    grid-template-columns: minmax(0, auto) minmax(8rem, 1fr) auto;
+  }
+  site-search button[data-open-modal] {
+    max-width: clamp(12rem, 26vw, 28rem);
+    overflow: hidden;
+  }
+}
+
+/* Three-column desktop/ultrawide shell: dock left sidebar and right TOC to viewport edges,
+   and give all remaining horizontal space to `.main-pane` instead of Starlight's centered 45rem cap. */
+@media screen and (min-width: 72rem) {
+  :root {
+    --sl-sidebar-width: clamp(15rem, 16vw, 18rem);
+    --sl-toc-width: clamp(13rem, 14vw, 16.5rem);
+    --sl-content-pad-x: clamp(1.5rem, 2.5vw, 3rem);
+  }
+
+  [data-has-sidebar] header.header > .header {
+    grid-template-columns: minmax(calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x)), auto) minmax(10rem, 1fr) auto;
+  }
+
+  .right-sidebar-container {
+    order: 2;
+    flex: 0 0 var(--sl-toc-width);
+    width: var(--sl-toc-width);
+    margin-inline-start: 0;
+  }
+
+  .right-sidebar {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    width: var(--sl-toc-width);
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .main-pane,
+  [data-has-sidebar][data-has-toc] .main-pane {
+    order: 1;
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto;
+    --sl-content-margin-inline: auto;
+  }
+}
+
+/* Responsive markdown content: full-width tables, safe wrapping on narrow screens, contained code & diagrams. */
+.sl-markdown-content code:not(pre code):not(:where(.not-content *)) {
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content pre:not(:where(.not-content *)) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sl-markdown-content .expressive-code {
+  max-width: 100%;
+}
+
+.sl-markdown-content pre.mermaid {
+  max-width: 100%;
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: 0.5rem 0.75rem;
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
+  padding-inline-start: 0;
+}
+
+.sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
+  padding-inline-end: 0;
+}
+
+.sl-markdown-content :is(th, td) code:not(:where(.not-content *)) {
+  overflow-wrap: break-word;
+}
+
+@media screen and (min-width: 90rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: table;
+    width: 100%;
+    overflow-x: visible;
+  }
+
+  .sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+    padding: 0.55rem 0.9rem;
+  }
+
+  .sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
+    padding-inline-start: 0;
+  }
+
+  .sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
+    padding-inline-end: 0;
+  }
+}
+
+/* Responsive splash hero and CardGrid (1 col on phones, 2x2 on tablet/laptop, 4-across for 4-card grids on wide screens). */
+.hero .copy > * {
+  max-width: min(68ch, 100%);
+}
+
+@media screen and (min-width: 42rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 1.5vw, 1.5rem);
+  }
+}
+
+@media screen and (min-width: 90rem) {
+  .card-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
