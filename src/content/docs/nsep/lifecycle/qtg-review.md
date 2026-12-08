@@ -72,7 +72,8 @@ The reviewer can check the QTG test by test. **Build review checklist** on the Q
    the ICAO category of the aircraft type (rotorcraft or not). It saves the appendix it worked out on the submission.
    With no level, or no category and no appendix set, it says what to set and adds nothing.
 2. Lists the active QPS requirements of that appendix that are objective tests applying at the simulator's level
-   (`nopspi_levelskey` holds the level), in their QPS order.
+   (`nopspi_levelskey` holds the level), in their QPS order. Only requirements (`nopspi_requirement`) are listed:
+   sections, categories and headings only group them.
 3. Adds a QTG review item per test not on the submission yet, in batches that apply all or nothing, then refreshes
    the form and says how many it added. Pressing it again only adds what is missing.
 

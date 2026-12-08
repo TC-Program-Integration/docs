@@ -229,8 +229,8 @@ of the Justice Laws XML of the regulations. Loaded with `pnpm migrate --step qps
 | `nopspi_text`, `nopspi_testdetails`, `nopspi_tolerance`, `nopspi_conditions`, `nopspi_notes` | multiple lines 10,000 | | The texts of the item, as in the TP |
 | `nopspi_levels`        | text 200                              |          | The levels it applies to, a mark after its level: `B (R), C, D`                   |
 | `nopspi_levelskey`     | text 100                              |          | The levels between bars, `\|B\|C\|D\|`, to filter by level                        |
-| `nopspi_soc`, `nopspi_heading`, `nopspi_reserved` | yes/no      |          | A statement of compliance is needed; a section or heading; a reserved number      |
-| `nopspi_requirement`   | yes/no                                |          | Nothing is under the item: the last of its branch (not a heading or reserved)     |
+| `nopspi_soc`, `nopspi_heading`, `nopspi_reserved` | yes/no      |          | A statement of compliance is needed; a section, category or heading that only groups items; a reserved number |
+| `nopspi_requirement`   | yes/no                                |          | The item states something to check; the opposite of heading (a reserved number is neither). The review checklist lists these |
 | `nopspi_depth`, `nopspi_order` | whole number                  |          | 1 for a section, 2 for 1.a…; the item's place in its table                        |
 | `nopspi_tpentry`, `nopspi_correction` | text 400, text 400     |          | The entry the TP prints (a number or a heading), and how the source corrected it (with the lead's decision) |
 
