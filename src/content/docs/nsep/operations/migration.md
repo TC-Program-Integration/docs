@@ -210,15 +210,18 @@ file are internal and stay out of the repository.
    pnpm migrate --step qps --source "TP9685 QPS Rev 3 source (all tables).xml" --out flows/out/migration/qps
    ```
 
-   The edition's qualification basis (TP 9685 Rev 3) and one row of `nopspi_qpsrequirement` per item (3,914 for
+   The edition's qualification basis (TP 9685 Rev 3) and one row of `nopspi_qpsrequirement` per item (4,057 for
    Rev 3), parents before children. No target export is needed.
-3. **Import** with CMT after the schema with the table is pushed. No flow reads this table.
+3. **Import** after the schema with the table is pushed, with CMT or with `pac data import --data <zip>
+   --environment <url>`. `pac data` is only in the Windows (.NET Framework) build of pac, such as the one the Power
+   Platform Tools extension for VS Code installs, not in the cross-platform `pac` tool; it runs CMT underneath. No
+   flow reads this table.
 
 | Rule | |
 |---|---|
 | Key | The edition and the item id: the id comes from both and CMT matches on the item id, so a re-import of an edition updates its rows. |
 | Edition | The `--edition` name (default `TP 9685 Rev 3`) with a fixed id from the name, standard TP 9685, issue from the source. |
-| Values | Titles with their source, the texts, the levels (`B (R), C`) and their filter key (`\|B\|C\|`), the appendix and kind from the table id, the TP's number and any correction with its status. |
+| Values | Titles with their source, the texts, the levels (`B (R), C`) and their filter key (`\|B\|C\|`), the appendix and kind from the table id, whether the item is a requirement (nothing under it), the TP's entry and every correction with its status. |
 | Issues | `no-title`: an item the source left without a title. |
 
 ## Backfill: what the app's views read

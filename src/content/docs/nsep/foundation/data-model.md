@@ -217,7 +217,7 @@ of the Justice Laws XML of the regulations. Loaded with `pnpm migrate --step qps
 
 | Column                 | Type                                  | Required | Meaning                                                                           |
 | ---------------------- | ------------------------------------- | -------- | --------------------------------------------------------------------------------- |
-| `nopspi_itemid`        | text 50, primary                      | yes      | The table and label, such as `A2A-1.b.4`; alternate key with the edition          |
+| `nopspi_itemid`        | text 50, primary                      | yes      | The table and label, such as `A2A-1.b.4` (a point listed in a text: `A3A-3.b.4(i)`); alternate key with the edition |
 | `nopspi_editionid`     | lookup to qualification basis         | yes      | The TP 9685 edition, such as TP 9685 Rev 3                                        |
 | `nopspi_qpstable`      | text 10                               |          | The QPS table, such as A2A (a part numbered again from 1 is `D1B-2`)              |
 | `nopspi_appendix`      | choice (QPS appendix)                 |          | The device and aircraft of the table (A to F)                                     |
@@ -230,8 +230,9 @@ of the Justice Laws XML of the regulations. Loaded with `pnpm migrate --step qps
 | `nopspi_levels`        | text 200                              |          | The levels it applies to, a mark after its level: `B (R), C, D`                   |
 | `nopspi_levelskey`     | text 100                              |          | The levels between bars, `\|B\|C\|D\|`, to filter by level                        |
 | `nopspi_soc`, `nopspi_heading`, `nopspi_reserved` | yes/no      |          | A statement of compliance is needed; a section or heading; a reserved number      |
+| `nopspi_requirement`   | yes/no                                |          | Nothing is under the item: the last of its branch (not a heading or reserved)     |
 | `nopspi_depth`, `nopspi_order` | whole number                  |          | 1 for a section, 2 for 1.a…; the item's place in its table                        |
-| `nopspi_tpentry`, `nopspi_correction` | text 50, text 400      |          | The number the TP prints, and how the source corrected it (with the lead's decision) |
+| `nopspi_tpentry`, `nopspi_correction` | text 400, text 400     |          | The entry the TP prints (a number or a heading), and how the source corrected it (with the lead's decision) |
 
 ## Evaluation period (`nopspi_evaluationperiod`)
 
