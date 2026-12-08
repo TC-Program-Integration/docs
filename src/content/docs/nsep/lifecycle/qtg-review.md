@@ -77,8 +77,9 @@ The reviewer can check the QTG test by test. **Build review checklist** on the Q
 3. Adds a QTG review item per test not on the submission yet, in batches that apply all or nothing, then refreshes
    the form and says how many it added. Pressing it again only adds what is missing.
 
-The reviewer then sets each item's status, QTG reference, and evidence or finding. The flow above does not read the
-items: the outcome is still the reviewer's decision.
+The reviewer then sets each item's status, QTG reference, and evidence or finding, in place in the list on the
+submission's **Review checklist** tab (an editable grid that can also be sorted, filtered and grouped by status), or on
+the item's own form. The flow above does not read the items: the outcome is still the reviewer's decision.
 
 ## Rules
 
