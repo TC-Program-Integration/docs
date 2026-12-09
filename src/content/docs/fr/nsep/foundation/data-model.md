@@ -219,7 +219,7 @@ source structurée des QPS (`flows/qps.py source`, révisée par le responsable 
 
 | Colonne | Type | Obligatoire | Signification |
 | --- | --- | --- | --- |
-| `nopspi_itemid` | texte 50, principale | oui | Le tableau et le numéro, par exemple `A2A-1.b.4` ; clé secondaire avec l'édition |
+| `nopspi_itemid` | texte 50, principale | oui | Le tableau et le numéro, par exemple `A2A-1.b.4` (un point d'une liste : `A3A-3.b.4(i)`) ; clé secondaire avec l'édition |
 | `nopspi_editionid` | recherche vers base de qualification | oui | L'édition du TP 9685, par exemple TP 9685 Rev 3 |
 | `nopspi_qpstable` | texte 10 | | Le tableau des QPS, par exemple A2A (une partie numérotée de nouveau à partir de 1 est `D1B-2`) |
 | `nopspi_appendix` | choix (appendice des QPS) | | Le dispositif et l'aéronef du tableau (A à F) |
@@ -231,9 +231,10 @@ source structurée des QPS (`flows/qps.py source`, révisée par le responsable 
 | `nopspi_text`, `nopspi_testdetails`, `nopspi_tolerance`, `nopspi_conditions`, `nopspi_notes` | multiligne 10 000 | | Les textes de l'élément, comme dans le TP |
 | `nopspi_levels` | texte 200 | | Les niveaux visés, une marque après son niveau : `B (R), C, D` |
 | `nopspi_levelskey` | texte 100 | | Les niveaux entre barres, `\|B\|C\|D\|`, pour filtrer par niveau |
-| `nopspi_soc`, `nopspi_heading`, `nopspi_reserved` | oui/non | | Un énoncé de conformité est requis ; une section ou un en-tête ; un numéro réservé |
+| `nopspi_soc`, `nopspi_heading`, `nopspi_reserved` | oui/non | | Un énoncé de conformité est requis ; une section, catégorie ou un en-tête qui ne fait que regrouper ; un numéro réservé |
+| `nopspi_requirement` | oui/non | | L'élément énonce ce qu'il faut vérifier ; le contraire d'en-tête (un numéro réservé n'est ni l'un ni l'autre). La liste d'examen liste ceux-ci |
 | `nopspi_depth`, `nopspi_order` | nombre entier | | 1 pour une section, 2 pour 1.a… ; la place de l'élément dans son tableau |
-| `nopspi_tpentry`, `nopspi_correction` | texte 50, texte 400 | | Le numéro imprimé dans le TP, et comment la source l'a corrigé (avec la décision du responsable) |
+| `nopspi_tpentry`, `nopspi_correction` | texte 400, texte 400 | | L'entrée imprimée dans le TP (un numéro ou un titre), et comment la source l'a corrigée (avec la décision du responsable) |
 
 ## Période d'évaluation (`nopspi_evaluationperiod`)
 
