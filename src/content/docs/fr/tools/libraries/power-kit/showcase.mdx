@@ -1,0 +1,83 @@
+---
+title: "Vitrine interactive et galerie UI"
+sidebar:
+  label: "Vitrine et galerie UI"
+---
+
+import { Image } from "astro:assets";
+import PlaygroundFrame from "../../../../../../components/PlaygroundFrame.astro";
+import chartsDark from "../../../../../../assets/power-kit/charts-dark.png";
+import chartsLight from "../../../../../../assets/power-kit/charts-light.png";
+import dialogsModal from "../../../../../../assets/power-kit/dialogs-modal.png";
+import formDarkSettings from "../../../../../../assets/power-kit/form-dark-settings.png";
+import formHighContrast from "../../../../../../assets/power-kit/form-high-contrast.png";
+import formLight from "../../../../../../assets/power-kit/form-light.png";
+import schedulerCalendar from "../../../../../../assets/power-kit/scheduler-calendar.png";
+import schedulerTeamgrid from "../../../../../../assets/power-kit/scheduler-teamgrid.png";
+import tableDesktop from "../../../../../../assets/power-kit/table-desktop.png";
+import tableMobileCards from "../../../../../../assets/power-kit/table-mobile-cards.png";
+
+> **Pour :** évaluer visuellement et interactivement les composants de `@tc-program-integration/power-kit/ui` selon la largeur d'écran, les thèmes clair/sombre/contraste élevé, le focus renforcé et la bascule anglais/français.
+
+## Terrain de jeu interactif en direct
+
+Changez la largeur (**Mobile 390 px** transforme `DataTable` en cartes et fait glisser `Modal` / `ConfirmDialog` en feuille inférieure), activez **Sombre** / **Contraste élevé** / **Focus fort**, ouvrez l'engrenage `<SettingsDialog />` ou explorez les onglets **Tableaux & Listes**, **Graphiques**, **Dialogues & Icônes** et **Planificateur** :
+
+<PlaygroundFrame lang="fr" />
+
+## Galerie visuelle
+
+### Formulaires, thèmes et modes d'accessibilité
+
+<div class="pk-gallery-grid">
+  <figure class="pk-gallery-card">
+    <Image src={formLight} alt="Formulaire, badges, alertes, cases à cocher et SaveBar en thème clair" />
+    <figcaption><strong>Thème clair (défaut) :</strong> disposition <code>Row</code> à deux colonnes, validation obligatoire, cases à cocher et <code>SaveBar</code>.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={formDarkSettings} alt="Thème sombre avec dialogue SettingsDialog affichant langue, thème, animations et contraste" />
+    <figcaption><strong>Thème sombre et SettingsDialog :</strong> réglages instantanés de langue, thème, animations réduites, contraste et focus fort.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={formHighContrast} alt="Mode contraste élevé avec anneau de focus clavier renforcé" />
+    <figcaption><strong>Contraste élevé et focus fort :</strong> surfaces noires/blanches conformes WCAG avec halo de focus clavier.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={dialogsModal} alt="Dialogue modal accessible piégeant le focus devant le catalogue d'icônes" />
+    <figcaption><strong>Modale et 24 icônes SVG :</strong> fermeture par Échap/arrière-plan, restauration du focus et feuille mobile sous 600 px.</figcaption>
+  </figure>
+</div>
+
+### `DataTable` adaptatif et thèmes `Chart`
+
+<div class="pk-gallery-grid">
+  <figure class="pk-gallery-card">
+    <Image src={tableDesktop} alt="DataTable triable et sélectionnable avec ItemList et Pagination sur bureau" />
+    <figcaption><strong>Bureau (DataTable + ItemList) :</strong> colonnes triables, sélection multiple, pagination et fiche descriptive.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={tableMobileCards} alt="DataTable transformé automatiquement en cartes empilées sous 390 px" />
+    <figcaption><strong>Mobile (390 px) en cartes :</strong> transformation automatique des lignes en cartes libellées sous <code>720 px</code>.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={chartsLight} alt="Graphiques Chart.js en thème clair utilisant les jetons --pp-chart" />
+    <figcaption><strong>Graphiques (clair) :</strong> agrégateurs <code>countBy</code> et <code>sumBy</code> avec tableau caché pour lecteurs d'écran.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={chartsDark} alt="Graphiques Chart.js en thème sombre adaptant automatiquement leur palette" />
+    <figcaption><strong>Graphiques (sombre) :</strong> adaptation automatique des séries et grilles via les jetons <code>--pp-chart-*</code>.</figcaption>
+  </figure>
+</div>
+
+### Suite de planification (`SchedulerCalendar` et `TeamGrid`)
+
+<div class="pk-gallery-grid">
+  <figure class="pk-gallery-card">
+    <Image src={schedulerCalendar} alt="Calendrier mensuel SchedulerCalendar avec déplacements, brouillon en attente et légende" />
+    <figcaption><strong>SchedulerCalendar :</strong> vues mois/semaine/jour en dates <code>AAAA-MM-JJ</code> sans décalage horaire, déplacements et clavier.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={schedulerTeamgrid} alt="Grille chronologique TeamGrid par personne et par jour avec carnet de tâches" />
+    <figcaption><strong>TeamGrid + BacklogList :</strong> vue multi-semaines par personne avec jauge de charge, jours fériés et glisser-déposer.</figcaption>
+  </figure>
+</div>

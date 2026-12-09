@@ -7,7 +7,7 @@ title: "Web Resources Manager"
 - **Dépôt du greffon :** [TC-Program-Integration/WebResourcesManager](https://github.com/TC-Program-Integration/WebResourcesManager) (dérivé du commit amont `93e9bf3`)
 - **Téléchargement :** [`WebResourcesManager-v2.2026.11.20.zip`](https://github.com/TC-Program-Integration/WebResourcesManager/releases/latest) (fournit les 5 DLL : `MscrmTools.WebresourcesManager.dll`, `Fizzler.dll`, `Yahoo.Yui.Compressor.dll`, `Svg.dll`, `EcmaScript.NET.dll`)
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run webresources-manager`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
-- **Contexte du guide :** voir [Ressources web et bouton](/docs/fr/guide/6-ship/deploy/03-web-resources-and-button/) et [`webresources.links.xml`](/docs/fr/guide/8-reference/project/configuration/#webresourceslinksxml).
+- **Vous utilisez `Power-Platform-Starter` ?** Voir [Ressources web et bouton](/docs/fr/guide/6-ship/deploy/03-web-resources-and-button/) (le script de compilation génère `webresources.links.xml` automatiquement).
 
 ## Principaux ajouts du fork
 
@@ -23,6 +23,24 @@ title: "Web Resources Manager"
 2. **Lier** : chargez `webresources.links.xml` via **Link files > Use a links file...** ou appariez dans **Link files...**.
 3. **Éditer** : utilisez votre éditeur externe (**Open in your editor**, `code` par défaut) ou les onglets intégrés (`Ctrl+S` enregistrer, `Ctrl+P` enregistrer/pousser/publier, `Ctrl+U` pousser/publier), et testez un script sur formulaire via clic droit > **Open a form using this script...**.
 4. **Pousser** : **Push changes** exécute la commande de compilation si configurée, relit les fichiers, vérifie les conflits et publie vers dev/test.
+
+### Format du fichier de liens (`webresources.links.xml`)
+
+```xml
+<?xml version="1.0"?>
+<WebResourcesManagerLinks>
+  <BuildCommand>pnpm build</BuildCommand>
+  <Folders />
+  <Links>
+    <Link Name="contoso_callback_command.js" Path="dist/contoso_callback_command.js" />
+    <Link Name="contoso_callback_page.css" Path="dist/contoso_callback_page.css" />
+    <Link Name="contoso_callback_page.html" Path="dist/contoso_callback_page.html" />
+    <Link Name="contoso_callback_page.js" Path="dist/contoso_callback_page.js" />
+  </Links>
+</WebResourcesManagerLinks>
+```
+
+Chaque chemin `Path` est relatif au fichier XML et confiné au dépôt ; la balise facultative `<BuildCommand>` requiert une confirmation explicite (ou `--allow-repo-build` en CLI).
 
 ## Règles de sécurité
 

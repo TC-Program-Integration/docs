@@ -26,6 +26,20 @@ Four-step guided workspace (**Choose folder → Check → Review → Push**), wi
    - **Views**: updates `savedquery.fetchxml` and `savedquery.layoutxml`.
 5. Push selected components: re-reads each target record immediately before writing (skipping external conflicts), refuses managed or production targets, and publishes only touched tables via `PublishXmlRequest`.
 
+### Expected `pac` folder structure
+
+Solution Delta locates the folder holding `Other/Solution.xml` (up to 3 directory levels deep) and inspects edited files matching:
+
+```text
+<solution-root>/
+├── Other/Solution.xml
+└── Entities/
+    └── <table_logical_name>/
+        ├── FormXml/
+        │   └── main/{<form-guid>}.xml        # System forms (systemform)
+        └── SavedQueries/{<view-guid>}.xml    # Public / saved views (savedquery)
+```
+
 ### Component states
 
 | State | Meaning |

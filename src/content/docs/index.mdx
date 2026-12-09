@@ -1,32 +1,58 @@
 ---
 title: TC Program Integration docs
-description: How we build Power Platform apps, and the documentation of each project.
+description: Open-source tools and libraries for Power Platform web resources, cloud flows, and XrmToolBox, plus starter guides and project docs.
 template: splash
 hero:
-  tagline: How we build model-driven apps and flows as code, and the documentation of each project built that way.
+  tagline: Open-source TypeScript, Python, and XrmToolBox tools for Power Platform and Dataverse — use any package standalone or start with the turnkey starter.
   actions:
-    - text: Start here
-      link: /docs/guide/
+    - text: Explore Open-Source Tools
+      link: /docs/tools/
       icon: right-arrow
+    - text: Start with the Starter Guide
+      link: /docs/guide/
+      variant: secondary
 ---
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
+## Open-source ecosystem
+
 <CardGrid>
   <LinkCard
-    title="Guide"
-    description="The shared way of working: set up, build a feature, write a flow, ship, and the reference."
+    title="@tc-program-integration/power-kit (npm)"
+    description="Zero-alias TypeScript Core API, bilingual React 19 UI kit, live playground, and declarative Schema DSL for model-driven web resources."
+    href="/docs/tools/libraries/power-kit/"
+  />
+  <LinkCard
+    title="power-flowkit (PyPI)"
+    description="Pure-Python stdlib DSL to author, statically check, and package Power Automate cloud flows into Dataverse solutions."
+    href="/docs/tools/libraries/power-flowkit/"
+  />
+  <LinkCard
+    title="Power-Platform-Starter & Guide"
+    description="Turnkey GitHub template wiring React web resources, flows as code, mock preview, tests, and the shared build pipeline."
     href="/docs/guide/"
   />
   <LinkCard
-    title="Tools"
-    description="Open-source tools for Dataverse and Power Platform: the XrmToolBox CLI fork, five GUI/CLI plugins, XrmTools.UI, power-kit, and power-flowkit."
+    title="XrmToolBox CLI & Plugins"
+    description="CLI-enabled XrmToolBox fork (xtb), five dual GUI/CLI Dataverse plugins, and the XrmTools.UI WinForms kit."
     href="/docs/tools/"
   />
+</CardGrid>
+
+## Example applications (built with this stack)
+
+Real-world internal Power Platform apps demonstrating these tools and conventions in production:
+
+<CardGrid>
   <LinkCard
     title="NSEP"
-    description="National Simulator Evaluation Program: requests, evaluations, intake, GC Forms and the calendar."
+    description="National Simulator Evaluation Program: requests, evaluations, intake, GC Forms, and scheduling calendar."
     href="/docs/nsep/"
   />
-  <LinkCard title="TAN-BDN" description="The TAN-BDN request dialog, approver detection and acting sync." href="/docs/tan-bdn/" />
+  <LinkCard
+    title="TAN-BDN"
+    description="The TAN-BDN request dialog, approver detection, and acting manager sync."
+    href="/docs/tan-bdn/"
+  />
 </CardGrid>

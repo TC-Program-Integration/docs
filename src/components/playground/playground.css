@@ -1,0 +1,52 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--pp-surface, #ffffff);
+  color: var(--pp-text, #323130);
+  font-family: var(--pp-font, "Segoe UI", system-ui, sans-serif);
+}
+
+.pk-demo-shell {
+  padding-bottom: 1rem;
+}
+
+.pk-demo-tabs {
+  margin-bottom: var(--pp-gap, 12px);
+}
+
+.pk-demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-gap, 12px);
+}
+
+.pk-demo-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pk-demo-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--pp-muted, #605e5c);
+}
+
+.pk-demo-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+
+.pk-demo-icon-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--pp-border, #8a8886);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  background: var(--pp-surface-alt, #f3f2f1);
+}

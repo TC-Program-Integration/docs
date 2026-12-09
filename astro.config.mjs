@@ -1,6 +1,7 @@
 // The TC Program Integration docs: one Starlight site for every project, published on GitHub Pages.
 // Each project is a topic with its own sidebar (sidebar.mjs); the shared guide is its own topic.
 import starlight from "@astrojs/starlight";
+import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
 import mermaid from "astro-mermaid";
 import starlightLinksValidator from "starlight-links-validator";
@@ -30,6 +31,7 @@ export default defineConfig({
     "/fr/guide/8-reference/flows/flow-expressions/": "/docs/fr/tools/libraries/power-flowkit/expressions-and-checks/",
   },
   integrations: [
+    react(),
     mermaid({ autoTheme: true }),
     starlight({
       title: {
@@ -67,4 +69,12 @@ export default defineConfig({
       ],
     }),
   ],
+  vite: {
+    build: {
+      cssMinify: "esbuild",
+    },
+    optimizeDeps: {
+      exclude: ["@tc-program-integration/power-kit"],
+    },
+  },
 });

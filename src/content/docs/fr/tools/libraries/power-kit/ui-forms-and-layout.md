@@ -6,14 +6,20 @@ sidebar:
 
 > **Pour :** construire des formulaires bilingues et accessibles pour Power Apps avec `@ui`, gérer la barre d'enregistrement, afficher des messages d'état et prendre en charge la recherche sur les pages autonomes.
 
-Tous les exports décrits ici proviennent de `"@ui"` sauf indication contraire. Consultez également [UI : données, graphiques, dialogues et icônes](/docs/fr/tools/libraries/power-kit/ui-data-and-dialogs/) et [Bilinguisme, thèmes et accessibilité](/docs/fr/tools/libraries/power-kit/theming-and-accessibility/).
+Tous les exports décrits ici proviennent de `"@tc-program-integration/power-kit/ui"` (ou de l'alias facultatif `"@ui"`) sauf indication contraire. Consultez également [UI : données, graphiques, dialogues et icônes](/docs/fr/tools/libraries/power-kit/ui-data-and-dialogs/) et [Bilinguisme, thèmes et accessibilité](/docs/fr/tools/libraries/power-kit/theming-and-accessibility/).
+
+:::tip[Essayer ces composants en direct]
+Ouvrez la [Vitrine interactive et galerie UI](/docs/fr/tools/libraries/power-kit/showcase/) pour tester la validation, `SaveBar`, le changement EN/FR, le mode sombre et le contraste élevé directement dans le navigateur.
+:::
+
+![Formulaire, badges, alertes, cases à cocher et SaveBar en thème clair](../../../../../../assets/power-kit/form-light.png)
 
 ## Schéma général
 
 Déclarez vos champs une seule fois sous forme de spécifications afin d'unifier les étiquettes, astérisques obligatoires, messages d'erreur, attributs ARIA et identifiants DOM :
 
 ```tsx
-import { choice, Field, FormContext, Page, SaveBar, text } from "@ui";
+import { choice, Field, FormContext, Page, SaveBar, text } from "@tc-program-integration/power-kit/ui";
 
 const fieldSpecs = {
   subject: text({ id: "subject", label: { en: "Subject", fr: "Sujet" }, required: true, maxLength: 200 }),

@@ -7,7 +7,7 @@ title: "Flows as Code"
 - **Plugin repository:** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode)
 - **Download / package:** [`FlowsAsCode-v1.10.1.zip`](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) · NuGet ID `TCProgramIntegration.FlowsAsCode`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run flows-as-code`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
-- **Team guide context:** see [Build a flow](/docs/guide/5-flows/build-a-flow/#4-push-and-run-in-dev) and [`flows.links.json`](/docs/guide/8-reference/project/configuration/#flowslinksjson).
+- **Using `Power-Platform-Starter`?** See [Build a flow](/docs/guide/5-flows/build-a-flow/#4-push-and-run-in-dev) (or use standalone `power-flowkit` [`update_links()`](/docs/tools/libraries/power-flowkit/building-and-packaging/)).
 
 ## Guided 4-step UI
 
@@ -31,6 +31,26 @@ Flows as Code organizes work into a 4-step guided workspace (**Load flows → Lo
 | **Settings** | **Build command...**, **Build folder...**, **Editor command...**, **Compare tool...**, **Forget environment answers**. |
 
 Paths in `flows.links.json` are normalized and restricted inside the linked folder. Indentation and line-ending changes are ignored when detecting modifications; saved files trigger an automatic file watcher (**Watching N file(s)**).
+
+### Links file format (`flows.links.json`)
+
+```json
+{
+  "buildCommand": "uv run python build.py",
+  "flows": [
+    {
+      "file": "out/OverdueTasks/flow.json",
+      "id": "9b898176-5724-5bb8-8793-4f4962f3f13e",
+      "name": "Overdue task reminder",
+      "description": "Emails owners of overdue open tasks."
+    }
+  ]
+}
+```
+
+- `file` is relative to the folder containing `flows.links.json`.
+- `buildCommand` (optional) runs before pushes once approved (in `Power-Platform-Starter`, this defaults to `pnpm flows:build`).
+- `description` (optional) sets the flow description when **Create new flows...** provisions a new workflow in Dataverse.
 
 ## What one push does
 

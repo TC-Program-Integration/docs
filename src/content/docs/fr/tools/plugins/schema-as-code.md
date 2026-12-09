@@ -7,7 +7,7 @@ title: "Schema as Code"
 - **Dépôt du greffon :** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode)
 - **Téléchargement / paquet :** [`SchemaAsCode-v0.5.1.zip`](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) · ID NuGet `TCProgramIntegration.SchemaAsCode`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run schema-as-code`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
-- **Contexte du guide :** voir [Définir le schéma](/docs/fr/guide/4-build/define-the-schema/), [DSL de schéma](/docs/fr/tools/libraries/power-kit/schema-dsl/) et [`dist/schema.json`](/docs/fr/guide/8-reference/project/configuration/#distschemajson).
+- **Contrat de schéma et socle :** générez `dist/schema.json` avec [DSL de schéma (`/schema-dsl`)](/docs/fr/tools/libraries/power-kit/schema-dsl/) dans tout projet Node, ou consultez [Définir le schéma](/docs/fr/guide/4-build/define-the-schema/) pour `Power-Platform-Starter`.
 
 ## Interface guidée en 4 étapes
 
@@ -27,6 +27,26 @@ Schema as Code propose un flux guidé en 4 étapes (**Get schema → Check → R
 | *Invalid* | Erreur dans `dist/schema.json` | Corriger la source du schéma, recompiler, recharger (`F5`) |
 
 Pour renommer proprement une colonne, déclarez la nouvelle colonne avec `"previously": "<old schema name>"` dans `schema.json` : Schema as Code crée la nouvelle tout en conservant l'ancienne jusqu'à la suppression après migration des données. De plus, les colonnes fichier et image ignorent automatiquement `"searchable": true` car Dataverse impose `IsValidForAdvancedFind = false`.
+
+### Format d'entrée (`dist/schema.json`)
+
+```json
+{
+  "format": "schema-as-code",
+  "formatVersion": 1,
+  "generatedBy": "contoso-app 1.0.0",
+  "project": { "key": "contoso", "id": "3f9a2c1e-7b4d-4e8a-9c6f-2d1e0b5a8c74" },
+  "publisher": { "uniqueName": "contosopublisher", "prefix": "contoso", "optionPrefix": 12345 },
+  "solution": { "uniqueName": "contoso_schema", "display": { "1033": "Contoso", "1036": "Contoso" } },
+  "languages": [1033, 1036],
+  "existing": { "tables": [{ "logicalName": "contact", "primaryId": "contactid", "entitySetName": "contacts" }], "choices": [] },
+  "choices": [],
+  "tables": [{ "schemaName": "contoso_CallbackRequest", "logicalName": "contoso_callbackrequest", "entitySetName": "contoso_callbackrequests", "ownership": "user", "columns": [] }],
+  "relationships": []
+}
+```
+
+Utilisez [`@tc-program-integration/power-kit/schema-dsl`](/docs/fr/tools/libraries/power-kit/schema-dsl/) (`validate()` + `serialize()`) pour produire `dist/schema.json` automatiquement.
 
 ## Ordre d'application
 

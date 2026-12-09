@@ -8,6 +8,12 @@ sidebar:
 
 `ui/scheduler` is a controlled, Dataverse-agnostic scheduling suite. Your page owns events, resources, active date, and view, and responds to callbacks. All dates crossing the boundary use `"YYYY-MM-DD"` `DayString` calendar strings converted through `logic/dates.ts` so browser time zones and daylight saving transitions never shift an event by a day.
 
+:::tip[Try `SchedulerCalendar` and `TeamGrid` live]
+Test month/week/day navigation and backlog drag-and-drop interactively on the **Scheduler** tab of the [Interactive UI showcase & gallery](/docs/tools/libraries/power-kit/showcase/).
+:::
+
+![Month view SchedulerCalendar with travel bands, pending state, and Legend](../../../../../assets/power-kit/scheduler-calendar.png)
+
 ## Core data types (`ui/scheduler/types.ts`)
 
 | Type | Definition & notes |
@@ -71,6 +77,8 @@ Built around `react-big-calendar` with full keyboard and accessibility support:
 
 ## `<TeamGrid />` (`ui/scheduler/team/TeamGrid.tsx`)
 
+![TeamGrid person-by-day horizontal timeline with utilization bars and BacklogList](../../../../../assets/power-kit/scheduler-teamgrid.png)
+
 Person-by-day horizontal timeline grid (`7`, `14`, or `28` days starting from `from`):
 
 | Prop | Type | Notes |
@@ -106,7 +114,7 @@ import {
   type SchedulerEvent,
   type SchedulerResource,
   type SchedulerView,
-} from "@ui";
+} from "@tc-program-integration/power-kit/ui";
 
 const resources: SchedulerResource[] = [
   { id: "u1", title: "Alex Rivera" },

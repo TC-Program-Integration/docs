@@ -2,15 +2,22 @@
 title: "Open-source tools"
 ---
 
-> **For:** developers, Power Platform makers, and XrmToolBox plugin authors using TC Program Integration's open-source tools. **Result:** one place to find every repository, install it, and see how the pieces fit together.
+> **For:** developers, Power Platform makers, and XrmToolBox plugin authors adopting TC Program Integration's open-source ecosystem. **Result:** one place to discover all ten repositories, choose turnkey vs. standalone adoption, and see how every tool fits together.
 
-The team maintains nine public open-source repositories in the
-[TC-Program-Integration GitHub organization](https://github.com/TC-Program-Integration): a CLI-enabled XrmToolBox fork, five Dataverse XrmToolBox plugins (supporting both the desktop GUI and the `xtb` CLI), a shared WinForms UI kit, a TypeScript web-resource/schema library, and a Python cloud-flow library.
+The team maintains ten public open-source repositories in the [TC-Program-Integration GitHub organization](https://github.com/TC-Program-Integration): a turnkey Power Platform project template, a TypeScript web-resource/UI/schema library on npm, a Python cloud-flow library on PyPI, a CLI-enabled XrmToolBox fork, five GUI + `xtb` CLI Dataverse plugins, and a shared WinForms UI kit.
+
+## Two ways to adopt
+
+- **Modular / standalone ("bring your own repo")**: Install [`@tc-program-integration/power-kit`](/docs/tools/libraries/power-kit/) from npm, [`power-flowkit`](/docs/tools/libraries/power-flowkit/) from PyPI, or any plugin below into your existing codebase. Neither library requires XrmToolBox or our starter template—built web resources upload through `make.powerapps.com` or `pac`, and built flow solutions import anywhere via standard `.zip` packages.
+- **Turnkey template ("batteries included")**: Click **Use this template** on [`TC-Program-Integration/Power-Platform-Starter`](https://github.com/TC-Program-Integration/Power-Platform-Starter) to get pre-wired esbuild bundling, mock Dataverse preview, Vitest/Playwright harnesses, Schema as Code, Python flows, and the companion [Guide](/docs/guide/).
 
 ## Tool catalog
 
-| Repository | Latest | License | What it does | Install / distribute |
+| Repository | Latest | License | What it does | Install / docs |
 |---|---|---|---|---|
+| [Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) | `v2.6.1` | MIT | Turnkey GitHub template repository for model-driven web resources, flows as code, mock preview, and tests | [Starter Guide](/docs/guide/) |
+| [power-kit](https://github.com/TC-Program-Integration/power-kit) | `v2.5.1` | MIT | `@tc-program-integration/power-kit` on npm: zero-alias TypeScript Core API, bilingual React UI kit, and schema DSL | [`@tc-program-integration/power-kit`](/docs/tools/libraries/power-kit/) |
+| [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit) | `v2.5.2` | MIT | `power-flowkit` on PyPI: Python standard-library DSL that checks and packages Power Automate cloud flows | [`power-flowkit`](/docs/tools/libraries/power-flowkit/) |
 | [XrmToolBox](https://github.com/TC-Program-Integration/XrmToolBox) | `v1.2026.9.78-cli.1` | GPL-3.0 | Fork of `MscrmTools/XrmToolBox` adding `XrmToolBox.Cli.exe` (`xtb`) and plugin CLI extensibility interfaces | [XrmToolBox CLI overview](/docs/tools/xrmtoolbox-cli/overview/) |
 | [FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode) | `v1.10.1` | MIT | Edit, diff, pull, push, create, and monitor solution cloud flows from local JSON files (`xtb run flows-as-code`) | [Flows as Code](/docs/tools/plugins/flows-as-code/) |
 | [CommandButtons](https://github.com/TC-Program-Integration/CommandButtons) | `v1.5.1` | MIT | Sync model-driven modern command bar buttons from `dist/deploy.json` (`xtb run command-buttons`) | [Command Buttons](/docs/tools/plugins/command-buttons/) |
@@ -18,21 +25,22 @@ The team maintains nine public open-source repositories in the
 | [SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta) | `v0.5.1` | MIT | Push git-changed forms and views from a `pac`-unpacked solution folder (`xtb run solution-delta`) | [Solution Delta](/docs/tools/plugins/solution-delta/) |
 | [WebResourcesManager](https://github.com/TC-Program-Integration/WebResourcesManager) | `v2.2026.11.20` | GPL-3.0 | Fork of `MscrmTools/MsCrmTools.WebResourcesManager` adding file links, live watch, build-before-push, 5 themes, and `xtb run webresources-manager` | [Web Resources Manager](/docs/tools/plugins/web-resources-manager/) |
 | [XrmTools.UI](https://github.com/TC-Program-Integration/XrmTools.UI) | `v1.4.1` | MIT | Shared C# 7.3 WinForms UI kit (5 themes, guided banners, diff viewer, safety prompts) compiled into plugins | [XrmTools.UI](/docs/tools/plugins/xrmtools-ui/) |
-| [power-kit](https://github.com/TC-Program-Integration/power-kit) | `v2.5.0` | MIT | `@tc-program-integration/power-kit` on npm: TypeScript Core API, bilingual React UI kit, and schema DSL | [`@tc-program-integration/power-kit`](/docs/tools/libraries/power-kit/) |
-| [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit) | `v2.5.1` | MIT | `power-flowkit` on PyPI: Python standard-library DSL that validates and builds Power Automate cloud flows | [`power-flowkit`](/docs/tools/libraries/power-flowkit/) |
 
 ## How the pieces fit together
 
 ```mermaid
 flowchart LR
-  PK["@tc-program-integration/power-kit"] --> BUILD["Project build outputs<br/>schema.json, deploy.json, webresources.links.xml"]
-  PF["power-flowkit"] --> FLOWS["flows.links.json and flow.json"]
-  PAC["pac solution sync"] --> UNPACK["Unpacked forms and views"]
+  STARTER["Power-Platform-Starter<br/>(Optional turnkey template)"] -. pre-wires .-> PK["@tc-program-integration/power-kit (npm)"]
+  STARTER -. pre-wires .-> PF["power-flowkit (PyPI)"]
 
-  BUILD --> SC["Schema as Code"]
+  PK --> BUILD["Build outputs<br/>schema.json, deploy.json, JS/CSS/HTML"]
+  PF --> FLOWS["flow.json + <Solution>_v.zip"]
+  PAC["pac solution sync"] --> UNPACK["Unpacked forms & views"]
+
+  BUILD -->|Standard upload or XrmToolBox| SC["Schema as Code / Power Apps"]
   BUILD --> CB["Command Buttons"]
   BUILD --> WR["Web Resources Manager"]
-  FLOWS --> FC["Flows as Code"]
+  FLOWS -->|make.powerapps.com, pac, or XrmToolBox| FC["Flows as Code"]
   UNPACK --> SD["Solution Delta"]
 
   HOST["XrmToolBox GUI or xtb CLI"] --> SC
@@ -41,7 +49,7 @@ flowchart LR
   HOST --> FC
   HOST --> SD
 
-  SC --> DEV["Dataverse dev or test"]
+  SC --> DEV["Dataverse environment"]
   CB --> DEV
   WR --> DEV
   FC --> DEV
@@ -55,8 +63,8 @@ flowchart LR
 
 ## Next steps
 
-- Installing the CLI host or automating Dataverse from a terminal: [XrmToolBox CLI overview](/docs/tools/xrmtoolbox-cli/overview/) and [CLI command reference](/docs/tools/xrmtoolbox-cli/commands/).
-- Adding the five plugins and understanding their write-safety guards: [Install plugins & shared safety rules](/docs/tools/plugins/install-and-safety/).
-- Building TypeScript/React web resources or Dataverse schemas: [`@tc-program-integration/power-kit`](/docs/tools/libraries/power-kit/) and [Install & bundler setup](/docs/tools/libraries/power-kit/getting-started/).
-- Authoring and checking Power Automate cloud flows in Python: [`power-flowkit`](/docs/tools/libraries/power-flowkit/) and [Install & quickstart](/docs/tools/libraries/power-flowkit/getting-started/).
+- Building TypeScript/React web resources or Dataverse schemas: [`@tc-program-integration/power-kit`](/docs/tools/libraries/power-kit/), [Interactive UI showcase](/docs/tools/libraries/power-kit/showcase/), and [Recipes & patterns](/docs/tools/libraries/power-kit/recipes/).
+- Authoring and checking Power Automate cloud flows in Python: [`power-flowkit`](/docs/tools/libraries/power-flowkit/), [Install & quickstart](/docs/tools/libraries/power-flowkit/getting-started/), and [Cookbook](/docs/tools/libraries/power-flowkit/cookbook/).
+- Starting a full project repository with everything wired together: [`Power-Platform-Starter` Guide](/docs/guide/).
+- Automating Dataverse from a terminal or CI runner: [XrmToolBox CLI overview](/docs/tools/xrmtoolbox-cli/overview/) and [Install plugins & shared safety rules](/docs/tools/plugins/install-and-safety/).
 - Writing your own dual GUI + CLI plugin or using our shared WinForms controls: [Building CLI-enabled plugins](/docs/tools/xrmtoolbox-cli/building-cli-plugins/) and [XrmTools.UI](/docs/tools/plugins/xrmtools-ui/).

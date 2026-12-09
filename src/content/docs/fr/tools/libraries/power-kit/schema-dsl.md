@@ -82,24 +82,24 @@ Dataverse refuse toujours qu'une colonne `file` ou `image` soit indexable dans l
 
 ```ts
 // schema/project.ts
-import { defineProject } from "@schema-dsl";
+import { defineProject } from "@tc-program-integration/power-kit/schema-dsl";
 
 export const project = defineProject({
-  key: "pidev",
+  key: "contoso",
   id: "3f9a2c1e-7b4d-4e8a-9c6f-2d1e0b5a8c74",
   publisherFrom: {
-    uniqueName: "pidev_core",
+    uniqueName: "contoso_flows",
     publisher: "ContosoPublisher",
-    prefix: "pidev",
+    prefix: "contoso",
     optionPrefix: 12345,
   },
-  solution: { uniqueName: "pidev_schema", display: { en: "Callbacks schema", fr: "Schéma des rappels" } },
+  solution: { uniqueName: "contoso_schema", display: { en: "Callbacks schema", fr: "Schéma des rappels" } },
 });
 ```
 
 ```ts
 // schema/callback-request.ts
-import { choice, date, existingTable, localChoice, lookup, memo, table, text } from "@schema-dsl";
+import { choice, date, existingTable, localChoice, lookup, memo, table, text } from "@tc-program-integration/power-kit/schema-dsl";
 import { project } from "./project";
 
 export const Priority = localChoice(
@@ -112,32 +112,32 @@ export const Priority = localChoice(
   { values: "raw" },
 );
 
-export const CallbackRequest = table("pidev_CallbackRequest", {
+export const CallbackRequest = table("contoso_CallbackRequest", {
   display: { en: "Callback request", fr: "Demande de rappel" },
   plural: { en: "Callback requests", fr: "Demandes de rappel" },
   ownership: "user",
-  primary: text("pidev_Topic", {
+  primary: text("contoso_Topic", {
     display: { en: "Topic", fr: "Sujet" },
     description: { en: "What the call is about", fr: "Objet de l'appel" },
     required: "required",
   }),
   columns: {
-    preferredDate: date("pidev_PreferredDate", {
+    preferredDate: date("contoso_PreferredDate", {
       display: { en: "Preferred date", fr: "Date souhaitée" },
       description: { en: "When to call back", fr: "Quand rappeler" },
     }),
-    priority: choice("pidev_Priority", {
+    priority: choice("contoso_Priority", {
       display: { en: "Priority", fr: "Priorité" },
       description: { en: "How soon to call back", fr: "Priorité du rappel" },
       set: Priority,
       default: Priority.Normal.value,
     }),
-    notes: memo("pidev_Notes", {
+    notes: memo("contoso_Notes", {
       display: { en: "Notes", fr: "Notes" },
       description: { en: "Additional details", fr: "Détails supplémentaires" },
       maxLength: 500,
     }),
-    contact: lookup("pidev_Contact", {
+    contact: lookup("contoso_Contact", {
       display: { en: "Contact", fr: "Contact" },
       description: { en: "Who to call back", fr: "Personne à rappeler" },
       target: () => existingTable("contact"),
@@ -150,7 +150,7 @@ export const CallbackRequest = table("pidev_CallbackRequest", {
 ```ts
 // scripts/build-schema.ts (exécuté avec Node / tsx)
 import fs from "node:fs";
-import { defineSchema, serialize, validate } from "@schema-dsl";
+import { defineSchema, serialize, validate } from "@tc-program-integration/power-kit/schema-dsl";
 import { CallbackRequest } from "../schema/callback-request";
 import { project } from "../schema/project";
 
