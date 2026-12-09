@@ -4,7 +4,13 @@ sidebar:
   label: "Data, charts, dialogs & icons"
 ---
 
-> **For:** presenting records in lists, tables, charts, modals, tabs, menus, and segmented controls using `@ui`, plus the full catalog of built-in SVG icons.
+> **For:** presenting records in lists, tables, charts, modals, tabs, menus, and segmented controls using `@tc-program-integration/power-kit/ui`, plus the full catalog of built-in SVG icons.
+
+:::tip[Try these components live]
+Explore sortable tables, mobile 390 px stacked card layouts, Chart.js palettes, dialogs, and all 24 SVG icons in the [Interactive UI showcase & gallery](/docs/tools/libraries/power-kit/showcase/).
+:::
+
+![Sortable DataTable, ItemList, and Pagination on desktop](../../../../../assets/power-kit/table-desktop.png)
 
 ## Data display & pagination (`ui/description-list/`, `ui/item-list/`, `ui/table/`, `ui/pagination/`)
 
@@ -32,6 +38,8 @@ sidebar:
   - `sumBy(rows, key, amount, emptyLabel = "(none)")` → `Series` summing `amount(row)` per group key.
 
 ## Dialogs, menus, segmented controls & tabs
+
+![Modal dialog trapping keyboard focus over icon catalog](../../../../../assets/power-kit/dialogs-modal.png)
 
 | Component | Behavior & accessibility |
 |---|---|
@@ -64,7 +72,7 @@ import {
   countBy,
   paginate,
   type Column,
-} from "@ui";
+} from "@tc-program-integration/power-kit/ui";
 
 interface TaskRow {
   id: string;

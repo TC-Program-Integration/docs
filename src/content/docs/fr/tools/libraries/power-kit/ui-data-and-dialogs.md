@@ -4,7 +4,13 @@ sidebar:
   label: "Données, graphiques et dialogues"
 ---
 
-> **Pour :** afficher des listes, tableaux triables, graphiques Chart.js, dialogues modaux, menus, onglets et contrôles segmentés avec `@ui`, ainsi que le catalogue complet des 24 icônes SVG.
+> **Pour :** afficher des listes, tableaux triables, graphiques Chart.js, dialogues modaux, menus, onglets et contrôles segmentés avec `@tc-program-integration/power-kit/ui`, ainsi que le catalogue complet des 24 icônes SVG.
+
+:::tip[Essayer ces composants en direct]
+Testez les tableaux triables, le mode cartes mobile (390 px), les palettes Chart.js, les dialogues et les 24 icônes SVG dans la [Vitrine interactive et galerie UI](/docs/fr/tools/libraries/power-kit/showcase/).
+:::
+
+![DataTable triable, ItemList et Pagination sur bureau](../../../../../../assets/power-kit/table-desktop.png)
 
 ## Listes, tableaux et pagination (`ui/description-list/`, `ui/item-list/`, `ui/table/`, `ui/pagination/`)
 
@@ -31,6 +37,8 @@ sidebar:
   - `sumBy(rows, key, amount, emptyLabel = "(none)")` → `Series`.
 
 ## Dialogues, menus, contrôles segmentés et onglets
+
+![Fenêtre modale piégeant le focus au-dessus du catalogue d'icônes](../../../../../../assets/power-kit/dialogs-modal.png)
 
 | Composant | Comportement et accessibilité |
 |---|---|
@@ -63,7 +71,7 @@ import {
   countBy,
   paginate,
   type Column,
-} from "@ui";
+} from "@tc-program-integration/power-kit/ui";
 
 interface TaskRow {
   id: string;

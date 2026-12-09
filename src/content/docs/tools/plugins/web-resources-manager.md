@@ -7,7 +7,7 @@ title: "Web Resources Manager"
 - **Plugin repository:** [TC-Program-Integration/WebResourcesManager](https://github.com/TC-Program-Integration/WebResourcesManager) (forked from upstream commit `93e9bf3`)
 - **Download:** [`WebResourcesManager-v2.2026.11.20.zip`](https://github.com/TC-Program-Integration/WebResourcesManager/releases/latest) (ships all 5 DLLs: `MscrmTools.WebresourcesManager.dll`, `Fizzler.dll`, `Yahoo.Yui.Compressor.dll`, `Svg.dll`, `EcmaScript.NET.dll`)
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run webresources-manager`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
-- **Team guide context:** see [Web resources and button](/docs/guide/6-ship/deploy/03-web-resources-and-button/) and [`webresources.links.xml`](/docs/guide/8-reference/project/configuration/#webresourceslinksxml).
+- **Using `Power-Platform-Starter`?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) regenerates `webresources.links.xml` automatically during `pnpm build`.
 
 ## Key additions in this fork
 
@@ -23,6 +23,24 @@ title: "Web Resources Manager"
 2. **Link files**: load your team's `webresources.links.xml` via **Link files > Use a links file...**, or match files interactively in **Link files...**.
 3. **Edit**: use your external editor (**Open in your editor**, defaulting to `code`) or built-in editor tabs (`Ctrl+S` save draft, `Ctrl+P` save/push/publish, `Ctrl+U` push & publish), and test scripts directly via right-click > **Open a form using this script...**.
 4. **Push**: click **Push changes** to run any configured build command, reload linked files, verify no server conflict occurred, and publish to dev/test.
+
+### Links file format (`webresources.links.xml`)
+
+```xml
+<?xml version="1.0"?>
+<WebResourcesManagerLinks>
+  <BuildCommand>pnpm build</BuildCommand>
+  <Folders />
+  <Links>
+    <Link Name="contoso_callback_command.js" Path="dist/contoso_callback_command.js" />
+    <Link Name="contoso_callback_page.css" Path="dist/contoso_callback_page.css" />
+    <Link Name="contoso_callback_page.html" Path="dist/contoso_callback_page.html" />
+    <Link Name="contoso_callback_page.js" Path="dist/contoso_callback_page.js" />
+  </Links>
+</WebResourcesManagerLinks>
+```
+
+`Path` values are resolved relative to the links file and must stay inside its folder tree; optional `<BuildCommand>` runs only after explicit user approval or `--allow-repo-build` in CLI mode.
 
 ## Safety rules
 

@@ -1,0 +1,109 @@
+---
+export interface Props {
+  lang?: "en" | "fr";
+}
+
+const { lang = "en" } = Astro.props;
+const fr = lang === "fr";
+const src = `/docs/demos/power-kit-playground/?lang=${lang}&theme=light`;
+---
+
+<div class="pk-playground-card not-content" data-pk-playground data-default-lang={lang}>
+  <div class="pk-playground-toolbar">
+    <div class="pk-playground-group" role="group" aria-label={fr ? "Taille d'écran" : "Viewport size"}>
+      <button type="button" class="pk-playground-btn" data-viewport="desktop" aria-pressed="true">
+        {fr ? "Bureau (100%)" : "Desktop (100%)"}
+      </button>
+      <button type="button" class="pk-playground-btn" data-viewport="tablet" aria-pressed="false">
+        {fr ? "Tablette (760 px)" : "Tablet (760px)"}
+      </button>
+      <button type="button" class="pk-playground-btn" data-viewport="mobile" aria-pressed="false">
+        {fr ? "Mobile (390 px)" : "Mobile (390px)"}
+      </button>
+    </div>
+
+    <div class="pk-playground-group" role="group" aria-label={fr ? "Thème et accessibilité" : "Theme and accessibility"}>
+      <button type="button" class="pk-playground-btn" data-preset="light" aria-pressed="true">
+        {fr ? "Clair" : "Light"}
+      </button>
+      <button type="button" class="pk-playground-btn" data-preset="dark" aria-pressed="false">
+        {fr ? "Sombre" : "Dark"}
+      </button>
+      <button type="button" class="pk-playground-btn" data-preset="high-contrast" aria-pressed="false">
+        {fr ? "Contraste élevé" : "High Contrast"}
+      </button>
+      <button type="button" class="pk-playground-btn" data-toggle="focus" aria-pressed="false">
+        {fr ? "Focus fort" : "Strong Focus"}
+      </button>
+      <button type="button" class="pk-playground-btn" data-toggle="lang" aria-pressed="false">
+        {fr ? "English / Français" : "EN / FR"}
+      </button>
+    </div>
+
+    <a class="pk-playground-link" href={src} target="_blank" rel="noopener noreferrer">
+      {fr ? "Plein écran ↗" : "Fullscreen ↗"}
+    </a>
+  </div>
+
+  <div class="pk-playground-stage">
+    <iframe
+      class="pk-playground-frame"
+      data-viewport="desktop"
+      src={src}
+      title={fr ? "Terrain de jeu interactif @tc-program-integration/power-kit" : "Interactive @tc-program-integration/power-kit playground"}
+      loading="lazy"
+    ></iframe>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-pk-playground]")) {
+    const iframe = root.querySelector<HTMLIFrameElement>("iframe.pk-playground-frame");
+    if (!iframe) continue;
+
+    let currentLang = root.dataset.defaultLang === "fr" ? "fr" : "en";
+    let strongFocus = false;
+
+    const send = (payload: Record<string, unknown>) => {
+      iframe.contentWindow?.postMessage({ type: "pk-playground-config", ...payload }, window.location.origin);
+    };
+
+    const viewportBtns = root.querySelectorAll<HTMLButtonElement>("[data-viewport]");
+    for (const btn of viewportBtns) {
+      btn.addEventListener("click", () => {
+        const vp = btn.dataset.viewport ?? "desktop";
+        iframe.dataset.viewport = vp;
+        for (const other of viewportBtns) {
+          other.setAttribute("aria-pressed", String(other === btn));
+        }
+      });
+    }
+
+    const presetBtns = root.querySelectorAll<HTMLButtonElement>("[data-preset]");
+    for (const btn of presetBtns) {
+      btn.addEventListener("click", () => {
+        const preset = btn.dataset.preset;
+        for (const other of presetBtns) {
+          other.setAttribute("aria-pressed", String(other === btn));
+        }
+        if (preset === "dark") send({ theme: "dark", contrast: "standard" });
+        else if (preset === "high-contrast") send({ theme: "light", contrast: "high" });
+        else send({ theme: "light", contrast: "standard" });
+      });
+    }
+
+    const focusBtn = root.querySelector<HTMLButtonElement>('[data-toggle="focus"]');
+    focusBtn?.addEventListener("click", () => {
+      strongFocus = !strongFocus;
+      focusBtn.setAttribute("aria-pressed", String(strongFocus));
+      send({ strongFocus });
+    });
+
+    const langBtn = root.querySelector<HTMLButtonElement>('[data-toggle="lang"]');
+    langBtn?.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "fr" : "en";
+      langBtn.setAttribute("aria-pressed", String(currentLang === "fr"));
+      send({ lang: currentLang });
+    });
+  }
+</script>

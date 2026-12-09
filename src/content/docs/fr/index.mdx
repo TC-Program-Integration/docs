@@ -1,36 +1,41 @@
 ---
 title: Documentation TC Program Integration
-description: Comment nous construisons les applications Power Platform, et la documentation de chaque projet.
+description: Outils et bibliothèques libres TypeScript, Python et XrmToolBox pour les ressources web Power Platform, les flux Power Automate et Dataverse.
 template: splash
 hero:
-  tagline: Comment nous construisons les applications pilotées par modèle et les flux en tant que code, et la documentation de chaque projet bâti ainsi.
+  tagline: Outils libres TypeScript, Python et XrmToolBox pour Power Platform et Dataverse — utilisables de manière autonome ou avec le socle de départ.
   actions:
-    - text: Commencer ici
-      link: /docs/fr/guide/
+    - text: Explorer les outils libres
+      link: /docs/fr/tools/
       icon: right-arrow
+    - text: Vitrine UI interactive
+      link: /docs/fr/tools/libraries/power-kit/showcase/
+      variant: secondary
 ---
 
 import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 
+## Écosystème libre (open source)
+
 <CardGrid>
   <LinkCard
-    title="Guide"
-    description="La façon de travailler commune : installation, construction d'une fonctionnalité, flux, livraison et référence."
-    href="/docs/fr/guide/"
+    title="@tc-program-integration/power-kit (npm)"
+    description="API de base TypeScript sans alias requis, kit UI React 19 bilingue, vitrine interactive et DSL de schéma Dataverse."
+    href="/docs/fr/tools/libraries/power-kit/"
   />
   <LinkCard
-    title="Outils"
-    description="Outils libres pour Dataverse et Power Platform : le fork CLI de XrmToolBox, cinq greffons GUI/CLI, XrmTools.UI, power-kit et power-flowkit."
+    title="power-flowkit (PyPI)"
+    description="DSL Python pur (sans dépendance) pour concevoir, vérifier statiquement et empaqueter des flux Power Automate."
+    href="/docs/fr/tools/libraries/power-flowkit/"
+  />
+  <LinkCard
+    title="Power-Platform-Starter (modèle GitHub)"
+    description="Modèle GitHub clé en main reliant ressources web React, flux en code, aperçu local, tests et pipeline de compilation."
+    href="https://github.com/TC-Program-Integration/Power-Platform-Starter"
+  />
+  <LinkCard
+    title="CLI XrmToolBox et greffons"
+    description="Fork CLI de XrmToolBox (xtb), cinq greffons Dataverse GUI/CLI et le kit WinForms XrmTools.UI."
     href="/docs/fr/tools/"
-  />
-  <LinkCard
-    title="NSEP"
-    description="Programme national d'évaluation des simulateurs : demandes, évaluations, réception, Formulaires GC et calendrier."
-    href="/docs/fr/nsep/"
-  />
-  <LinkCard
-    title="TAN-BDN"
-    description="La boîte de dialogue de demande TAN-BDN, la détection des approbateurs et la synchronisation des intérimaires."
-    href="/docs/fr/tan-bdn/"
   />
 </CardGrid>

@@ -1,0 +1,52 @@
+---
+title: Internal documentation
+description: Unlisted documentation for team guides, internal applications, and enterprise sync tools built on the TC Program Integration stack.
+template: splash
+hero:
+  tagline: Team onboarding guide, internal applications, and enterprise sync tools. Unlisted from public menus, site search, and sitemaps.
+  actions:
+    - text: Open Team Guide
+      link: /docs/internal/guide/
+      icon: right-arrow
+    - text: Open NSEP docs
+      link: /docs/internal/nsep/
+      variant: secondary
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+## Internal projects & guides
+
+<CardGrid>
+  <LinkCard
+    title="Team Guide (Power Platform Starter)"
+    description="Day-one onboarding, laptop setup, daily build/push loop, flow patterns, and operational runbooks."
+    href="/docs/internal/guide/"
+  />
+  <LinkCard
+    title="NSEP"
+    description="National Simulator Evaluation Program: requests, evaluations, intake, GC Forms, and scheduling calendar."
+    href="/docs/internal/nsep/"
+  />
+  <LinkCard
+    title="TAN-BDN"
+    description="The TAN-BDN request dialog, approver detection, and acting manager sync."
+    href="/docs/internal/tan-bdn/"
+  />
+  <LinkCard
+    title="OrgChart Manager Sync"
+    description="XrmToolBox plugin that previews and updates Dataverse user manager links from the enterprise OrgChart."
+    href="/docs/internal/orgchart/orgchart-manager-sync/"
+  />
+  <LinkCard
+    title="OrgChart Sync (CLI)"
+    description="Command-line crawler and sync plan generator behind OrgChart Manager Sync."
+    href="/docs/internal/orgchart/orgchart-sync/"
+  />
+</CardGrid>
+
+:::caution[Unlisted, not access-controlled]
+Pages under `/internal/` are excluded from the public homepage, sidebar topics, Pagefind search index, search engine crawlers (`noindex`), and sitemap. The repository itself remains public — never commit secrets, tokens, or live environment URLs.
+:::
+
+Looking for the public open-source libraries, playground, or XrmToolBox CLI/plugins? Visit [Open-source tools](/docs/tools/).

@@ -133,11 +133,11 @@ Bridge exports in `standaloneLookup.ts`:
 ### Atomic parent + N:N links (`createThen` + `associate`)
 
 ```ts
-import { associate, createThen } from "@core";
+import { associate, createThen } from "@tc-program-integration/power-kit/core";
 
-const id = await createThen("pidev_callbackrequest", { pidev_topic: "Renewal" }, async (newId) => {
-  await associate({ table: "pidev_callbackrequest", id: newId }, "pidev_callbackrequest_tag", {
-    table: "pidev_tag",
+const id = await createThen("contoso_callbackrequest", { contoso_topic: "Renewal" }, async (newId) => {
+  await associate({ table: "contoso_callbackrequest", id: newId }, "contoso_callbackrequest_tag", {
+    table: "contoso_tag",
     ids: ["7f3c0e2a-1b2d-4e5f-8a9b-0c1d2e3f4a5b"],
   });
 });
@@ -146,11 +146,11 @@ const id = await createThen("pidev_callbackrequest", { pidev_topic: "Renewal" },
 ### All-or-nothing batch (`executeBatch`)
 
 ```ts
-import { executeBatch } from "@core";
+import { executeBatch } from "@tc-program-integration/power-kit/core";
 
 const [createdId] = await executeBatch([
-  { kind: "create", table: "pidev_callbackrequest", payload: { pidev_topic: "Renewal" } },
-  { kind: "update", table: "pidev_visit", id: "2c9e1f0a-5d6b-4a7c-8e9f-1a2b3c4d5e6f", payload: { pidev_status: 2 } },
+  { kind: "create", table: "contoso_callbackrequest", payload: { contoso_topic: "Renewal" } },
+  { kind: "update", table: "contoso_visit", id: "2c9e1f0a-5d6b-4a7c-8e9f-1a2b3c4d5e6f", payload: { contoso_status: 2 } },
 ]);
 ```
 
@@ -179,14 +179,14 @@ const fetchXml = serializeXml({
 
 ```ts
 // Command library
-import { currentUserHasRole, openRecordDialog } from "@core";
+import { currentUserHasRole, openRecordDialog } from "@tc-program-integration/power-kit/core";
 
 export function canEscalate(): boolean {
   return currentUserHasRole("System Administrator", "Customer Service Manager");
 }
 
 export async function openCallbackDialog(formContext: Xrm.FormContext): Promise<void> {
-  await openRecordDialog(formContext, "pidev_callback_dialog_page.html", {
+  await openRecordDialog(formContext, "contoso_callback_dialog_page.html", {
     title: { en: "Callback request", fr: "Demande de rappel" },
     width: 50,
     height: 60,
@@ -195,7 +195,7 @@ export async function openCallbackDialog(formContext: Xrm.FormContext): Promise<
 }
 
 // Inside the dialog page
-import { readDialogData, readSourceRecord } from "@core";
+import { readDialogData, readSourceRecord } from "@tc-program-integration/power-kit/core";
 
 const { table, id } = readSourceRecord();
 const source = readDialogData().get("source"); // "contact"

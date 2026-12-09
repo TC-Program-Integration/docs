@@ -7,7 +7,7 @@ title: "Command Buttons"
 - **Dépôt du greffon :** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons)
 - **Téléchargement / paquet :** [`CommandButtons-v1.5.1.zip`](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) · ID NuGet `TCProgramIntegration.CommandButtons`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run command-buttons`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
-- **Contexte du guide :** voir [Ressources web et bouton](/docs/fr/guide/6-ship/deploy/03-web-resources-and-button/) et [`dist/deploy.json`](/docs/fr/guide/8-reference/project/configuration/#distdeployjson).
+- **Vous utilisez `Power-Platform-Starter` ?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) génère `dist/deploy.json` automatiquement lors de `pnpm build`.
 
 ## Interface guidée en 4 étapes
 
@@ -20,7 +20,30 @@ Sélectionnez le dossier du projet (ou directement `dist`), l'**application pilo
 - Requis : `uniqueName`, `label`, `table`, `location` (`form`, `grid`, `maingrid` ou `main grid`), `library` (ressource web JS), `function` et `parameters`.
 - Facultatifs : `feature`, `icon`, `tooltip`, `sequence` (ainsi que `prefix` et `webResources` au niveau racine pour validation).
 
-Poussez les ressources web d'abord (avec [Web Resources Manager](/docs/fr/tools/plugins/web-resources-manager/)) : Command Buttons gère uniquement les enregistrements `appaction`.
+Poussez les ressources web d'abord (avec [Web Resources Manager](/docs/fr/tools/plugins/web-resources-manager/) ou manuellement) : Command Buttons gère uniquement les enregistrements `appaction`.
+
+### Format d'entrée (`dist/deploy.json`)
+
+```json
+{
+  "prefix": "contoso",
+  "webResources": [
+    { "name": "contoso_quick_task_command.js", "file": "dist/contoso_quick_task_command.js", "type": "js" }
+  ],
+  "commands": [
+    {
+      "feature": "quick-task",
+      "uniqueName": "contoso_quicktask_open_account",
+      "label": "Quick task",
+      "table": "account",
+      "location": "form",
+      "library": "contoso_quick_task_command.js",
+      "function": "QuickTask.open",
+      "parameters": ["PrimaryControl"]
+    }
+  ]
+}
+```
 
 ## États
 

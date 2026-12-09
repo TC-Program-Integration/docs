@@ -6,14 +6,20 @@ sidebar:
 
 > **For:** building accessible, bilingual model-driven forms, page layouts, save workflows, status feedback, and standalone lookup pickers with `@ui`.
 
-All exports listed here come directly from `"@ui"` unless otherwise noted. See [UI: data, charts, dialogs & icons](/docs/tools/libraries/power-kit/ui-data-and-dialogs/) for tables, charts, modals, and icons, and [Bilingual i18n, theming & accessibility](/docs/tools/libraries/power-kit/theming-and-accessibility/) for `LanguageProvider`, `SettingsButton`, CSS tokens, and responsive hooks.
+All exports listed here come directly from `"@tc-program-integration/power-kit/ui"` (or the optional `"@ui"` alias) unless otherwise noted. See [UI: data, charts, dialogs & icons](/docs/tools/libraries/power-kit/ui-data-and-dialogs/) for tables, charts, modals, and icons, and [Bilingual i18n, theming & accessibility](/docs/tools/libraries/power-kit/theming-and-accessibility/) for `LanguageProvider`, `SettingsButton`, CSS tokens, and responsive hooks.
+
+:::tip[Try these components live]
+Open the [Interactive UI showcase & gallery](/docs/tools/libraries/power-kit/showcase/) to test form validation, `SaveBar`, EN/FR switching, Dark mode, and High Contrast live in your browser.
+:::
+
+![Form layout, badges, alerts, checkboxes, and SaveBar in Light theme](../../../../../assets/power-kit/form-light.png)
 
 ## Quick pattern
 
 Declare fields once as plain specs so labels, required markers, validation errors, `aria-*` wiring, and DOM IDs stay consistent across UI rendering, form checks, and browser tests:
 
 ```tsx
-import { choice, Field, FormContext, Page, SaveBar, text } from "@ui";
+import { choice, Field, FormContext, Page, SaveBar, text } from "@tc-program-integration/power-kit/ui";
 
 const fieldSpecs = {
   subject: text({ id: "subject", label: { en: "Subject", fr: "Sujet" }, required: true, maxLength: 200 }),

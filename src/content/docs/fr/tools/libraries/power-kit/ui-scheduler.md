@@ -8,6 +8,12 @@ sidebar:
 
 `ui/scheduler` fournit une suite contrôlée et indépendante de Dataverse : votre page détient les données, la date active et la vue, puis réagit aux rappels. Toutes les bornes sont exprimées en chaînes `"AAAA-MM-JJ"` (`DayString`) converties via `logic/dates.ts` afin qu'aucun décalage horaire ni changement d'heure n'affecte un événement.
 
+:::tip[Essayer `SchedulerCalendar` et `TeamGrid` en direct]
+Testez les vues mois/semaine/jour et le glisser-déposer depuis le carnet sur l'onglet **Planificateur** de la [Vitrine interactive et galerie UI](/docs/fr/tools/libraries/power-kit/showcase/).
+:::
+
+![Calendrier mensuel SchedulerCalendar avec déplacements, brouillon en attente et légende](../../../../../../assets/power-kit/scheduler-calendar.png)
+
 ## Types principaux (`ui/scheduler/types.ts`)
 
 | Type | Définition |
@@ -71,6 +77,8 @@ Construit sur `react-big-calendar` avec prise en charge complète du clavier :
 
 ## `<TeamGrid />` (`ui/scheduler/team/TeamGrid.tsx`)
 
+![Grille chronologique TeamGrid par personne avec jauges de charge et BacklogList](../../../../../../assets/power-kit/scheduler-teamgrid.png)
+
 Grille horizontale personne × jour sur 1, 2 ou 4 semaines (`days` = `7`, `14` ou `28` à compter du dimanche `from`) :
 
 | Prop | Type | Notes |
@@ -103,7 +111,7 @@ import {
   type SchedulerEvent,
   type SchedulerResource,
   type SchedulerView,
-} from "@ui";
+} from "@tc-program-integration/power-kit/ui";
 
 const resources: SchedulerResource[] = [
   { id: "u1", title: "Alex Rivera" },

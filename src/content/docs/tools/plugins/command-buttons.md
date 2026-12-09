@@ -7,7 +7,7 @@ title: "Command Buttons"
 - **Plugin repository:** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons)
 - **Download / package:** [`CommandButtons-v1.5.1.zip`](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) · NuGet ID `TCProgramIntegration.CommandButtons`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run command-buttons`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
-- **Team guide context:** see [Web resources and button](/docs/guide/6-ship/deploy/03-web-resources-and-button/) and [`dist/deploy.json`](/docs/guide/8-reference/project/configuration/#distdeployjson).
+- **Using `Power-Platform-Starter`?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) generates `dist/deploy.json` automatically during `pnpm build`.
 
 ## Guided 4-step UI
 
@@ -20,7 +20,30 @@ Pick your project folder (or `dist` directly), the target **model-driven app**, 
 - Required: `uniqueName`, `label`, `table`, `location` (`form`, `grid`, `maingrid`, or `main grid`), `library` (JavaScript web resource name), `function`, and `parameters`.
 - Optional: `feature`, `icon`, `tooltip`, `sequence` (plus optional top-level `prefix` and `webResources` validation).
 
-Web resources must be pushed first (with [Web Resources Manager](/docs/tools/plugins/web-resources-manager/), for example); Command Buttons only creates and updates `appaction` rows.
+Web resources must be pushed first (with [Web Resources Manager](/docs/tools/plugins/web-resources-manager/), or uploaded manually); Command Buttons only creates and updates `appaction` rows.
+
+### Input format (`dist/deploy.json`)
+
+```json
+{
+  "prefix": "contoso",
+  "webResources": [
+    { "name": "contoso_quick_task_command.js", "file": "dist/contoso_quick_task_command.js", "type": "js" }
+  ],
+  "commands": [
+    {
+      "feature": "quick-task",
+      "uniqueName": "contoso_quicktask_open_account",
+      "label": "Quick task",
+      "table": "account",
+      "location": "form",
+      "library": "contoso_quick_task_command.js",
+      "function": "QuickTask.open",
+      "parameters": ["PrimaryControl"]
+    }
+  ]
+}
+```
 
 ## States
 
