@@ -101,7 +101,7 @@ Les balises v1 qui n'ont aucune réponse correspondante en v2 ne sont pas lues :
 - `WORD_TAGS`, `WORD_REQUEST_TYPES`, `WORD_QUALIFICATION_LEVELS` : le contrat de balises ci-dessus. Les deux tableaux de correspondance donnent le
   libellé anglais de chaque type de demande et de chaque niveau ; le numéro provient de la recherche des choix.
 
-Le modèle Word (le formulaire de renseignements généraux sur le FSTD) ne se trouve pas dans ce dépôt ; ses balises de contrôles de contenu forment le contrat ci-dessus.
+Le modèle Word (le formulaire de renseignements généraux sur le FSTD) ne se trouve pas dans ce dépôt ; ses balises de contrôles de contenu forment le contrat ci-dessus. Sa liste déroulante `Qualification_Level` doit offrir les libellés de `WORD_QUALIFICATION_LEVELS`. Depuis le 2026-12-09, le flux lit aussi « Dispositif d'entraînement au vol (FTD), niveau 1 », « ..., MCC » et « ..., IPC » (et leurs libellés anglais) : le modèle a besoin de ces trois entrées pour qu'un exploitant puisse les choisir.
 
 ## Valeurs dynamiques
 
@@ -110,7 +110,7 @@ déclencheur et des envois), le courriel de l'équipe des responsables, l'URL de
 l'identifiant du dossier de la boîte aux lettres et le dossier temporaire. Aucun numéro de choix n'est écrit en dur : le flux commence par
 `intake_lookup(CHOICE_KEYS)` (`flows/lib/intake/lookup.py`), qui recherche les clés des tableaux de correspondance du fichier Word et les
 clés partagées : type de demande (`New Simulator` donne New simulator, `Existing Simulator` donne Recurrent), niveau de qualification
-(Level A à Level D et Level 2 à Level 7), la priorité par défaut (Regular), ainsi que les clés partagées (le statut
+(Level A à Level D, Level 1 à Level 7, MCC et IPC), la priorité par défaut (Regular), ainsi que les clés partagées (le statut
 Received, le statut de simulateur Proposed et les textes des types de demandes et des niveaux).
 
 ## Règles

@@ -102,6 +102,9 @@ The v1 tags that have no v2 answer are not read: `Mfgrs_ID_or_Ser_No` and `SLANu
   English label of each request type and level; the number comes from the choice lookup.
 
 The Word template (the FSTD general information form) is not in this repo; its content-control tags are the contract above.
+Its `Qualification_Level` drop-down must offer the labels of `WORD_QUALIFICATION_LEVELS`. Since 2026-12-09 the flow also
+reads "Flight training device (FTD), Level 1", "... MCC" and "... IPC" (and their French labels): the template needs those
+three entries before an operator can pick them.
 
 ## Dynamic values
 
@@ -110,7 +113,7 @@ trigger's mailbox, the sends), the lead team email, the environment URL and the 
 mailbox folder id and the temporary folder. No choice number is written: the flow starts with
 `intake_lookup(CHOICE_KEYS)` (`flows/lib/intake/lookup.py`), which looks up the keys of the Word file's maps and the
 shared keys: request type (`New Simulator` gives New simulator, `Existing Simulator` gives Recurrent), qualification
-level (Level A to Level D and Level 2 to Level 7), the default priority (Regular), and the shared keys (the Received
+level (Level A to Level D, Level 1 to Level 7, MCC and IPC), the default priority (Regular), and the shared keys (the Received
 status, the Proposed simulator status and the request type and level texts).
 
 ## Rules

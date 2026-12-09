@@ -121,7 +121,8 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
 ## État en développement
 
 - Le formulaire approuvé (**NSEP Letter of Intent / Lettre d'intention du NSEP**) est chargé en dev, avec 7 pages, 34 questions,
-  35 options et 7 itinéraires.
+  35 options et 7 itinéraires. Le 2026-12-09, la question du niveau (16) a reçu trois options, FTD niveau 1, MCC et IPC
+  (38 options), et la version 18 du fichier a été générée.
 - La génération s'est exécutée le 2026-11-18 : la version 1 est générée, avec 34 éléments et les groupes `start`, `review` et `end`.
 - L'application NSEP affiche **Intake forms** dans sa navigation, et le formulaire principal affiche le fichier et les colonnes de statut. Les deux
   ont été publiés le 2026-11-18.
