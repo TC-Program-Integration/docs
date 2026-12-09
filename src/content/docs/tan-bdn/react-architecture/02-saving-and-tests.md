@@ -57,7 +57,7 @@ then `notified`. A failed readiness write is a failed save, with the same rollba
 | `test/unit/ui/*.test.ts(x)` | the UI kit |
 | `test/e2e/tan-bdn-request*.spec.ts` | the dialog in a real browser on the preview (helpers in `test/e2e/helpers/tanBdn.ts`) |
 
-**Next:** [Approver detection](/docs/tan-bdn/approver-detection/) · [UI components](/docs/guide/8-reference/web-resources/ui-components/) · [Write tests](/docs/guide/4-build/test-and-check/)
+**Next:** [Approver detection](/docs/tan-bdn/approver-detection/) · [UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/) · [Write tests](/docs/guide/4-build/test-and-check/)
 
 ---
 

@@ -49,7 +49,7 @@ chacune ([Déployer, étape 4](/docs/fr/guide/6-ship/deploy/04-flow-and-try/#4-l
 | `sharepoint_trigger(site, list_id, message)` / `outlook_trigger(folder)` | démarrer le flux lorsqu'un élément SharePoint est créé ou modifié / qu'un courriel arrive |
 | `list_rows`, `add_row`, `update_row`, `delete_row`, `perform_action` | lignes et actions Dataverse, sans les identifiants d'opération |
 
-Tous figurent dans la [référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/#actions-de-connecteur), avec leurs arguments.
+Tous figurent dans la [référence flowkit](/docs/fr/tools/libraries/power-flowkit/connectors-and-choices/), avec leurs arguments.
 L'exemple lit un nouvel élément SharePoint, trouve le gestionnaire de son auteur et lui envoie un courriel. Le déclencheur ne démarre une exécution
 que lorsque l'élément a un auteur (`trigger_options`) ; un courriel en échec est réessayé deux fois (`with_options`).
 

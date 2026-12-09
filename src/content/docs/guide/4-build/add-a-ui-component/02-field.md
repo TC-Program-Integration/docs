@@ -119,9 +119,9 @@ they are `undefined` the select is disabled and says "Loading...". Copy `SelectF
 the `choice` builder in `form/specs.ts` as the starting point.
 
 Then run the checks in [the steps](/docs/guide/4-build/add-a-ui-component/#the-steps) and add a row to
-[UI components](/docs/guide/8-reference/web-resources/ui-components/).
+[UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/).
 
-**Next:** [Build a feature](/docs/guide/4-build/build-a-feature/) · [UI components reference](/docs/guide/8-reference/web-resources/ui-components/)
+**Next:** [Build a feature](/docs/guide/4-build/build-a-feature/) · [UI components reference](/docs/tools/libraries/power-kit/ui-forms-and-layout/)
 
 ---
 

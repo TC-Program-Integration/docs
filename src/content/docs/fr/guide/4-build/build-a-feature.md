@@ -4,7 +4,7 @@ title: "Construire une fonctionnalité"
 
 > **Pour :** ajouter une commande et sa boîte de dialogue à une application pilotée par modèle. **Résultat :** une fonctionnalité testée et compilée avec son bouton de commande décrit, prête à être [déployée](/docs/fr/guide/6-ship/deploy/).
 
-Une fonctionnalité est un dossier dans `src/features/<name>/` : un bouton de la barre de commandes qui ouvre une page de dialogue React. Les étapes ci-dessous forment le parcours complet. L'[exemple complet](#lexemple-complet--visite-de-chantier) exécute chaque étape pour une vraie boîte de dialogue, avec tout son code. Les détails des fichiers se trouvent dans [fichiers de fonctionnalité](/docs/fr/guide/8-reference/web-resources/feature-files/), et les composants de formulaire dans [composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/).
+Une fonctionnalité est un dossier dans `src/features/<name>/` : un bouton de la barre de commandes qui ouvre une page de dialogue React. Les étapes ci-dessous forment le parcours complet. L'[exemple complet](#lexemple-complet--visite-de-chantier) exécute chaque étape pour une vraie boîte de dialogue, avec tout son code. Les détails des fichiers se trouvent dans [fichiers de fonctionnalité](/docs/fr/guide/8-reference/web-resources/feature-files/), et les composants de formulaire dans [composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/).
 
 ```mermaid
 flowchart LR

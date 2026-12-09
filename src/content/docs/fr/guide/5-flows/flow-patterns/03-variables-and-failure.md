@@ -112,7 +112,7 @@ flow = Flow(
   *Succeeded* (réussie) même si le bloc try a échoué. Choisissez le comportement voulu.
 - Pour plusieurs étapes indépendantes où un échec ne doit pas arrêter les autres (une boucle d'écritures) : utilisez
   `catch(action, into, context)` par étape et `terminate_with_list` à la fin
-  ([flowkit](/docs/fr/guide/8-reference/flows/flowkit/#gestion-des-erreurs)). Utilisez `try_catch` pour « toute cette section ».
+  ([flowkit](/docs/fr/tools/libraries/power-flowkit/actions-and-control/#gestion-des-erreurs-et-arrêt-errorspy)). Utilisez `try_catch` pour « toute cette section ».
 - Un **Terminate** met fin à toute l'exécution sur-le-champ, quelle que soit la portée où il se trouve ; rien ne s'exécute après lui, pas même un catch.
 - Pour d'autres statuts, utilisez `when(name, "Failed", "Skipped", "TimedOut")` comme paramètre `after` d'une action ;
   `when(name)` sans statut signifie « quoi qu'il soit arrivé ».

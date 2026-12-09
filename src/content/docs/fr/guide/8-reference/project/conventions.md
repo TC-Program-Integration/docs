@@ -61,7 +61,7 @@ title: "Conventions"
 - Les formulaires sont construits avec les composants de `ui` ; le socle n'importe pas React.
 - Une fonction utilitaire ou un élément UI utilisé par deux fonctionnalités passe dans le socle, avec un commentaire de documentation indiquant
   quand l'utiliser, un test unitaire, une exportation depuis son `index.ts` et une ligne dans
-  [API Core](/docs/fr/guide/8-reference/web-resources/core-api/) ou [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/).
+  [API Core](/docs/fr/tools/libraries/power-kit/core-api/) ou [Composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/).
 - Le balisage est en JSX et les styles se trouvent dans des fichiers `.css` à côté du composant qui les utilise : un dossier par composant UI (`ui/<name>/`) ou partie de page. Aucun HTML dans des chaînes, aucun `innerHTML`, aucun `dangerouslySetInnerHTML`, aucun `style={...}`, aucun élément créé à la main (`test/unit/conventions.test.ts` le vérifie).
 - Importez le socle et le kit UI via les alias `@core` et `@ui` (voir [Configuration](/docs/fr/guide/8-reference/project/configuration/#alias-dimportation)), et non via `../`. Les fichiers d'un même dossier importent tout de même leurs voisins avec `./`.
 - Une fonctionnalité n'importe jamais une autre fonctionnalité ; un élément partagé va dans `ui` ou `core`.

@@ -91,7 +91,7 @@ in `webresources.config.mjs`. Form event handlers are exported the same way.
 
 ## fields.ts
 
-The form as data, with the builders of the [UI kit](/docs/guide/8-reference/web-resources/ui-components/):
+The form as data, with the builders of the [UI kit](/docs/tools/libraries/power-kit/ui-forms-and-layout/):
 
 ```ts
 export const fieldSpecs = {

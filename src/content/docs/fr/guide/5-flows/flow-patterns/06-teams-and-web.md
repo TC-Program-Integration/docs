@@ -102,12 +102,12 @@ exécutions. Utilisez une connexion ou une variable d'environnement, et sécuris
 | un bouton Power Apps | `manual_trigger` reçoit ses entrées (`string`, `number`, `boolean`) ; l'application appelle le flux depuis ses propres formules, et le flux peut répondre avec `respond_to_powerapp(...)` |
 
 Les assistants existants (déclencheurs pour SharePoint et Outlook, actions Outlook, Teams et Office 365 Users, lignes
-Dataverse, constructeurs de conditions, nouvelles tentatives et autres options) figurent dans la [référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/).
+Dataverse, constructeurs de conditions, nouvelles tentatives et autres options) figurent dans la [référence flowkit](/docs/fr/tools/libraries/power-flowkit/).
 
 Un assistant que votre équipe utilise souvent a sa place dans flowkit : ajoutez-le dans `src/flowkit/` du [dépôt power-flowkit](https://github.com/TC-Program-Integration/power-flowkit), avec un test dans
 le dossier correspondant de son `tests/` (`actions/`, `connectors/` ou `triggers/`) et une ligne dans la
-[référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/), puis publiez-le et mettez votre projet à jour
-([Change the power-kit](/docs/guide/7-maintain/change-the-power-kit/), en anglais). La disposition est décrite dans [disposition de flowkit](/docs/fr/guide/8-reference/flows/flowkit-layout/).
+[référence flowkit](/docs/fr/tools/libraries/power-flowkit/), puis publiez-le et mettez votre projet à jour
+([Change the power-kit](/docs/guide/7-maintain/change-the-power-kit/), en anglais). La disposition est décrite dans [disposition de flowkit](/docs/fr/tools/libraries/power-flowkit/contributing/).
 
 ---
 

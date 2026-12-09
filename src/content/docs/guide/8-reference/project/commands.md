@@ -87,7 +87,7 @@ read and never handle a password. Rules: [access and security](/docs/guide/9-hel
 
 | Command | Does | Needs |
 |---|---|---|
-| `pnpm flows:build` | runs `format:flows`, `lint:flows`, `type-check:flows`, then `flows/build-all.py`: checks every flow ([checks](/docs/guide/8-reference/flows/flowkit/#checks)) and writes `flows/out/<key>/flow.json` (once per flow), `flows/out/flows.json` and one `flows/out/<Solution>_<version>.zip` per solution in [`flows/solution.json`](/docs/guide/8-reference/project/configuration/#flowssolutionjson), and adds the built flows to [`flows/flows.links.json`](/docs/guide/8-reference/project/configuration/#flowslinksjson) (only with the default output folder). A problem stops it. | uv |
+| `pnpm flows:build` | runs `format:flows`, `lint:flows`, `type-check:flows`, then `flows/build-all.py`: checks every flow ([checks](/docs/tools/libraries/power-flowkit/expressions-and-checks/#static-checker-check--flowcheckerror)) and writes `flows/out/<key>/flow.json` (once per flow), `flows/out/flows.json` and one `flows/out/<Solution>_<version>.zip` per solution in [`flows/solution.json`](/docs/guide/8-reference/project/configuration/#flowssolutionjson), and adds the built flows to [`flows/flows.links.json`](/docs/guide/8-reference/project/configuration/#flowslinksjson) (only with the default output folder). A problem stops it. | uv |
 | `pnpm test:flows` | flow tests (`flows/tests/`, and a project's own tests next to its flows) | uv |
 | `pnpm format:flows` / `pnpm format:flows:check` | Black (width 120) formats / only checks `flows/` | uv |
 | `pnpm lint:flows` / `pnpm lint:flows --fix` | Ruff on `flows/`: imports, likely bugs, a docstring on every module, class, function and method | uv |

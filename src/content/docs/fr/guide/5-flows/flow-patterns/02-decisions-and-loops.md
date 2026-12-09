@@ -40,7 +40,7 @@ flow = Flow(
 
 L'imbrication peut aussi s'écrire avec des constructeurs : `and_`, `or_`, `not_`, `equals`, `greater`, `less`, `contains`,
 `is_empty`. La condition ci-dessus s'écrit `and_(not_(is_empty("@" + owner)))`
-([options flowkit](/docs/fr/guide/8-reference/flows/flowkit-options/#constructeurs-de-conditions)).
+([options flowkit](/docs/fr/tools/libraries/power-flowkit/actions-and-control/#constructeurs-de-conditions)).
 
 Le `then` et le `otherwise` d'une condition constituent chacun leur propre portée : une action à l'intérieur de l'un ne peut pas
 être attendue par une action extérieure, et `chain()` ordonne chaque côté séparément.

@@ -4,7 +4,7 @@ title: "Variables d'environnement"
 
 > **Pour :** une valeur de flux qui diffère entre dev, test et prod : une boîte aux lettres, une adresse web, une limite.
 > **Résultat :** un flux qui lit la valeur par un paramètre, une solution qui crée la variable à
-> l'importation, et une valeur définie dans chaque environnement. La référence se trouve dans [flowkit](/docs/fr/guide/8-reference/flows/flowkit/#variables-denvironnement).
+> l'importation, et une valeur définie dans chaque environnement. La référence se trouve dans [flowkit](/docs/fr/tools/libraries/power-flowkit/environment-variables/).
 
 Une variable d'environnement Dataverse est un paramètre nommé dans la solution. Un flux la lit par l'intermédiaire d'un
 paramètre, de sorte que le code du flux reste identique dans chaque environnement et que seule la valeur change.
@@ -91,4 +91,4 @@ Les vraies valeurs ne figurent pas dans le code du flux. Conservez le fichier de
 
 ---
 
-**Retour à :** [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/) · [référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/#variables-denvironnement)
+**Retour à :** [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/) · [référence flowkit](/docs/fr/tools/libraries/power-flowkit/environment-variables/)

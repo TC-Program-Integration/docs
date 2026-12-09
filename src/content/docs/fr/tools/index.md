@@ -57,4 +57,6 @@ flowchart LR
 
 - Installer le fork CLI ou automatiser Dataverse depuis le terminal : [Vue d'ensemble et installation CLI](/docs/fr/tools/xrmtoolbox-cli/overview/) et [Référence des commandes CLI](/docs/fr/tools/xrmtoolbox-cli/commands/).
 - Installer les cinq greffons et consulter leurs garde-fous : [Installer les greffons et règles de sécurité](/docs/fr/tools/plugins/install-and-safety/).
+- Construire des ressources web TypeScript/React ou des schémas Dataverse : [`@tc-program-integration/power-kit`](/docs/fr/tools/libraries/power-kit/) et [Installation et configuration](/docs/fr/tools/libraries/power-kit/getting-started/).
+- Écrire et vérifier des flux Power Automate en Python : [`power-flowkit`](/docs/fr/tools/libraries/power-flowkit/) et [Installation et démarrage rapide](/docs/fr/tools/libraries/power-flowkit/getting-started/).
 - Ajouter le support CLI à vos greffons ou réutiliser nos composants WinForms : [Créer des greffons CLI](/docs/fr/tools/xrmtoolbox-cli/building-cli-plugins/) et [XrmTools.UI](/docs/fr/tools/plugins/xrmtools-ui/).

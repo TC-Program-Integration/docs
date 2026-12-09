@@ -2,34 +2,36 @@
 title: "@schema-dsl, flowkit and XrmToolBox tools"
 ---
 
-> **For:** the constructors of the TypeScript schema DSL, the Python classes and functions of `flowkit`, and the file contracts of the XrmToolBox tools.
-> **Result:** a complete reference for modelling data, automating flows and deploying to dev.
+> **For:** the constructors of `@schema-dsl`, the Python classes and functions of `flowkit`, and the file contracts of the XrmToolBox tools.
+> **Result:** a quick summary linking to the official library and plugin documentation.
 
 ## 1. `@schema-dsl` (`schema/`)
 
-The schema is written with the builders of `@schema-dsl`. Their full list and options are in [Schema DSL](/docs/guide/8-reference/schema/schema-dsl/).
+The schema is written with the builders of `@schema-dsl`. Full official reference: [Schema DSL (`@schema-dsl`)](/docs/tools/libraries/power-kit/schema-dsl/).
 
 | Builder | Usage |
 |---|---|
-| `defineProject({ key, id, publisherFrom, solution })` | The project: its publisher, prefix and solution |
-| `defineSchema(project, { tables, choices, manyToMany, existing })` | Assembles and validates the schema; the default export of `schema/index.ts` |
-| `table("nopspi_Request", options)` | Declares a Dataverse table |
-| `text`, `memo`, `wholeNumber`, `decimal`, `money`, `yesNo`, `date`, `choice`, `multiChoice`, `lookup`, `file`, `image`, ... | Typed column builders (one per column type) |
-| `globalChoice(project, name, display, values)`, `localChoice(...)` | Option sets shared by columns, or owned by one column |
-| `validate(schema)`, `serialize(schema, generatedBy)` | Used by the build to check the schema and write `dist/schema.json` |
+| `defineProject({ key, id, publisherFrom, solution, languages? })` | The project: its publisher, prefix, and solution |
+| `defineSchema(project, { tables, choices?, manyToMany?, existing? })` | Assembles the schema; default export of `schema/index.ts` |
+| `table("contoso_Request", options)` | Declares a Dataverse table (`display`, `plural`, `description`, `ownership`, `primary`, `columns`, optional `keys`, `status`) |
+| `text`, `memo`, `wholeNumber`, `bigNumber`, `decimal`, `money`, `float`, `yesNo`, `date`, `choice`, `multiChoice`, `lookup`, `customer`, `file`, `image` | Typed column builders |
+| `globalChoice(...)`, `localChoice(...)`, `existingChoice(...)` | Reusable or column-scoped option sets |
+| `validate(schema)`, `serialize(schema, generatedBy)` | Used by `pnpm schema:build` / `pnpm build` to check the schema and write `dist/schema.json` |
 
-## 2. `flowkit` (`src/flowkit/`)
+## 2. `power-flowkit` / `flowkit` (Python)
+
+Full official reference: [`power-flowkit` (Python)](/docs/tools/libraries/power-flowkit/).
 
 | Element | Bilingual parameters and role |
 |---|---|
-| `Flow(name, *, name_fr=None, trigger, environment_variables=(), ...)` | Defines a Power Automate flow; `name_fr` generates `<LocalizedName languagecode="1036" ... />` and `nameFr` in `flows.json` |
-| `EnvironmentVariable(schema_name, display_name, *, display_name_fr=None, description=None, description_fr=None, default_value=None)` | Defines a typed environment variable with `1033` and `1036` labels |
-| `Solution(unique_name, display_name, *, display_name_fr=None, publisher_display_name_fr=None, ...)` | Packages the flows and variables into an unmanaged and a managed solution `.zip`, with a bilingual `Solution.xml` |
-| `dataverse_trigger(...)` | The trigger on row creation, update or deletion in Dataverse (see [Flow patterns](/docs/guide/5-flows/flow-patterns/)) |
-| `dataverse.*`, `office365.*`, `teams.*`, `http.*` | Typed actions for the standard connectors (the connector modules under `src/flowkit/connectors/`) |
-| `condition`, `switch`, `foreach`, `do_until`, `scope`, `try_catch`, `terminate_failed` | Flow control and structured error handling (`src/flowkit/actions/control.py`, `errors.py`) |
-| `choice_lookup(columns, ...)` | Reads the integer values of choices without magic numbers ([Flow expressions](/docs/guide/8-reference/flows/flow-expressions/)) |
-| `.expression` / `.interpolated` on an environment variable | Reads an environment variable in a flow expression |
+| `Flow(name, key, trigger, actions, name_fr=None, description="", ...)` | Defines a Power Automate cloud flow; `name_fr` writes `<LocalizedName languagecode="1036" ... />` and `nameFr` in `flows.json` |
+| `EnvironmentVariable(schema_name, display_name, type="String", default=None, description="", display_name_fr=None, description_fr=None)` | Defines a typed environment variable with `1033` and optional `1036` labels |
+| `Solution(unique_name, display_name, publisher, prefix, option_prefix, display_name_fr=None, publisher_display_name=None, publisher_display_name_fr=None, ...)` | Packages flows and environment variables into an unmanaged Dataverse solution `.zip` and per-flow `flow.json` files |
+| `dataverse_trigger(...)`, `recurrence(...)`, `manual_trigger(...)`, `http_request_trigger(...)` | Cloud flow trigger helpers (see [Flows & triggers](/docs/tools/libraries/power-flowkit/flows-and-triggers/)) |
+| `list_rows`, `add_row`, `update_row`, `delete_row`, `send_email`, `post_teams_message`, `sharepoint_items`, `get_user` | Flat-imported connector actions from `flowkit` ([Connectors & choice lookups](/docs/tools/libraries/power-flowkit/connectors-and-choices/)) |
+| `condition`, `switch`, `foreach`, `do_until`, `scope`, `try_catch`, `terminate_failed`, `terminate_with_list`, `catch` | Flow control and structured error handling ([Actions, control flow & options](/docs/tools/libraries/power-flowkit/actions-and-control/)) |
+| `choice_lookup(columns, ...)` / `require_choice_values(...)` | Reads dynamic Choice integer values from `stringmaps` without magic numbers |
+| `.expression` / `.interpolated` on `EnvironmentVariable` | Generates `@parameters(...)` / `@{parameters(...)}` workflow expressions ([Expressions & static checker](/docs/tools/libraries/power-flowkit/expressions-and-checks/)) |
 
 ## 3. XrmToolBox tool contracts
 

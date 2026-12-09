@@ -363,7 +363,7 @@ calendrier, `plan.ts` (ce qu'un glissement propose, quels brouillons comptent, b
 `backlogLoad.ts`, `settingsLoad.ts`), `page/` (côté React : `SchedulePage.tsx`, `LayoutSwitch.tsx`, `PlanToolbar.tsx`
 et les autres composants ; `page/hooks/` avec l'état et les actions - `useSchedule`, `usePlanning`, `useBacklog`,
 `useBacklogPlan`, `useSettings`, `useEntryDialog` et les autres ; `page/panels/` avec les panneaux réserve, détail, en attente et
-historique ; `page/dialogs/` avec `EntryDialog.tsx`), `strings.ts`. Le calendrier lui-même est le composant `SchedulerCalendar` du kit ([listes, tableaux, graphiques, dialogues et onglets](/docs/fr/guide/8-reference/web-resources/ui-components-data/)).
+historique ; `page/dialogs/` avec `EntryDialog.tsx`), `strings.ts`. Le calendrier lui-même est le composant `SchedulerCalendar` du kit ([UI : planificateur et grille d'équipe](/docs/fr/tools/libraries/power-kit/ui-scheduler/)).
 `command/index.ts` est le point d'entrée de la barre de commandes (les boutons ci-dessus).
 La page est la ressource web `nopspi_schedule_page.html` ; l'entrée du plan de site dans l'application vient avec l'application et le plan de site
 dans Schema as Code.
