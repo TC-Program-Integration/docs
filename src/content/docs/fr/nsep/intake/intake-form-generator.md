@@ -130,14 +130,14 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
 
 ## Points en suspens
 
-- **Le formulaire de question n'existe qu'en dev.** Jusqu'au 2026-11-26, le formulaire principal de la question de réception n'affichait que le texte anglais,
+- **Formulaires structurés en dev.** Jusqu'au 2026-11-26, le formulaire principal de la question de réception n'affichait que le texte anglais,
   si bien qu'un administrateur ne pouvait pas modifier une question dans l'application. Il a été structuré en dev ce jour-là :
   - une section Question : le texte et l'aide, en anglais et en français ;
   - une section Placement : formulaire, page, position, type, obligatoire, ainsi que l'identifiant d'élément et le numéro de réponse, tous deux en lecture seule.
 
-  Comme la propre mise en page du formulaire de réception, il ne figure pas encore dans le dépôt, de sorte qu'un déploiement vers un autre environnement ne l'emporte pas.
+  Comme la propre mise en page du formulaire de réception, il vit en dev, pas dans le dépôt : il parvient en test et en production avec la solution NSEP exportée de dev.
 
-  Le même jour, le menu **Related** de la page a reçu des libellés distincts, également en dev seulement. Il affichait auparavant « Intake routes » deux fois,
+  Le même jour, le menu **Related** de la page a reçu des libellés distincts, également en dev. Il affichait auparavant « Intake routes » deux fois,
   puisqu'un itinéraire pointe deux fois vers une page (`From page` et `To page`). Les libellés sont désormais :
   - **Routes from this page** ;
   - **Routes to this page** ;
@@ -145,7 +145,7 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
 
   Le langage de schéma ne peut pas encore définir ces libellés.
 
-  Également en dev seulement, depuis le même jour :
+  Également en dev, depuis le même jour (le tout emporté par l'exportation de la solution) :
   - les formulaires de page et d'itinéraire, structurés comme décrit dans « Pages et itinéraires, en mots simples » ;
   - les listes d'itinéraires, qui affichent maintenant la page, la réponse et l'endroit où elle mène ;
   - les noms d'itinéraires, réécrits sous forme de phrases.

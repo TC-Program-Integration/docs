@@ -52,5 +52,5 @@ again, and the Help pane lists it.
 2. In the site map, the first area **Home** (Accueil), group **Home**, subarea **My work** (Mon travail): a web
    resource subarea on `nopspi_my_work_page.html`. Being first, it is the page the app opens on. Publish the app.
 
-In dev the site map is changed through the Web API; like the rest of the app, it reaches the repo with
-`pac solution sync`.
+In dev the site map is changed through the Web API. Like the rest of the app (forms, views, site map), it lives in dev
+and reaches test and production with the NSEP solution exported from dev; it is not kept in the repo.
