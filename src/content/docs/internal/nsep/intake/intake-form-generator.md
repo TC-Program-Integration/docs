@@ -117,6 +117,33 @@ The **Form file** column and the other columns are on the form's main page of th
 - Radio and drop-down questions have at least two options, at positions 0 to n-1.
 - Every page leads to a page that exists, the last page goes to review, and every page can be reached.
 - Routes come from options of radio and drop-down questions only.
+- Every short and long answer has a character limit (`limits.ts`).
+
+### Limits and formats
+
+A question's **Character limit** (`nopspi_maxlength`) is the most an applicant can type: GC Forms refuses to send the
+form while an answer is longer, and the generator ends the help text with it ("Maximum 200 characters." /
+"200 caractères au maximum."). Set it to the length of the column the answer lands in (for example 200 for the
+contact name, 50 for the phone, 4,000 for the long answers). On a number it is the most digits (6 for the TC ID).
+
+A short answer's **Answer format** (`nopspi_format`) makes GC Forms check it before the form is sent: Email address,
+or Phone number. GC Forms' phone check takes North American numbers only, so NSEP leaves the phone without a format
+(foreign operators answer too).
+
+The keys in the file are those GC Forms validates (`validation.maxLength`, `validation.type`, and `maxDigits` for a
+number). The check after import reports an element whose limit or format GC Forms did not keep.
+
+What the form blocks and what the intake reports:
+
+| Blocked by GC Forms, before sending | Reported after sending (intake issues, acknowledgement) |
+| --- | --- |
+| A required answer left empty | Operator, sponsor or aircraft type not found, or found more than once |
+| An answer longer than its limit | A requested date that is not after today |
+| A contact email that is not an email address | A device that differs from the simulator on record |
+| A number with more digits than allowed | A document quarantined or failed its integrity check |
+
+The intake flow still cuts a text answer longer than its column and lists it ("Comments cut to 10,000 characters"),
+for an email request or an older form without limits; Dataverse would refuse the request otherwise.
 
 ## Dev status
 

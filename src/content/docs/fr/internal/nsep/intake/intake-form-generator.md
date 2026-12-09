@@ -117,6 +117,36 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
 - Les questions à boutons radio et listes déroulantes ont au moins deux options, aux positions 0 à n-1.
 - Chaque page mène à une page existante, la dernière page mène à `review`, et chaque page est atteignable.
 - Les itinéraires proviennent uniquement des options de questions à boutons radio et listes déroulantes.
+- Chaque réponse courte ou longue a une limite de caractères (`limits.ts`).
+
+### Limites et formats
+
+La **limite de caractères** d'une question (`nopspi_maxlength`) est le maximum qu'un demandeur peut saisir :
+Formulaires GC refuse d'envoyer le formulaire tant qu'une réponse est plus longue, et le générateur termine le texte
+d'aide par cette limite (« Maximum 200 characters. » / « 200 caractères au maximum. »). Fixez-la à la longueur de la
+colonne où va la réponse (par exemple 200 pour le nom de la personne-ressource, 50 pour le téléphone, 4 000 pour les
+réponses longues). Pour un nombre, c'est le nombre maximal de chiffres (6 pour l'ID TC).
+
+Le **format de la réponse** d'une réponse courte (`nopspi_format`) fait vérifier la réponse par Formulaires GC avant
+l'envoi : Adresse courriel ou Numéro de téléphone. La vérification du téléphone de Formulaires GC n'accepte que les
+numéros nord-américains : le PNES laisse donc le téléphone sans format (des exploitants étrangers répondent aussi).
+
+Les clés du fichier sont celles que Formulaires GC valide (`validation.maxLength`, `validation.type`, et `maxDigits`
+pour un nombre). La vérification après l'importation signale un élément dont Formulaires GC n'a pas gardé la limite ou
+le format.
+
+Ce que le formulaire bloque et ce que la réception signale :
+
+| Bloqué par Formulaires GC, avant l'envoi | Signalé après l'envoi (problèmes de réception, accusé de réception) |
+| --- | --- |
+| Une réponse obligatoire laissée vide | Exploitant, commanditaire ou type d'aéronef introuvable, ou trouvé plus d'une fois |
+| Une réponse plus longue que sa limite | Une date demandée qui n'est pas après aujourd'hui |
+| Un courriel de la personne-ressource qui n'est pas une adresse | Un dispositif différent du simulateur au dossier |
+| Un nombre avec plus de chiffres que permis | Un document mis en quarantaine ou dont l'intégrité a échoué |
+
+Le flux de réception coupe encore une réponse texte plus longue que sa colonne et la signale (« Commentaires coupé à
+10000 caractères »), pour une demande par courriel ou un ancien formulaire sans limites ; sinon, Dataverse refuserait
+la demande.
 
 ## État en développement
 

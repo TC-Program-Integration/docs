@@ -101,12 +101,24 @@ et la moitié française, pour les courriels destinés aux personnes externes à
 ### La mise en page des courriels NSEP
 
 Chaque courriel est envoyé selon une seule mise en page (`flows/lib/nsep/email_layout.py`), afin que les messages donnent l'impression de provenir d'un même
-programme :
+programme, à l'image du gouvernement du Canada (`flows/lib/nsep/email_brand.py`) :
 
-- une bande bleu marine en haut : NSEP, les noms anglais et français du programme, et Transports Canada ;
-- le message dans une carte blanche ;
+- la signature de Transports Canada en haut (Programme de coordination de l'image de marque, l'anglais d'abord), puis
+  une bande bleu marine avec les noms anglais et français du programme ;
+- le message dans une carte blanche, chaque titre souligné de la courte barre rouge des pages Canada.ca ;
 - un pied de page pour `audience` : personnel (« Envoyé par l'application NSEP ») ou personne-ressource d'une demande (« Pour nous joindre, répondez à ce courriel »),
-  dans les deux langues.
+  dans les deux langues, avec le mot-symbole « Canada ».
+
+Les couleurs et les polices sont celles de la norme de conception Canada.ca : bleu marine `#26374A`, liens `#284162`,
+rouge d'accent `#AF3C43`, Lato pour les titres et Noto Sans pour le texte (Segoe UI et Arial si le lecteur ne les a
+pas).
+
+La signature et le mot-symbole sont des fichiers PNG de ce site, sous `/docs/brand/` (`BRAND_URL`). L'action de
+courriel d'un flux ne peut pas intégrer d'image, et les logiciels de courriel bloquent les images écrites dans le HTML :
+le courriel les lie donc. Chaque image a sa largeur, sa hauteur et un texte de remplacement : quand le logiciel du
+lecteur retient les images, le courriel garde sa forme et nomme toujours le ministère. Les fichiers sont les symboles
+de TC, redimensionnés ; pour les remplacer, utilisez le dossier `public/brand/` du dépôt de la documentation, sous les
+mêmes noms.
 
 Un message est construit à partir de quelques éléments :
 
