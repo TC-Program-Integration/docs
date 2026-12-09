@@ -7,7 +7,7 @@ title: "Web Resources Manager"
 - **Plugin repository:** [TC-Program-Integration/WebResourcesManager](https://github.com/TC-Program-Integration/WebResourcesManager) (forked from upstream commit `93e9bf3`)
 - **Download:** [`WebResourcesManager-v2.2026.11.20.zip`](https://github.com/TC-Program-Integration/WebResourcesManager/releases/latest) (ships all 5 DLLs: `MscrmTools.WebresourcesManager.dll`, `Fizzler.dll`, `Yahoo.Yui.Compressor.dll`, `Svg.dll`, `EcmaScript.NET.dll`)
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run webresources-manager`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
-- **Using `Power-Platform-Starter`?** See [Web resources and button](/docs/guide/6-ship/deploy/03-web-resources-and-button/) (your build automatically regenerates `webresources.links.xml`).
+- **Using `Power-Platform-Starter`?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) regenerates `webresources.links.xml` automatically during `pnpm build`.
 
 ## Key additions in this fork
 

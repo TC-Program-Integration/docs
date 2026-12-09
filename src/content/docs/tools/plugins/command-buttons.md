@@ -7,7 +7,7 @@ title: "Command Buttons"
 - **Plugin repository:** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons)
 - **Download / package:** [`CommandButtons-v1.5.1.zip`](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) · NuGet ID `TCProgramIntegration.CommandButtons`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run command-buttons`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
-- **Using `Power-Platform-Starter`?** See [Web resources and button](/docs/guide/6-ship/deploy/03-web-resources-and-button/) (the starter generates `dist/deploy.json` automatically during `pnpm build`).
+- **Using `Power-Platform-Starter`?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) generates `dist/deploy.json` automatically during `pnpm build`.
 
 ## Guided 4-step UI
 

@@ -7,7 +7,7 @@ title: "Flows as Code"
 - **Dépôt du greffon :** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode)
 - **Téléchargement / paquet :** [`FlowsAsCode-v1.10.1.zip`](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) · ID NuGet `TCProgramIntegration.FlowsAsCode`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run flows-as-code`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
-- **Vous utilisez `Power-Platform-Starter` ?** Voir [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/#4-pousser-et-exécuter-en-dev) (ou l'aide autonome [`update_links()`](/docs/fr/tools/libraries/power-flowkit/building-and-packaging/) de `power-flowkit`).
+- **Vous utilisez `Power-Platform-Starter` ?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) maintient `flows.links.json` automatiquement via `pnpm flows:build` (ou utilisez l'aide autonome [`update_links()`](/docs/fr/tools/libraries/power-flowkit/building-and-packaging/) de `power-flowkit`).
 
 ## Interface guidée en 4 étapes
 

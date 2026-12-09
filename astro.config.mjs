@@ -2,6 +2,7 @@
 // Each project is a topic with its own sidebar (sidebar.mjs); the shared guide is its own topic.
 import starlight from "@astrojs/starlight";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import mermaid from "astro-mermaid";
 import starlightLinksValidator from "starlight-links-validator";
@@ -33,6 +34,13 @@ export default defineConfig({
   integrations: [
     react(),
     mermaid({ autoTheme: true }),
+    sitemap({
+      filter: (page) => !/\/(?:fr\/)?internal(?:\/|$)/.test(new URL(page).pathname),
+      i18n: {
+        defaultLocale: "root",
+        locales: { root: "en", fr: "fr" },
+      },
+    }),
     starlight({
       title: {
         en: "TC Program Integration docs",
@@ -55,16 +63,23 @@ export default defineConfig({
       editLink: { baseUrl: "https://github.com/TC-Program-Integration/docs/edit/main/" },
       lastUpdated: true,
       customCss: ["./src/styles/custom.css"],
+      routeMiddleware: "./src/routeData.ts",
       plugins: [
         starlightLinksValidator({ errorOnLocalLinks: false }),
         starlightSidebarTopics(
           [
-            { label: { en: "Guide", fr: "Guide" }, link: "/guide/", icon: "open-book", items: sidebars.guide },
             { label: { en: "Tools", fr: "Outils" }, link: "/tools/", icon: "setting", items: sidebars.tools },
-            { label: { en: "NSEP", fr: "NSEP" }, link: "/nsep/", icon: "puzzle", items: sidebars.nsep },
-            { label: { en: "TAN-BDN", fr: "TAN-BDN" }, link: "/tan-bdn/", icon: "document", items: sidebars.tanbdn },
+            { label: { en: "Guide", fr: "Guide" }, link: "/internal/guide/", icon: "open-book", items: sidebars.guide },
+            { label: { en: "NSEP", fr: "NSEP" }, link: "/internal/nsep/", icon: "puzzle", items: sidebars.nsep },
+            { label: { en: "TAN-BDN", fr: "TAN-BDN" }, link: "/internal/tan-bdn/", icon: "document", items: sidebars.tanbdn },
+            {
+              label: { en: "OrgChart", fr: "OrgChart" },
+              link: "/internal/orgchart/orgchart-manager-sync/",
+              icon: "list-format",
+              items: sidebars.orgchart,
+            },
           ],
-          { exclude: ["/", "/index"] },
+          { exclude: ["/", "/index", "/internal", "/internal/index", "/fr/internal", "/fr/internal/index"] },
         ),
       ],
     }),
