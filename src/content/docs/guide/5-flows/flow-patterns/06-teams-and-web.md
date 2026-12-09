@@ -102,12 +102,12 @@ history. Use a connection or an environment variable, and secure inputs and outp
 | a Power Apps button | `manual_trigger` takes its inputs (`string`, `number`, `boolean`); the app calls the flow from its own formulas, and the flow can answer with `respond_to_powerapp(...)` |
 
 The helpers that do exist (triggers for SharePoint and Outlook, Outlook, Teams and Office 365 Users actions, Dataverse
-rows, condition builders, retry and other options) are in the [flowkit reference](/docs/guide/8-reference/flows/flowkit/).
+rows, condition builders, retry and other options) are in the [flowkit reference](/docs/tools/libraries/power-flowkit/).
 
 A helper your team uses often belongs in flowkit: add it in power-flowkit's `src/flowkit/`, with a test in
 the matching folder of its `tests/` (`actions/`, `connectors/` or `triggers/`) and a row in the
-[flowkit reference](/docs/guide/8-reference/flows/flowkit/), then publish it and update your project
-([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)). The layout is in [flowkit layout](/docs/guide/8-reference/flows/flowkit-layout/).
+[flowkit reference](/docs/tools/libraries/power-flowkit/), then publish it and update your project
+([change the power-kit](/docs/guide/7-maintain/change-the-power-kit/)). The layout is in [flowkit layout](/docs/tools/libraries/power-flowkit/contributing/).
 
 ---
 

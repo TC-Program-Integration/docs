@@ -4,7 +4,7 @@ title: "Environment variables"
 
 > **For:** a flow value that differs between dev, test and prod: a mailbox, a web address, a limit.
 > **Result:** a flow that reads the value through a parameter, a solution that creates the variable on
-> import, and a value set in each environment. The reference is in [flowkit](/docs/guide/8-reference/flows/flowkit/#environment-variables).
+> import, and a value set in each environment. The reference is in [flowkit](/docs/tools/libraries/power-flowkit/environment-variables/).
 
 A Dataverse environment variable is a named setting in the solution. A flow reads it through a
 parameter, so the flow's code stays the same in every environment and only the value changes.
@@ -91,4 +91,4 @@ environment's import steps ([Deploy](/docs/guide/6-ship/deploy/)).
 
 ---
 
-**Back to:** [Build a flow](/docs/guide/5-flows/build-a-flow/) · [flowkit reference](/docs/guide/8-reference/flows/flowkit/#environment-variables)
+**Back to:** [Build a flow](/docs/guide/5-flows/build-a-flow/) · [flowkit reference](/docs/tools/libraries/power-flowkit/environment-variables/)

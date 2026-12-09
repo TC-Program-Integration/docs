@@ -4,7 +4,7 @@ title: "Valeurs de choix"
 
 > **Pour :** un flux qui lit ou écrit une colonne de choix (un statut, un type, une catégorie) et ne doit pas dépendre de ses numéros.
 > **Résultat :** un flux qui recherche chaque numéro au moment de l'exécution par son libellé anglais, échoue avec un message clair lorsqu'un
-> libellé manque, et lit les numéros à partir de la recherche. La référence se trouve dans [flowkit](/docs/fr/guide/8-reference/flows/flowkit/#valeurs-de-choix).
+> libellé manque, et lit les numéros à partir de la recherche. La référence se trouve dans [flowkit](/docs/fr/tools/libraries/power-flowkit/connectors-and-choices/#recherche-dynamique-des-choix).
 
 Une colonne de choix stocke un numéro et affiche un libellé. Les numéros sont attribués lorsque l'option est créée, ils peuvent donc
 différer d'un environnement à l'autre. Un flux qui écrit `2` pour « Inactive » fonctionne dans un environnement et écrit le mauvais
@@ -80,4 +80,4 @@ corps du flux : une condition après la recherche, avec un Terminate Succeeded p
 
 ---
 
-**Retour à :** [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/) · [référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/#valeurs-de-choix)
+**Retour à :** [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/) · [référence flowkit](/docs/fr/tools/libraries/power-flowkit/connectors-and-choices/#recherche-dynamique-des-choix)

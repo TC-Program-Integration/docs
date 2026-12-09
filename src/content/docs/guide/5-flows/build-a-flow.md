@@ -54,8 +54,8 @@ How to do that, in order:
   read through a parameter and set after the import.
 - [Choice values](/docs/guide/5-flows/choice-values/): a choice column's number, looked up at run time by its English label.
 
-Every helper is in the [flowkit reference](/docs/guide/8-reference/flows/flowkit/); the expression syntax is in
-[Flow expressions](/docs/guide/8-reference/flows/flow-expressions/).
+Every helper is in the [flowkit reference](/docs/tools/libraries/power-flowkit/); the expression syntax is in
+[Flow expressions](/docs/tools/libraries/power-flowkit/expressions-and-checks/).
 
 ## 3. Build and check
 
@@ -77,7 +77,7 @@ It catches the mistakes Power Automate would otherwise show only when it saves o
 | `variables('X'): not initialized` (also Set, Append, Increment, Decrement) | no `init_variable` for it | add `init_variable("X", kind)` at the top |
 | `Initialize variable must be at the top level` | `init_variable` inside a loop, condition or scope | move it to the top-level `chain()` |
 | `items('Loop'): used outside the 'Loop' loop` | the loop's current item is read after the loop | inside the loop, save the value in a variable |
-| `toTitle(): not a Power Automate expression function` | a function that does not exist (names ignore case) | check [Flow expressions](/docs/guide/8-reference/flows/flow-expressions/) |
+| `toTitle(): not a Power Automate expression function` | a function that does not exist (names ignore case) | check [Flow expressions](/docs/tools/libraries/power-flowkit/expressions-and-checks/) |
 | `'(' and ')' do not match`, `'[' and ']' do not match`, `a quote is not closed` | an expression is unbalanced | count the brackets inside the `@{...}` it shows |
 | `null(): there is no null() function` | `null()` in an expression | write the literal `null` |
 | `a Terminate cannot evaluate variables()` | a Terminate message reads a variable | use `terminate_with_list()` |

@@ -95,7 +95,7 @@ export const Request = table("nopspi_Request", {
 - **Every label and description** has English and French: the type requires both.
 - **Choice values** are written 0, 1, 2… and stored as the publisher's option prefix × 10,000 + n
   (897630000, 897630001…). Code reads `RequestType.New.value`, never the long number.
-- Every builder and option: [Schema DSL](/docs/guide/8-reference/schema/schema-dsl/).
+- Every builder and option: [Schema DSL](/docs/tools/libraries/power-kit/schema-dsl/).
 
 ## 3. Use the names in code
 

@@ -98,4 +98,4 @@ useEffect(() => {
 }, [dependencies]);
 ```
 
-**Suivant :** [Installer et se connecter](/docs/fr/guide/2-set-up/01-install/) · [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) · [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/)
+**Suivant :** [Installer et se connecter](/docs/fr/guide/2-set-up/01-install/) · [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) · [Composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/)

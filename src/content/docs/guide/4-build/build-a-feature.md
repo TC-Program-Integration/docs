@@ -9,7 +9,7 @@ A feature is a folder in `src/features/<name>/`: a command-bar button that opens
 page. The steps below are the whole path. The [worked example](#the-worked-example-site-visit)
 does every step for a real dialog, with all its code. File details are in
 [feature files](/docs/guide/8-reference/web-resources/feature-files/), the form components in
-[UI components](/docs/guide/8-reference/web-resources/ui-components/).
+[UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/).
 
 ```mermaid
 flowchart LR

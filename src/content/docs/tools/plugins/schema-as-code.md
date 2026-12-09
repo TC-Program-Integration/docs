@@ -7,7 +7,7 @@ title: "Schema as Code"
 - **Plugin repository:** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode)
 - **Download / package:** [`SchemaAsCode-v0.5.1.zip`](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) · NuGet ID `TCProgramIntegration.SchemaAsCode`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run schema-as-code`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
-- **Team guide context:** see [Define the schema](/docs/guide/4-build/define-the-schema/), [Schema DSL](/docs/guide/8-reference/schema/schema-dsl/), and [`dist/schema.json`](/docs/guide/8-reference/project/configuration/#distschemajson).
+- **Team guide context:** see [Define the schema](/docs/guide/4-build/define-the-schema/), [Schema DSL](/docs/tools/libraries/power-kit/schema-dsl/), and [`dist/schema.json`](/docs/guide/8-reference/project/configuration/#distschemajson).
 
 ## Guided 4-step UI
 

@@ -91,7 +91,7 @@ dans `webresources.config.mjs`. Les gestionnaires d'événements de formulaire s
 
 ## fields.ts
 
-Le formulaire sous forme de données, avec les constructeurs du [kit UI](/docs/fr/guide/8-reference/web-resources/ui-components/) :
+Le formulaire sous forme de données, avec les constructeurs du [kit UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/) :
 
 ```ts
 export const fieldSpecs = {

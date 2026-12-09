@@ -80,7 +80,7 @@ export const Request = table("nopspi_Request", {
 - **Les noms** sont écrits une seule fois, comme noms de schéma (`nopspi_DueDate`) ; le nom logique correspond à leur forme en minuscules.
 - **Chaque libellé et description** possède une version anglaise et française : le type exige les deux.
 - **Les valeurs de choix** s'écrivent 0, 1, 2… et sont stockées sous la forme préfixe d'option de l'éditeur × 10 000 + n (897630000, 897630001…). Le code lit `RequestType.New.value`, jamais le nombre long.
-- Tous les constructeurs et options : [Schema DSL](/docs/fr/guide/8-reference/schema/schema-dsl/).
+- Tous les constructeurs et options : [Schema DSL](/docs/fr/tools/libraries/power-kit/schema-dsl/).
 
 ## 3. Utiliser les noms dans le code
 

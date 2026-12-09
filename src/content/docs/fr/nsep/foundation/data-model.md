@@ -2,7 +2,7 @@
 title: "Modèle de données"
 ---
 
-Les tables NSEP v2, écrites sous forme de code dans `schema/` avec le [DSL de schéma](/docs/fr/guide/8-reference/schema/schema-dsl/)
+Les tables NSEP v2, écrites sous forme de code dans `schema/` avec le [DSL de schéma](/docs/fr/tools/libraries/power-kit/schema-dsl/)
 (conception : `notes/v2-design.md`, sections 2, 3, 5 et 7). `pnpm schema:build` (ou `pnpm build`) les vérifie
 et écrit `dist/schema.json` ; l'outil Schema as Code dans XrmToolBox pousse ce fichier vers un
 environnement de développement ([Définir le schéma en code](/docs/fr/guide/4-build/define-the-schema/)).

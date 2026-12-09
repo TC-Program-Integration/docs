@@ -106,9 +106,9 @@ describe("PhoneField", () => {
 
 Un champ dont les options proviennent de Dataverse (comme `choice`) est affiché par `SelectField` à partir d'une spécification dont `load()` lit les options. La page les charge une fois et les passe en `options` ; tant qu'elles valent `undefined`, la liste déroulante est désactivée et affiche « Loading... ». Copiez `SelectField.tsx` et le constructeur `choice` dans `form/specs.ts` comme point de départ.
 
-Exécutez ensuite les vérifications dans [les étapes](/docs/fr/guide/4-build/add-a-ui-component/#les-étapes) et ajoutez une ligne à [composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/).
+Exécutez ensuite les vérifications dans [les étapes](/docs/fr/guide/4-build/add-a-ui-component/#les-étapes) et ajoutez une ligne à [composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/).
 
-**Suivant :** [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) · [Référence des composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/)
+**Suivant :** [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) · [Référence des composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/)
 
 ---
 

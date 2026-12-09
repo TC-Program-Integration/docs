@@ -57,7 +57,7 @@ puis `notified`. Un échec d'écriture de l'état prêt constitue un échec d'en
 | `test/unit/ui/*.test.ts(x)` | le kit UI |
 | `test/e2e/tan-bdn-request*.spec.ts` | la boîte de dialogue dans un vrai navigateur sur l'aperçu (assistants dans `test/e2e/helpers/tanBdn.ts`) |
 
-**Suivant :** [Détection de l'approbateur](/docs/fr/tan-bdn/approver-detection/) · [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/) · [Écrire des tests](/docs/fr/guide/4-build/test-and-check/)
+**Suivant :** [Détection de l'approbateur](/docs/fr/tan-bdn/approver-detection/) · [Composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/) · [Écrire des tests](/docs/fr/guide/4-build/test-and-check/)
 
 ---
 

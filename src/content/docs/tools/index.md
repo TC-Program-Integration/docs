@@ -57,4 +57,6 @@ flowchart LR
 
 - Installing the CLI host or automating Dataverse from a terminal: [XrmToolBox CLI overview](/docs/tools/xrmtoolbox-cli/overview/) and [CLI command reference](/docs/tools/xrmtoolbox-cli/commands/).
 - Adding the five plugins and understanding their write-safety guards: [Install plugins & shared safety rules](/docs/tools/plugins/install-and-safety/).
+- Building TypeScript/React web resources or Dataverse schemas: [`@tc-program-integration/power-kit`](/docs/tools/libraries/power-kit/) and [Install & bundler setup](/docs/tools/libraries/power-kit/getting-started/).
+- Authoring and checking Power Automate cloud flows in Python: [`power-flowkit`](/docs/tools/libraries/power-flowkit/) and [Install & quickstart](/docs/tools/libraries/power-flowkit/getting-started/).
 - Writing your own dual GUI + CLI plugin or using our shared WinForms controls: [Building CLI-enabled plugins](/docs/tools/xrmtoolbox-cli/building-cli-plugins/) and [XrmTools.UI](/docs/tools/plugins/xrmtools-ui/).
