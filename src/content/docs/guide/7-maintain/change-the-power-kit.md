@@ -73,10 +73,10 @@ version.
 On a branch of the starter, raise the versions it uses: `"@tc-program-integration/power-kit": "^x.y.z"` in
 `package.json` and `"power-flowkit==x.y.z"` in `pyproject.toml`, then `pnpm install` and `uv sync`. A new component
 also gets a panel in the example feature's showcase (`src/features/quick-task/page/showcase/`) and a row in
-[UI components](/docs/guide/8-reference/web-resources/ui-components/) or
-[UI components (data)](/docs/guide/8-reference/web-resources/ui-components-data/); a core function gets its row in
-[Core API](/docs/guide/8-reference/web-resources/core-api/), a flowkit helper in the
-[flowkit reference](/docs/guide/8-reference/flows/flowkit/). `pnpm check`, merge, and release the kit
+[UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/) or
+[UI components (data)](/docs/tools/libraries/power-kit/ui-data-and-dialogs/); a core function gets its row in
+[Core API](/docs/tools/libraries/power-kit/core-api/), a flowkit helper in the
+[flowkit reference](/docs/tools/libraries/power-flowkit/). `pnpm check`, merge, and release the kit
 ([release](/docs/guide/6-ship/release/)).
 
 ## 4. Take it in your project

@@ -20,7 +20,7 @@ Un flux possède exactement un déclencheur. Il détermine **quand une exécutio
 | `sharepoint_trigger(site, list_id, message)`, `outlook_trigger(folder)` | un élément SharePoint est créé ou modifié, un courriel arrive ([exemple](/docs/fr/guide/5-flows/flow-patterns/05-connectors/#assistants-pour-les-connecteurs-courants)) | `@triggerOutputs()?['body/<column>']` |
 
 `trigger_options(trigger, conditions=..., split_on=..., concurrency=...)` ajoute des conditions de démarrage à n'importe lequel d'entre eux
-([options flowkit](/docs/fr/guide/8-reference/flows/flowkit-options/#options-de-déclencheur)).
+([options flowkit](/docs/fr/tools/libraries/power-flowkit/flows-and-triggers/#options-de-déclencheur)).
 
 **Un horaire.** `time_zone` accepte les noms de fuseaux horaires Windows (`"Romance Standard Time"`, `"Pacific Standard Time"`) ;
 la valeur par défaut est l'heure de l'Est. `hours` et `minutes` fixent l'heure d'une exécution quotidienne ou hebdomadaire.
@@ -112,7 +112,7 @@ flow = Flow(
 - **Lignes associées** : `$expand` les lit dans le même appel (`owninguser($select=fullname)` ci-dessus), vous n'avez donc
   pas besoin d'un `GetItem` par ligne. Une recherche dont vous détenez déjà l'identifiant relève d'un `GetItem`.
 - **Une valeur texte dans un filtre** est entourée de guillemets simples, et une apostrophe à l'intérieur est doublée : utilisez
-  `odata_quote(expression)` ([flowkit](/docs/fr/guide/8-reference/flows/flowkit/#expressions)).
+  `odata_quote(expression)` ([flowkit](/docs/fr/tools/libraries/power-flowkit/expressions-and-checks/)).
 - **Une date dans un filtre** est un texte ISO sans guillemets : `scheduledend lt @{utcNow()}`.
 - **Plus d'une page de lignes** : une requête de liste retourne jusqu'à 5000 lignes. Pour lire toute une table plus grande,
   activez la pagination, ce que l'assistant ne règle pas : passez-la directement sur l'action.
@@ -140,7 +140,7 @@ Les listes SharePoint se lisent avec `sharepoint_items(site, list_id)`, qui gèr
 | `DeleteRecord` | `entityName`, `recordId` |
 
 `add_row`, `update_row`, `delete_row` et `list_rows` écrivent ces actions pour vous
-([flowkit](/docs/fr/guide/8-reference/flows/flowkit/#actions-de-connecteur)) ; `update_row` correspond à `UpdateOnlyRecord`.
+([flowkit](/docs/fr/tools/libraries/power-flowkit/connectors-and-choices/)) ; `update_row` correspond à `UpdateOnlyRecord`.
 
 ```python
 from flowkit import Flow, chain, dataverse, dataverse_trigger

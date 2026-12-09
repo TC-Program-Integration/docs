@@ -79,7 +79,7 @@ is for when you are stuck.
 | test what I wrote, and run the checks CI runs | [Test and check](/docs/guide/4-build/test-and-check/) |
 | add a Power Automate flow | [Build a flow](/docs/guide/5-flows/build-a-flow/) |
 | find the right flow block | [Flow patterns](/docs/guide/5-flows/flow-patterns/) |
-| write a flow expression | [Flow expressions](/docs/guide/8-reference/flows/flow-expressions/) |
+| write a flow expression | [Flow expressions](/docs/tools/libraries/power-flowkit/expressions-and-checks/) |
 | deploy for the first time | [Deploy your first solution](/docs/guide/6-ship/deploy/01-first-time/) |
 | put my work in dev and prod | [Deploy](/docs/guide/6-ship/deploy/) |
 | check that dev has what I built | [Deploy: verify](/docs/guide/6-ship/deploy/#5-verify) |
@@ -91,10 +91,10 @@ is for when you are stuck.
 | find a command, option or environment variable | [Commands](/docs/guide/8-reference/project/commands/) |
 | know what a config file holds | [Configuration](/docs/guide/8-reference/project/configuration/) |
 | know what each XrmToolBox tool reads from the project | [XrmToolBox tools](/docs/guide/8-reference/tools/overview/) |
-| use a core function or a form component | [Core API](/docs/guide/8-reference/web-resources/core-api/), [UI components](/docs/guide/8-reference/web-resources/ui-components/), [lists, tables, charts, dialogs and tabs](/docs/guide/8-reference/web-resources/ui-components-data/) |
+| use a core function or a form component | [Core API](/docs/tools/libraries/power-kit/core-api/), [UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/), [lists, tables, charts, dialogs and tabs](/docs/tools/libraries/power-kit/ui-data-and-dialogs/) |
 | know what goes in config.ts, schema.ts, ... | [Feature files](/docs/guide/8-reference/web-resources/feature-files/) |
 | change mock data or use the test helpers | [Mock Dataverse](/docs/guide/8-reference/web-resources/mock-dataverse/) |
-| use a flowkit helper | [flowkit](/docs/guide/8-reference/flows/flowkit/) |
+| use a flowkit helper | [flowkit](/docs/tools/libraries/power-flowkit/) |
 | check the rules before a review | [Conventions](/docs/guide/8-reference/project/conventions/) |
 | understand a word | [Glossary](/docs/guide/8-reference/project/glossary/) |
 | fix an error | [Troubleshooting](/docs/guide/9-help/troubleshooting/) |

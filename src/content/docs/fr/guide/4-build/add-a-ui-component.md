@@ -4,7 +4,7 @@ title: "Ajouter un composant UI"
 
 > **Pour :** lorsqu'aucun composant existant ne convient à votre page. **Résultat :** un composant testé dans `ui/`, prêt à être utilisé dans n'importe quelle fonctionnalité.
 
-Vérifiez d'abord [composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/) et [listes, tableaux, graphiques, dialogues et onglets](/docs/fr/guide/8-reference/web-resources/ui-components-data/) : un composant de champ, de liste, de tableau, de graphique, de boîte de dialogue ou d'onglet le fait probablement déjà, et la plupart des variantes sont une option (`readOnly`, `extraOptions`, `hint`...). N'ajoutez un composant que lorsque la page a besoin de quelque chose de nouveau que plusieurs pages pourraient utiliser. Un élément utilisé par une seule page appartient uniquement à cette fonctionnalité, dans `page/<part>/` (même forme : un `.tsx` et un `.css`).
+Vérifiez d'abord [composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/) et [listes, tableaux, graphiques, dialogues et onglets](/docs/fr/tools/libraries/power-kit/ui-data-and-dialogs/) : un composant de champ, de liste, de tableau, de graphique, de boîte de dialogue ou d'onglet le fait probablement déjà, et la plupart des variantes sont une option (`readOnly`, `extraOptions`, `hint`...). N'ajoutez un composant que lorsque la page a besoin de quelque chose de nouveau que plusieurs pages pourraient utiliser. Un élément utilisé par une seule page appartient uniquement à cette fonctionnalité, dans `page/<part>/` (même forme : un `.tsx` et un `.css`).
 
 `ui/` dans le [dépôt power-kit](https://github.com/TC-Program-Integration/power-kit) est la source du kit UI, publiée sous forme de paquet npm `@tc-program-integration/power-kit`. Un composant que chaque projet pourrait utiliser est construit là, puis présenté dans la vitrine du gabarit de départ, et parvient aux projets avec la prochaine version et `pnpm kit:update`. Un projet ne modifie pas le paquet : un composant propre à votre projet va dans votre fonctionnalité (`page/<part>/`), ou dans votre propre dossier `src/` lorsque plusieurs de vos fonctionnalités l'utilisent ([mettre à jour le kit](/docs/fr/guide/7-maintain/update-the-kit/), [renvoyer les modifications du kit](/docs/fr/guide/7-maintain/send-kit-changes-back/)).
 
@@ -43,7 +43,7 @@ flowchart LR
 2. Exportez-le depuis `ui/index.ts`.
 3. Montrez-le. Dans le gabarit de départ, ajoutez un panneau à la fonctionnalité d'exemple, dans `src/features/quick-task/page/showcase/`, et listez-le dans les onglets de `Showcase.tsx`. Dans un projet, utilisez-le dans votre propre page ; la fonctionnalité d'exemple ne fait pas partie du kit, si bien que la personne qui révise la demande de tirage ajoute son panneau de présentation dans le gabarit de départ.
 4. Testez-le dans `test/unit/ui/<name>.test.tsx`.
-5. Ajoutez une ligne à [composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/) (champs, disposition, enregistrement, rétroaction) ou à [listes, tableaux, graphiques, dialogues et onglets](/docs/fr/guide/8-reference/web-resources/ui-components-data/).
+5. Ajoutez une ligne à [composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/) (champs, disposition, enregistrement, rétroaction) ou à [listes, tableaux, graphiques, dialogues et onglets](/docs/fr/tools/libraries/power-kit/ui-data-and-dialogs/).
 6. Vérifiez-le :
 
 ```powershell
@@ -60,4 +60,4 @@ Ce sont des exemples pédagogiques, qui ne font pas partie du kit : construisez-
 1. [Un composant d'affichage](/docs/fr/guide/4-build/add-a-ui-component/01-display-component/) : `Notice`, une boîte de message
 2. [Un champ](/docs/fr/guide/4-build/add-a-ui-component/02-field/) : `PhoneField`, un champ avec une valeur typée, et un champ qui charge ses options
 
-**Suivant :** [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) · [Référence des composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/)
+**Suivant :** [Construire une fonctionnalité](/docs/fr/guide/4-build/build-a-feature/) · [Référence des composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/)

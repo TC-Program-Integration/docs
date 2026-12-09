@@ -62,7 +62,7 @@ title: "Conventions"
 - Forms are built from `ui` components; the core does not import React.
 - A helper or piece of UI used by two features moves into the core, with a doc comment saying
   when to use it, a unit test, an export from its `index.ts`, and a line in
-  [core API](/docs/guide/8-reference/web-resources/core-api/) or [UI components](/docs/guide/8-reference/web-resources/ui-components/).
+  [core API](/docs/tools/libraries/power-kit/core-api/) or [UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/).
 - Markup is JSX and styles are in `.css` files next to the component that uses them: one folder per UI component (`ui/<name>/`) or page part. No HTML in strings, no `innerHTML`, no `dangerouslySetInnerHTML`, no `style={...}`, no elements created by hand (`test/unit/conventions.test.ts` checks).
 - Import the core and the UI kit through the aliases `@core` and `@ui` (see [Configuration](/docs/guide/8-reference/project/configuration/#import-aliases)), not through `../`. Files inside a folder still import their neighbours with `./`.
 - A feature never imports another feature; a shared piece moves to `ui` or `core`.

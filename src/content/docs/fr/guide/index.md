@@ -79,7 +79,7 @@ sert lorsque vous êtes bloqué.
 | tester ce que j'ai écrit et exécuter les vérifications de la CI | [Tester et vérifier](/docs/fr/guide/4-build/test-and-check/) |
 | ajouter un flux Power Automate | [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/) |
 | trouver le bon bloc de flux | [Modèles de flux](/docs/fr/guide/5-flows/flow-patterns/) |
-| écrire une expression de flux | [Expressions de flux](/docs/fr/guide/8-reference/flows/flow-expressions/) |
+| écrire une expression de flux | [Expressions de flux](/docs/fr/tools/libraries/power-flowkit/expressions-and-checks/) |
 | déployer pour la première fois | [Déployer votre première solution](/docs/fr/guide/6-ship/deploy/01-first-time/) |
 | mettre mon travail en dev et en prod | [Déployer](/docs/fr/guide/6-ship/deploy/) |
 | vérifier que dev contient ce que j'ai compilé | [Déployer : valider](/docs/fr/guide/6-ship/deploy/#5-vérifier) |
@@ -91,10 +91,10 @@ sert lorsque vous êtes bloqué.
 | trouver une commande, une option ou une variable d'environnement | [Commandes](/docs/fr/guide/8-reference/project/commands/) |
 | savoir ce que contient un fichier de configuration | [Configuration](/docs/fr/guide/8-reference/project/configuration/) |
 | savoir ce que chaque outil XrmToolBox lit dans le projet | [Outils XrmToolBox](/docs/fr/guide/8-reference/tools/overview/) |
-| utiliser une fonction de base ou un composant de formulaire | [API Core](/docs/fr/guide/8-reference/web-resources/core-api/), [Composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/), [listes, tableaux, graphiques, dialogues et onglets](/docs/fr/guide/8-reference/web-resources/ui-components-data/) |
+| utiliser une fonction de base ou un composant de formulaire | [API Core](/docs/fr/tools/libraries/power-kit/core-api/), [Composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/), [listes, tableaux, graphiques, dialogues et onglets](/docs/fr/tools/libraries/power-kit/ui-data-and-dialogs/) |
 | savoir ce qui va dans config.ts, schema.ts, ... | [Fichiers d'une fonctionnalité](/docs/fr/guide/8-reference/web-resources/feature-files/) |
 | modifier les données simulées ou utiliser les utilitaires de test | [Dataverse simulé](/docs/fr/guide/8-reference/web-resources/mock-dataverse/) |
-| utiliser un utilitaire flowkit | [flowkit](/docs/fr/guide/8-reference/flows/flowkit/) |
+| utiliser un utilitaire flowkit | [flowkit](/docs/fr/tools/libraries/power-flowkit/) |
 | vérifier les règles avant une revue de code | [Conventions](/docs/fr/guide/8-reference/project/conventions/) |
 | comprendre un terme | [Glossaire](/docs/fr/guide/8-reference/project/glossary/) |
 | corriger une erreur | [Dépannage](/docs/fr/guide/9-help/troubleshooting/) |

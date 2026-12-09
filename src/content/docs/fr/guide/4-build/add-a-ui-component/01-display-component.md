@@ -90,7 +90,7 @@ describe("Notice", () => {
 });
 ```
 
-**6. Documentez-le** : ajoutez une ligne à [composants UI](/docs/fr/guide/8-reference/web-resources/ui-components/).
+**6. Documentez-le** : ajoutez une ligne à [composants UI](/docs/fr/tools/libraries/power-kit/ui-forms-and-layout/).
 
 ---
 

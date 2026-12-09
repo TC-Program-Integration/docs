@@ -93,7 +93,7 @@ describe("Notice", () => {
 });
 ```
 
-**6. Document it**: add a row to [UI components](/docs/guide/8-reference/web-resources/ui-components/).
+**6. Document it**: add a row to [UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/).
 
 ---
 

@@ -361,7 +361,7 @@ entries, `plan.ts` (what a drag proposes, which drafts count, drafts drawn over 
 `backlogLoad.ts`, `settingsLoad.ts`), `page/` (the React side: `SchedulePage.tsx`, `LayoutSwitch.tsx`, `PlanToolbar.tsx`
 and the other components; `page/hooks/` with the state and actions - `useSchedule`, `usePlanning`, `useBacklog`,
 `useBacklogPlan`, `useSettings`, `useEntryDialog` and the others; `page/panels/` with the backlog, detail, pending and
-history panels; `page/dialogs/` with `EntryDialog.tsx`), `strings.ts`. The calendar itself is the kit's `SchedulerCalendar` ([lists, tables, charts, dialogs and tabs](/docs/guide/8-reference/web-resources/ui-components-data/)).
+history panels; `page/dialogs/` with `EntryDialog.tsx`), `strings.ts`. The calendar itself is the kit's `SchedulerCalendar` ([UI: scheduler & team grid](/docs/tools/libraries/power-kit/ui-scheduler/)).
 `command/index.ts` is the command bar entry point (the buttons above).
 The page is the web resource `nopspi_schedule_page.html`; the site map entry in the app comes with the app and site map
 in Schema as Code.

@@ -52,10 +52,10 @@ flowchart TB
 | use an action no helper covers | `connector(...)` with its JSON from the designer | [Find the JSON of any action](/docs/guide/5-flows/flow-patterns/05-connectors/#find-the-json-of-any-action) |
 | call a web service and read its answer | `http` + `parse_json` | [Web services](/docs/guide/5-flows/flow-patterns/06-teams-and-web/#web-services) |
 | make a run reliable and cheap | filters, concurrency, limits | [Reliability](/docs/guide/5-flows/flow-patterns/04-reliability/) |
-| retry a call, limit its time, hide its data in the run history | `with_options` | [flowkit options](/docs/guide/8-reference/flows/flowkit-options/) |
+| retry a call, limit its time, hide its data in the run history | `with_options` | [flowkit options](/docs/tools/libraries/power-flowkit/actions-and-control/) |
 
-Every helper and its arguments are in the [flowkit reference](/docs/guide/8-reference/flows/flowkit/); the
-expressions inside actions (`@{formatDateTime(...)}`) are in [Flow expressions](/docs/guide/8-reference/flows/flow-expressions/).
+Every helper and its arguments are in the [flowkit reference](/docs/tools/libraries/power-flowkit/); the
+expressions inside actions (`@{formatDateTime(...)}`) are in [Flow expressions](/docs/tools/libraries/power-flowkit/expressions-and-checks/).
 
 ## In this guide
 

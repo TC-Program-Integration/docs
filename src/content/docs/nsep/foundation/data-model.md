@@ -2,7 +2,7 @@
 title: "Data model"
 ---
 
-The NSEP v2 tables, written as code in `schema/` with the [Schema DSL](/docs/guide/8-reference/schema/schema-dsl/)
+The NSEP v2 tables, written as code in `schema/` with the [Schema DSL](/docs/tools/libraries/power-kit/schema-dsl/)
 (design: `notes/v2-design.md`, sections 2, 3, 5 and 7). `pnpm schema:build` (or `pnpm build`) checks
 them and writes `dist/schema.json`; the Schema as Code tool in XrmToolBox pushes that file to a
 development environment ([Define the schema in code](/docs/guide/4-build/define-the-schema/)).

@@ -52,10 +52,10 @@ flowchart TB
 | utiliser une action qu'aucun assistant ne couvre | `connector(...)` avec son JSON provenant du concepteur | [Trouver le JSON de n'importe quelle action](/docs/fr/guide/5-flows/flow-patterns/05-connectors/#trouver-le-json-de-nimporte-quelle-action) |
 | appeler un service web et lire sa réponse | `http` + `parse_json` | [Services web](/docs/fr/guide/5-flows/flow-patterns/06-teams-and-web/#services-web) |
 | rendre une exécution fiable et peu coûteuse | filtres, concurrence, limites | [Fiabilité](/docs/fr/guide/5-flows/flow-patterns/04-reliability/) |
-| réessayer un appel, limiter sa durée, masquer ses données dans l'historique | `with_options` | [options flowkit](/docs/fr/guide/8-reference/flows/flowkit-options/) |
+| réessayer un appel, limiter sa durée, masquer ses données dans l'historique | `with_options` | [options flowkit](/docs/fr/tools/libraries/power-flowkit/actions-and-control/) |
 
-Chaque assistant et ses paramètres se trouvent dans la [référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/) ; les
-expressions à l'intérieur des actions (`@{formatDateTime(...)}`) sont dans [Expressions de flux](/docs/fr/guide/8-reference/flows/flow-expressions/).
+Chaque assistant et ses paramètres se trouvent dans la [référence flowkit](/docs/fr/tools/libraries/power-flowkit/) ; les
+expressions à l'intérieur des actions (`@{formatDateTime(...)}`) sont dans [Expressions de flux](/docs/fr/tools/libraries/power-flowkit/expressions-and-checks/).
 
 ## Dans ce guide
 

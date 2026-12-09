@@ -54,8 +54,8 @@ Comment procéder, dans l'ordre :
   lue par un paramètre et définie après l'importation.
 - [Valeurs de choix](/docs/fr/guide/5-flows/choice-values/) : le numéro d'une colonne de choix, recherché au moment de l'exécution par son libellé anglais.
 
-Chaque assistant se trouve dans la [référence flowkit](/docs/fr/guide/8-reference/flows/flowkit/) ; la syntaxe des expressions est dans
-[Expressions de flux](/docs/fr/guide/8-reference/flows/flow-expressions/).
+Chaque assistant se trouve dans la [référence flowkit](/docs/fr/tools/libraries/power-flowkit/) ; la syntaxe des expressions est dans
+[Expressions de flux](/docs/fr/tools/libraries/power-flowkit/expressions-and-checks/).
 
 ## 3. Compiler et vérifier
 
@@ -77,7 +77,7 @@ Il détecte les erreurs que Power Automate n'afficherait autrement qu'à l'enreg
 | `variables('X'): not initialized` (aussi Set, Append, Increment, Decrement) | aucun `init_variable` pour elle | ajoutez `init_variable("X", kind)` au niveau supérieur |
 | `Initialize variable must be at the top level` | `init_variable` à l'intérieur d'une boucle, d'une condition ou d'une portée | déplacez-le dans le `chain()` de niveau supérieur |
 | `items('Loop'): used outside the 'Loop' loop` | l'élément courant de la boucle est lu après la boucle | à l'intérieur de la boucle, enregistrez la valeur dans une variable |
-| `toTitle(): not a Power Automate expression function` | une fonction qui n'existe pas (la casse des noms est ignorée) | consultez [Expressions de flux](/docs/fr/guide/8-reference/flows/flow-expressions/) |
+| `toTitle(): not a Power Automate expression function` | une fonction qui n'existe pas (la casse des noms est ignorée) | consultez [Expressions de flux](/docs/fr/tools/libraries/power-flowkit/expressions-and-checks/) |
 | `'(' and ')' do not match`, `'[' and ']' do not match`, `a quote is not closed` | une expression est mal appariée | comptez les parenthèses et crochets à l'intérieur du `@{...}` indiqué |
 | `null(): there is no null() function` | `null()` dans une expression | écrivez le littéral `null` |
 | `a Terminate cannot evaluate variables()` | un message Terminate lit une variable | utilisez `terminate_with_list()` |

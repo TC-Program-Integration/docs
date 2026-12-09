@@ -194,30 +194,8 @@ export const sidebars = {
           "collapsed": true,
           "items": [
             "guide/8-reference/web-resources/core-and-ui-components",
-            "guide/8-reference/web-resources/core-api",
-            "guide/8-reference/web-resources/ui-components",
-            "guide/8-reference/web-resources/ui-components-data",
             "guide/8-reference/web-resources/feature-files",
             "guide/8-reference/web-resources/mock-dataverse"
-          ]
-        },
-        {
-          "label": "Schema",
-          "translations": { "fr": "Schéma" },
-          "collapsed": true,
-          "items": [
-            "guide/8-reference/schema/schema-dsl"
-          ]
-        },
-        {
-          "label": "Flows",
-          "translations": { "fr": "Flux" },
-          "collapsed": true,
-          "items": [
-            "guide/8-reference/flows/flowkit",
-            "guide/8-reference/flows/flowkit-options",
-            "guide/8-reference/flows/flowkit-layout",
-            "guide/8-reference/flows/flow-expressions"
           ]
         },
         {
@@ -273,11 +251,33 @@ export const sidebars = {
       ]
     },
     {
-      "label": "Libraries",
-      "translations": { "fr": "Bibliothèques" },
+      "label": "power-kit (TypeScript / npm)",
+      "translations": { "fr": "power-kit (TypeScript / npm)" },
       "items": [
         "tools/libraries/power-kit",
-        "tools/libraries/power-flowkit"
+        "tools/libraries/power-kit/getting-started",
+        "tools/libraries/power-kit/core-api",
+        "tools/libraries/power-kit/ui-forms-and-layout",
+        "tools/libraries/power-kit/ui-data-and-dialogs",
+        "tools/libraries/power-kit/ui-scheduler",
+        "tools/libraries/power-kit/theming-and-accessibility",
+        "tools/libraries/power-kit/schema-dsl",
+        "tools/libraries/power-kit/testing-and-contributing"
+      ]
+    },
+    {
+      "label": "power-flowkit (Python / PyPI)",
+      "translations": { "fr": "power-flowkit (Python / PyPI)" },
+      "items": [
+        "tools/libraries/power-flowkit",
+        "tools/libraries/power-flowkit/getting-started",
+        "tools/libraries/power-flowkit/flows-and-triggers",
+        "tools/libraries/power-flowkit/actions-and-control",
+        "tools/libraries/power-flowkit/connectors-and-choices",
+        "tools/libraries/power-flowkit/environment-variables",
+        "tools/libraries/power-flowkit/expressions-and-checks",
+        "tools/libraries/power-flowkit/building-and-packaging",
+        "tools/libraries/power-flowkit/contributing"
       ]
     }
   ],

@@ -5,8 +5,8 @@ title: "Add a UI component"
 > **For:** when no existing component fits your page. **Result:** a tested component in
 > `ui/`, ready to use in any feature.
 
-First check [UI components](/docs/guide/8-reference/web-resources/ui-components/) and
-[lists, tables, charts, dialogs and tabs](/docs/guide/8-reference/web-resources/ui-components-data/): a field, list,
+First check [UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/) and
+[lists, tables, charts, dialogs and tabs](/docs/tools/libraries/power-kit/ui-data-and-dialogs/): a field, list,
 table, chart, dialog or tab component probably already does it, and most variations are an option
 (`readOnly`, `extraOptions`, `hint`...). Add a component only when the page needs something new
 that more than one page could use. A piece used by one page only belongs in that feature, in
@@ -61,8 +61,8 @@ flowchart LR
    use it in your own page; the example feature is not part of the kit, so whoever reviews the pull
    request adds its showcase panel in the starter.
 4. Test it in `test/unit/ui/<name>.test.tsx`.
-5. Add a row to [UI components](/docs/guide/8-reference/web-resources/ui-components/) (fields, layout, saving, feedback) or
-   to [lists, tables, charts, dialogs and tabs](/docs/guide/8-reference/web-resources/ui-components-data/).
+5. Add a row to [UI components](/docs/tools/libraries/power-kit/ui-forms-and-layout/) (fields, layout, saving, feedback) or
+   to [lists, tables, charts, dialogs and tabs](/docs/tools/libraries/power-kit/ui-data-and-dialogs/).
 6. Check it:
 
 ```powershell
@@ -83,4 +83,4 @@ type-checks, passes the linter and its tests pass. `Notice` is a simpler version
 2. [A field](/docs/guide/4-build/add-a-ui-component/02-field/): `PhoneField`, an input with a typed value, and a
    field that loads its options
 
-**Next:** [Build a feature](/docs/guide/4-build/build-a-feature/) · [UI components reference](/docs/guide/8-reference/web-resources/ui-components/)
+**Next:** [Build a feature](/docs/guide/4-build/build-a-feature/) · [UI components reference](/docs/tools/libraries/power-kit/ui-forms-and-layout/)

@@ -7,7 +7,7 @@ title: "Schema as Code"
 - **Dépôt du greffon :** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode)
 - **Téléchargement / paquet :** [`SchemaAsCode-v0.5.1.zip`](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) · ID NuGet `TCProgramIntegration.SchemaAsCode`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run schema-as-code`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
-- **Contexte du guide :** voir [Définir le schéma](/docs/fr/guide/4-build/define-the-schema/), [DSL de schéma](/docs/fr/guide/8-reference/schema/schema-dsl/) et [`dist/schema.json`](/docs/fr/guide/8-reference/project/configuration/#distschemajson).
+- **Contexte du guide :** voir [Définir le schéma](/docs/fr/guide/4-build/define-the-schema/), [DSL de schéma](/docs/fr/tools/libraries/power-kit/schema-dsl/) et [`dist/schema.json`](/docs/fr/guide/8-reference/project/configuration/#distschemajson).
 
 ## Interface guidée en 4 étapes
 
