@@ -101,7 +101,7 @@ Les balises v1 qui n'ont aucune réponse correspondante en v2 ne sont pas lues :
 - `WORD_TAGS`, `WORD_REQUEST_TYPES`, `WORD_QUALIFICATION_LEVELS` : le contrat de balises ci-dessus. Les deux tableaux de correspondance donnent le
   libellé anglais de chaque type de demande et de chaque niveau ; le numéro provient de la recherche des choix.
 
-Le modèle Word (le formulaire de renseignements généraux sur le FSTD) ne se trouve pas dans ce dépôt ; ses balises de contrôles de contenu forment le contrat ci-dessus. Sa liste déroulante `Qualification_Level` doit offrir les libellés de `WORD_QUALIFICATION_LEVELS`. Depuis le 2026-12-09, le flux lit aussi « Dispositif d'entraînement au vol (FTD), niveau 1 », « ..., MCC » et « ..., IPC » (et leurs libellés anglais) : le modèle a besoin de ces trois entrées pour qu'un exploitant puisse les choisir.
+Le modèle Word (le formulaire de renseignements généraux sur le FSTD) ne se trouve pas dans ce dépôt ; ses balises de contrôles de contenu forment le contrat ci-dessus. Le modèle actuel (« FSTD General information form.docx », dans Templates > Powerapps Logic Files du site du NSEP) n'a pas de liste déroulante : « Qualification Level » est un contrôle de texte, et l'exploitant tape le niveau. Le flux ne reconnaît que les libellés de `WORD_QUALIFICATION_LEVELS` tels quels (« Simulateur de vol complet (FFS), niveau D »; depuis le 2026-12-09, aussi « Dispositif d'entraînement au vol (FTD), niveau 1 », « ..., MCC » et « ..., IPC », en français ou en anglais). Tout autre texte laisse le niveau vide et ajoute la ligne de problème.
 
 ## Valeurs dynamiques
 

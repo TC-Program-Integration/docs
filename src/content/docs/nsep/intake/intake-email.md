@@ -102,9 +102,11 @@ The v1 tags that have no v2 answer are not read: `Mfgrs_ID_or_Ser_No` and `SLANu
   English label of each request type and level; the number comes from the choice lookup.
 
 The Word template (the FSTD general information form) is not in this repo; its content-control tags are the contract above.
-Its `Qualification_Level` drop-down must offer the labels of `WORD_QUALIFICATION_LEVELS`. Since 2026-12-09 the flow also
-reads "Flight training device (FTD), Level 1", "... MCC" and "... IPC" (and their French labels): the template needs those
-three entries before an operator can pick them.
+The current template ("FSTD General information form.docx" in the NSEP site's Templates > Powerapps Logic Files) has
+no drop-down: "Qualification Level" is a text control, so the operator types the level. The flow recognizes only the
+labels of `WORD_QUALIFICATION_LEVELS` as typed ("Full flight simulator (FFS), Level D"; since 2026-12-09 also "Flight
+training device (FTD), Level 1", "... MCC" and "... IPC", in English or French). Any other text leaves the level empty
+and adds the issue line.
 
 ## Dynamic values
 
