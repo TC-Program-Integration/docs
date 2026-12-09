@@ -121,7 +121,8 @@ The **Form file** column and the other columns are on the form's main page of th
 ## Dev status
 
 - The approved form (**NSEP Letter of Intent / Lettre d'intention du NSEP**) is loaded in dev, with 7 pages, 34 questions,
-  35 options and 7 routes.
+  35 options and 7 routes. On 2026-12-09 the level question (16) got three options, FTD Level 1, MCC and IPC
+  (38 options), and version 18 of the file was generated, imported (GC Forms version 21), published and verified.
 - The generation ran on 2026-11-18: version 1 is generated, with 34 elements and the start, review and end groups.
 - The NSEP app shows **Intake forms** in its navigation, and the main form shows the file and the status columns. Both
   were published on 2026-11-18.
@@ -129,14 +130,15 @@ The **Form file** column and the other columns are on the form's main page of th
 
 ## Open points
 
-- **The question form exists only in dev.** Until 2026-11-26 the intake question's main form showed only the English text,
+- **Forms laid out in dev.** Until 2026-11-26 the intake question's main form showed only the English text,
   so an admin could not edit a question in the app. It was laid out in dev that day:
   - a Question section: the text and help, in English and French;
   - a Placement section: form, page, position, kind, required, and the element ID and answer number, both read-only.
 
-  Like the intake form's own layout, it is not in the repo yet, so a deployment to another environment does not carry it.
+  Like the intake form's own layout, it lives in dev, not in the repo: it reaches test and production with the NSEP
+  solution exported from dev.
 
-  The same day, the page's **Related** menu got distinct labels, also in dev only. It used to show "Intake routes" twice,
+  The same day, the page's **Related** menu got distinct labels, also in dev. It used to show "Intake routes" twice,
   since a route points to a page twice (From page and To page). The labels are now:
   - **Routes from this page**;
   - **Routes to this page**;
@@ -144,7 +146,7 @@ The **Form file** column and the other columns are on the form's main page of th
 
   The schema language cannot set these labels yet.
 
-  Also in dev only, from the same day:
+  Also in dev, from the same day (all carried by the solution export):
   - the page and route forms, laid out as described in "Pages and routes, in plain words";
   - the route lists, which now show the page, the answer and where it leads;
   - the route names, rewritten as sentences.

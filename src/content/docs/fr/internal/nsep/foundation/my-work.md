@@ -52,5 +52,5 @@ et le volet d'aide la répertorie.
 2. Dans le plan de site, la première zone **Home** (Accueil), groupe **Home** (Accueil), sous-zone **My work** (Mon travail) : une sous-zone
    de ressource web pointant vers `nopspi_my_work_page.html`. Comme elle est première, c'est la page sur laquelle l'application s'ouvre. Publiez l'application.
 
-En dev, le plan de site est modifié via la Web API ; comme le reste de l'application, il rejoint le dépôt avec
-`pac solution sync`.
+En dev, le plan de site est modifié via la Web API. Comme le reste de l'application (formulaires, vues, plan de site), il vit
+en dev et parvient en test et en production avec la solution NSEP exportée de dev; il n'est pas conservé dans le dépôt.

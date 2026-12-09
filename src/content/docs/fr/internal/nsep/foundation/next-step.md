@@ -78,5 +78,5 @@ concepteur de formulaires ou dans son FormXml :
    masqué, sans bordure, sans barre de défilement, haute de 2 lignes (98 pixels : le panneau avec un avertissement mesure environ 85 pixels).
 4. Enregistrez et publiez.
 
-Formulaires qui le possèdent en dev : les formulaires principaux des sept tables ci-dessus. Ils existent uniquement en dev jusqu'à ce que `pac solution sync`
-les décompresse dans le dépôt.
+Formulaires qui le possèdent en dev : les formulaires principaux des sept tables ci-dessus. Les formulaires vivent en dev et parviennent en test et en production
+avec la solution NSEP exportée de dev; ils ne sont pas conservés dans le dépôt.

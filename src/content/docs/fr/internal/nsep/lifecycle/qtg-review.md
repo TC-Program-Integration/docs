@@ -39,6 +39,16 @@ Une soumission QTG (`nopspi_qtgsubmission`) est ajoutée ou modifiée, filtrée 
 
 Chaque envoi possède un gestionnaire d'erreur (`Record_error_Send_…`) qui consigne son échec dans la liste des problèmes, afin que les autres étapes s'exécutent tout de même. Chaque envoi fait l'objet de deux nouvelles tentatives avant d'être compté comme échoué.
 
+## Liste d'examen
+
+Le réviseur peut vérifier le QTG essai par essai. **Créer la liste d'examen**, sur le formulaire de la soumission QTG (fonctionnalité `src/features/qtg-checklist`, offerte aux rôles NSEP Lead, Evaluator et Integration) :
+
+1. Trouve l'appendice des QPS de la soumission : celui inscrit sur la soumission, sinon celui de son simulateur, d'après le niveau de qualification (A à D : simulateur de vol; 4 à 7 : FTD propre au type; 1 à 3 : FTD non propre au type) et la catégorie OACI du type d'aéronef (giravion ou non). Il enregistre sur la soumission l'appendice qu'il a trouvé. Sans niveau, ou sans catégorie ni appendice inscrit, il dit quoi inscrire et n'ajoute rien.
+2. Liste les exigences des QPS actives de cet appendice qui sont des essais objectifs visant le niveau du simulateur (`nopspi_levelskey` contient le niveau), dans l'ordre des QPS. Seules les exigences (`nopspi_requirement`) sont listées : les sections, catégories et en-têtes ne font que les regrouper.
+3. Ajoute un élément d'examen du QTG par essai qui n'est pas encore sur la soumission, par lots appliqués en entier ou pas du tout, puis actualise le formulaire et dit combien il en a ajouté. Le relancer n'ajoute que ce qui manque.
+
+Le réviseur inscrit ensuite le statut, la référence du QTG et la preuve ou la constatation de chaque élément, directement dans la liste de l'onglet **Liste d'examen** de la soumission (une grille modifiable, qu'on peut aussi trier, filtrer et regrouper par statut), ou sur le formulaire de l'élément. Le flux ci-dessus ne lit pas les éléments : le résultat reste la décision du réviseur.
+
 ## Règles
 
 - Les statuts sont définis avec leur `statecode` dans la même mise à jour : le statut est lu depuis la recherche de choix, le `statecode` est un nombre (0 actif, 1 inactif). Rejected est inactif, les autres sont actifs.

@@ -101,7 +101,9 @@ Les balises v1 qui n'ont aucune réponse correspondante en v2 ne sont pas lues :
 - `WORD_TAGS`, `WORD_REQUEST_TYPES`, `WORD_QUALIFICATION_LEVELS` : le contrat de balises ci-dessus. Les deux tableaux de correspondance donnent le
   libellé anglais de chaque type de demande et de chaque niveau ; le numéro provient de la recherche des choix.
 
-Le modèle Word (le formulaire de renseignements généraux sur le FSTD) ne se trouve pas dans ce dépôt ; ses balises de contrôles de contenu forment le contrat ci-dessus.
+Le modèle Word (le formulaire de renseignements généraux sur le FSTD) ne se trouve pas dans ce dépôt ; ses balises de contrôles de contenu forment le contrat ci-dessus. Le modèle est « FSTD General information form.docx », dans Templates > Powerapps Logic Files du site du NSEP (le flux du profil de qualification remplit un autre fichier, « FSTD Template.docx »). Depuis le 2026-12-09, son contrôle « Qualification Level » est une liste déroulante qui offre exactement les libellés anglais de `WORD_QUALIFICATION_LEVELS` (de « Full flight simulator (FFS), Level A » à « Flight training device (FTD), IPC », 13 niveaux) : ce que l'exploitant choisit est ce que le flux reconnaît. Avant, c'était un champ de texte, et un niveau tapé comme « Level D » n'était pas reconnu. Une copie d'un ancien modèle où le texte est l'un de ces libellés fonctionne encore; tout autre texte laisse le niveau vide et ajoute la ligne de problème. Garder la liste déroulante et `WORD_QUALIFICATION_LEVELS` identiques.
+
+Le modèle français, « Formulaire de renseignements généraux sur le FSTD.docx », dans le même dossier, a les mêmes contrôles et les mêmes balises (le flux lit la balise, la langue du texte n'importe donc pas); sa liste déroulante offre les libellés français (de « Simulateur de vol complet (FFS), niveau A » à « Dispositif d'entraînement au vol (FTD), IPC »), que `WORD_QUALIFICATION_LEVELS` associe aussi. Un changement aux contrôles d'un modèle doit être fait dans l'autre.
 
 ## Valeurs dynamiques
 
@@ -110,7 +112,7 @@ déclencheur et des envois), le courriel de l'équipe des responsables, l'URL de
 l'identifiant du dossier de la boîte aux lettres et le dossier temporaire. Aucun numéro de choix n'est écrit en dur : le flux commence par
 `intake_lookup(CHOICE_KEYS)` (`flows/lib/intake/lookup.py`), qui recherche les clés des tableaux de correspondance du fichier Word et les
 clés partagées : type de demande (`New Simulator` donne New simulator, `Existing Simulator` donne Recurrent), niveau de qualification
-(Level A à Level D et Level 2 à Level 7), la priorité par défaut (Regular), ainsi que les clés partagées (le statut
+(Level A à Level D, Level 1 à Level 7, MCC et IPC), la priorité par défaut (Regular), ainsi que les clés partagées (le statut
 Received, le statut de simulateur Proposed et les textes des types de demandes et des niveaux).
 
 ## Règles

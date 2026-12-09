@@ -78,5 +78,5 @@ the form designer or in its FormXml:
    hidden, no border, no scrolling, 2 rows high (98 pixels: the panel with a warning is about 85).
 4. Save and publish.
 
-Forms that have it in dev: the main forms of the seven tables above. They exist only in dev until `pac solution sync`
-unpacks them into the repo.
+Forms that have it in dev: the main forms of the seven tables above. Forms live in dev and reach test and production
+with the NSEP solution exported from dev; they are not kept in the repo.
