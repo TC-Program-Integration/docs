@@ -203,7 +203,8 @@ file are internal and stay out of the repository.
 
 1. **Build the source.** `uv run python flows/qps.py source --docx <TP 9685 Word file> --lead <lead's QPS workbook>
    --edition 3 --tables all --decisions <filled review workbook> --titles <proposed titles>` writes the XML and its
-   review workbook.
+   review workbook. The lead's last reviewed workbook alone is enough to rebuild a reviewed source: a kept title is
+   the title it showed, a changed one is his. `--titles` only fills titles no workbook has decided yet.
 2. **Build the package.**
 
    ```text

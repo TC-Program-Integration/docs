@@ -159,22 +159,25 @@ Chaque type d'aéronef v1 pointe vers son type OACI (`nopspi_icaotypeid`). La co
 
 Les exigences des QPS viennent de la source structurée des QPS, pas d'acc : le XML que `flows/qps.py source` écrit à partir du fichier Word du TP, avec les décisions du responsable du PNES appliquées (`notes/lead-tp9685-material.md`). La source et le fichier Word sont internes et restent hors du dépôt.
 
-1. **Construire la source.** `uv run python flows/qps.py source --docx <fichier Word du TP 9685> --lead <classeur QPS du responsable> --edition 3 --tables all --decisions <classeur de révision rempli> --titles <titres proposés>` écrit le XML et son classeur de révision.
+1. **Construire la source.** `uv run python flows/qps.py source --docx <fichier Word du TP 9685> --lead <classeur QPS du responsable> --edition 3 --tables all --decisions <classeur de révision rempli> --titles <titres proposés>` écrit le XML et son classeur de révision. Le dernier classeur révisé par le responsable suffit à reconstruire une source révisée : un titre gardé est celui qu'il montrait, un titre changé est le sien. `--titles` ne remplit que les titres qu'aucun classeur n'a encore tranchés.
 2. **Construire le paquet.**
 
    ```text
    pnpm migrate --step qps --source "TP9685 QPS Rev 3 source (all tables).xml" --out flows/out/migration/qps
+     [--target flows/out/migration/in/qps.zip]
    ```
 
-   La base de qualification de l'édition (TP 9685 Rev 3) et une ligne de `nopspi_qpsrequirement` par élément (3 914 pour la Rev 3), les parents avant les enfants. Aucune exportation de la cible n'est nécessaire.
-3. **Importer** avec CMT après la publication du schéma qui contient la table. Aucun flux ne lit cette table.
+   La base de qualification de l'édition (TP 9685 Rev 3) et une ligne de `nopspi_qpsrequirement` par élément (4 157 pour la Rev 3), les parents avant les enfants. Un premier chargement n'a besoin d'aucune exportation de la cible. Pour charger une édition de nouveau, exporter d'abord la cible avec `target-qps.xml` (les lignes de l'édition et les éléments d'examen QTG) et la passer en `--target` : issues.csv liste alors ce que l'importation laissera derrière elle (voir Nouvelle importation ci-dessous).
+3. **Importer** après la publication du schéma qui contient la table, avec CMT ou avec `pac data import --data <zip> --environment <url>` (et `pac data export --schemaFile <schéma> --dataFile <zip>` pour l'exportation de la cible). `pac data` n'existe que dans la version Windows (.NET Framework) de pac, comme celle qu'installe l'extension Power Platform Tools de VS Code, pas dans l'outil `pac` multiplateforme; il fait tourner CMT. Aucun flux ne lit cette table.
+4. **Nettoyer** après une nouvelle importation : supprimer chaque `stale-row` et vider chaque `stale-value` d'issues.csv dans l'application.
 
 | Règle | |
 |---|---|
 | Clé | L'édition et l'ID de l'élément : l'id vient des deux et CMT apparie sur l'ID de l'élément, donc une nouvelle importation d'une édition met à jour ses lignes. |
 | Édition | Le nom `--edition` (par défaut `TP 9685 Rev 3`) avec un id fixe tiré du nom, norme TP 9685, édition tirée de la source. |
-| Valeurs | Les titres avec leur source, les textes, les niveaux (`B (R), C`) et leur clé de filtre (`\|B\|C\|`), l'appendice et le genre tirés de l'id du tableau, le numéro du TP et toute correction avec son statut. |
-| Problèmes | `no-title` : un élément que la source a laissé sans titre. |
+| Valeurs | Les titres avec leur source, les textes, les niveaux (`B (R), C`) et leur clé de filtre (`\|B\|C\|`), l'appendice et le genre tirés de l'id du tableau, si l'élément est une exigence (il énonce ce qu'il faut vérifier) ou un en-tête, l'entrée du TP et chaque correction avec son statut. |
+| Problèmes | `no-title` : un élément que la source a laissé sans titre. Avec `--target` : `stale-row` (une ligne de l'édition que la source n'a plus, avec le nombre d'éléments d'examen QTG qui la visent) et `stale-value` (une colonne qui a une valeur dans la cible mais que la source laisse maintenant vide). |
+| Nouvelle importation | CMT ajoute et met à jour mais ne supprime jamais, et le paquet omet les valeurs vides : une valeur devenue vide (un texte divisé en sous-éléments, une correction devenue inutile) garde son ancien contenu, et un ID d'élément que la source n'a plus reste une ligne. Le rapport `--target` liste les deux; déplacer les éléments d'examen QTG d'une ligne périmée avant de la supprimer. |
 
 ## Rattrapage : ce que lisent les vues de l'application
 
