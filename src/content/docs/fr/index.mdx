@@ -1,6 +1,6 @@
 ---
 title: Documentation TC Program Integration
-description: Outils et bibliothèques libres pour les ressources web Power Platform, les flux Power Automate et XrmToolBox, ainsi que le guide du socle de départ.
+description: Outils et bibliothèques libres TypeScript, Python et XrmToolBox pour les ressources web Power Platform, les flux Power Automate et Dataverse.
 template: splash
 hero:
   tagline: Outils libres TypeScript, Python et XrmToolBox pour Power Platform et Dataverse — utilisables de manière autonome ou avec le socle de départ.
@@ -8,8 +8,8 @@ hero:
     - text: Explorer les outils libres
       link: /docs/fr/tools/
       icon: right-arrow
-    - text: Démarrer avec le socle
-      link: /docs/fr/guide/
+    - text: Vitrine UI interactive
+      link: /docs/fr/tools/libraries/power-kit/showcase/
       variant: secondary
 ---
 
@@ -29,30 +29,13 @@ import { CardGrid, LinkCard } from "@astrojs/starlight/components";
     href="/docs/fr/tools/libraries/power-flowkit/"
   />
   <LinkCard
-    title="Power-Platform-Starter et Guide"
-    description="Modèle GitHub clé en main reliant ressources web React, flux en code, aperçu local, tests et guide d'équipe."
-    href="/docs/fr/guide/"
+    title="Power-Platform-Starter (modèle GitHub)"
+    description="Modèle GitHub clé en main reliant ressources web React, flux en code, aperçu local, tests et pipeline de compilation."
+    href="https://github.com/TC-Program-Integration/Power-Platform-Starter"
   />
   <LinkCard
     title="CLI XrmToolBox et greffons"
     description="Fork CLI de XrmToolBox (xtb), cinq greffons Dataverse GUI/CLI et le kit WinForms XrmTools.UI."
     href="/docs/fr/tools/"
-  />
-</CardGrid>
-
-## Applications d'exemple (bâties avec cette pile)
-
-Applications concrètes utilisant ces bibliothèques et conventions :
-
-<CardGrid>
-  <LinkCard
-    title="NSEP"
-    description="Programme national d'évaluation des simulateurs : demandes, évaluations, réception, Formulaires GC et calendrier."
-    href="/docs/fr/nsep/"
-  />
-  <LinkCard
-    title="TAN-BDN"
-    description="Boîte de dialogue de demande TAN-BDN, détection des approbateurs et synchronisation des intérimaires."
-    href="/docs/fr/tan-bdn/"
   />
 </CardGrid>

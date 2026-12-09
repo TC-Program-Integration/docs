@@ -1,0 +1,52 @@
+---
+title: Documentation interne
+description: Documentation non répertoriée pour le guide d'équipe, les applications internes et les outils de synchronisation TC Program Integration.
+template: splash
+hero:
+  tagline: Guide d'équipe, applications internes et outils de synchronisation d'entreprise. Exclue des menus publics, de la recherche et du plan du site.
+  actions:
+    - text: Ouvrir le guide d'équipe
+      link: /docs/fr/internal/guide/
+      icon: right-arrow
+    - text: Ouvrir la documentation NSEP
+      link: /docs/fr/internal/nsep/
+      variant: secondary
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+## Guides et projets internes
+
+<CardGrid>
+  <LinkCard
+    title="Guide d'équipe (Power Platform Starter)"
+    description="Accueil des nouveaux membres, installation du poste, boucle quotidienne, modèles de flux et exploitation."
+    href="/docs/fr/internal/guide/"
+  />
+  <LinkCard
+    title="NSEP"
+    description="Programme national d'évaluation des simulateurs : demandes, évaluations, réception, Formulaires GC et calendrier."
+    href="/docs/fr/internal/nsep/"
+  />
+  <LinkCard
+    title="TAN-BDN"
+    description="Boîte de dialogue de demande TAN-BDN, détection des approbateurs et synchronisation des intérimaires."
+    href="/docs/fr/internal/tan-bdn/"
+  />
+  <LinkCard
+    title="OrgChart Manager Sync"
+    description="Greffon XrmToolBox qui prévisualise et met à jour les gestionnaires Dataverse depuis l'organigramme de l'entreprise."
+    href="/docs/fr/internal/orgchart/orgchart-manager-sync/"
+  />
+  <LinkCard
+    title="OrgChart Sync (CLI)"
+    description="Outil d'exploration en ligne de commande et générateur de plan de synchronisation derrière OrgChart Manager Sync."
+    href="/docs/fr/internal/orgchart/orgchart-sync/"
+  />
+</CardGrid>
+
+:::caution[Non répertorié, sans contrôle d'accès]
+Les pages sous `/internal/` sont exclues de l'accueil public, des menus latéraux, de l'index de recherche Pagefind, des moteurs d'indexation (`noindex`) et du plan du site. Le dépôt lui-même reste public : n'y publiez jamais de secrets, de jetons ni d'adresses d'environnement.
+:::
+
+Vous cherchez les bibliothèques libres, la vitrine interactive ou les greffons/CLI XrmToolBox ? Consultez les [outils libres](/docs/fr/tools/).

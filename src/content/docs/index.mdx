@@ -1,6 +1,6 @@
 ---
 title: TC Program Integration docs
-description: Open-source tools and libraries for Power Platform web resources, cloud flows, and XrmToolBox, plus starter guides and project docs.
+description: Open-source TypeScript, Python, and XrmToolBox tools and libraries for Power Platform web resources, cloud flows, and Dataverse.
 template: splash
 hero:
   tagline: Open-source TypeScript, Python, and XrmToolBox tools for Power Platform and Dataverse — use any package standalone or start with the turnkey starter.
@@ -8,8 +8,8 @@ hero:
     - text: Explore Open-Source Tools
       link: /docs/tools/
       icon: right-arrow
-    - text: Start with the Starter Guide
-      link: /docs/guide/
+    - text: Interactive UI Showcase
+      link: /docs/tools/libraries/power-kit/showcase/
       variant: secondary
 ---
 
@@ -29,30 +29,13 @@ import { CardGrid, LinkCard } from "@astrojs/starlight/components";
     href="/docs/tools/libraries/power-flowkit/"
   />
   <LinkCard
-    title="Power-Platform-Starter & Guide"
+    title="Power-Platform-Starter (GitHub template)"
     description="Turnkey GitHub template wiring React web resources, flows as code, mock preview, tests, and the shared build pipeline."
-    href="/docs/guide/"
+    href="https://github.com/TC-Program-Integration/Power-Platform-Starter"
   />
   <LinkCard
     title="XrmToolBox CLI & Plugins"
     description="CLI-enabled XrmToolBox fork (xtb), five dual GUI/CLI Dataverse plugins, and the XrmTools.UI WinForms kit."
     href="/docs/tools/"
-  />
-</CardGrid>
-
-## Example applications (built with this stack)
-
-Real-world internal Power Platform apps demonstrating these tools and conventions in production:
-
-<CardGrid>
-  <LinkCard
-    title="NSEP"
-    description="National Simulator Evaluation Program: requests, evaluations, intake, GC Forms, and scheduling calendar."
-    href="/docs/nsep/"
-  />
-  <LinkCard
-    title="TAN-BDN"
-    description="The TAN-BDN request dialog, approver detection, and acting manager sync."
-    href="/docs/tan-bdn/"
   />
 </CardGrid>

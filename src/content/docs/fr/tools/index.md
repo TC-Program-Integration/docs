@@ -9,13 +9,13 @@ L'équipe maintient dix dépôts publics libres (*open source*) dans l'organisat
 ## Deux façons d'adopter les outils
 
 - **Modulaire / autonome (« dans votre propre dépôt »)** : installez [`@tc-program-integration/power-kit`](/docs/fr/tools/libraries/power-kit/) depuis npm, [`power-flowkit`](/docs/fr/tools/libraries/power-flowkit/) depuis PyPI ou n'importe quel greffon ci-dessous dans votre projet existant. Aucun des deux paquets n'impose XrmToolBox ni le socle de départ : les ressources web se téléversent aussi via `make.powerapps.com` ou `pac`, et les solutions de flux produites sont des archives `.zip` Dataverse standard.
-- **Clé en main (« tout intégré »)** : cliquez sur **Use this template** dans [`TC-Program-Integration/Power-Platform-Starter`](https://github.com/TC-Program-Integration/Power-Platform-Starter) pour démarrer un projet complet reliant `esbuild`, aperçu local simulé, Vitest/Playwright, Schema as Code, flux Python et le [Guide](/docs/fr/guide/).
+- **Clé en main (« tout intégré »)** : cliquez sur **Use this template** dans [`TC-Program-Integration/Power-Platform-Starter`](https://github.com/TC-Program-Integration/Power-Platform-Starter) pour démarrer un projet complet reliant `esbuild`, aperçu local simulé, Vitest/Playwright, Schema as Code, flux Python et vérifications automatisées prêts pour votre équipe.
 
 ## Catalogue des outils
 
 | Dépôt | Dernière version | Licence | Rôle | Documentation / installation |
 |---|---|---|---|---|
-| [Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) | `v2.6.1` | MIT | Dépôt modèle GitHub clé en main pour ressources web React, flux en code, aperçu local et tests | [Guide du socle](/docs/fr/guide/) |
+| [Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) | `v2.6.1` | MIT | Dépôt modèle GitHub clé en main pour ressources web React, flux en code, aperçu local et tests | [Modèle GitHub](https://github.com/TC-Program-Integration/Power-Platform-Starter) |
 | [power-kit](https://github.com/TC-Program-Integration/power-kit) | `v2.5.1` | MIT | `@tc-program-integration/power-kit` sur npm : Core API TypeScript sans alias requis, kit UI React bilingue et DSL de schéma | [`@tc-program-integration/power-kit`](/docs/fr/tools/libraries/power-kit/) |
 | [power-flowkit](https://github.com/TC-Program-Integration/power-flowkit) | `v2.5.2` | MIT | `power-flowkit` sur PyPI : DSL Python sans dépendance externe pour vérifier et empaqueter les flux Power Automate | [`power-flowkit`](/docs/fr/tools/libraries/power-flowkit/) |
 | [XrmToolBox](https://github.com/TC-Program-Integration/XrmToolBox) | `v1.2026.9.78-cli.1` | GPL-3.0 | Fork de `MscrmTools/XrmToolBox` ajoutant `XrmToolBox.Cli.exe` (`xtb`) et les interfaces d'extensibilité CLI | [Vue d'ensemble CLI](/docs/fr/tools/xrmtoolbox-cli/overview/) |
@@ -65,6 +65,6 @@ flowchart LR
 
 - Construire des ressources web TypeScript/React ou des schémas Dataverse : [`@tc-program-integration/power-kit`](/docs/fr/tools/libraries/power-kit/), [Vitrine interactive et galerie](/docs/fr/tools/libraries/power-kit/showcase/) et [Recettes et modèles](/docs/fr/tools/libraries/power-kit/recipes/).
 - Écrire et vérifier des flux Power Automate en Python : [`power-flowkit`](/docs/fr/tools/libraries/power-flowkit/), [Installation et démarrage rapide](/docs/fr/tools/libraries/power-flowkit/getting-started/) et [Livre de recettes](/docs/fr/tools/libraries/power-flowkit/cookbook/).
-- Démarrer un dépôt complet préconfiguré : [Guide `Power-Platform-Starter`](/docs/fr/guide/).
+- Démarrer un dépôt complet préconfiguré : [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter).
 - Automatiser Dataverse depuis le terminal ou en CI : [Vue d'ensemble CLI](/docs/fr/tools/xrmtoolbox-cli/overview/) et [Installer les greffons et règles de sécurité](/docs/fr/tools/plugins/install-and-safety/).
 - Ajouter le support CLI à vos greffons ou réutiliser nos composants WinForms : [Créer des greffons CLI](/docs/fr/tools/xrmtoolbox-cli/building-cli-plugins/) et [XrmTools.UI](/docs/fr/tools/plugins/xrmtools-ui/).
