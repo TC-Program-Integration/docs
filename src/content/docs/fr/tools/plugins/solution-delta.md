@@ -2,10 +2,10 @@
 title: "Solution Delta"
 ---
 
-> **Référence.** [TC-Program-Integration/SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta) (`v0.5.1` + flux CLI, licence MIT) : pousse en quelques secondes les formulaires et vues modifiés dans un dossier de solution dépaqueté avec `pac` sous Git vers dev/test, sans importer la solution complète.
+> **Référence.** [TC-Program-Integration/SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta) (`v0.5.2` + flux CLI, licence MIT) : pousse en quelques secondes les formulaires et vues modifiés dans un dossier de solution dépaqueté avec `pac` sous Git vers dev/test, sans importer la solution complète.
 
 - **Dépôt du greffon :** [TC-Program-Integration/SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta)
-- **Téléchargement / paquet :** [`SolutionDelta-v0.5.1.zip`](https://github.com/TC-Program-Integration/SolutionDelta/releases/latest) · ID NuGet `TCProgramIntegration.SolutionDelta`
+- **Téléchargement / paquet :** [`SolutionDelta-v0.5.2.zip`](https://github.com/TC-Program-Integration/SolutionDelta/releases/latest) · ID NuGet `TCProgramIntegration.SolutionDelta`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run solution-delta`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
 
 ## Pourquoi Solution Delta

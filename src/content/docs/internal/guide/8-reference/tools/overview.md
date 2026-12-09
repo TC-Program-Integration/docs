@@ -6,11 +6,11 @@ title: "XrmToolBox tools"
 
 | Tool | Version | Does | Reads from the project |
 |---|---|---|---|
-| [Schema as Code](/docs/tools/plugins/schema-as-code/) | 0.5.1 | creates and updates tables, columns, choices, status reasons, relationships and keys; deletes after confirmation | `dist/schema.json` |
+| [Schema as Code](/docs/tools/plugins/schema-as-code/) | 0.5.2 | creates and updates tables, columns, choices, status reasons, relationships and keys; deletes after confirmation | `dist/schema.json` |
 | [Web Resources Manager](/docs/tools/plugins/web-resources-manager/) (fork) | 2.2026.11.20 | pushes, creates, and publishes linked web resources, running `pnpm build` first | `webresources.links.xml` |
-| [Command Buttons](/docs/tools/plugins/command-buttons/) | 1.5.1 | creates or updates the command bar button of each feature in a model-driven app | `dist/deploy.json` |
-| [Flows as Code](/docs/tools/plugins/flows-as-code/) | 1.10.1 | pushes `flow.json` files to existing flows (off, update, on), creates new flows with missing connection references and environment variables, manages solution membership, and lists recent runs in its **Runs** tab | `flows.links.json` |
-| [Solution Delta](/docs/tools/plugins/solution-delta/) | 0.5.1 | pushes changed forms and views from a `pac`-unpacked solution folder without importing the solution | `pac`-unpacked git folder |
+| [Command Buttons](/docs/tools/plugins/command-buttons/) | 1.5.2 | creates or updates the command bar button of each feature in a model-driven app | `dist/deploy.json` |
+| [Flows as Code](/docs/tools/plugins/flows-as-code/) | 1.10.2 | pushes `flow.json` files to existing flows (off, update, on), creates new flows with missing connection references and environment variables, manages solution membership, and lists recent runs in its **Runs** tab | `flows.links.json` |
+| [Solution Delta](/docs/tools/plugins/solution-delta/) | 0.5.2 | pushes changed forms and views from a `pac`-unpacked solution folder without importing the solution | `pac`-unpacked git folder |
 
 All five open-source plugins also expose `xtb run <command>` subcommands under [XrmToolBox CLI](/docs/tools/xrmtoolbox-cli/overview/).
 
@@ -84,7 +84,7 @@ tools\xrmtoolbox\launch.cmd                                           # same as 
 tools\xrmtoolbox\install.cmd                                          # update tools only without launching
 tools\xrmtoolbox\install.cmd -Force                                   # re-download even if version matches
 tools\xrmtoolbox\install.cmd -PublicOnly                              # skip private internal plugins
-tools\xrmtoolbox\install.cmd -Zip C:\Downloads\FlowsAsCode-1.10.1.zip # zips you downloaded
+tools\xrmtoolbox\install.cmd -Zip C:\Downloads\FlowsAsCode-1.10.2.zip # zips you downloaded
 tools\xrmtoolbox\install.cmd -PluginsFolder D:\XrmToolBox\Plugins     # a portable XrmToolBox
 ```
 

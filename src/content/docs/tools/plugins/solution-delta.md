@@ -2,10 +2,10 @@
 title: "Solution Delta"
 ---
 
-> **Reference.** [TC-Program-Integration/SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta) (`v0.5.1` + CLI workflow, MIT license): pushes forms and views changed in a `pac`-unpacked git solution folder to a Dataverse dev/test environment in seconds, without running a full solution export/import.
+> **Reference.** [TC-Program-Integration/SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta) (`v0.5.2` + CLI workflow, MIT license): pushes forms and views changed in a `pac`-unpacked git solution folder to a Dataverse dev/test environment in seconds, without running a full solution export/import.
 
 - **Plugin repository:** [TC-Program-Integration/SolutionDelta](https://github.com/TC-Program-Integration/SolutionDelta)
-- **Download / package:** [`SolutionDelta-v0.5.1.zip`](https://github.com/TC-Program-Integration/SolutionDelta/releases/latest) · NuGet ID `TCProgramIntegration.SolutionDelta`
+- **Download / package:** [`SolutionDelta-v0.5.2.zip`](https://github.com/TC-Program-Integration/SolutionDelta/releases/latest) · NuGet ID `TCProgramIntegration.SolutionDelta`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run solution-delta`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
 
 ## Why use Solution Delta

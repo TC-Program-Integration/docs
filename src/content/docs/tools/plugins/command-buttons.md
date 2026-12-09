@@ -2,10 +2,10 @@
 title: "Command Buttons"
 ---
 
-> **Reference.** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons) (`v1.5.1` + CLI workflow, MIT license): creates or updates Dataverse modern command bar buttons (`appaction`) from a `dist/deploy.json` manifest instead of editing them by hand in the command designer.
+> **Reference.** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons) (`v1.5.2` + CLI workflow, MIT license): creates or updates Dataverse modern command bar buttons (`appaction`) from a `dist/deploy.json` manifest instead of editing them by hand in the command designer.
 
 - **Plugin repository:** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons)
-- **Download / package:** [`CommandButtons-v1.5.1.zip`](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) · NuGet ID `TCProgramIntegration.CommandButtons`
+- **Download / package:** [`CommandButtons-v1.5.2.zip`](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) · NuGet ID `TCProgramIntegration.CommandButtons`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run command-buttons`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
 - **Using `Power-Platform-Starter`?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) generates `dist/deploy.json` automatically during `pnpm build`.
 

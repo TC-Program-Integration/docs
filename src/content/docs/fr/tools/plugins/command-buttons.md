@@ -2,10 +2,10 @@
 title: "Command Buttons"
 ---
 
-> **Référence.** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons) (`v1.5.1` + flux CLI, licence MIT) : crée ou met à jour les boutons modernes de barre de commandes Dataverse (`appaction`) depuis `dist/deploy.json` plutôt qu'à la main dans le concepteur de commandes.
+> **Référence.** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons) (`v1.5.2` + flux CLI, licence MIT) : crée ou met à jour les boutons modernes de barre de commandes Dataverse (`appaction`) depuis `dist/deploy.json` plutôt qu'à la main dans le concepteur de commandes.
 
 - **Dépôt du greffon :** [TC-Program-Integration/CommandButtons](https://github.com/TC-Program-Integration/CommandButtons)
-- **Téléchargement / paquet :** [`CommandButtons-v1.5.1.zip`](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) · ID NuGet `TCProgramIntegration.CommandButtons`
+- **Téléchargement / paquet :** [`CommandButtons-v1.5.2.zip`](https://github.com/TC-Program-Integration/CommandButtons/releases/latest) · ID NuGet `TCProgramIntegration.CommandButtons`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run command-buttons`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
 - **Vous utilisez `Power-Platform-Starter` ?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) génère `dist/deploy.json` automatiquement lors de `pnpm build`.
 
