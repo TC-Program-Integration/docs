@@ -7,7 +7,7 @@ title: "Flows as Code"
 - **Dépôt du greffon :** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode)
 - **Téléchargement / paquet :** [`FlowsAsCode-v1.10.1.zip`](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) · ID NuGet `TCProgramIntegration.FlowsAsCode`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run flows-as-code`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
-- **Contexte du guide :** voir [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/#4-pousser-et-exécuter-en-dev) et [`flows.links.json`](/docs/fr/guide/8-reference/project/configuration/#flowslinksjson).
+- **Vous utilisez `Power-Platform-Starter` ?** Voir [Construire un flux](/docs/fr/guide/5-flows/build-a-flow/#4-pousser-et-exécuter-en-dev) (ou l'aide autonome [`update_links()`](/docs/fr/tools/libraries/power-flowkit/building-and-packaging/) de `power-flowkit`).
 
 ## Interface guidée en 4 étapes
 
@@ -31,6 +31,26 @@ Flows as Code structure le travail en 4 étapes (**Load flows → Local files �
 | **Settings** | **Build command...**, **Build folder...**, **Editor command...**, **Compare tool...**, **Forget environment answers**. |
 
 Les chemins de `flows.links.json` restent confinés à l'intérieur du dossier lié. L'indentation et les fins de ligne sont ignorées lors de la détection de changements, et un observateur surveille automatiquement les sauvegardes (**Watching N file(s)**).
+
+### Format du fichier de liens (`flows.links.json`)
+
+```json
+{
+  "buildCommand": "uv run python build.py",
+  "flows": [
+    {
+      "file": "out/OverdueTasks/flow.json",
+      "id": "9b898176-5724-5bb8-8793-4f4962f3f13e",
+      "name": "Overdue task reminder",
+      "description": "Envoie un rappel pour les tâches échues."
+    }
+  ]
+}
+```
+
+- `file` est relatif au dossier contenant `flows.links.json`.
+- `buildCommand` (facultatif) s'exécute avant les poussées après approbation (par défaut `pnpm flows:build` dans `Power-Platform-Starter`).
+- `description` (facultatif) définit la description lors de **Create new flows...**.
 
 ## Ce que fait une poussée
 

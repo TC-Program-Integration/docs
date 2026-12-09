@@ -43,6 +43,10 @@ Updates also synchronize `<html lang>` (`"en-CA"` or `"fr-CA"`).
 
 When printing (`@media print`), dark mode and high-contrast overrides are automatically disabled so printed pages remain black text on white paper.
 
+![Dark theme with SettingsDialog open](../../../../../assets/power-kit/form-dark-settings.png)
+
+![High contrast theme with strong focus ring](../../../../../assets/power-kit/form-high-contrast.png)
+
 ## CSS design tokens (`ui/tokens.css`, `ui/motion/motion.css`)
 
 All kit components use `--pp-*` custom properties. Because your project bundles feature CSS after component CSS, overriding any token in your page's `page.css` restyles that page cleanly:

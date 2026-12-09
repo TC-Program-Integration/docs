@@ -43,6 +43,10 @@ Chaque changement met également à jour `<html lang>` (`"en-CA"` ou `"fr-CA"`).
 
 À l'impression (`@media print`), les thèmes sombre et à contraste élevé sont désactivés pour préserver la lisibilité sur papier.
 
+![Thème sombre avec SettingsDialog ouvert](../../../../../../assets/power-kit/form-dark-settings.png)
+
+![Mode contraste élevé avec anneau de focus renforcé](../../../../../../assets/power-kit/form-high-contrast.png)
+
 ## Jetons de design CSS (`ui/tokens.css`, `ui/motion/motion.css`)
 
 Surchargez les variables `--pp-*` dans le fichier `page.css` de votre fonctionnalité (chargé après le CSS des composants) :

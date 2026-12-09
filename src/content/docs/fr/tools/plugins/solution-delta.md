@@ -26,6 +26,20 @@ Espace de travail guidé en 4 étapes (**Choose folder → Check → Review → 
    - **Vues** : met à jour `savedquery.fetchxml` et `savedquery.layoutxml`.
 5. Poussez les éléments cochés : relit chaque enregistrement juste avant écriture, refuse les cibles gérées ou production, et publie uniquement les tables touchées (`PublishXmlRequest`).
 
+### Structure `pac` attendue
+
+Solution Delta détecte le dossier contenant `Other/Solution.xml` (jusqu'à 3 niveaux) et analyse les fichiers modifiés correspondant à :
+
+```text
+<racine-solution>/
+├── Other/Solution.xml
+└── Entities/
+    └── <nom_logique_table>/
+        ├── FormXml/
+        │   └── main/{<guid-formulaire>}.xml  # Formulaires système (systemform)
+        └── SavedQueries/{<guid-vue>}.xml     # Vues enregistrées (savedquery)
+```
+
 ### États des composants
 
 | État | Signification |

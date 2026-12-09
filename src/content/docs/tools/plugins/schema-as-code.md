@@ -7,7 +7,7 @@ title: "Schema as Code"
 - **Plugin repository:** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode)
 - **Download / package:** [`SchemaAsCode-v0.5.1.zip`](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) · NuGet ID `TCProgramIntegration.SchemaAsCode`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run schema-as-code`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
-- **Team guide context:** see [Define the schema](/docs/guide/4-build/define-the-schema/), [Schema DSL](/docs/tools/libraries/power-kit/schema-dsl/), and [`dist/schema.json`](/docs/guide/8-reference/project/configuration/#distschemajson).
+- **Schema contract & starter guide:** generate `dist/schema.json` with [Schema DSL (`@tc-program-integration/power-kit/schema-dsl`)](/docs/tools/libraries/power-kit/schema-dsl/) in any Node project, or see [Define the schema](/docs/guide/4-build/define-the-schema/) inside `Power-Platform-Starter`.
 
 ## Guided 4-step UI
 
@@ -27,6 +27,26 @@ Schema as Code uses a 4-step guided workflow (**Get schema → Check → Review 
 | *Invalid* | Problem in `dist/schema.json` itself | Fix schema source, rebuild, reload (`F5`) |
 
 To rename a column safely, add the new column with `"previously": "<old schema name>"` in `schema.json` — Schema as Code creates the new column while leaving the old one intact until you remove it after migrating data. Also automatically ignores `"searchable": true` on file/image columns since Dataverse enforces `IsValidForAdvancedFind = false` on them.
+
+### Input format (`dist/schema.json`)
+
+```json
+{
+  "format": "schema-as-code",
+  "formatVersion": 1,
+  "generatedBy": "contoso-app 1.0.0",
+  "project": { "key": "contoso", "id": "3f9a2c1e-7b4d-4e8a-9c6f-2d1e0b5a8c74" },
+  "publisher": { "uniqueName": "contosopublisher", "prefix": "contoso", "optionPrefix": 12345 },
+  "solution": { "uniqueName": "contoso_schema", "display": { "1033": "Contoso", "1036": "Contoso" } },
+  "languages": [1033, 1036],
+  "existing": { "tables": [{ "logicalName": "contact", "primaryId": "contactid", "entitySetName": "contacts" }], "choices": [] },
+  "choices": [],
+  "tables": [{ "schemaName": "contoso_CallbackRequest", "logicalName": "contoso_callbackrequest", "entitySetName": "contoso_callbackrequests", "ownership": "user", "columns": [] }],
+  "relationships": []
+}
+```
+
+Use [`@tc-program-integration/power-kit/schema-dsl`](/docs/tools/libraries/power-kit/schema-dsl/) (`validate()` + `serialize()`) to generate compliant `dist/schema.json` files without hand-writing JSON.
 
 ## Apply sequence
 

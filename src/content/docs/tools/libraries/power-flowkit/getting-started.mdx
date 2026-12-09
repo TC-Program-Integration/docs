@@ -4,21 +4,26 @@ sidebar:
   label: "Install & quickstart"
 ---
 
-> **For:** installing `power-flowkit`, writing a standalone Power Automate flow in Python, validating it locally, and generating both `flow.json` and a Dataverse solution `.zip`.
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+> **For:** installing `power-flowkit` in any standalone Python 3.10+ project, writing a checked cloud flow, and building a deployable `flow.json` + Dataverse solution `.zip`.
 
 ## 1. Install
 
 Requires **Python `>=3.10`**. Because `power-flowkit` uses only the Python standard library, no extra runtime dependencies are installed:
 
-```powershell
-uv add power-flowkit
-```
-
-Or with standard `pip`:
-
-```powershell
-pip install power-flowkit
-```
+<Tabs syncKey="py-pkg">
+  <TabItem label="uv">
+    ```bash
+    uv add power-flowkit
+    ```
+  </TabItem>
+  <TabItem label="pip">
+    ```bash
+    pip install power-flowkit
+    ```
+  </TabItem>
+</Tabs>
 
 You always import from `flowkit`:
 
@@ -31,13 +36,10 @@ from flowkit import Flow, chain, dataverse, recurrence
 Create a Python module defining `flow = Flow(...)`. Action helpers return plain Power Automate definition dictionaries, while `chain({...})` automatically sets `"runAfter"` sequentially (preserving explicit handlers such as `catch()`):
 
 ```python
-from pathlib import Path
 from flowkit import (
     Flow,
-    Solution,
     catch,
     chain,
-    check,
     condition,
     dataverse,
     foreach,
@@ -121,19 +123,56 @@ solution = Solution(
     flows=[flow],
 )
 
-zip_path = solution.build(Path("flows/out"))
+zip_path = solution.build(Path("out"))
 print(f"Built {zip_path}")
 ```
 
-`Solution.build(Path("flows/out"))` emits:
+Run it from your terminal:
+
+<Tabs syncKey="shell">
+  <TabItem label="bash / zsh">
+    ```bash
+    uv run python build.py
+    ```
+  </TabItem>
+  <TabItem label="PowerShell">
+    ```powershell
+    uv run python build.py
+    ```
+  </TabItem>
+</Tabs>
+
+Don't know your Dataverse `publisher` unique name, `prefix`, or `option_prefix`? See [Finding your publisher details in FAQ & troubleshooting](/docs/tools/libraries/power-flowkit/faq-and-troubleshooting/#finding-your-publisher-unique-name-prefix-and-option-prefix).
+
+`Solution.build(Path("out"))` emits:
 
 | Artifact | Purpose |
 |---|---|
-| `flows/out/OverdueTasks/flow.json` | Standalone Power Automate workflow JSON pushed to existing flows via [Flows as Code](/docs/tools/plugins/flows-as-code/) |
-| `flows/out/flows.json` | Machine-readable index (`key`, `name`, `nameFr`, deterministic `workflowId`, and `solutions` list) |
-| `flows/out/ContosoTasks_1_0_0_0.zip` | Unmanaged Dataverse solution package containing `[Content_Types].xml`, `solution.xml`, `customizations.xml`, `Workflows/*.json`, and any declared `environmentvariabledefinitions/*` |
+| `out/OverdueTasks/flow.json` | Standalone Power Automate workflow JSON pushed to existing flows via [Flows as Code](/docs/tools/plugins/flows-as-code/) |
+| `out/flows.json` | Machine-readable index (`key`, `name`, `nameFr`, deterministic `workflowId`, and `solutions` list) |
+| `out/ContosoTasks_1_0_0_0.zip` | Unmanaged Dataverse solution package containing `[Content_Types].xml`, `solution.xml`, `customizations.xml`, `Workflows/*.json`, and any declared `environmentvariabledefinitions/*` |
 
-## 4. Deploy to Dataverse
+## 4. Deploy to Dataverse (with or without XrmToolBox)
 
-- **First deployment**: import the generated `.zip` via **Power Apps > Solutions > Import solution** (or use `Flows as Code`'s create flow workflow for new solution flows), bind your Dataverse / Outlook connection references once, and turn the flow on.
-- **Everyday code changes**: push updated `flows/out/<Key>/flow.json` files directly to dev/test with [`xtb run flows-as-code push`](/docs/tools/plugins/flows-as-code/) without waiting for full solution imports. When you change a flow that already exists, either keep its deterministic `workflow_id` or set `connection_references={...}` so existing Dataverse bindings stay intact.
+<Tabs>
+  <TabItem label="Power Apps Maker Portal">
+    1. Open [make.powerapps.com](https://make.powerapps.com) and select your target dev/test environment.
+    2. Go to **Solutions > Import solution > Browse** and upload `out/ContosoTasks_1_0_0_0.zip`.
+    3. When prompted, bind each generated connection reference (`contoso_OverdueTasksDataverse`, `contoso_OverdueTasksOutlook`, etc.) and turn the flow on.
+  </TabItem>
+  <TabItem label="Power Platform CLI (pac)">
+    ```bash
+    pac auth select --name dev
+    pac solution import --path out/ContosoTasks_1_0_0_0.zip --activate-plugins
+    ```
+  </TabItem>
+  <TabItem label="Flows as Code (fast dev iteration)">
+    For everyday code edits without waiting for full solution imports, push `out/<Key>/flow.json` directly to dev/test:
+
+    ```bash
+    xtb run flows-as-code -c MyDevOrg -- push --folder . --solution ContosoTasks
+    ```
+
+    See [Flows as Code](/docs/tools/plugins/flows-as-code/).
+  </TabItem>
+</Tabs>

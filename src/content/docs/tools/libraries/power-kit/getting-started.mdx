@@ -1,0 +1,240 @@
+---
+title: "Install & bundler setup"
+sidebar:
+  label: "Install & setup"
+---
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+> **For:** adding `@tc-program-integration/power-kit` (`v2.5.1+`) to any TypeScript / React / Vite / esbuild project without needing `Power-Platform-Starter` or custom bundler aliases.
+
+## 1. Install only what you use
+
+`@tc-program-integration/power-kit` targets **Node.js `>=24 <25`**. All React, chart, calendar, and `Xrm` type peer dependencies are marked **optional**, so non-UI consumers never need React or Chart.js:
+
+<Tabs syncKey="js-pkg">
+  <TabItem label="pnpm — Full UI + Dataverse">
+    ```bash
+    pnpm add @tc-program-integration/power-kit react react-dom
+    pnpm add -D typescript esbuild @types/react @types/react-dom @types/xrm
+    # Optional heavy peers — install only on projects using <Chart /> or <SchedulerCalendar />:
+    pnpm add chart.js react-big-calendar
+    pnpm add -D @types/react-big-calendar
+    ```
+  </TabItem>
+  <TabItem label="npm — Full UI + Dataverse">
+    ```bash
+    npm install @tc-program-integration/power-kit react react-dom
+    npm install -D typescript esbuild @types/react @types/react-dom @types/xrm
+    ```
+  </TabItem>
+  <TabItem label="pnpm / npm — Core API or Schema DSL only">
+    ```bash
+    pnpm add @tc-program-integration/power-kit
+    pnpm add -D typescript esbuild @types/xrm
+    # Or with npm: npm install @tc-program-integration/power-kit
+    ```
+  </TabItem>
+</Tabs>
+
+## 2. Configure `tsconfig.json` (zero aliases needed in `v2.5.1+`)
+
+Use `"moduleResolution": "Bundler"` and `"jsx": "react-jsx"`. Starting in **`v2.5.1`**, `@tc-program-integration/power-kit/ui` resolves `@core` internally via relative imports, so direct sub-path imports work with **no custom `paths` or bundler alias configuration**:
+
+```ts
+import { createThen, openRecordDialog } from "@tc-program-integration/power-kit/core";
+import { Field, Page, SaveBar } from "@tc-program-integration/power-kit/ui";
+import { defineSchema, table } from "@tc-program-integration/power-kit/schema-dsl";
+```
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["DOM", "ES2022"],
+    "types": ["xrm"],
+    "strict": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "schema/**/*.ts"]
+}
+```
+
+<details>
+<summary>Optional: short aliases (`@core`, `@ui`, `@schema-dsl`) or upgrading from `v2.5.0`</summary>
+
+Projects generated from [`Power-Platform-Starter`](https://github.com/TC-Program-Integration/Power-Platform-Starter) (or running `v2.5.0`) map short aliases in `tsconfig.json` (`paths`) and bundler config (`resolve.alias` / `esbuild` `alias`) pointing `@core`, `@ui`, and `@schema-dsl` into `node_modules/@tc-program-integration/power-kit/{core,ui,schema-dsl}`. In `v2.5.1+`, short aliases remain optional convenience shortcuts rather than a requirement.
+
+</details>
+
+## 3. Configure your bundler
+
+Dataverse web resources are flat named files with no dynamic ES module chunk loading. Bundle each command script (`globalName` + `iife`) and each React page (`iife` + CSS) directly:
+
+<Tabs>
+  <TabItem label="esbuild (`build.mjs`)">
+    ```js
+    import esbuild from "esbuild";
+
+    // React dialog / full page + sibling CSS bundle
+    await esbuild.build({
+      entryPoints: ["src/page/index.tsx"],
+      bundle: true,
+      format: "iife",
+      target: "es2020",
+      jsx: "automatic",
+      minify: true,
+      define: { "process.env.NODE_ENV": JSON.stringify("production") },
+      outfile: "dist/contoso_callback_page.js",
+    });
+
+    // Plain TypeScript command-bar library (exposes window.ContosoCallback)
+    await esbuild.build({
+      entryPoints: ["src/command/index.ts"],
+      bundle: true,
+      format: "iife",
+      globalName: "ContosoCallback",
+      target: "es2020",
+      minify: true,
+      outfile: "dist/contoso_callback_command.js",
+    });
+    ```
+  </TabItem>
+  <TabItem label="Vite / Vitest (`vite.config.ts`)">
+    ```ts
+    import { defineConfig } from "vite";
+
+    export default defineConfig({
+      build: {
+        rollupOptions: {
+          input: "src/page/index.tsx",
+          output: { format: "iife", entryFileNames: "contoso_callback_page.js" },
+        },
+      },
+    });
+    ```
+  </TabItem>
+</Tabs>
+
+When a page imports its own stylesheet (`import "./page.css"`) **after** importing from `@tc-program-integration/power-kit/ui`, `esbuild` writes a single `dist/contoso_callback_page.css` placing component CSS ahead of your custom overrides in cascade order. Enable minification in production builds (`chart.js` adds ~0.4 MB unminified; `SchedulerCalendar` adds ~256 KB minified / ~79 KB gzipped only on pages that import it).
+
+## 4. First HTML & React page
+
+Every UI page mounts into `#root` via [`mountPage()`](/docs/tools/libraries/power-kit/ui-forms-and-layout/#layout-and-page-entry). Always call `bar.ready()` inside `useEffect` once initial data finishes loading so the Save button becomes interactive:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Include ClientGlobalContext.js.aspx only for full-page navigation web resources -->
+    <!-- <script src="../ClientGlobalContext.js.aspx"></script> -->
+    <link rel="stylesheet" href="contoso_callback_page.css" />
+    <script src="contoso_callback_page.js" defer></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+```
+
+```tsx
+import { useEffect, useState } from "react";
+import { createThen, errorMessage, readSourceRecord } from "@tc-program-integration/power-kit/core";
+import {
+  Field,
+  FormContext,
+  LanguageSwitch,
+  mountPage,
+  Page,
+  SaveBar,
+  checkRequired,
+  emptyValue,
+  focusField,
+  text,
+  useSaveBar,
+  useUiStrings,
+  type FieldValue,
+} from "@tc-program-integration/power-kit/ui";
+
+const fieldSpecs = {
+  topic: text({ id: "topic", label: { en: "Topic", fr: "Sujet" }, required: true, maxLength: 200 }),
+  notes: text({ id: "notes", label: { en: "Notes", fr: "Notes" }, rows: 4 }),
+};
+
+function CallbackPage() {
+  const strings = useUiStrings();
+  const [values, setValues] = useState<Record<string, FieldValue>>({
+    topic: emptyValue(fieldSpecs.topic),
+    notes: emptyValue(fieldSpecs.notes),
+  });
+  const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
+
+  const bar = useSaveBar(async () => {
+    const check = checkRequired(fieldSpecs, values, () => true, strings);
+    if (check.first) {
+      setErrors(check.errors);
+      focusField(fieldSpecs[check.first]);
+      return false;
+    }
+    try {
+      const source = readSourceRecord();
+      await createThen("contoso_callback", { contoso_topic: String(values.topic).trim() }, async () => {
+        if (source.id) {
+          // Optional follow-up writes against `source.id`
+        }
+      });
+      return { message: { en: "Callback created.", fr: "Rappel créé." } };
+    } catch (error) {
+      throw new Error(errorMessage(error));
+    }
+  });
+
+  const { ready } = bar;
+  useEffect(() => {
+    ready();
+  }, [ready]);
+
+  return (
+    <FormContext.Provider
+      value={{
+        specs: fieldSpecs,
+        values,
+        errors,
+        options: {},
+        locked: {},
+        isVisible: () => true,
+        change: (name, value) => {
+          setValues((prev) => ({ ...prev, [name]: value }));
+          setErrors((prev) => ({ ...prev, [name]: undefined }));
+        },
+      }}
+    >
+      <Page title={{ en: "Log callback", fr: "Enregistrer un rappel" }} titleActions={<LanguageSwitch />}>
+        <Field name="topic" />
+        <Field name="notes" />
+        <SaveBar bar={bar} />
+      </Page>
+    </FormContext.Provider>
+  );
+}
+
+mountPage(<CallbackPage />);
+```
+
+## 5. Using `/core` or `/schema-dsl` alone
+
+- **`/core` alone (no React)**: Use `@tc-program-integration/power-kit/core` directly in model-driven form scripts or ribbon commands for `createThen()`, `executeBatch()`, `openRecordDialog()`, `odataString()`, and `Metadata` caching. See [Recipe 1 in Recipes](/docs/tools/libraries/power-kit/recipes/#recipe-1-standalone-core-command-script-zero-react).
+- **`/schema-dsl` alone (no React, no `Xrm`)**: Import `@tc-program-integration/power-kit/schema-dsl` in Node.js (`node --experimental-strip-types schema.ts` on Node 24) to validate your Dataverse data model and generate `dist/schema.json`. See [Schema DSL](/docs/tools/libraries/power-kit/schema-dsl/).
+
+## 6. Deploying built web resources (without or with XrmToolBox)
+
+1. **Power Apps Maker portal (no extra tools required)**: Open **make.powerapps.com > Solutions > + New > More > Web resource**, upload `contoso_callback_page.html`, `contoso_callback_page.js`, `contoso_callback_page.css`, and `contoso_callback_command.js`, matching the relative filenames in `<link>`/`<script>` tags, then click **Publish**.
+2. **XrmToolBox automation**: Link built files via [`webresources.links.xml`](/docs/tools/plugins/web-resources-manager/#links-file-format-webresourceslinksxml) and run `xtb run webresources-manager -- push`.

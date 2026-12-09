@@ -1,0 +1,83 @@
+---
+title: "Interactive UI showcase & gallery"
+sidebar:
+  label: "Showcase & gallery"
+---
+
+import { Image } from "astro:assets";
+import PlaygroundFrame from "../../../../../components/PlaygroundFrame.astro";
+import chartsDark from "../../../../../assets/power-kit/charts-dark.png";
+import chartsLight from "../../../../../assets/power-kit/charts-light.png";
+import dialogsModal from "../../../../../assets/power-kit/dialogs-modal.png";
+import formDarkSettings from "../../../../../assets/power-kit/form-dark-settings.png";
+import formHighContrast from "../../../../../assets/power-kit/form-high-contrast.png";
+import formLight from "../../../../../assets/power-kit/form-light.png";
+import schedulerCalendar from "../../../../../assets/power-kit/scheduler-calendar.png";
+import schedulerTeamgrid from "../../../../../assets/power-kit/scheduler-teamgrid.png";
+import tableDesktop from "../../../../../assets/power-kit/table-desktop.png";
+import tableMobileCards from "../../../../../assets/power-kit/table-mobile-cards.png";
+
+> **For:** evaluating `@tc-program-integration/power-kit/ui` visually and interactively across screen widths, Light/Dark/High-Contrast themes, Strong Focus, and English/French runtime switching.
+
+## Live interactive playground
+
+Switch viewports (**Mobile 390px** collapses `DataTable` into stacked cards and slides `Modal` / `ConfirmDialog` into mobile bottom sheets), toggle **Dark** / **High Contrast** / **Strong Focus**, click the gear icon to inspect `<SettingsDialog />`, or explore **DataTable & Lists**, **Charts**, **Dialogs & Icons**, and **Scheduler**:
+
+<PlaygroundFrame lang="en" />
+
+## Visual gallery
+
+### Forms, themes & accessibility modes
+
+<div class="pk-gallery-grid">
+  <figure class="pk-gallery-card">
+    <Image src={formLight} alt="Form layout, badges, alerts, checkboxes, and SaveBar in Light theme" />
+    <figcaption><strong>Light theme (default):</strong> two-column <code>Row</code>, required validation hints, checkboxes, badges, and <code>SaveBar</code>.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={formDarkSettings} alt="Dark theme with SettingsDialog open showing language, theme, motion, and contrast controls" />
+    <figcaption><strong>Dark theme & SettingsDialog:</strong> live language, theme, reduced-motion, contrast, and strong focus toggles.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={formHighContrast} alt="High contrast mode with strong keyboard focus ring on an input field" />
+    <figcaption><strong>High contrast & strong focus:</strong> WCAG-aligned black/white surfaces with halo keyboard outline.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={dialogsModal} alt="Accessible Modal dialog trapping focus above icon catalog" />
+    <figcaption><strong>Modal & 24 SVG icons:</strong> Escape/backdrop dismissal, focus restoration, and mobile bottom-sheet morphing.</figcaption>
+  </figure>
+</div>
+
+### Responsive `DataTable` & `Chart` themes
+
+<div class="pk-gallery-grid">
+  <figure class="pk-gallery-card">
+    <Image src={tableDesktop} alt="Sortable, selectable DataTable with ItemList and Pagination on desktop" />
+    <figcaption><strong>Desktop DataTable + ItemList:</strong> sortable headers, multi-select checkboxes, pagination, and description list.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={tableMobileCards} alt="DataTable automatically transformed into stacked mobile cards at 390px width" />
+    <figcaption><strong>Mobile (390px) DataTable cards:</strong> rows convert automatically into labeled cards below <code>720px</code>.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={chartsLight} alt="Chart.js bar charts in Light theme using --pp-chart tokens" />
+    <figcaption><strong>Charts (Light):</strong> <code>countBy</code> & <code>sumBy</code> Chart.js series with hidden screen-reader table.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={chartsDark} alt="Chart.js bar charts in Dark theme automatically adapting token palette" />
+    <figcaption><strong>Charts (Dark):</strong> chart series and gridlines adapt via <code>--pp-chart-*</code> custom properties.</figcaption>
+  </figure>
+</div>
+
+### Scheduling suite (`SchedulerCalendar` & `TeamGrid`)
+
+<div class="pk-gallery-grid">
+  <figure class="pk-gallery-card">
+    <Image src={schedulerCalendar} alt="Month view SchedulerCalendar with travel bands, pending state, and Legend" />
+    <figcaption><strong>SchedulerCalendar:</strong> timezone-safe <code>YYYY-MM-DD</code> month/week/day calendar with travel bands and keyboard drag/resize.</figcaption>
+  </figure>
+  <figure class="pk-gallery-card">
+    <Image src={schedulerTeamgrid} alt="TeamGrid person-by-day horizontal timeline with backlog items and utilization bars" />
+    <figcaption><strong>TeamGrid + BacklogList:</strong> multi-week person timeline with capacity meters, team holidays, and HTML5 drag-and-drop backlog.</figcaption>
+  </figure>
+</div>
