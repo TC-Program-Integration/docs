@@ -110,6 +110,11 @@ recognizes. Before, it was a text field and a typed level such as "Level D" was 
 template with text in it still works if the text is one of those labels; any other text leaves the level empty and
 adds the issue line. Keep the drop-down and `WORD_QUALIFICATION_LEVELS` the same.
 
+The French template, "Formulaire de renseignements généraux sur le FSTD.docx" in the same folder, has the same
+controls and tags (the flow reads the tag, so the language of the text does not matter); its drop-down offers the
+French labels ("Simulateur de vol complet (FFS), niveau A" to "Dispositif d'entraînement au vol (FTD), IPC"), which
+`WORD_QUALIFICATION_LEVELS` maps too. A change to one template's controls must be made in the other.
+
 ## Dynamic values
 
 The flow reads these environment variables (declared in `Flow(environment_variables=...)`): the shared mailbox (the

@@ -103,6 +103,8 @@ Les balises v1 qui n'ont aucune réponse correspondante en v2 ne sont pas lues :
 
 Le modèle Word (le formulaire de renseignements généraux sur le FSTD) ne se trouve pas dans ce dépôt ; ses balises de contrôles de contenu forment le contrat ci-dessus. Le modèle est « FSTD General information form.docx », dans Templates > Powerapps Logic Files du site du NSEP (le flux du profil de qualification remplit un autre fichier, « FSTD Template.docx »). Depuis le 2026-12-09, son contrôle « Qualification Level » est une liste déroulante qui offre exactement les libellés anglais de `WORD_QUALIFICATION_LEVELS` (de « Full flight simulator (FFS), Level A » à « Flight training device (FTD), IPC », 13 niveaux) : ce que l'exploitant choisit est ce que le flux reconnaît. Avant, c'était un champ de texte, et un niveau tapé comme « Level D » n'était pas reconnu. Une copie d'un ancien modèle où le texte est l'un de ces libellés fonctionne encore; tout autre texte laisse le niveau vide et ajoute la ligne de problème. Garder la liste déroulante et `WORD_QUALIFICATION_LEVELS` identiques.
 
+Le modèle français, « Formulaire de renseignements généraux sur le FSTD.docx », dans le même dossier, a les mêmes contrôles et les mêmes balises (le flux lit la balise, la langue du texte n'importe donc pas); sa liste déroulante offre les libellés français (de « Simulateur de vol complet (FFS), niveau A » à « Dispositif d'entraînement au vol (FTD), IPC »), que `WORD_QUALIFICATION_LEVELS` associe aussi. Un changement aux contrôles d'un modèle doit être fait dans l'autre.
+
 ## Valeurs dynamiques
 
 Le flux lit ces variables d'environnement (déclarées dans `Flow(environment_variables=...)`) : la boîte aux lettres partagée (la boîte aux lettres du
