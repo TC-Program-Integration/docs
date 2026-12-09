@@ -112,7 +112,7 @@ Raison du statut : **Actif** (intégré), **Proposé** (la réception crée un n
 | `nopspi_manufacturer` | texte | | Fabricant du FSTD |
 | `nopspi_manufacturerserial` | texte | | Identifiant ou numéro de série du fabricant |
 | `nopspi_tcdesignator` | texte | | Indicatif de Transports Canada |
-| `nopspi_qualificationlevel` | choix Niveau de qualification | | Niveau A à D, Niveau 2 à 7 |
+| `nopspi_qualificationlevel` | choix Niveau de qualification | | Niveau A à D, Niveau 1 à 7, MCC, IPC |
 | `nopspi_qualificationbasisid` | recherche vers base de qualification | | Norme en vertu de laquelle l'appareil est qualifié |
 | `nopspi_naaqualificationlevel` | texte | | Niveau attribué par l'autorité d'un autre pays |
 | `nopspi_initialapprovaldate` | date seule | | Jour de la première approbation |
@@ -657,7 +657,7 @@ sont remplies, et que les positions des choix sont uniques au sein d'une questio
 | Choix | Options (valeur) |
 | --- | --- |
 | `nopspi_requesttype` Type de demande | Nouveau simulateur (897630000), Périodique (897630001), Modification (897630002), Suspension volontaire (897630003), Rétablissement (897630004), Mise à niveau (897630005), Relocalisation (897630006) |
-| `nopspi_qualificationlevel` Niveau de qualification | Niveau A, B, C, D (897630000-897630003), Niveau 2 à 7 (897630004-897630009) |
+| `nopspi_qualificationlevel` Niveau de qualification | Niveau A, B, C, D (897630000-897630003), Niveau 2 à 7 (897630004-897630009), Niveau 1, MCC, IPC (897630010-897630012) |
 | `nopspi_evaluationresult` Résultat d'évaluation | Qualifié (897630000), Qualifié avec restrictions (897630001), Non qualifié (897630002) |
 | `nopspi_scheduleflag` Indicateur d'horaire | Chevauchement (897630000), Conflit avec des vacances ou un jour férié (897630001), Fin de semaine (897630002), Jour férié (897630003) |
 | `nopspi_flagpolicy` Politique d'indicateur | Autoriser (897630000), Avertir (897630001), Bloquer (897630002) |

@@ -204,7 +204,9 @@ file are internal and stay out of the repository.
 1. **Build the source.** `uv run python flows/qps.py source --docx <TP 9685 Word file> --lead <lead's QPS workbook>
    --edition 3 --tables all --decisions <filled review workbook> --titles <proposed titles>` writes the XML and its
    review workbook. The lead's last reviewed workbook alone is enough to rebuild a reviewed source: a kept title is
-   the title it showed, a changed one is his. `--titles` only fills titles no workbook has decided yet.
+   the title it showed, a changed one is his. `--titles` only fills titles no workbook has decided yet. `--levels
+   <the lead's table levels workbook>` gives each table its proper levels (B2B: B; C3E and D3B: Level 4 with PT, ST,
+   MT as marks) and corrects titles that name another table; a requirement with none of its table's levels gets them.
 2. **Build the package.**
 
    ```text

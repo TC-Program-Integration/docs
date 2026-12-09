@@ -159,7 +159,7 @@ Chaque type d'aéronef v1 pointe vers son type OACI (`nopspi_icaotypeid`). La co
 
 Les exigences des QPS viennent de la source structurée des QPS, pas d'acc : le XML que `flows/qps.py source` écrit à partir du fichier Word du TP, avec les décisions du responsable du PNES appliquées (`notes/lead-tp9685-material.md`). La source et le fichier Word sont internes et restent hors du dépôt.
 
-1. **Construire la source.** `uv run python flows/qps.py source --docx <fichier Word du TP 9685> --lead <classeur QPS du responsable> --edition 3 --tables all --decisions <classeur de révision rempli> --titles <titres proposés>` écrit le XML et son classeur de révision. Le dernier classeur révisé par le responsable suffit à reconstruire une source révisée : un titre gardé est celui qu'il montrait, un titre changé est le sien. `--titles` ne remplit que les titres qu'aucun classeur n'a encore tranchés.
+1. **Construire la source.** `uv run python flows/qps.py source --docx <fichier Word du TP 9685> --lead <classeur QPS du responsable> --edition 3 --tables all --decisions <classeur de révision rempli> --titles <titres proposés>` écrit le XML et son classeur de révision. Le dernier classeur révisé par le responsable suffit à reconstruire une source révisée : un titre gardé est celui qu'il montrait, un titre changé est le sien. `--titles` ne remplit que les titres qu'aucun classeur n'a encore tranchés. `--levels <classeur des niveaux des tableaux du responsable>` donne à chaque tableau ses niveaux (B2B : B; C3E et D3B : niveau 4, avec PT, ST, MT comme marques) et corrige les titres qui nomment un autre tableau; une exigence sans aucun des niveaux de son tableau les reçoit.
 2. **Construire le paquet.**
 
    ```text
