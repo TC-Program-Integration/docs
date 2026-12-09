@@ -215,7 +215,7 @@ font partie.
 Un élément d'un tableau des QPS du TP 9685 : une section, un en-tête, une exigence ou un essai objectif, tiré de la
 source structurée des QPS (`flows/qps.py source`, révisée par le responsable du PNES). Les éléments forment un arbre
 (`nopspi_parentid`), à la manière du XML de Justice Laws des règlements. Chargés avec `pnpm migrate --step qps`
-([migration](/docs/fr/nsep/operations/migration/)) ; en lecture seule dans l'application. Appartient à l'organisation.
+([migration](/docs/fr/internal/nsep/operations/migration/)) ; en lecture seule dans l'application. Appartient à l'organisation.
 
 | Colonne | Type | Obligatoire | Signification |
 | --- | --- | --- | --- |
@@ -374,7 +374,7 @@ Relations : ses éléments d'examen du QTG sont ses enfants (la liste de la rév
 
 Un essai objectif des QPS vérifié lors de la révision d'une soumission QTG. Le bouton **Créer la liste d'examen** de
 la soumission en ajoute un par essai de son appendice au niveau de son simulateur
-([révision du QTG](/docs/fr/nsep/lifecycle/qtg-review/)) ; ensemble, ils forment la matrice de conformité de la
+([révision du QTG](/docs/fr/internal/nsep/lifecycle/qtg-review/)) ; ensemble, ils forment la matrice de conformité de la
 révision. Appartient à l'utilisateur.
 
 | Colonne | Type | Obligatoire | Signification |

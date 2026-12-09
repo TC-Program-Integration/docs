@@ -213,7 +213,7 @@ Relationships: simulators point to it; QPS requirements point to the TP 9685 edi
 One item of a TP 9685 QPS table: a section, a heading, a requirement or an objective test, from the structured QPS
 source (`flows/qps.py source`, reviewed by the NSEP lead). The items form a tree (`nopspi_parentid`), in the manner
 of the Justice Laws XML of the regulations. Loaded with `pnpm migrate --step qps`
-([migration](/docs/nsep/operations/migration/)); read only in the app. Organization owned.
+([migration](/docs/internal/nsep/operations/migration/)); read only in the app. Organization owned.
 
 | Column                 | Type                                  | Required | Meaning                                                                           |
 | ---------------------- | ------------------------------------- | -------- | --------------------------------------------------------------------------------- |
@@ -370,7 +370,7 @@ Relationships: its QTG review items are its children (the checklist of the revie
 ## QTG review item (`nopspi_qtgreviewitem`)
 
 One QPS objective test checked in the review of a QTG submission. The **Build review checklist** button of the
-submission adds one per test of its appendix at its simulator's level ([QTG review](/docs/nsep/lifecycle/qtg-review/));
+submission adds one per test of its appendix at its simulator's level ([QTG review](/docs/internal/nsep/lifecycle/qtg-review/));
 together they are the compliance matrix of the review. User owned.
 
 | Column                  | Type                                   | Required | Meaning                                                                    |
