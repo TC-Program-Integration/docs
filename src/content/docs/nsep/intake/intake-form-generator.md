@@ -122,7 +122,7 @@ The **Form file** column and the other columns are on the form's main page of th
 
 - The approved form (**NSEP Letter of Intent / Lettre d'intention du NSEP**) is loaded in dev, with 7 pages, 34 questions,
   35 options and 7 routes. On 2026-12-09 the level question (16) got three options, FTD Level 1, MCC and IPC
-  (38 options), and version 18 of the file was generated.
+  (38 options), and version 18 of the file was generated, imported (GC Forms version 21), published and verified.
 - The generation ran on 2026-11-18: version 1 is generated, with 34 elements and the start, review and end groups.
 - The NSEP app shows **Intake forms** in its navigation, and the main form shows the file and the status columns. Both
   were published on 2026-11-18.
