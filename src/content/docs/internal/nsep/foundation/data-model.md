@@ -317,6 +317,8 @@ Status Reason (design section 3), set by the request-status and qtg-review flows
 | `nopspi_sladocument`               | file                                           |             | The signed agreement                                                                                             |
 | `nopspi_refunddue`                 | yes/no                                         |             | 50% refund owed after five QTG reviews                                                                           |
 | `nopspi_paymentconfirmedon`        | date only                                      |             | Day the payment was confirmed                                                                                    |
+| `nopspi_receiptnumber`             | text 50                                        |             | The payment's receipt number, as finance gives it; set by NSEP staff                                             |
+| `nopspi_invoicetype`               | choice (local)                                 |             | What the invoice is for: Application fee (897630000), Cost recovery (897630001), Refund (897630002)              |
 | `nopspi_rejectionreason`           | choice (local)                                 |             | QTG reviews exhausted (897630000), Inspection not successful (897630001), Other (897630002)                      |
 | `nopspi_intakeissues`              | multiple lines 10,000                          |             | Written by intake: one line per failed check (design section 4); read by the lead; empty when every check passed |
 | `nopspi_requestedevaluationdate`   | date only                                      |             | Day the operator asks for                                                                                        |
@@ -334,6 +336,8 @@ Status Reason (design section 3), set by the request-status and qtg-review flows
 | `nopspi_evaluationroute`           | choice (local)                                 |             | Canada, Foreign, BASA SIP: picks the documents the emails ask for; empty is Canada                              |
 | `nopspi_deviceuse`                 | choice (local)                                 |             | Approved training program, Dry lease only, Other purposes (cost recovered)                                       |
 | `nopspi_qtgcommitment`             | choice (local)                                 |             | Where the QTG tests are run: Factory (45 days before) or On site (30 days before)                                |
+| `nopspi_qtgpresentation`           | choice (local)                                 |             | How the QTG tests are presented: Manual tests, Automatic tests                                                   |
+| `nopspi_costrecoverycontact`       | multiple lines 2,000                           |             | Foreign evaluation: who signs and pays the Cost Recovery Form (company, name, position, address, email, phone)   |
 | `nopspi_amcrequested`              | multiple lines 4,000                           |             | The alternate means of compliance the operator asks for                                                          |
 | `nopspi_airportscenes`             | multiple lines 4,000                           |             | BASA SIP: the Canadian airport scenes the device will use                                                        |
 | `nopspi_canadiancompanies`         | multiple lines 4,000                           |             | BASA SIP: the Canadian companies that will use the device                                                        |
@@ -408,7 +412,7 @@ from the Key Vault secret's tags and the results of its runs; it never stores a 
 | `nopspi_lastcheckedon`             | date and time, user local |          | Last empty run: a run that found no new submission for the form, without error                                                                                                                                                                                 |
 | `nopspi_lasterror`                 | multiple lines 2,000      |          | The error of the last failed run; no answer or personal data                                                                                                                                                                                                   |
 | `nopspi_lasterroron`               | date and time, user local |          | When the last error was set                                                                                                                                                                                                                                    |
-| `nopspi_documentelements`          | multiple lines 2,000      |          | JSON map of the form's file elements: element id to document kind (`Qtg`, `ModificationSheet`, `SlaAgreement`, `Other`). A file from an element not listed is `Other`. An invalid map is ignored, with a warning in the run summary, and every file is `Other` |
+| `nopspi_documentelements`          | multiple lines 2,000      |          | JSON map of the form's file elements: element id to document kind (`Qtg`, `ModificationSheet`, `SlaAgreement`, `Other`, `CostRecoveryForm`). A file from an element not listed is `Other`. An invalid map is ignored, with a warning in the run summary, and every file is `Other` |
 
 ## GC Forms submission (`nopspi_gcformssubmission`)
 
@@ -483,7 +487,7 @@ the lead, and the requester is asked to send the file again.
 | `nopspi_requestid`      | lookup to request, parental                           |          | The request the document came with; deleting the request deletes its documents |
 | `nopspi_submissionid`   | lookup to GC Forms submission                         |          | The submission it came from; kept when the submission is cleaned up            |
 | `nopspi_attachmentid`   | text 100                                              |          | The GC Forms attachment id; empty for a file from email                        |
-| `nopspi_kind`           | choice: QTG, Modification sheet, SLA agreement, Other | yes      | The GC Forms element the file came from                                        |
+| `nopspi_kind`           | choice: QTG, Modification sheet, SLA agreement, Other, Signed Cost Recovery Form | yes      | The GC Forms element the file came from                                        |
 | `nopspi_file`           | file, up to 32 MB, not searchable                     |          | The file itself; empty when the file was quarantined                           |
 | `nopspi_md5`            | text 32                                               |          | MD5 of the file as GC Forms sent it; the Function checks the file against it   |
 | `nopspi_sizebytes`      | whole number 0-2,147,483,647                          |          | Size of the file in bytes                                                      |
@@ -636,7 +640,7 @@ owned, so the team edits the same rows. The intake flow reads a question by its 
 | --- | --- | --- |
 | Intake form | one form (its titles, texts, status, generated file) | `nopspi_status` (Draft, Generation requested, Generated, Verification requested, Verified in GC Forms, Does not match GC Forms, Failed); `nopspi_lastelementid` (the highest element id given, so no id is reused); `nopspi_generatedfile`; `nopspi_privacyen` and `nopspi_privacyfr` (the privacy statement, required to generate) |
 | Intake page | a page, in order | `nopspi_groupid`: the page's id in the GC Forms file, set once; `nopspi_nextpageid`: the default next page; `nopspi_goestoreview` on the last page |
-| Intake question | a question on one page | `nopspi_kind` (short, long, radio, drop-down, number, date, file); `nopspi_required`; `nopspi_answernumber` (1 to 32 for the Letter of Intent); `nopspi_elementid`: the GC Forms element id, set once and never reused |
+| Intake question | a question on one page | `nopspi_kind` (short, long, radio, drop-down, number, date, file); `nopspi_required`; `nopspi_answernumber` (1 to 32 for the Letter of Intent); `nopspi_elementid`: the GC Forms element id, set once and never reused; `nopspi_maxlength`: the character limit of a short or long answer (digits for a number), which GC Forms enforces and the help states; `nopspi_format`: Email address or Phone number (North America), checked by GC Forms |
 | Intake choice | an option of a radio or drop-down question | `nopspi_position`: its index in the GC Forms element, which routes use, so it never changes |
 | Intake route | a route from a page | `nopspi_frompageid`; `nopspi_onchoiceid` (empty for the page's default); `nopspi_topageid` |
 

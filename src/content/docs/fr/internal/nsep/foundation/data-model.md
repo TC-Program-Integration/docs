@@ -320,6 +320,8 @@ Raison du statut (conception, section 3), définie par les flux request-status e
 | `nopspi_sladocument` | fichier | | L'entente signée |
 | `nopspi_refunddue` | Oui/Non | | Remboursement de 50 % dû après cinq révisions QTG |
 | `nopspi_paymentconfirmedon` | date seule | | Jour de confirmation du paiement |
+| `nopspi_receiptnumber` | texte 50 | | Le numéro de reçu du paiement, tel que fourni par les finances ; saisi par le personnel du PNES |
+| `nopspi_invoicetype` | choix (local) | | Ce que la facture couvre : Frais de demande (897630000), Recouvrement des coûts (897630001), Remboursement (897630002) |
 | `nopspi_rejectionreason` | choix (local) | | Révisions QTG épuisées (897630000), Inspection non concluante (897630001), Autre (897630002) |
 | `nopspi_intakeissues` | multiligne 10 000 | | Écrit par la réception : une ligne par vérification échouée (conception, section 4) ; lu par le responsable ; vide lorsque chaque vérification a réussi |
 | `nopspi_requestedevaluationdate` | date seule | | Jour demandé par l'exploitant |
@@ -337,6 +339,8 @@ Raison du statut (conception, section 3), définie par les flux request-status e
 | `nopspi_evaluationroute` | choix (local) | | Canada, Étranger, BASA SIP : choisit les documents demandés par les courriels ; vide équivaut à Canada |
 | `nopspi_deviceuse` | choix (local) | | Programme de formation approuvé, Location sans équipage seulement, Autres fins (recouvrement des coûts) |
 | `nopspi_qtgcommitment` | choix (local) | | Lieu d'exécution des essais QTG : Usine (45 jours avant) ou Sur place (30 jours avant) |
+| `nopspi_qtgpresentation` | choix (local) | | Présentation des essais du QTG : Essais manuels, Essais automatiques |
+| `nopspi_costrecoverycontact` | multiligne 2 000 | | Évaluation à l'étranger : qui signe et paie le formulaire de recouvrement des coûts (entreprise, nom, poste, adresse, courriel, téléphone) |
 | `nopspi_amcrequested` | multiligne 4 000 | | L'autre moyen de conformité demandé par l'exploitant |
 | `nopspi_airportscenes` | multiligne 4 000 | | BASA SIP : les scènes d'aéroports canadiens que l'appareil utilisera |
 | `nopspi_canadiancompanies` | multiligne 4 000 | | BASA SIP : les entreprises canadiennes qui utiliseront l'appareil |
@@ -412,7 +416,7 @@ dans les étiquettes du secret Key Vault et les résultats de ses exécutions ; 
 | `nopspi_lastcheckedon` | date et heure, locales à l'utilisateur | | Dernière exécution vide : une exécution n'ayant trouvé aucune nouvelle soumission pour le formulaire, sans erreur |
 | `nopspi_lasterror` | multiligne 2 000 | | L'erreur de la dernière exécution en échec ; aucune réponse et aucune donnée personnelle |
 | `nopspi_lasterroron` | date et heure, locales à l'utilisateur | | Moment où la dernière erreur a été enregistrée |
-| `nopspi_documentelements` | multiligne 2 000 | | Correspondance JSON des éléments de fichier du formulaire : identifiant d'élément vers type de document (`Qtg`, `ModificationSheet`, `SlaAgreement`, `Other`). Un fichier provenant d'un élément absent de la liste est `Other`. Une correspondance invalide est ignorée, avec un avertissement dans le résumé de l'exécution, et chaque fichier devient `Other` |
+| `nopspi_documentelements` | multiligne 2 000 | | Correspondance JSON des éléments de fichier du formulaire : identifiant d'élément vers type de document (`Qtg`, `ModificationSheet`, `SlaAgreement`, `Other`, `CostRecoveryForm`). Un fichier provenant d'un élément absent de la liste est `Other`. Une correspondance invalide est ignorée, avec un avertissement dans le résumé de l'exécution, et chaque fichier devient `Other` |
 
 ## Soumission Formulaires GC (`nopspi_gcformssubmission`)
 
@@ -487,7 +491,7 @@ le responsable, et l'on demande au requérant d'envoyer de nouveau le fichier.
 | `nopspi_requestid` | recherche vers demande, parentale | | La demande avec laquelle le document est arrivé ; la suppression de la demande supprime ses documents |
 | `nopspi_submissionid` | recherche vers soumission Formulaires GC | | La soumission d'où il provient ; conservé lorsque la soumission est nettoyée |
 | `nopspi_attachmentid` | texte 100 | | L'identifiant de pièce jointe Formulaires GC ; vide pour un fichier provenant d'un courriel |
-| `nopspi_kind` | choix : QTG, Fiche de modification, Entente SLA, Autre | oui | L'élément de Formulaires GC dont provient le fichier |
+| `nopspi_kind` | choix : QTG, Fiche de modification, Entente SLA, Autre, Formulaire de recouvrement des coûts signé | oui | L'élément de Formulaires GC dont provient le fichier |
 | `nopspi_file` | fichier, jusqu'à 32 Mo, non interrogeable | | Le fichier lui-même ; vide lorsque le fichier a été mis en quarantaine |
 | `nopspi_md5` | texte 32 | | Empreinte MD5 du fichier telle qu'envoyée par Formulaires GC ; la fonction vérifie le fichier par rapport à celle-ci |
 | `nopspi_sizebytes` | nombre entier 0-2 147 483 647 | | Taille du fichier en octets |
@@ -640,7 +644,7 @@ l'organisation, afin que l'équipe modifie les mêmes lignes. Le flux de récept
 | --- | --- | --- |
 | Formulaire de réception | un formulaire (ses titres, textes, statut, fichier généré) | `nopspi_status` (Brouillon, Génération demandée, Généré, Vérification demandée, Vérifié dans Formulaires GC, Ne correspond pas à Formulaires GC, Échoué) ; `nopspi_lastelementid` (le plus grand identifiant d'élément attribué, pour n'en réutiliser aucun) ; `nopspi_generatedfile` ; `nopspi_privacyen` et `nopspi_privacyfr` (l'énoncé de confidentialité, requis pour générer) |
 | Page de réception | une page, dans l'ordre | `nopspi_groupid` : l'identifiant de la page dans le fichier Formulaires GC, défini une seule fois ; `nopspi_nextpageid` : la page suivante par défaut ; `nopspi_goestoreview` sur la dernière page |
-| Question de réception | une question sur une page | `nopspi_kind` (court, long, boutons radio, liste déroulante, nombre, date, fichier) ; `nopspi_required` ; `nopspi_answernumber` (1 à 32 pour la lettre d'intention) ; `nopspi_elementid` : l'identifiant d'élément Formulaires GC, défini une seule fois et jamais réutilisé |
+| Question de réception | une question sur une page | `nopspi_kind` (court, long, boutons radio, liste déroulante, nombre, date, fichier) ; `nopspi_required` ; `nopspi_answernumber` (1 à 32 pour la lettre d'intention) ; `nopspi_elementid` : l'identifiant d'élément Formulaires GC, défini une seule fois et jamais réutilisé ; `nopspi_maxlength` : la limite de caractères d'une réponse courte ou longue (de chiffres pour un nombre), appliquée par Formulaires GC et indiquée dans l'aide ; `nopspi_format` : Adresse courriel ou Numéro de téléphone (Amérique du Nord), vérifié par Formulaires GC |
 | Choix de réception | une option d'une question à boutons radio ou à liste déroulante | `nopspi_position` : son indice dans l'élément Formulaires GC, utilisé par les acheminements, donc jamais modifié |
 | Acheminement de réception | un acheminement à partir d'une page | `nopspi_frompageid` ; `nopspi_onchoiceid` (vide pour l'acheminement par défaut de la page) ; `nopspi_topageid` |
 
