@@ -2,10 +2,10 @@
 title: "Schema as Code"
 ---
 
-> **Référence.** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode) (`v0.5.2` + flux CLI, licence MIT) : crée et met à jour tables, colonnes, choix globaux/locaux, raisons de statut, relations et clés alternatives Dataverse à partir de `dist/schema.json` sans passer manuellement par le portail créateur.
+> **Référence.** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode) (`v0.5.3` + flux CLI, licence MIT) : crée et met à jour tables, colonnes, choix globaux/locaux, raisons de statut, relations et clés alternatives Dataverse à partir de `dist/schema.json` sans passer manuellement par le portail créateur.
 
 - **Dépôt du greffon :** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode)
-- **Téléchargement / paquet :** [`SchemaAsCode-v0.5.2.zip`](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) · ID NuGet `TCProgramIntegration.SchemaAsCode`
+- **Téléchargement / paquet :** [`SchemaAsCode-v0.5.3.zip`](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) · ID NuGet `TCProgramIntegration.SchemaAsCode`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run schema-as-code`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
 - **Contrat de schéma :** générez `dist/schema.json` avec [DSL de schéma (`/schema-dsl`)](/docs/fr/tools/libraries/power-kit/schema-dsl/) dans tout projet Node, ou démarrez avec [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter).
 

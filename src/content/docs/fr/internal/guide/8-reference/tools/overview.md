@@ -6,11 +6,11 @@ title: "Outils XrmToolBox"
 
 | Outil | Version | Rôle | Lit depuis le projet |
 |---|---|---|---|
-| [Schema as Code](/docs/fr/tools/plugins/schema-as-code/) | 0.5.2 | crée et met à jour les tables, colonnes, choix, raisons de statut, relations et clés ; supprime après confirmation | `dist/schema.json` |
+| [Schema as Code](/docs/fr/tools/plugins/schema-as-code/) | 0.5.3 | crée et met à jour les tables, colonnes, choix, raisons de statut, relations et clés ; supprime après confirmation | `dist/schema.json` |
 | [Web Resources Manager](/docs/fr/tools/plugins/web-resources-manager/) (fork) | 2.2026.11.20 | pousse, crée et publie les ressources web liées, en exécutant d'abord `pnpm build` | `webresources.links.xml` |
-| [Command Buttons](/docs/fr/tools/plugins/command-buttons/) | 1.5.2 | crée ou met à jour le bouton de barre de commandes de chaque fonctionnalité dans une application pilotée par modèle | `dist/deploy.json` |
-| [Flows as Code](/docs/fr/tools/plugins/flows-as-code/) | 1.10.2 | pousse les fichiers `flow.json`, crée les nouveaux flux avec leurs références de connexion et variables d'environnement, gère les solutions et affiche les exécutions dans **Runs** | `flows.links.json` |
-| [Solution Delta](/docs/fr/tools/plugins/solution-delta/) | 0.5.2 | pousse les formulaires et vues modifiés d'un dossier dépaqueté avec `pac` sans importer la solution | dossier Git dépaqueté `pac` |
+| [Command Buttons](/docs/fr/tools/plugins/command-buttons/) | 1.5.3 | crée ou met à jour le bouton de barre de commandes de chaque fonctionnalité dans une application pilotée par modèle | `dist/deploy.json` |
+| [Flows as Code](/docs/fr/tools/plugins/flows-as-code/) | 1.10.3 | pousse les fichiers `flow.json`, crée les nouveaux flux avec leurs références de connexion et variables d'environnement, gère les solutions et affiche les exécutions dans **Runs** | `flows.links.json` |
+| [Solution Delta](/docs/fr/tools/plugins/solution-delta/) | 0.5.3 | pousse les formulaires et vues modifiés d'un dossier dépaqueté avec `pac` sans importer la solution | dossier Git dépaqueté `pac` |
 
 Les cinq greffons libres exposent aussi des commandes `xtb run <commande>` sous [CLI XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
 
@@ -83,7 +83,7 @@ tools\xrmtoolbox\launch.cmd                                           # identiqu
 tools\xrmtoolbox\install.cmd                                          # met à jour les outils seulement sans lancer
 tools\xrmtoolbox\install.cmd -Force                                   # retélécharge même si la version correspond
 tools\xrmtoolbox\install.cmd -PublicOnly                              # ignore les greffons privés internes
-tools\xrmtoolbox\install.cmd -Zip C:\Downloads\FlowsAsCode-1.10.2.zip # des zips que vous avez téléchargés
+tools\xrmtoolbox\install.cmd -Zip C:\Downloads\FlowsAsCode-1.10.3.zip # des zips que vous avez téléchargés
 tools\xrmtoolbox\install.cmd -PluginsFolder D:\XrmToolBox\Plugins     # un XrmToolBox portable
 ```
 

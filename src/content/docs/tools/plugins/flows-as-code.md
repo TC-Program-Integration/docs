@@ -2,10 +2,10 @@
 title: "Flows as Code"
 ---
 
-> **Reference.** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode) (`v1.10.2` + CLI workflow, MIT license): edit, diff, pull, push, create, toggle, and inspect Dataverse solution cloud flows from local JSON files without exporting and importing a solution.
+> **Reference.** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode) (`v1.10.3` + CLI workflow, MIT license): edit, diff, pull, push, create, toggle, and inspect Dataverse solution cloud flows from local JSON files without exporting and importing a solution.
 
 - **Plugin repository:** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode)
-- **Download / package:** [`FlowsAsCode-v1.10.2.zip`](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) · NuGet ID `TCProgramIntegration.FlowsAsCode`
+- **Download / package:** [`FlowsAsCode-v1.10.3.zip`](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) · NuGet ID `TCProgramIntegration.FlowsAsCode`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run flows-as-code`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
 - **Using `Power-Platform-Starter`?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) maintains `flows.links.json` automatically via `pnpm flows:build` (or use standalone `power-flowkit` [`update_links()`](/docs/tools/libraries/power-flowkit/building-and-packaging/)).
 

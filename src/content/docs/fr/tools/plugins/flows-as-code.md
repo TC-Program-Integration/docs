@@ -2,10 +2,10 @@
 title: "Flows as Code"
 ---
 
-> **Référence.** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode) (`v1.10.2` + flux CLI, licence MIT) : éditer, comparer, extraire, pousser, créer, activer/désactiver et inspecter les flux infonuagiques Dataverse d'une solution à partir de fichiers JSON locaux, sans exporter ni importer de solution.
+> **Référence.** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode) (`v1.10.3` + flux CLI, licence MIT) : éditer, comparer, extraire, pousser, créer, activer/désactiver et inspecter les flux infonuagiques Dataverse d'une solution à partir de fichiers JSON locaux, sans exporter ni importer de solution.
 
 - **Dépôt du greffon :** [TC-Program-Integration/FlowsAsCode](https://github.com/TC-Program-Integration/FlowsAsCode)
-- **Téléchargement / paquet :** [`FlowsAsCode-v1.10.2.zip`](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) · ID NuGet `TCProgramIntegration.FlowsAsCode`
+- **Téléchargement / paquet :** [`FlowsAsCode-v1.10.3.zip`](https://github.com/TC-Program-Integration/FlowsAsCode/releases/latest) · ID NuGet `TCProgramIntegration.FlowsAsCode`
 - **Compatibilité :** l'interface graphique fonctionne dans XrmToolBox officiel comme dans le fork ; le flux CLI (`xtb run flows-as-code`) utilise [TC-Program-Integration/XrmToolBox](/docs/fr/tools/xrmtoolbox-cli/overview/).
 - **Vous utilisez `Power-Platform-Starter` ?** [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter) maintient `flows.links.json` automatiquement via `pnpm flows:build` (ou utilisez l'aide autonome [`update_links()`](/docs/fr/tools/libraries/power-flowkit/building-and-packaging/) de `power-flowkit`).
 

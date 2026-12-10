@@ -2,10 +2,10 @@
 title: "Schema as Code"
 ---
 
-> **Reference.** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode) (`v0.5.2` + CLI workflow, MIT license): creates and updates Dataverse tables, columns, global/local choices, status reasons, relationships, and alternate keys from `dist/schema.json` instead of editing metadata manually in the maker portal.
+> **Reference.** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode) (`v0.5.3` + CLI workflow, MIT license): creates and updates Dataverse tables, columns, global/local choices, status reasons, relationships, and alternate keys from `dist/schema.json` instead of editing metadata manually in the maker portal.
 
 - **Plugin repository:** [TC-Program-Integration/SchemaAsCode](https://github.com/TC-Program-Integration/SchemaAsCode)
-- **Download / package:** [`SchemaAsCode-v0.5.2.zip`](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) · NuGet ID `TCProgramIntegration.SchemaAsCode`
+- **Download / package:** [`SchemaAsCode-v0.5.3.zip`](https://github.com/TC-Program-Integration/SchemaAsCode/releases/latest) · NuGet ID `TCProgramIntegration.SchemaAsCode`
 - **Compatibility:** GUI works in upstream XrmToolBox and the fork; CLI workflow (`xtb run schema-as-code`) uses [TC-Program-Integration/XrmToolBox](/docs/tools/xrmtoolbox-cli/overview/).
 - **Schema contract:** generate `dist/schema.json` with [Schema DSL (`@tc-program-integration/power-kit/schema-dsl`)](/docs/tools/libraries/power-kit/schema-dsl/) in any Node project, or start from [TC-Program-Integration/Power-Platform-Starter](https://github.com/TC-Program-Integration/Power-Platform-Starter).
 
