@@ -57,8 +57,9 @@ Un formulaire Formulaires GC est une suite de pages. Après chaque page, Formula
   **Last page: goes to the review page** réglé à Yes plutôt : le répondant vérifie alors ses réponses et soumet.
 - **Itinéraires (`Routes`).** Un itinéraire envoie le répondant vers une autre page selon une réponse. Par exemple, *Si « What is the
   request for? » vaut Change, aller à Change* n'affiche les questions de modification qu'aux personnes ayant choisi Change. Seules les questions à boutons radio
-  et les listes déroulantes peuvent avoir des itinéraires, et une seule question par page. Cette question doit être la **dernière**
-  de sa page : Formulaires GC choisit l'itinéraire quand le répondant quitte la page, donc une question placée après s'afficherait pour tous.
+  et les listes déroulantes peuvent avoir des itinéraires, et une seule question par page. Elle peut être n'importe où sur sa page :
+  chaque question d'une page s'affiche pour tous, et Formulaires GC choisit la page suivante d'après cette réponse quand le répondant quitte la page.
+  La placer en dernier se lit mieux.
 - **Toute autre réponse.** Un itinéraire sans réponse (« toute autre réponse va à ») envoie chaque réponse qui n'a pas son propre
   itinéraire. Le modèle du responsable : diriger **Autre** vers une page de détails dont la page suivante est la page Y, et envoyer
   toute autre réponse directement à la page Y. Le générateur l'écrit comme le « catch-all » de Formulaires GC (`<id d'élément>.catch-all`).
@@ -161,7 +162,6 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
 - Chaque page mène à une page existante, la dernière page mène à `review`, et chaque page est atteignable.
 - Les itinéraires proviennent uniquement des options de questions à boutons radio et listes déroulantes; chaque option a un
   itinéraire, ou la page a un itinéraire « toute autre réponse » (un seul, sur une page qui a une question à boutons radio ou une liste déroulante).
-- Une question qui oriente le formulaire est la dernière de sa page.
 - Chaque réponse courte ou longue a une limite de caractères (`limits.ts`).
 - Chaque question, sauf un fichier, a un numéro de réponse que la réception connaît, d'un type qu'il accepte (`validate-answers.ts`).
 - Deux pages, ou deux questions d'une même page, n'ont jamais la même position; deux questions n'ont jamais le même numéro de
