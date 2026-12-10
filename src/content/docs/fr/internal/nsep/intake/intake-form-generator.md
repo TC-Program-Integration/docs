@@ -15,9 +15,9 @@ Une modification dans l'application NSEP devient un nouveau fichier de formulair
 
 | Table | Ce qu'est une ligne |
 |---|---|
-| `nopspi_intakeform` | Le formulaire : ses titres et textes, son statut, sa version, le fichier généré et le dernier identifiant d'élément attribué |
-| `nopspi_intakepage` | Une page du formulaire, avec son identifiant de groupe Formulaires GC et sa page suivante |
-| `nopspi_intakequestion` | Une question : son type, son identifiant d'élément, son numéro de réponse (pour le flux de réception) et sa page |
+| `nopspi_intakeform` | Le formulaire : ses titres et textes, son statut, sa version, le fichier généré, le dernier identifiant d'élément attribué, et le plan d'enregistrement et l'empreinte de sa dernière version |
+| `nopspi_intakepage` | Une page du formulaire, avec son identifiant de groupe Formulaires GC, sa page suivante et son indicateur Brouillon |
+| `nopspi_intakequestion` | Une question : son type, son identifiant d'élément, son numéro de réponse (quelle réponse de la réception elle remplit) et sa page |
 | `nopspi_intakechoice` | Une option d'une question à boutons radio ou liste déroulante, à une position fixe |
 | `nopspi_intakeroute` | Un itinéraire : l'option qui dirige le répondant d'une page à une autre |
 
@@ -37,6 +37,7 @@ N'utilisez pas les positions 0 à 6 dans du code ou dans un flux.
 | Does not match GC Forms (Ne correspond pas à Formulaires GC) | 897630004 |
 | Failed (En échec) | 897630005 |
 | Verification requested (Vérification demandée) | 897630006 |
+| Changed since last generation (Modifiée depuis la dernière génération) | 897630007 |
 
 | Type de question (`nopspi_kind`) | Valeur |
 |---|---|
@@ -56,8 +57,16 @@ Un formulaire Formulaires GC est une suite de pages. Après chaque page, Formula
   **Last page: goes to the review page** réglé à Yes plutôt : le répondant vérifie alors ses réponses et soumet.
 - **Itinéraires (`Routes`).** Un itinéraire envoie le répondant vers une autre page selon une réponse. Par exemple, *Si « What is the
   request for? » vaut Change, aller à Change* n'affiche les questions de modification qu'aux personnes ayant choisi Change. Seules les questions à boutons radio
-  et les listes déroulantes peuvent avoir des itinéraires, un itinéraire par réponse.
+  et les listes déroulantes peuvent avoir des itinéraires, et une seule question par page. Cette question doit être la **dernière**
+  de sa page : Formulaires GC choisit l'itinéraire quand le répondant quitte la page, donc une question placée après s'afficherait pour tous.
+- **Toute autre réponse.** Un itinéraire sans réponse (« toute autre réponse va à ») envoie chaque réponse qui n'a pas son propre
+  itinéraire. Le modèle du responsable : diriger **Autre** vers une page de détails dont la page suivante est la page Y, et envoyer
+  toute autre réponse directement à la page Y. Le générateur l'écrit comme le « catch-all » de Formulaires GC (`<id d'élément>.catch-all`).
 - **Les pages sautées par un itinéraire ne sont pas affichées.** Leurs questions demeurent sans réponse, de sorte que le flux de réception les traite comme non posées.
+- **La position est la liste, pas le parcours.** Chaque page a sa propre position, y compris les pages sautées : c'est l'ordre des
+  pages dans l'application et dans le fichier, et la position 0 est la page de départ. La page suivante et les itinéraires décident
+  du parcours. Numérotez les pages pour que la liste se lise comme le formulaire, chaque page de branche juste après la page qui y
+  mène. Un itinéraire qui revient à la première page est refusé.
 
 :::caution
 Le flux de réception lit une réponse à boutons radio ou liste déroulante par son **libellé**, en anglais ou en français, au moyen des listes de libellés dans
@@ -69,9 +78,43 @@ Dans l'application NSEP, le formulaire d'une page affiche sa **Next page** et un
 Le menu **Related** (Associés) comprend **Routes from this page**, **Routes to this page** et **Pages that lead here**. Le champ
 **Summary** d'un itinéraire est une phrase à l'intention de l'équipe ; Formulaires GC ne l'affiche pas, et le générateur ne le lit pas.
 
+## Modifier le formulaire sans risque
+
+- **Vérifier le formulaire**, sur le formulaire de réception (et sur la liste des formulaires de réception), applique les règles du
+  générateur à la conception et liste ce qui empêche une génération; chaque problème ouvre la question ou la page qu'il nomme. Rien
+  n'est écrit. Il dit aussi si la version publiée correspond encore à la conception : « La version 18 est publiée. Depuis : 2 éléments
+  modifiés, 1 ajouté ».
+- **Bannières.** Une question ou une page affiche ses propres problèmes dans une bannière jaune à l'ouverture et après chaque
+  enregistrement. L'enregistrement n'est jamais bloqué : une page se construit par étapes.
+- **Pages en brouillon.** Mettez **Brouillon (non publiée)** à Oui sur une page en construction : elle est vérifiée (ses problèmes sont
+  listés à part dans Vérifier le formulaire) mais exclue du fichier généré et de la vérification après l'importation. Une page publiée
+  ne peut pas mener à une page en brouillon. Mettez Non quand elle est prête.
+- **Désactivez** une page, une question, une option ou un itinéraire pour le retirer entièrement du formulaire : le générateur, la
+  vérification après l'importation et Vérifier le formulaire ne lisent que les lignes actives.
+- **Le statut dit vrai.** Quand une page, une question, une option ou un itinéraire d'un formulaire Généré ou Vérifié est ajouté ou
+  modifié, quatre flux (NSEP Intake page / question / option / route changed) passent le formulaire à **Modifiée depuis la dernière
+  génération**. Les écritures du générateur (identifiants d'élément et de groupe) ne sont pas surveillées. Une suppression est repérée
+  par l'empreinte enregistrée avec chaque version, que Vérifier le formulaire compare.
+
+## Où va chaque réponse
+
+Chaque question, sauf un téléversement de fichier, a un **numéro de réponse** : quelle réponse de la réception elle remplit. Les
+réponses que la réception connaît sont listées dans `flows/lib/intake/answer_catalog.json` (numéro de réponse, clé des réponses de la
+réception, colonne de la demande ou logique propre à la réception, et types de question acceptés). Les tests des flux le comparent au
+flux, et le générateur et Vérifier le formulaire le lisent : une question sans numéro de réponse, avec un numéro inconnu ou du mauvais
+type empêche une génération, de sorte qu'aucune réponse publiée ne serait perdue.
+
+À la génération, la Fonction écrit un **plan d'enregistrement** sur le formulaire de réception : l'élément Formulaires GC d'où chaque
+numéro de réponse est lu. Le flux de réception GC Forms le lit, donc une réponse est toujours lue dans l'élément que lui donne le
+formulaire publié (`ELEMENT_IDS` dans `flows/lib/intake_gcforms/settings.py` ne sert que de solution de repli).
+
+Pour ajouter une question dont la réception ne connaît pas encore la réponse : ajoutez une colonne à la demande (schéma), une entrée au
+catalogue et sa correspondance dans le flux de réception, dans une même demande de tirage; donnez ensuite ce numéro de réponse à la question.
+
 ## Comment un administrateur l'utilise
 
-1. Modifiez les pages, questions, options ou itinéraires dans l'application **NSEP**, sous **Intake forms**.
+1. Modifiez les pages, questions, options ou itinéraires dans l'application **NSEP**, sous **Intake forms**. Construisez une nouvelle
+   page en brouillon, et utilisez **Vérifier le formulaire** jusqu'à ce qu'il indique que le formulaire est prêt.
 2. Passez le statut du formulaire à **Generation requested**.
 3. Le minuteur de génération s'exécute chaque minute. Il vérifie le formulaire, attribue tout nouvel identifiant d'élément (aucun identifiant n'est réutilisé) et écrit
    le fichier dans **Form file**, nommé `nsep-intake-v<version>.json`. Le statut devient **Generated**, la version augmente
@@ -116,8 +159,14 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
 - Chaque question possède un identifiant d'élément, attribué une seule fois, et les identifiants d'un formulaire ne sont jamais réutilisés.
 - Les questions à boutons radio et listes déroulantes ont au moins deux options, aux positions 0 à n-1.
 - Chaque page mène à une page existante, la dernière page mène à `review`, et chaque page est atteignable.
-- Les itinéraires proviennent uniquement des options de questions à boutons radio et listes déroulantes.
+- Les itinéraires proviennent uniquement des options de questions à boutons radio et listes déroulantes; chaque option a un
+  itinéraire, ou la page a un itinéraire « toute autre réponse » (un seul, sur une page qui a une question à boutons radio ou une liste déroulante).
+- Une question qui oriente le formulaire est la dernière de sa page.
 - Chaque réponse courte ou longue a une limite de caractères (`limits.ts`).
+- Chaque question, sauf un fichier, a un numéro de réponse que la réception connaît, d'un type qu'il accepte (`validate-answers.ts`).
+- Deux pages, ou deux questions d'une même page, n'ont jamais la même position; deux questions n'ont jamais le même numéro de
+  réponse; aucune page ne ramène à la première (`validate-positions.ts`).
+- Une page publiée ne mène pas à une page en brouillon (`design-scope.ts`).
 
 ### Limites et formats
 

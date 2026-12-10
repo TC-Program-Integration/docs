@@ -15,9 +15,9 @@ A change in the NSEP app becomes a new form file, so the element ids stay stable
 
 | Table | What a row is |
 |---|---|
-| `nopspi_intakeform` | The form: its titles and texts, its status, its version, the generated file, and the last element id given |
-| `nopspi_intakepage` | A page of the form, with its GC Forms group id and its next page |
-| `nopspi_intakequestion` | A question: its kind, its element id, its answer number (for the intake flow) and its page |
+| `nopspi_intakeform` | The form: its titles and texts, its status, its version, the generated file, the last element id given, and the save plan and design fingerprint of its last version |
+| `nopspi_intakepage` | A page of the form, with its GC Forms group id, its next page and its Draft switch |
+| `nopspi_intakequestion` | A question: its kind, its element id, its answer number (which answer of the intake it fills) and its page |
 | `nopspi_intakechoice` | An option of a radio or drop-down question, at a fixed position |
 | `nopspi_intakeroute` | A route: the option that sends the respondent from one page to another |
 
@@ -37,6 +37,7 @@ Do not use the positions 0 to 6 in code or in a flow.
 | Does not match GC Forms | 897630004 |
 | Failed | 897630005 |
 | Verification requested | 897630006 |
+| Changed since last generation | 897630007 |
 
 | Question kind (`nopspi_kind`) | Value |
 |---|---|
@@ -56,8 +57,16 @@ A GC Forms form is a series of pages. After each page, GC Forms decides which pa
   **Last page: goes to the review page** set to Yes instead: the respondent then checks their answers and submits.
 - **Routes.** A route sends the respondent to a different page depending on an answer. For example, *If "What is the
   request for?" is Change, go to Change* shows the change questions only to people who picked Change. Only radio-button
-  and drop-down questions can have routes, one route per answer.
+  and drop-down questions can have routes, and only one question per page. That question must be the **last** of its
+  page: GC Forms decides the route when the respondent leaves the page, so a question after it would show to everyone.
+- **Any other answer.** A route with no answer ("any other answer goes to") sends every answer without a route of its
+  own. The lead's pattern: route **Other** to a details page whose next page is Page Y, and send any other answer straight
+  to Page Y. The generator writes it as GC Forms' catch-all (`<element id>.catch-all`).
 - **Pages a route skips are not shown.** Their questions stay unanswered, so the intake flow treats them as not asked.
+- **Position is the list, not the path.** Every page has its own position, skipped pages too: it is the order of the
+  pages in the app and in the file, and position 0 is the start page. Next page and the routes decide the path. Number
+  the pages so the list reads like the form, with each branch page right after the page that leads to it. A route back to
+  the first page is refused.
 
 :::caution
 The intake flow reads a radio or drop-down answer by its **label**, English or French, through the label lists in
@@ -69,9 +78,42 @@ In the NSEP app, a page's form shows its **Next page** and a grid of its routes 
 The **Related** menu has **Routes from this page**, **Routes to this page** and **Pages that lead here**. A route's
 **Summary** is a sentence for the team; GC Forms does not show it, and the generator does not read it.
 
+## Editing the form safely
+
+- **Check form**, on the intake form (and on the Intake forms list), runs the generator's own rules on the design and
+  lists what stops a generation, each problem opening the question or page it names. It writes nothing. It also says
+  whether the live version still matches the design: "Version 18 is live. Since then: 2 records changed, 1 added".
+- **Banners.** A question or page shows its own problems in a yellow banner when it opens and after each save. Saving
+  is never blocked: a page is built in steps.
+- **Draft pages.** Set **Draft (not published)** to Yes on a page you are building: it is checked (its problems are
+  listed apart in Check form) but left out of the generated file and of the check after import. A published page may
+  not lead to a draft one. Set it to No when it is ready.
+- **Deactivate** a page, question, option or route to take it out of the form entirely: the generator, the check after
+  import and Check form read active rows only.
+- **The status tells the truth.** When a page, question, option or route of a Generated or Verified form is added or
+  edited, four flows (NSEP Intake page / question / option / route changed) set the form to **Changed since last
+  generation**. The generator's own writes (element and group ids) are not watched. A deletion is caught by the design
+  fingerprint saved with each version, which Check form compares.
+
+## Where each answer goes
+
+Every question except a file upload has an **answer number**: which answer of the intake it fills. The answers the
+intake handles are listed in `flows/lib/intake/answer_catalog.json` (answer number, the key of the intake's answers,
+the request column or the intake's own logic, and the question kinds it takes). The flows' tests check it against the
+flow, and the generator and Check form read it: a question with no answer number, an unknown one or one of the wrong
+kind stops a generation, so no answer is published that the intake would lose.
+
+At generation, the Function writes a **save plan** on the intake form: the GC Forms element each answer number is read
+from. The GC Forms intake flow reads it, so an answer is always read from the element the published form gives it
+(`ELEMENT_IDS` in `flows/lib/intake_gcforms/settings.py` is only the fallback).
+
+To add a question whose answer the intake does not handle yet: add a request column (schema), an entry in the catalog
+and its mapping in the intake flow, in one pull request; then give the question that answer number.
+
 ## How an admin uses it
 
-1. Change the pages, questions, options or routes in the **NSEP** app, under **Intake forms**.
+1. Change the pages, questions, options or routes in the **NSEP** app, under **Intake forms**. Build a new page as
+   Draft, and press **Check form** until it says the form is ready.
 2. Set the form's status to **Generation requested**.
 3. The generation timer runs every minute. It checks the form, assigns any new element ids (no id is reused), and writes
    the file to **Form file**, named `nsep-intake-v<version>.json`. The status becomes **Generated**, the version goes up
@@ -116,8 +158,14 @@ The **Form file** column and the other columns are on the form's main page of th
 - Each question has an element id, given once, and the ids of a form are never reused.
 - Radio and drop-down questions have at least two options, at positions 0 to n-1.
 - Every page leads to a page that exists, the last page goes to review, and every page can be reached.
-- Routes come from options of radio and drop-down questions only.
+- Routes come from options of radio and drop-down questions only; every option has a route, or the page has an
+  any-other-answer route (one at most, on a page with a radio or drop-down question).
+- A branching question is the last question of its page.
 - Every short and long answer has a character limit (`limits.ts`).
+- Every question but a file has an answer number the intake handles, of a kind it takes (`validate-answers.ts`).
+- No two pages, and no two questions on a page, share a position; no two questions share an answer number; no page
+  leads back to the first page (`validate-positions.ts`).
+- A published page does not lead to a draft page (`design-scope.ts`).
 
 ### Limits and formats
 
