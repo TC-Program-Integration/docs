@@ -13,13 +13,13 @@ A change in the NSEP app becomes a new form file, so the element ids stay stable
 
 ## The tables
 
-| Table | What a row is |
-|---|---|
-| `nopspi_intakeform` | The form: its titles and texts, its status, its version, the generated file, the last element id given, and the save plan and design fingerprint of its last version |
-| `nopspi_intakepage` | A page of the form, with its GC Forms group id, its next page and its Draft switch |
-| `nopspi_intakequestion` | A question: its kind, its element id, its answer number (which answer of the intake it fills) and its page |
-| `nopspi_intakechoice` | An option of a radio or drop-down question, at a fixed position |
-| `nopspi_intakeroute` | A route: the option that sends the respondent from one page to another |
+| Table                   | What a row is                                                                                                                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nopspi_intakeform`     | The form: its titles and texts, its status, its version, the generated file, the last element id given, and the save plan and design fingerprint of its last version |
+| `nopspi_intakepage`     | A page of the form, with its GC Forms group id, its next page and its Draft switch                                                                                   |
+| `nopspi_intakequestion` | A question: its kind, its element id, its answer number (which answer of the intake it fills) and its page                                                           |
+| `nopspi_intakechoice`   | An option of a radio or drop-down question, at a fixed position                                                                                                      |
+| `nopspi_intakeroute`    | A route: the option that sends the respondent from one page to another                                                                                               |
 
 The schema is in `schema/intake/`; the table reference is in [Data model](/docs/internal/nsep/foundation/data-model/), section "Intake form".
 
@@ -28,26 +28,26 @@ The schema is in `schema/intake/`; the table reference is in [Data model](/docs/
 Dataverse stores each choice as 897630000 plus its position. The Function reads the stored values, so it uses these numbers.
 Do not use the positions 0 to 6 in code or in a flow.
 
-| Status (`nopspi_status`) | Value |
-|---|---|
-| Draft | 897630000 |
-| Generation requested | 897630001 |
-| Generated | 897630002 |
-| Verified in GC Forms | 897630003 |
-| Does not match GC Forms | 897630004 |
-| Failed | 897630005 |
-| Verification requested | 897630006 |
+| Status (`nopspi_status`)      | Value     |
+| ----------------------------- | --------- |
+| Draft                         | 897630000 |
+| Generation requested          | 897630001 |
+| Generated                     | 897630002 |
+| Verified in GC Forms          | 897630003 |
+| Does not match GC Forms       | 897630004 |
+| Failed                        | 897630005 |
+| Verification requested        | 897630006 |
 | Changed since last generation | 897630007 |
 
-| Question kind (`nopspi_kind`) | Value |
-|---|---|
-| Short answer | 897630000 |
-| Long answer | 897630001 |
-| Radio buttons | 897630002 |
-| Drop-down | 897630003 |
-| Number | 897630004 |
-| Date | 897630005 |
-| File upload | 897630006 |
+| Question kind (`nopspi_kind`) | Value     |
+| ----------------------------- | --------- |
+| Short answer                  | 897630000 |
+| Long answer                   | 897630001 |
+| Radio buttons                 | 897630002 |
+| Drop-down                     | 897630003 |
+| Number                        | 897630004 |
+| Date                          | 897630005 |
+| File upload                   | 897630006 |
 
 ## Pages and routes, in plain words
 
@@ -55,8 +55,8 @@ A GC Forms form is a series of pages. After each page, GC Forms decides which pa
 
 - **Next page.** By default the form goes to the page set as the page's **Next page**. The last page has
   **Last page: goes to the review page** set to Yes instead: the respondent then checks their answers and submits.
-- **Routes.** A route sends the respondent to a different page depending on an answer. For example, *If "What is the
-  request for?" is Change, go to Change* shows the change questions only to people who picked Change. Only radio-button
+- **Routes.** A route sends the respondent to a different page depending on an answer. For example, _If "What is the
+  request for?" is Change, go to Change_ shows the change questions only to people who picked Change. Only radio-button
   and drop-down questions can have routes, and only one question per page. It can be anywhere on its page: every question
   of a page shows to everyone, and GC Forms picks the next page from that answer when the respondent leaves the page.
   Putting it last reads best.
@@ -95,6 +95,23 @@ The **Related** menu has **Routes from this page**, **Routes to this page** and 
   edited, four flows (NSEP Intake page / question / option / route changed) set the form to **Changed since last
   generation**. The generator's own writes (element and group ids) are not watched. A deletion is caught by the design
   fingerprint saved with each version, which Check form compares.
+
+## The Form map
+
+**Form map**, in the app's navigation under Intake forms, draws an intake form (open to whoever can read intake forms;
+it writes nothing):
+
+- **The map.** A box per page in form order, then **Review and submit**. Arrows show each page's next page, each route
+  (labelled with its answer; a long answer is cut, the whole of it on hover) and each any-other-answer route (dashed).
+  A draft page is grey with a dashed border; a page with problems has a red border and says how many. Select a page to
+  open it.
+- **Path preview.** Pick an answer to each branching question on the path (the first option until you pick one) and
+  see the pages and questions that respondent gets, in order, the required ones marked, and whether the path reaches
+  the review page, stops on a page that leads nowhere, or comes back to a page already seen. Select a question to open
+  it. The path is highlighted on the map.
+
+The map reads the same active rows and uses the generator's own branching rules as Check form, so what it shows is what
+the generated file does.
 
 ## Where each answer goes
 
@@ -183,12 +200,12 @@ number). The check after import reports an element whose limit or format GC Form
 
 What the form blocks and what the intake reports:
 
-| Blocked by GC Forms, before sending | Reported after sending (intake issues, acknowledgement) |
-| --- | --- |
-| A required answer left empty | Operator, sponsor or aircraft type not found, or found more than once |
-| An answer longer than its limit | A requested date that is not after today |
-| A contact email that is not an email address | A device that differs from the simulator on record |
-| A number with more digits than allowed | A document quarantined or failed its integrity check |
+| Blocked by GC Forms, before sending          | Reported after sending (intake issues, acknowledgement)               |
+| -------------------------------------------- | --------------------------------------------------------------------- |
+| A required answer left empty                 | Operator, sponsor or aircraft type not found, or found more than once |
+| An answer longer than its limit              | A requested date that is not after today                              |
+| A contact email that is not an email address | A device that differs from the simulator on record                    |
+| A number with more digits than allowed       | A document quarantined or failed its integrity check                  |
 
 The intake flow still cuts a text answer longer than its column and lists it ("Comments cut to 10,000 characters"),
 for an email request or an older form without limits; Dataverse would refuse the request otherwise.
@@ -225,6 +242,7 @@ for an email request or an older form without limits; Dataverse would refuse the
   - the page and route forms, laid out as described in "Pages and routes, in plain words";
   - the route lists, which now show the page, the answer and where it leads;
   - the route names, rewritten as sentences.
+
 - **Each import is a new GC Forms version.** The dev form reached GC Forms version 7 on 2026-11-26 (NSEP version 6): a
   rehearsal upload of the unchanged file, the demo change, and its revert.
 
@@ -261,8 +279,7 @@ The first real submissions failed in the intake flow three times, each at a diff
   `yes_no` in `questions.py` now gives null when the answer is blank, so the request does not claim "No" for a question
   that was not asked.
 - **A lookup in an alternate key.** In a key URL a lookup column is named by its value property: the request document
-  key is `_nopspi_submissionid_value=…,nopspi_attachmentid='…'`. The plain name `nopspi_submissionid=…` is refused with a
-  400. This showed only on the first submission with files (2026-11-19).
+  key is `_nopspi_submissionid_value=…,nopspi_attachmentid='…'`. The plain name `nopspi_submissionid=…` is refused with a 400. This showed only on the first submission with files (2026-11-19).
 - **A number is not empty.** The priority check used `empty()` on the choice number, which only accepts text, arrays
   and objects. It uses `is_blank` now (shared with the Intake email flow).
 - **A variable cannot read itself.** Dataverse refused to save the Intake email flow because `Set_word_field` set
