@@ -93,6 +93,11 @@ Le menu **Related** (Associés) comprend **Routes from this page**, **Routes to 
   ne peut pas mener à une page en brouillon. Mettez Non quand elle est prête.
 - **Désactivez** une page, une question, une option ou un itinéraire pour le retirer entièrement du formulaire : le générateur, la
   vérification après l'importation et Vérifier le formulaire ne lisent que les lignes actives.
+- **Réordonner.** **Réordonner les pages** sur le formulaire de réception et **Réordonner les questions** sur une page ouvrent
+  la liste des lignes actives dans l'ordre du formulaire, chacune avec **Monter** et **Descendre** ; chaque déplacement est
+  enregistré aussitôt. Un déplacement échange les positions de deux voisines ; quand deux lignes ont la même position, ou
+  qu'une n'en a pas, il les numérote toutes de nouveau 10, 20, 30... Les boutons sont sur le formulaire, pas sur la grille
+  (l'outil Command Buttons n'a pas d'emplacement de sous-grille) ; les grilles s'actualisent à la fermeture de la fenêtre.
 - **Le statut dit vrai.** Quand une page, une question, une option ou un itinéraire d'un formulaire Généré ou Vérifié est ajouté ou
   modifié, quatre flux (NSEP Intake page / question / option / route changed) passent le formulaire à **Modifiée depuis la dernière
   génération**. Les écritures du générateur (identifiants d'élément et de groupe) ne sont pas surveillées. Une suppression est repérée

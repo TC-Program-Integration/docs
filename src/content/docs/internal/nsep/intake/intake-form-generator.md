@@ -93,6 +93,11 @@ The **Related** menu has **Routes from this page**, **Routes to this page** and 
   not lead to a draft one. Set it to No when it is ready.
 - **Deactivate** a page, question, option or route to take it out of the form entirely: the generator, the check after
   import and Check form read active rows only.
+- **Reorder.** **Reorder pages** on the intake form and **Reorder questions** on a page open a list of the active rows
+  in form order, each with **Move up** and **Move down**; each move is saved at once. A move swaps the positions of two
+  neighbours; when two rows share a position, or one has none, it numbers them all again 10, 20, 30... The buttons are
+  on the form, not the grid (the Command Buttons tool has no subgrid location); the grids refresh when the dialog
+  closes.
 - **The status tells the truth.** When a page, question, option or route of a Generated or Verified form is added or
   edited, four flows (NSEP Intake page / question / option / route changed) set the form to **Changed since last
   generation**. The generator's own writes (element and group ids) are not watched. A deletion is caught by the design
