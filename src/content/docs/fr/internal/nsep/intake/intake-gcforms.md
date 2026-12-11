@@ -94,8 +94,9 @@ la créer dès la réception ferait passer la demande à l'examen QTG avant que 
   identifiants d'élément situés après le dernier du formulaire, attribués sur leurs lignes de question avant la génération du fichier de formulaire. Les identifiants sont vérifiés par rapport au modèle du formulaire
   après toute reconstruction ; un identifiant modifié empêche la lecture des réponses, gardez donc le flux désactivé tant que les identifiants ne concordent pas.
 - La colonne `nopspi_DocumentElements` de la ligne du registre (une colonne du registre des formulaires Formulaires GC) : les identifiants des éléments qui sont des éléments de
-  fichier, avec le type de document produit par chacun (QTG, Modification sheet, SLA agreement, Other). Cela appartient à la
-  Fonction, et non au flux.
+  fichier, avec le type de document produit par chacun (QTG, fiche de modification, entente sur les niveaux de service, autre,
+  formulaire de recouvrement des coûts signé). Cela appartient à la Fonction, et non au flux, et chaque génération l'écrit d'après le
+  **Genre de document** des questions de fichier (les entrées des versions antérieures restent) : choisissez le genre sur la question, pas dans la colonne.
 
 ### Une fois le formulaire construit
 
@@ -104,7 +105,7 @@ la créer dès la réception ferait passer la demande à l'examen QTG avant que 
 2. Créez la clé d'API du formulaire (Paramètres, Intégration API) et remettez-la à l'équipe d'intégration des programmes ; elle l'importe
    avec `pnpm gcforms:key:import` ([Fonction de synchronisation Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-sync/), « Rotation des clés »).
 3. Lisez le modèle du formulaire (`GET /template`) ou envoyez une soumission d'essai et lisez la ligne intermédiaire : l'identifiant d'élément de chaque
-   question va dans `ELEMENT_IDS`, et les éléments de fichier dans la colonne des éléments de document de la ligne du registre.
+   question va dans `ELEMENT_IDS` ; le genre des éléments de fichier vient du Genre de document des questions, à la génération.
 4. Envoyez une soumission d'essai par branche (nouveau simulateur, simulateur existant, réponses en français, avec et sans fichiers) et
    vérifiez les points sous « Points en suspens ».
 5. Activez le flux.

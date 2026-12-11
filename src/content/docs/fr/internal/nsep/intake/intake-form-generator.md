@@ -13,13 +13,13 @@ Une modification dans l'application NSEP devient un nouveau fichier de formulair
 
 ## Les tables
 
-| Table                   | Ce qu'est une ligne                                                                                                                                                                           |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nopspi_intakeform`     | Le formulaire : ses titres et textes, son statut, sa version, le fichier généré, le dernier identifiant d'élément attribué, et le plan d'enregistrement et l'empreinte de sa dernière version |
-| `nopspi_intakepage`     | Une page du formulaire, avec son identifiant de groupe Formulaires GC, sa page suivante et son indicateur Brouillon                                                                           |
-| `nopspi_intakequestion` | Une question : son type, son identifiant d'élément, son numéro de réponse (quelle réponse de la réception elle remplit) et sa page                                                            |
-| `nopspi_intakechoice`   | Une option d'une question à boutons radio ou liste déroulante, à une position fixe                                                                                                            |
-| `nopspi_intakeroute`    | Un itinéraire : l'option qui dirige le répondant d'une page à une autre                                                                                                                       |
+| Table | Ce qu'est une ligne |
+|---|---|
+| `nopspi_intakeform` | Le formulaire : ses titres et textes, son statut, sa version, le fichier généré, le dernier identifiant d'élément attribué, et le plan d'enregistrement et l'empreinte de sa dernière version |
+| `nopspi_intakepage` | Une page du formulaire, avec son identifiant de groupe Formulaires GC, sa page suivante et son indicateur Brouillon |
+| `nopspi_intakequestion` | Une question : son type, son identifiant d'élément, son numéro de réponse (quelle réponse de la réception elle remplit) et sa page |
+| `nopspi_intakechoice` | Une option d'une question à boutons radio ou liste déroulante, à une position fixe |
+| `nopspi_intakeroute` | Un itinéraire : l'option qui dirige le répondant d'une page à une autre |
 
 Le schéma se trouve dans `schema/intake/` ; la référence des tables est dans [Modèle de données](/docs/fr/internal/nsep/foundation/data-model/), section « Formulaire de réception ».
 
@@ -28,25 +28,25 @@ Le schéma se trouve dans `schema/intake/` ; la référence des tables est dans 
 Dataverse stocke chaque choix sous la forme 897630000 plus sa position. La Fonction lit les valeurs stockées, elle utilise donc ces nombres.
 N'utilisez pas les positions 0 à 6 dans du code ou dans un flux.
 
-| Statut (`nopspi_status`)                                               | Valeur    |
-| ---------------------------------------------------------------------- | --------- |
-| Draft (Brouillon)                                                      | 897630000 |
-| Generation requested (Génération demandée)                             | 897630001 |
-| Generated (Généré)                                                     | 897630002 |
-| Verified in GC Forms (Vérifié dans Formulaires GC)                     | 897630003 |
-| Does not match GC Forms (Ne correspond pas à Formulaires GC)           | 897630004 |
-| Failed (En échec)                                                      | 897630005 |
-| Verification requested (Vérification demandée)                         | 897630006 |
+| Statut (`nopspi_status`) | Valeur |
+|---|---|
+| Draft (Brouillon) | 897630000 |
+| Generation requested (Génération demandée) | 897630001 |
+| Generated (Généré) | 897630002 |
+| Verified in GC Forms (Vérifié dans Formulaires GC) | 897630003 |
+| Does not match GC Forms (Ne correspond pas à Formulaires GC) | 897630004 |
+| Failed (En échec) | 897630005 |
+| Verification requested (Vérification demandée) | 897630006 |
 | Changed since last generation (Modifiée depuis la dernière génération) | 897630007 |
 
-| Type de question (`nopspi_kind`)       | Valeur    |
-| -------------------------------------- | --------- |
-| Short answer (Réponse courte)          | 897630000 |
-| Long answer (Réponse longue)           | 897630001 |
-| Radio buttons (Boutons radio)          | 897630002 |
-| Drop-down (Liste déroulante)           | 897630003 |
-| Number (Nombre)                        | 897630004 |
-| Date                                   | 897630005 |
+| Type de question (`nopspi_kind`) | Valeur |
+|---|---|
+| Short answer (Réponse courte) | 897630000 |
+| Long answer (Réponse longue) | 897630001 |
+| Radio buttons (Boutons radio) | 897630002 |
+| Drop-down (Liste déroulante) | 897630003 |
+| Number (Nombre) | 897630004 |
+| Date | 897630005 |
 | File upload (Téléversement de fichier) | 897630006 |
 
 ## Pages et itinéraires, en mots simples
@@ -55,8 +55,8 @@ Un formulaire Formulaires GC est une suite de pages. Après chaque page, Formula
 
 - **Page suivante (`Next page`).** Par défaut, le formulaire passe à la page définie comme **Next page** de la page. La dernière page a
   **Last page: goes to the review page** réglé à Yes plutôt : le répondant vérifie alors ses réponses et soumet.
-- **Itinéraires (`Routes`).** Un itinéraire envoie le répondant vers une autre page selon une réponse. Par exemple, _Si « What is the
-  request for? » vaut Change, aller à Change_ n'affiche les questions de modification qu'aux personnes ayant choisi Change. Seules les questions à boutons radio
+- **Itinéraires (`Routes`).** Un itinéraire envoie le répondant vers une autre page selon une réponse. Par exemple, *Si « What is the
+  request for? » vaut Change, aller à Change* n'affiche les questions de modification qu'aux personnes ayant choisi Change. Seules les questions à boutons radio
   et les listes déroulantes peuvent avoir des itinéraires, et une seule question par page. Elle peut être n'importe où sur sa page :
   chaque question d'une page s'affiche pour tous, et Formulaires GC choisit la page suivante d'après cette réponse quand le répondant quitte la page.
   La placer en dernier se lit mieux.
@@ -120,7 +120,9 @@ Chaque question, sauf un téléversement de fichier, a un **numéro de réponse*
 réponses que la réception connaît sont listées dans `flows/lib/intake/answer_catalog.json` (numéro de réponse, clé des réponses de la
 réception, colonne de la demande ou logique propre à la réception, et types de question acceptés). Les tests des flux le comparent au
 flux, et le générateur et Vérifier le formulaire le lisent : une question sans numéro de réponse, avec un numéro inconnu ou du mauvais
-type empêche une génération, de sorte qu'aucune réponse publiée ne serait perdue.
+type empêche une génération, de sorte qu'aucune réponse publiée ne serait perdue. Un téléversement n'a pas de numéro de réponse;
+son **Genre de document** dit ce qu'il contient, et chaque génération l'inscrit au registre Formulaires GC, pour que la
+synchronisation classe les fichiers reçus par genre (sans genre : Autre). Seul un téléversement prend un genre de document.
 
 À la génération, la Fonction écrit un **plan d'enregistrement** sur le formulaire de réception : l'élément Formulaires GC d'où chaque
 numéro de réponse est lu. Le flux de réception GC Forms le lit, donc une réponse est toujours lue dans l'élément que lui donne le
@@ -140,8 +142,8 @@ catalogue et sa correspondance dans le flux de réception, dans une même demand
 4. Si la vérification échoue (par exemple, un identifiant de page est réutilisé ou un itinéraire ne mène nulle part), le statut devient **Failed** et
    **Problem** indique ce qu'il faut corriger. Aucun fichier n'est écrit.
 5. Téléchargez le fichier depuis **Form file** et chargez-le dans Formulaires GC. Les importations sont manuelles : l'API de Formulaires GC est en lecture seule pour les
-   formulaires. Pour le formulaire publié, ouvrez-le, choisissez **Publié** (_Published_), **Modifier le formulaire** (_Edit form_), **Téléverser un fichier** (_Upload file_) puis le fichier JSON : cela
-   crée un brouillon du même formulaire (même identifiant de formulaire, de sorte que la clé d'API et la ligne du registre continuent de s'appliquer). **Ouvrir un fichier de formulaire** (_Open a form file_)
+   formulaires. Pour le formulaire publié, ouvrez-le, choisissez **Publié** (*Published*), **Modifier le formulaire** (*Edit form*), **Téléverser un fichier** (*Upload file*) puis le fichier JSON : cela
+   crée un brouillon du même formulaire (même identifiant de formulaire, de sorte que la clé d'API et la ligne du registre continuent de s'appliquer). **Ouvrir un fichier de formulaire** (*Open a form file*)
    sur la page de démarrage créerait plutôt un nouveau formulaire. Publiez ensuite (catégorie **Prêt pour l'utilisation publique**, type `AGREE`).
 
    La déclaration de confidentialité provient des colonnes **Privacy statement (EN)** et **(FR)** du formulaire ; la vérification refuse un formulaire
@@ -203,12 +205,12 @@ le format.
 
 Ce que le formulaire bloque et ce que la réception signale :
 
-| Bloqué par Formulaires GC, avant l'envoi                       | Signalé après l'envoi (problèmes de réception, accusé de réception)                |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Une réponse obligatoire laissée vide                           | Exploitant, commanditaire ou type d'aéronef introuvable, ou trouvé plus d'une fois |
-| Une réponse plus longue que sa limite                          | Une date demandée qui n'est pas après aujourd'hui                                  |
-| Un courriel de la personne-ressource qui n'est pas une adresse | Un dispositif différent du simulateur au dossier                                   |
-| Un nombre avec plus de chiffres que permis                     | Un document mis en quarantaine ou dont l'intégrité a échoué                        |
+| Bloqué par Formulaires GC, avant l'envoi | Signalé après l'envoi (problèmes de réception, accusé de réception) |
+| --- | --- |
+| Une réponse obligatoire laissée vide | Exploitant, commanditaire ou type d'aéronef introuvable, ou trouvé plus d'une fois |
+| Une réponse plus longue que sa limite | Une date demandée qui n'est pas après aujourd'hui |
+| Un courriel de la personne-ressource qui n'est pas une adresse | Un dispositif différent du simulateur au dossier |
+| Un nombre avec plus de chiffres que permis | Un document mis en quarantaine ou dont l'intégrité a échoué |
 
 Le flux de réception coupe encore une réponse texte plus longue que sa colonne et la signale (« Commentaires coupé à
 10000 caractères »), pour une demande par courriel ou un ancien formulaire sans limites ; sinon, Dataverse refuserait
@@ -245,7 +247,6 @@ la demande.
   - les formulaires de page et d'itinéraire, structurés comme décrit dans « Pages et itinéraires, en mots simples » ;
   - les listes d'itinéraires, qui affichent maintenant la page, la réponse et l'endroit où elle mène ;
   - les noms d'itinéraires, réécrits sous forme de phrases.
-
 - **Chaque importation constitue une nouvelle version de Formulaires GC.** Le formulaire de dev a atteint la version 7 de Formulaires GC le 2026-11-26 (version 6 de NSEP) : un
   téléversement de répétition du fichier inchangé, la modification de démonstration et son retour en arrière.
 
@@ -282,7 +283,8 @@ Les premières soumissions réelles ont échoué trois fois dans le flux de réc
   `yes_no` dans `questions.py` renvoie désormais `null` lorsque la réponse est vide, afin que la demande ne prétende pas « Non » pour une question
   qui n'a pas été posée.
 - **Une colonne de recherche dans une clé alternative.** Dans une URL de clé, une colonne de recherche est désignée par sa propriété de valeur : la clé du document de demande
-  est `_nopspi_submissionid_value=…,nopspi_attachmentid='…'`. Le nom simple `nopspi_submissionid=…` est refusé avec une erreur 400. Cela ne s'est manifesté que lors de la première soumission avec fichiers (2026-11-19).
+  est `_nopspi_submissionid_value=…,nopspi_attachmentid='…'`. Le nom simple `nopspi_submissionid=…` est refusé avec une erreur
+  400. Cela ne s'est manifesté que lors de la première soumission avec fichiers (2026-11-19).
 - **Un nombre n'est pas vide.** La vérification de priorité utilisait `empty()` sur le numéro de choix, qui n'accepte que le texte, les tableaux
   et les objets. Elle utilise maintenant `is_blank` (partagé avec le flux de réception par courriel).
 - **Une variable ne peut pas se lire elle-même.** Dataverse a refusé d'enregistrer le flux de réception par courriel parce que `Set_word_field` définissait
