@@ -118,6 +118,12 @@ route is Canada); the first rule that matches wins:
 
 Interim and additional qualifications use the initial list until they have their own.
 
+The foreign list links the Cost Recovery Form (TC form 26-0622) twice, both on this site: first a static copy to print
+and sign (`/docs/forms/nsep-cost-recovery-agreement.pdf`), then the form as TC publishes it, which can be filled in
+(`/docs/forms/nsep-cost-recovery-agreement-fillable.pdf`). TC's form is a dynamic Adobe form: outside Adobe Reader it
+shows no logos and no page numbers, or only "Please wait...". The static copy is that form printed from Adobe Reader,
+so every viewer shows it the same way; it is an image of the form, so print it to fill it in.
+
 ## Settings and placeholders
 
 `flows/lib/request_status/texts.py` has the emails (the English and French subject and body of each), and
