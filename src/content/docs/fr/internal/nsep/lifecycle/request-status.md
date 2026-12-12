@@ -65,8 +65,8 @@ Les réponses types du responsable sont les listes de « dossier complet » (`fl
 Les qualifications provisoires et additionnelles utilisent la liste initiale jusqu'à ce qu'elles aient la leur.
 
 La liste Foreign donne deux liens vers le formulaire de recouvrement des coûts (formulaire 26-0622 de TC), tous deux sur
-ce site : d'abord une copie statique à imprimer et signer (`/docs/forms/nsep-cost-recovery-agreement.pdf`), puis le
-formulaire tel que TC le publie, que l'on peut remplir (`/docs/forms/nsep-cost-recovery-agreement-fillable.pdf`). Le
+ce site : d'abord une copie statique à imprimer et signer (`/docs/internal/nsep/forms/nsep-cost-recovery-agreement.pdf`), puis le
+formulaire tel que TC le publie, que l'on peut remplir (`/docs/internal/nsep/forms/nsep-cost-recovery-agreement-fillable.pdf`). Le
 formulaire de TC est un formulaire Adobe dynamique : hors d'Adobe Reader, il n'affiche ni les logos ni les numéros de
 page, ou seulement « Please wait... ». La copie statique est ce formulaire imprimé depuis Adobe Reader : tous les
 lecteurs l'affichent de la même façon; c'est une image du formulaire, qu'il faut imprimer pour la remplir.
