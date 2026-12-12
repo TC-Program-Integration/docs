@@ -97,13 +97,32 @@ Le menu **Related** (Associés) comprend **Routes from this page**, **Routes to 
   génération**. Les écritures du générateur (identifiants d'élément et de groupe) ne sont pas surveillées. Une suppression est repérée
   par l'empreinte enregistrée avec chaque version, que Vérifier le formulaire compare.
 
+## La carte du formulaire
+
+**Carte du formulaire**, dans la navigation de l'application sous Formulaires de réception, dessine un formulaire de
+réception (ouverte à quiconque peut lire les formulaires de réception; elle n'écrit rien) :
+
+- **La carte.** Une boîte par page dans l'ordre du formulaire, puis **Examen et envoi**. Les flèches montrent la page
+  suivante de chaque page, chaque itinéraire (avec sa réponse; une réponse longue est coupée, en entier au survol) et
+  chaque itinéraire « toute autre réponse » (pointillé). Une page en brouillon est grise à bordure pointillée; une page
+  qui a des problèmes a une bordure rouge et en donne le nombre. Sélectionnez une page pour l'ouvrir.
+- **Aperçu du parcours.** Choisissez une réponse à chaque question qui oriente le parcours (la première option tant
+  qu'aucune n'est choisie) et voyez les pages et questions que ce répondant obtient, dans l'ordre, les obligatoires
+  marquées, et si le parcours atteint la page d'examen, s'arrête sur une page qui ne mène nulle part ou revient à une
+  page déjà vue. Sélectionnez une question pour l'ouvrir. Le parcours est mis en évidence sur la carte.
+
+La carte lit les mêmes lignes actives et applique les propres règles d'orientation du générateur, comme Vérifier le
+formulaire : ce qu'elle montre est ce que fait le fichier généré.
+
 ## Où va chaque réponse
 
 Chaque question, sauf un téléversement de fichier, a un **numéro de réponse** : quelle réponse de la réception elle remplit. Les
 réponses que la réception connaît sont listées dans `flows/lib/intake/answer_catalog.json` (numéro de réponse, clé des réponses de la
 réception, colonne de la demande ou logique propre à la réception, et types de question acceptés). Les tests des flux le comparent au
 flux, et le générateur et Vérifier le formulaire le lisent : une question sans numéro de réponse, avec un numéro inconnu ou du mauvais
-type empêche une génération, de sorte qu'aucune réponse publiée ne serait perdue.
+type empêche une génération, de sorte qu'aucune réponse publiée ne serait perdue. Un téléversement n'a pas de numéro de réponse;
+son **Genre de document** dit ce qu'il contient, et chaque génération l'inscrit au registre Formulaires GC, pour que la
+synchronisation classe les fichiers reçus par genre (sans genre : Autre). Seul un téléversement prend un genre de document.
 
 À la génération, la Fonction écrit un **plan d'enregistrement** sur le formulaire de réception : l'élément Formulaires GC d'où chaque
 numéro de réponse est lu. Le flux de réception GC Forms le lit, donc une réponse est toujours lue dans l'élément que lui donne le

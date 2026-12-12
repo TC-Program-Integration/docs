@@ -94,8 +94,9 @@ larger than 10 MB: it comes through the operator's S-Filer channel, as the ackno
   element ids after the form's last one, given on their question rows before the form file is generated. The ids are checked against the form's template
   after any rebuild; a changed id stops the answers from being read, so keep the flow off until the ids match.
 - The register row's `nopspi_DocumentElements` (a column of the GC Forms form register): the element ids that are file
-  elements, with the kind of document each one gives (QTG, Modification sheet, SLA agreement, Other). It belongs to the
-  Function, not to the flow.
+  elements, with the kind of document each one gives (QTG, Modification sheet, SLA agreement, Other, Signed Cost
+  Recovery Form). It belongs to the Function, not to the flow, and each generation writes it from the file questions'
+  **Document kind** (entries of older versions stay): set the kind on the question, not in the map.
 
 ### After the form is built
 
@@ -104,7 +105,7 @@ larger than 10 MB: it comes through the operator's S-Filer channel, as the ackno
 2. Create the API key for the form (Settings, API integration) and give it to the Program Integration team; they import it
    with `pnpm gcforms:key:import` ([GC Forms sync Function](/docs/internal/nsep/gcforms/gcforms-sync/), "Key rotation").
 3. Read the form's template (`GET /template`) or send a test submission and read the staged row: the element id of each
-   question goes in `ELEMENT_IDS`, and the file elements in the register row's document elements.
+   question goes in `ELEMENT_IDS`; the file elements' kinds come from the questions' Document kind at generation.
 4. Send one test submission per branch (new simulator, existing simulator, French answers, with and without files) and
    check the points under "Open points".
 5. Turn the flow on.

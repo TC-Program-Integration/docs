@@ -96,13 +96,32 @@ The **Related** menu has **Routes from this page**, **Routes to this page** and 
   generation**. The generator's own writes (element and group ids) are not watched. A deletion is caught by the design
   fingerprint saved with each version, which Check form compares.
 
+## The Form map
+
+**Form map**, in the app's navigation under Intake forms, draws an intake form (open to whoever can read intake forms;
+it writes nothing):
+
+- **The map.** A box per page in form order, then **Review and submit**. Arrows show each page's next page, each route
+  (labelled with its answer; a long answer is cut, the whole of it on hover) and each any-other-answer route (dashed).
+  A draft page is grey with a dashed border; a page with problems has a red border and says how many. Select a page to
+  open it.
+- **Path preview.** Pick an answer to each branching question on the path (the first option until you pick one) and
+  see the pages and questions that respondent gets, in order, the required ones marked, and whether the path reaches
+  the review page, stops on a page that leads nowhere, or comes back to a page already seen. Select a question to open
+  it. The path is highlighted on the map.
+
+The map reads the same active rows and uses the generator's own branching rules as Check form, so what it shows is what
+the generated file does.
+
 ## Where each answer goes
 
 Every question except a file upload has an **answer number**: which answer of the intake it fills. The answers the
 intake handles are listed in `flows/lib/intake/answer_catalog.json` (answer number, the key of the intake's answers,
 the request column or the intake's own logic, and the question kinds it takes). The flows' tests check it against the
 flow, and the generator and Check form read it: a question with no answer number, an unknown one or one of the wrong
-kind stops a generation, so no answer is published that the intake would lose.
+kind stops a generation, so no answer is published that the intake would lose. A file upload has no answer number;
+its **Document kind** says what it holds, and each generation lists it on the GC Forms register, so the sync files the
+uploads by kind (no kind: Other). Only a file upload takes a document kind.
 
 At generation, the Function writes a **save plan** on the intake form: the GC Forms element each answer number is read
 from. The GC Forms intake flow reads it, so an answer is always read from the element the published form gives it
