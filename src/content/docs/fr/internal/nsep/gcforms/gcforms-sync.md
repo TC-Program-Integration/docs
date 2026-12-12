@@ -132,7 +132,7 @@ conservés avec la demande.
 ## Journaux
 
 `host.json` fixe le niveau à Warning, et à Information pour la propre journalisation de la Fonction. Une exécution écrit une ligne de résumé. Le
-journaliseur accepte un ensemble fermé de champs sûrs (identifiant de formulaire, nom de soumission, décomptes, codes de statut, noms d'étapes) ; rien d'autre ne peut
+journaliseur accepte un ensemble fermé de champs sûrs (identifiant de formulaire, nom de soumission, décomptes, codes de statut, noms d'étapes, l'empreinte de version) ; rien d'autre ne peut
 être consigné, si bien qu'aucune réponse, ni nom, courriel, jeton ou clé n'atteint Application Insights. L'environnement est Protégé B.
 
 ## Rotation des clés
@@ -197,6 +197,18 @@ connecté avec un rôle Contributor sur le groupe de ressources : `pnpm run buil
 `dist/main.js`, `dist/main.js.map`, `host.json` et `package.json` (en conservant le dossier `dist/`), puis exécutez
 `az functionapp deployment source config-zip -g <resource group> -n <Function app> --src <zip>`. Cela a fonctionné pour dev le
 2026-11-25 ; vérifiez ensuite que `az functionapp function list` affiche bien les quatre minuteurs.
+
+### Empreinte de version
+
+Chaque version construite porte une **empreinte** : 8 chiffres hexadécimaux, un hachage du code source de la Fonction et
+du catalogue de réponses qu'elle inclut, si bien que deux déploiements du même code ont la même empreinte. `pnpm build`
+l'écrit dans `src/formfile/build-stamp.ts` (`pnpm stamp` ne fait que cela), et un test échoue quand le fichier n'est
+pas à jour : l'empreinte du dépôt est toujours celle du code. La Fonction l'écrit dans la ligne de journal de chaque
+exécution (`build`), dans chaque ligne du journal de synchronisation (**Version de la fonction**, `nopspi_build`) et
+sur le formulaire de réception à chaque génération (**Généré par la version**, `nopspi_generatorbuild`). L'application
+inclut le même fichier : Vérifier le formulaire avertit quand la version publiée a été générée par une autre version,
+car les règles du générateur peuvent alors différer de celles de la vérification. Déployez la Fonction et
+l'application à partir du même code, puis générez de nouveau.
 
 Pour l'exécuter à la main lors d'un premier essai : `pnpm functions:install`, `pnpm check:functions`, puis `func start` dans
 `functions/gcforms-sync/` avec un `local.settings.json` copié depuis l'exemple. Utilisez un coffre d'essai et un formulaire brouillon ; n'utilisez jamais
