@@ -57,8 +57,9 @@ A GC Forms form is a series of pages. After each page, GC Forms decides which pa
   **Last page: goes to the review page** set to Yes instead: the respondent then checks their answers and submits.
 - **Routes.** A route sends the respondent to a different page depending on an answer. For example, *If "What is the
   request for?" is Change, go to Change* shows the change questions only to people who picked Change. Only radio-button
-  and drop-down questions can have routes, and only one question per page. That question must be the **last** of its
-  page: GC Forms decides the route when the respondent leaves the page, so a question after it would show to everyone.
+  and drop-down questions can have routes, and only one question per page. It can be anywhere on its page: every question
+  of a page shows to everyone, and GC Forms picks the next page from that answer when the respondent leaves the page.
+  Putting it last reads best.
 - **Any other answer.** A route with no answer ("any other answer goes to") sends every answer without a route of its
   own. The lead's pattern: route **Other** to a details page whose next page is Page Y, and send any other answer straight
   to Page Y. The generator writes it as GC Forms' catch-all (`<element id>.catch-all`).
@@ -160,7 +161,6 @@ The **Form file** column and the other columns are on the form's main page of th
 - Every page leads to a page that exists, the last page goes to review, and every page can be reached.
 - Routes come from options of radio and drop-down questions only; every option has a route, or the page has an
   any-other-answer route (one at most, on a page with a radio or drop-down question).
-- A branching question is the last question of its page.
 - Every short and long answer has a character limit (`limits.ts`).
 - Every question but a file has an answer number the intake handles, of a kind it takes (`validate-answers.ts`).
 - No two pages, and no two questions on a page, share a position; no two questions share an answer number; no page
