@@ -86,6 +86,10 @@ Le menu **Related** (Associés) comprend **Routes from this page**, **Routes to 
   n'est écrit. Il dit aussi si la version publiée correspond encore à la conception : « La version 18 est publiée. Depuis : 2 éléments
   modifiés, 1 ajouté ». Il avertit quand cette version a été générée par une autre version de la Fonction que celle de
   l'application (leurs règles peuvent différer) : déployez les deux à partir du même code et générez de nouveau.
+- **Français.** Les règles écrivent leurs messages en anglais (la colonne Problème les garde ainsi). Vérifier le formulaire,
+  les bannières et la fenêtre Générer le fichier les affichent en français à un utilisateur francophone ; les noms des pages
+  et des questions restent tels qu'ils sont écrits. Un test échoue quand un message de règle n'a pas de forme française
+  (`intake-check/logic/french-rules.ts`) : une nouvelle règle apporte son français avec elle.
 - **Bannières.** Une question ou une page affiche ses propres problèmes dans une bannière jaune à l'ouverture et après chaque
   enregistrement. L'enregistrement n'est jamais bloqué : une page se construit par étapes.
 - **Pages en brouillon.** Mettez **Brouillon (non publiée)** à Oui sur une page en construction : elle est vérifiée (ses problèmes sont
