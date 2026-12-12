@@ -112,11 +112,11 @@ program, in the Government of Canada look (`flows/lib/nsep/email_brand.py`):
 The colours and fonts are those of the Canada.ca design standard: navy `#26374A`, links `#284162`, accent red
 `#AF3C43`, Lato for headings and Noto Sans for text (with Segoe UI and Arial when the reader does not have them).
 
-The signature and the wordmark are PNG files on this site, under `/docs/brand/` (`BRAND_URL`). A flow's mail action
+The signature and the wordmark are PNG files on this site, under `/docs/internal/nsep/brand/` (`BRAND_URL`). A flow's mail action
 cannot embed an image, and mail programs block images written into the HTML, so the email links them. Each image has
 its width, height and a text alternative: when the reader's mail program holds images back, the email keeps its shape
 and still names the department. The files are TC's own marks, resized; replace them in the docs repository's
-`public/brand/` folder, under the same names.
+`public/internal/nsep/brand/` folder, under the same names.
 
 A message is built from a few parts:
 

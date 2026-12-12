@@ -113,11 +113,11 @@ Les couleurs et les polices sont celles de la norme de conception Canada.ca : bl
 rouge d'accent `#AF3C43`, Lato pour les titres et Noto Sans pour le texte (Segoe UI et Arial si le lecteur ne les a
 pas).
 
-La signature et le mot-symbole sont des fichiers PNG de ce site, sous `/docs/brand/` (`BRAND_URL`). L'action de
+La signature et le mot-symbole sont des fichiers PNG de ce site, sous `/docs/internal/nsep/brand/` (`BRAND_URL`). L'action de
 courriel d'un flux ne peut pas intégrer d'image, et les logiciels de courriel bloquent les images écrites dans le HTML :
 le courriel les lie donc. Chaque image a sa largeur, sa hauteur et un texte de remplacement : quand le logiciel du
 lecteur retient les images, le courriel garde sa forme et nomme toujours le ministère. Les fichiers sont les symboles
-de TC, redimensionnés ; pour les remplacer, utilisez le dossier `public/brand/` du dépôt de la documentation, sous les
+de TC, redimensionnés ; pour les remplacer, utilisez le dossier `public/internal/nsep/brand/` du dépôt de la documentation, sous les
 mêmes noms.
 
 Un message est construit à partir de quelques éléments :
