@@ -11,7 +11,7 @@ sidebar:
 
 ## 1. The roles
 
-The three roles of the v2 design (`notes/v2-design.md`) are created once in the environment (copy **Basic User** and
+The three roles of the v2 design (`notes/design/overview.md`) are created once in the environment (copy **Basic User** and
 remove what it gives that the role does not need), then assigned to **teams**, not to people (decision 13). The **NSEP
 Integration** role of the [GC Forms sync](/docs/internal/nsep/gcforms/gcforms-access/) is separate. The privileges on every other NSEP table, and the
 two switches (who sees all requests, who reads the Letter of Intent answers), are in [Roles and access](/docs/internal/nsep/foundation/roles/).

@@ -82,7 +82,7 @@ sites, CAE YUL INC, Helisim). Those operators stay empty in dev. Each environmen
 
 ## Step 2: evaluations and schedule entries
 
-Design and decisions: `notes/migration-evaluations.md`. The evaluations come from the SharePoint plan through the
+Design and decisions: `notes/migration/evaluations.md`. The evaluations come from the SharePoint plan through the
 [history import](/docs/internal/nsep/operations/import-history/), not from the acc certifications, which only give the NOIR ID.
 
 1. **Read SharePoint (read-only)** with Microsoft Graph: the PlanFromApp list and the 2025 tracker as JSON, and the
@@ -132,7 +132,7 @@ Every import of this step, including a re-run, happens with the four flows off.
 
 ## Step 3: requests from the Request Tracker
 
-Design: `notes/migration-requests.md`. The tracker's rows become requests, with their QTG submissions and, when they
+Design: `notes/migration/requests.md`. The tracker's rows become requests, with their QTG submissions and, when they
 have an evaluation start date, evaluations; this is where the 2026 visits are. It needs the schema with the request
 status On hold, the request types Upgrade and Relocation, and the column Priority level.
 
@@ -162,7 +162,7 @@ status On hold, the request types Upgrade and Relocation, and the column Priorit
 ## ICAO aircraft types from Databricks (proof of concept)
 
 The ICAO aircraft types come from the Canadian Civil Aircraft Register in Databricks, not from acc. Design, findings and
-the automated sync to come: `notes/aircraft-types-databricks.md`.
+the automated sync to come: `notes/inputs/aircraft-types-databricks.md`.
 
 1. **Export (read-only).** In Databricks, run the saved query **Aircraft Types** and download the result as CSV, saved
    as `flows/out/migration/in/databricks/aircraft-types.csv`.
@@ -198,7 +198,7 @@ Each v1 aircraft type points to its ICAO type (`nopspi_icaotypeid`). The mapping
 ## TP 9685 QPS requirements
 
 The QPS requirements come from the structured QPS source, not from acc: the XML that `flows/qps.py source` writes from
-the TP's Word file, with the NSEP lead's decisions applied (`notes/lead-tp9685-material.md`). The source and the Word
+the TP's Word file, with the NSEP lead's decisions applied (`notes/inputs/lead-tp9685-material.md`). The source and the Word
 file are internal and stay out of the repository.
 
 1. **Build the source.** `uv run python flows/qps.py source --docx <TP 9685 Word file> --lead <lead's QPS workbook>

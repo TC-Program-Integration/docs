@@ -77,10 +77,10 @@ indique tout de même que l'enregistrement a réussi. Les restrictions d'accès,
 l'activer, et ne créez pas d'exemption à moins que l'équipe infonuagique n'en propose une.
 
 1. Demandez à l'équipe infonuagique un **point de terminaison privé** pour l'application de fonction, dans le réseau virtuel (VNet) et le sous-réseau fournis par TC (une politique
-   bloque la création d'un VNet). La demande se trouve dans `notes/azure-cloud-team-request.md`.
+   bloque la création d'un VNet). La demande se trouve dans `notes/azure/cloud-team-request.md`.
 2. Déployez depuis un réseau qui atteint le point de terminaison privé : le VPN de TC, ou un exécuteur auto-hébergé dans ce réseau.
    Les exécuteurs hébergés par GitHub et un ordinateur portable de développeur à l'extérieur ne peuvent joindre ni l'application ni son site de déploiement. Les options et
-   la recommandation se trouvent dans `notes/gcforms-deploy-proposal.md` ; les ressources peuvent être créées avec `infra/gcforms/` (un modèle Bicep
+   la recommandation se trouvent dans `notes/azure/function-deploy-proposal.md` ; les ressources peuvent être créées avec `infra/gcforms/` (un modèle Bicep
    et `deploy.ps1`, qui prévisualise par défaut).
 3. Rien n'appelle la Fonction. Le bouton manuel écrit une ligne Requested dans le journal de synchronisation, et un minuteur dans la Fonction
    la lit (décision 23). Tout le trafic de la Fonction est sortant : Dataverse, Formulaires GC et Key Vault.

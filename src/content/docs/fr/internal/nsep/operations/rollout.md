@@ -19,7 +19,7 @@ sidebar:
 |---|---|
 | 1 | Les nouvelles demandes entrent dans l'application. L'ancien suivi reste ouvert, en lecture seule, comme solution de repli et pour consulter les dossiers. Les champions accompagnent leur équipe pour les premières décisions. |
 | 2 à 3 | Tout le travail en cours est dans l'application. L'ancien horaire n'est plus mis à jour. Courte rencontre chaque semaine (15 minutes) : ce qui a été difficile, ce qui manque. |
-| 4 | L'ancien suivi et l'application de planification sont mis hors service (`notes/sharepoint-tracker-retirement.md`). |
+| 4 | L'ancien suivi et l'application de planification sont mis hors service (`notes/migration/sharepoint-trackers.md`). |
 
 La solution de repli sert uniquement à la consultation : une modification faite dans l'ancien suivi pendant le rodage ne se retrouve pas dans l'application.
 

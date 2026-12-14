@@ -140,7 +140,7 @@ première version de la page du calendrier avait omis Append, et la matrice ci-d
 ## 6. Ce qui ne figure pas ici
 
 - L'**application** et son **plan de site** sont construits à la main ([Calendrier : rôles et configuration de l'application](/docs/fr/internal/nsep/calendar/calendar-setup/), section 3, et
-  `notes/v2-app-layout.md`) ; le rôle détermine également les zones qu'une personne voit, au moyen des privilèges ci-dessus.
+  `notes/design/app-layout.md`) ; le rôle détermine également les zones qu'une personne voit, au moyen des privilèges ci-dessus.
 - Les **équipes et les personnes** (qui fait partie de quelle équipe) relèvent de la liste du responsable et du travail de l'administrateur, par environnement.
 - Les environnements **test et production** reçoivent les rôles avec la solution gérée ; les affectations d'équipes y sont refaites.
 

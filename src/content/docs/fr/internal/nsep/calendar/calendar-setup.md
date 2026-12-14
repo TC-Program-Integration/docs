@@ -11,7 +11,7 @@ sidebar:
 
 ## 1. Les rôles
 
-Les trois rôles de la conception v2 (`notes/v2-design.md`) sont créés une fois dans l'environnement (copiez **Basic User** et
+Les trois rôles de la conception v2 (`notes/design/overview.md`) sont créés une fois dans l'environnement (copiez **Basic User** et
 retirez ce qu'il accorde sans que le rôle en ait besoin), puis attribués à des **équipes**, et non à des personnes (décision 13). Le rôle **NSEP
 Integration** de la [synchronisation Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-access/) est distinct. Les privilèges sur toutes les autres tables NSEP, et les
 deux interrupteurs (qui voit toutes les demandes, qui lit les réponses de la lettre d'intention), se trouvent dans [Rôles et accès](/docs/fr/internal/nsep/foundation/roles/).

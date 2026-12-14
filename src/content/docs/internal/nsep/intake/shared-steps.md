@@ -90,7 +90,7 @@ the English half.
    picked from the answers' request type and evaluation route (see
    [The package lists](/docs/internal/nsep/lifecycle/request-status/#the-package-lists)); the S-Filer paragraph asks for the QTG
    and other large files there; each language ends with the lead's signature. The text is the "Acknowledgement email"
-   of `notes/v2-intake-form.md`, in `flows/lib/intake/acknowledgement.py`.
+   of `notes/intake/form-spec.md`, in `flows/lib/intake/acknowledgement.py`.
 9. **Send_lead_notice**: to the NSEP lead team variable (`nopspi_NsepLeadTeamEmail`), subject `New request <number> - <type> / Nouvelle demande <number> -
    <type>` (English, then French), the request's link, the operator, the TC ID and the issue lines as a list (or "No
    intake issues").
@@ -120,7 +120,7 @@ what the intake email does today, so a channel that passes none gets the same ac
   English label, and the English text of each level and request type. Shared by every form channel.
 - `flows/lib/intake/lookup.py`: the choice lookup every run starts with (see Dynamic values below).
 - The email wording is in `flows/lib/intake/acknowledgement.py` (the acknowledgement) and `texts.py` (its subject, the
-  issues paragraph and the lead notice). The "reference to confirm" markers of `notes/v2-intake-form.md` are kept in
+  issues paragraph and the lead notice). The "reference to confirm" markers of `notes/intake/form-spec.md` are kept in
   the text until the team confirms them.
 - The request gets the six application answers of the lead's decision 27 (evaluation route, device use, QTG
   commitment, alternate means of compliance, and the BASA SIP airport scenes and Canadian companies). A channel that

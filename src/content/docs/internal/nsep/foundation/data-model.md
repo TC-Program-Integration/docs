@@ -3,7 +3,7 @@ title: "Data model"
 ---
 
 The NSEP v2 tables, written as code in `schema/` with the [Schema DSL](/docs/tools/libraries/power-kit/schema-dsl/)
-(design: `notes/v2-design.md`, sections 2, 3, 5 and 7). `pnpm schema:build` (or `pnpm build`) checks
+(design: `notes/design/overview.md`, sections 2, 3, 5 and 7). `pnpm schema:build` (or `pnpm build`) checks
 them and writes `dist/schema.json`; the Schema as Code tool in XrmToolBox pushes that file to a
 development environment ([Define the schema in code](/docs/internal/guide/4-build/define-the-schema/)).
 
@@ -178,7 +178,7 @@ Relationships: simulators point to it (deleting a type that a simulator uses is 
 ## ICAO aircraft type (`nopspi_icaoaircrafttype`)
 
 An ICAO aircraft type designator of the Canadian Civil Aircraft Register, one row per designator, loaded from Databricks
-(proof of concept: `notes/aircraft-types-databricks.md`; the load is in [the migration page](/docs/internal/nsep/operations/migration/)). Each v1
+(proof of concept: `notes/inputs/aircraft-types-databricks.md`; the load is in [the migration page](/docs/internal/nsep/operations/migration/)). Each v1
 aircraft type points to one (`nopspi_icaotypeid`); the simulators do not yet. Organization owned.
 
 | Column                    | Type               | Required | Meaning                                                                           |
@@ -343,7 +343,7 @@ Status Reason (design section 3), set by the request-status and qtg-review flows
 | `nopspi_canadiancompanies`         | multiple lines 4,000                           |             | BASA SIP: the Canadian companies that will use the device                                                        |
 
 From `nopspi_requestedevaluationdate` on, the columns are the request's own Letter of Intent answers (the form:
-`notes/v2-intake-form.md`); the last six are the application answers of the lead's decision 27.
+`notes/intake/form-spec.md`); the last six are the application answers of the lead's decision 27.
 Answers that describe the device (aircraft type, manufacturer, type and level, location, qualification
 standard) are not copied onto the request: intake fills them on a new Proposed simulator, and for a
 known simulator lists the differences in Intake issues.

@@ -7,7 +7,7 @@ sidebar:
 How often a simulator is re-evaluated, and how long its certificate stays in force, is set by rules the NSEP team
 keeps in the app: the regulation (CARs 606.03), the national exemptions, the BASA SIP agreements, and exemptions for
 one device. An extension or exemption letter on one certificate moves that certificate's date. The decision is
-decision 26 in `notes/v2-design.md`, agreed with the NSEP lead on 2026-11-30.
+decision 26 in `notes/design/decisions.md`, agreed with the NSEP lead on 2026-11-30.
 
 ## The rules
 

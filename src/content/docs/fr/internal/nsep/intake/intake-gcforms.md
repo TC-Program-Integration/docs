@@ -7,7 +7,7 @@ sidebar:
 > **Pour :** le responsable NSEP et l'équipe d'intégration des programmes. **Résultat :** une lettre d'intention transmise par Formulaires GC devient
 > une demande, avec ses documents, les vérifications, l'accusé de réception et l'avis à l'équipe des responsables, comme les autres canaux.
 
-La lettre d'intention arrive par Formulaires GC (décision 17 dans `notes/v2-design.md`) ; le formulaire Word par courriel constitue l'autre
+La lettre d'intention arrive par Formulaires GC (décision 17 dans `notes/design/decisions.md`) ; le formulaire Word par courriel constitue l'autre
 canal. Une soumission Formulaires GC ne peut pas être lue par un flux : elle est chiffrée, et son API exige un jeton signé. Le travail est donc
 scindé en deux :
 
@@ -38,7 +38,7 @@ NSEP, doté d'un identifiant de flux de travail fixe (défini dans `flows/soluti
       ```
    2. **Answers** : l'objet de réponses partagé. Chaque question est lue par son identifiant d'élément. Les réponses aux choix sont associées à
       leur libellé anglais (le texte du formulaire peut être en anglais ou en français), puis au numéro v2 par la recherche de choix.
-      Les règles sont celles des réponses de la lettre d'intention dans `notes/v2-intake-form.md` : la question SLA vaut vrai pour Yes ou Oui, les questions sur l'appareil
+      Les règles sont celles des réponses de la lettre d'intention dans `notes/intake/form-spec.md` : la question SLA vaut vrai pour Yes ou Oui, les questions sur l'appareil
       14 à 17 reprennent la réponse de 26 à 29 lorsqu'elles sont vides, et l'identifiant TC correspond à la question 13, sinon 25. La date de réception est le
       champ `createdAt` de la soumission, selon le calendrier à l'heure de l'Est. La date d'évaluation demandée (question 8) arrive de
       Formulaires GC sous forme d'objet, `{"YYYY": 2027, "MM": 3, "DD": 15}`, et est assemblée en texte `yyyy-MM-dd` (nulle lorsqu'il n'y a
@@ -69,7 +69,7 @@ même sens.
 ## Des questions aux réponses
 
 Le formulaire Formulaires GC conserve les **mêmes 32 questions, sections et listes de choix** que le formulaire de lettre d'intention
-(`notes/v2-intake-form.md`), plus les six réponses liées à l'application issues de la décision 27 du responsable (33 à 38) : le parcours
+(`notes/intake/form-spec.md`), plus les six réponses liées à l'application issues de la décision 27 du responsable (33 à 38) : le parcours
 d'évaluation et l'utilisation de l'appareil sur la page Demande, et sur la page Commentaires la question du formulaire sur l'échéancier du QTG (l'engagement relatif au
 QTG), les moyens de conformité équivalents demandés et les deux questions facultatives BASA SIP (scènes d'aéroport canadiennes,
 entreprises canadiennes utilisant l'appareil). Chaque question correspond à sa réponse selon ce qu'indique `flows/lib/intake_gcforms/questions.py`. Ce qui diffère est la manière de
@@ -101,7 +101,7 @@ la créer dès la réception ferait passer la demande à l'examen QTG avant que 
 ### Une fois le formulaire construit
 
 1. Créez le formulaire dans Formulaires GC en tant que **brouillon** (l'API fonctionne sur les brouillons), avec les 32 questions de
-   `notes/v2-intake-form.md` et les trois éléments de fichier. Définissez la classification à Protégé B.
+   `notes/intake/form-spec.md` et les trois éléments de fichier. Définissez la classification à Protégé B.
 2. Créez la clé d'API du formulaire (Paramètres, Intégration API) et remettez-la à l'équipe d'intégration des programmes ; elle l'importe
    avec `pnpm gcforms:key:import` ([Fonction de synchronisation Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-sync/), « Rotation des clés »).
 3. Lisez le modèle du formulaire (`GET /template`) ou envoyez une soumission d'essai et lisez la ligne intermédiaire : l'identifiant d'élément de chaque
