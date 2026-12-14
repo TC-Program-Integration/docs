@@ -7,7 +7,7 @@ sidebar:
 > **For:** the NSEP lead and the Program Integration team. **Result:** a Letter of Intent sent through GC Forms becomes
 > a request, with its documents, the checks, the acknowledgement and the lead team notice, like the other channels.
 
-The Letter of Intent comes in through GC Forms (decision 17 in `notes/v2-design.md`); the Word form by email is the
+The Letter of Intent comes in through GC Forms (decision 17 in `notes/design/decisions.md`); the Word form by email is the
 other channel. A GC Forms submission cannot be read by a flow: it is encrypted, and its API needs a signed token. So the work is
 split in two:
 
@@ -38,7 +38,7 @@ solution, with a fixed workflow id (set in `flows/solution.json`). Its definitio
       ```
    2. **Answers**: the shared answers object. Each question is read by its element id. The choice answers are mapped to
       their English label (the form's text may be English or French), then to the v2 number through the choice lookup.
-      The rules are those of the Letter of Intent answers in `notes/v2-intake-form.md`: the SLA question is true for Yes or Oui, the device questions
+      The rules are those of the Letter of Intent answers in `notes/intake/form-spec.md`: the SLA question is true for Yes or Oui, the device questions
       14 to 17 take the answer of 26 to 29 when empty, and the TC ID is question 13, else 25. The received date is the
       submission's `createdAt`, as the Eastern calendar date. The requested evaluation date (question 8) comes from
       GC Forms as an object, `{"YYYY": 2027, "MM": 3, "DD": 15}`, and is joined into `yyyy-MM-dd` text (null when it is
@@ -69,7 +69,7 @@ same meaning.
 ## Questions to answers
 
 The GC Forms form keeps the **same 32 questions, sections and choice lists** as the Letter of Intent form
-(`notes/v2-intake-form.md`), plus the six application answers of the lead's decision 27 (33 to 38): the evaluation
+(`notes/intake/form-spec.md`), plus the six application answers of the lead's decision 27 (33 to 38): the evaluation
 route and the device use on the Request page, and on the Comments page the form's QTG timing question (the QTG
 commitment), the alternate means of compliance requested and the two optional BASA SIP questions (Canadian airport
 scenes, Canadian companies using the device). Each question maps to its answer as `flows/lib/intake_gcforms/questions.py` says. What differs is how
@@ -101,7 +101,7 @@ larger than 10 MB: it comes through the operator's S-Filer channel, as the ackno
 ### After the form is built
 
 1. Create the form in GC Forms as a **draft** (the API works on drafts), with the 32 questions of
-   `notes/v2-intake-form.md` and the three file elements. Set the classification to Protected B.
+   `notes/intake/form-spec.md` and the three file elements. Set the classification to Protected B.
 2. Create the API key for the form (Settings, API integration) and give it to the Program Integration team; they import it
    with `pnpm gcforms:key:import` ([GC Forms sync Function](/docs/internal/nsep/gcforms/gcforms-sync/), "Key rotation").
 3. Read the form's template (`GET /template`) or send a test submission and read the staged row: the element id of each

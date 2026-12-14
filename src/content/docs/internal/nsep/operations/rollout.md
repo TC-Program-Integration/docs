@@ -22,7 +22,7 @@ sidebar:
 |---|---|
 | 1 | New requests go into the app. The old tracker stays open, read only, as the fallback and to look things up. Champions sit with their team for the first decisions. |
 | 2 to 3 | All open work is in the app. The old schedule is no longer updated. Short check-in each week (15 minutes): what was hard, what is missing. |
-| 4 | The old tracker and planning app are retired (`notes/sharepoint-tracker-retirement.md`). |
+| 4 | The old tracker and planning app are retired (`notes/migration/sharepoint-trackers.md`). |
 
 The fallback is for reading only: a change made in the old tracker during the run-in is not in the app.
 

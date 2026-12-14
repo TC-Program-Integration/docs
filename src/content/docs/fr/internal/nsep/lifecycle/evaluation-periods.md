@@ -4,7 +4,7 @@ sidebar:
   label: "Périodes d'évaluation"
 ---
 
-La fréquence de réévaluation d'un simulateur et la durée de validité de son certificat sont fixées par des règles que l'équipe NSEP tient à jour dans l'application : la réglementation (RAC 606.03), les exemptions nationales, les ententes BASA SIP et les exemptions propres à un appareil. Une lettre de prolongation ou d'exemption visant un certificat déplace la date de ce certificat. La décision correspond à la décision 26 dans `notes/v2-design.md`, convenue avec le responsable NSEP le 2026-11-30.
+La fréquence de réévaluation d'un simulateur et la durée de validité de son certificat sont fixées par des règles que l'équipe NSEP tient à jour dans l'application : la réglementation (RAC 606.03), les exemptions nationales, les ententes BASA SIP et les exemptions propres à un appareil. Une lettre de prolongation ou d'exemption visant un certificat déplace la date de ce certificat. La décision correspond à la décision 26 dans `notes/design/decisions.md`, convenue avec le responsable NSEP le 2026-11-30.
 
 ## Les règles
 

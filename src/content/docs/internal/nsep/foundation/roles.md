@@ -140,7 +140,7 @@ first version of the calendar page left Append out, and the matrix above now has
 ## 6. What is not here
 
 - The **app** and its **site map** are built by hand ([Calendar: roles and app setup](/docs/internal/nsep/calendar/calendar-setup/), section 3, and
-  `notes/v2-app-layout.md`); the role also decides which areas a person sees, through the privileges above.
+  `notes/design/app-layout.md`); the role also decides which areas a person sees, through the privileges above.
 - **Teams and people** (who is in which team) are the lead's list and the administrator's work, per environment.
 - **Test and production** get the roles with the managed solution; the team assignments are made again there.
 

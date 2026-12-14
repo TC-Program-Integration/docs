@@ -29,7 +29,7 @@ body = {Request.operator.bind_key: bind_path("nopspi_enterpriseses", operator_id
 
 Enterprises (`Enterprise`) and users (`SystemUser`) are owned by other solutions: the flows reference them
 and never change them. The enterprise's SLA column is `Enterprise.sla` (`nopspi_sla`, yes/no): the intake takes a
-request's SLA from its operator's (found in `notes/v1-data` and `notes/v1-data-acc`).
+request's SLA from its operator's (found in `notes/v1/data-dev` and `notes/v1/data-acc`).
 
 ## Values
 
@@ -71,7 +71,7 @@ The mailboxes, the environment address and the app id are environment variables 
 ## Environment variables
 
 `flows/lib/nsep/environment.py` has one `EnvironmentVariable` per row of the table in section 12 of
-`notes/v2-flows-spec.md`: the mailboxes (`NSEP_SHARED_MAILBOX`, `NSEP_LEAD_TEAM_EMAIL`), the environment address
+`notes/design/flows-spec.md`: the mailboxes (`NSEP_SHARED_MAILBOX`, `NSEP_LEAD_TEAM_EMAIL`), the environment address
 (`NSEP_ENVIRONMENT_URL`, with a trailing `/`), the app id (`NSEP_APP_ID`), the intake values (`NSEP_INTAKE_FOLDER_ID`,
 `NSEP_INTAKE_TEMP_FOLDER`) and the profile template (`NSEP_PROFILE_TEMPLATE_SOURCE`,
 `NSEP_PROFILE_TEMPLATE_DRIVE`, `NSEP_PROFILE_TEMPLATE_FILE`). Each is a String with its development default. A flow

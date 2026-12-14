@@ -90,7 +90,7 @@ la moitié anglaise.
    choisie selon le type de demande et le parcours d'évaluation indiqués dans les réponses (voir
    [The package lists](/docs/fr/internal/nsep/lifecycle/request-status/#les-listes-de-dossier-complet)) ; le paragraphe S-Filer invite à y déposer le QTG
    et les autres fichiers volumineux ; chaque langue se termine par la signature du responsable. Le texte correspond à la section « Acknowledgement email »
-   de `notes/v2-intake-form.md`, dans `flows/lib/intake/acknowledgement.py`.
+   de `notes/intake/form-spec.md`, dans `flows/lib/intake/acknowledgement.py`.
 9. **Send_lead_notice** : envoyé à la variable de l'équipe des responsables du NSEP (`nopspi_NsepLeadTeamEmail`), objet `New request <number> - <type> / Nouvelle demande <number> -
    <type>` (anglais, puis français), contenant le lien vers la demande, l'exploitant, l'identifiant TC et les lignes d'anomalies sous forme de liste (ou « No
    intake issues »).
@@ -120,7 +120,7 @@ le comportement actuel du courriel de réception, de sorte qu'un canal qui n'en 
   libellé anglais, ainsi que le texte anglais de chaque niveau et type de demande. Partagé par tous les canaux de formulaire.
 - `flows/lib/intake/lookup.py` : la recherche de choix par laquelle chaque exécution commence (voir Valeurs dynamiques ci-dessous).
 - Le libellé des courriels se trouve dans `flows/lib/intake/acknowledgement.py` (l'accusé de réception) et `texts.py` (son objet, le
-  paragraphe des anomalies et l'avis au responsable). Les mentions « reference to confirm » de `notes/v2-intake-form.md` sont conservées dans
+  paragraphe des anomalies et l'avis au responsable). Les mentions « reference to confirm » de `notes/intake/form-spec.md` sont conservées dans
   le texte jusqu'à leur confirmation par l'équipe.
 - La demande reçoit les six réponses liées à l'application issues de la décision 27 du responsable (parcours d'évaluation, utilisation de l'appareil, engagement relatif au
   QTG, moyens de conformité équivalents, ainsi que les scènes d'aéroport canadiennes et les entreprises canadiennes pour la BASA SIP). Un canal qui

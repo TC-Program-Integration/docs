@@ -77,10 +77,10 @@ still says the save succeeded. Access restrictions, service tags and IP rules th
 it on, and do not create an exemption unless the cloud team offers one.
 
 1. Ask the cloud team for a **private endpoint** for the Function app, in the VNet and subnet TC provides (a policy
-   blocks creating a VNet). The request is in `notes/azure-cloud-team-request.md`.
+   blocks creating a VNet). The request is in `notes/azure/cloud-team-request.md`.
 2. Deploy from a network that reaches the private endpoint: the TC VPN, or a self-hosted runner in that network.
    GitHub-hosted runners and a developer's laptop outside it cannot reach the app or its deployment site. The options and
-   the recommendation are in `notes/gcforms-deploy-proposal.md`; the resources can be created with `infra/gcforms/` (a Bicep
+   the recommendation are in `notes/azure/function-deploy-proposal.md`; the resources can be created with `infra/gcforms/` (a Bicep
    template and `deploy.ps1`, which previews by default).
 3. Nothing calls the Function. The manual button writes a Requested row to the sync log, and a timer in the Function
    reads it (decision 23). All the Function's traffic is outbound: Dataverse, GC Forms and Key Vault.

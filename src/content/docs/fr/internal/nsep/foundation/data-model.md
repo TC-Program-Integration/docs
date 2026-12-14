@@ -3,7 +3,7 @@ title: "Modèle de données"
 ---
 
 Les tables NSEP v2, écrites sous forme de code dans `schema/` avec le [DSL de schéma](/docs/fr/tools/libraries/power-kit/schema-dsl/)
-(conception : `notes/v2-design.md`, sections 2, 3, 5 et 7). `pnpm schema:build` (ou `pnpm build`) les vérifie
+(conception : `notes/design/overview.md`, sections 2, 3, 5 et 7). `pnpm schema:build` (ou `pnpm build`) les vérifie
 et écrit `dist/schema.json` ; l'outil Schema as Code dans XrmToolBox pousse ce fichier vers un
 environnement de développement ([Définir le schéma en code](/docs/fr/internal/guide/4-build/define-the-schema/)).
 
@@ -179,7 +179,7 @@ Relations : des simulateurs pointent vers lui (la suppression d'un type utilisé
 ## Type d'aéronef OACI (`nopspi_icaoaircrafttype`)
 
 Indicatif de type d'aéronef OACI du Registre d'immatriculation des aéronefs civils canadiens, une ligne par indicatif, chargé depuis Databricks
-(preuve de concept : `notes/aircraft-types-databricks.md` ; le chargement est dans [la page sur la migration](/docs/fr/internal/nsep/operations/migration/)). Chaque
+(preuve de concept : `notes/inputs/aircraft-types-databricks.md` ; le chargement est dans [la page sur la migration](/docs/fr/internal/nsep/operations/migration/)). Chaque
 type d'aéronef de la v1 pointe vers l'un d'eux (`nopspi_icaotypeid`) ; les simulateurs ne le font pas encore. Appartient à l'organisation.
 
 | Colonne | Type | Obligatoire | Signification |
@@ -346,7 +346,7 @@ Raison du statut (conception, section 3), définie par les flux request-status e
 | `nopspi_canadiancompanies` | multiligne 4 000 | | BASA SIP : les entreprises canadiennes qui utiliseront l'appareil |
 
 À partir de `nopspi_requestedevaluationdate`, les colonnes représentent les réponses de la lettre d'intention propres à la demande (le formulaire :
-`notes/v2-intake-form.md`) ; les six dernières sont les réponses de la demande issues de la décision 27 du responsable.
+`notes/intake/form-spec.md`) ; les six dernières sont les réponses de la demande issues de la décision 27 du responsable.
 Les réponses qui décrivent l'appareil (type d'aéronef, fabricant, type et niveau, emplacement, norme de qualification)
 ne sont pas copiées sur la demande : la réception les inscrit sur un nouveau simulateur Proposé et, pour un
 simulateur connu, énumère les différences dans Problèmes de réception (`nopspi_intakeissues`).

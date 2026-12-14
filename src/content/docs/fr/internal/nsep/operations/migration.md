@@ -63,7 +63,7 @@ Les entreprises de dev ne sont pas celles de acc : elles ont d'autres identifian
 
 ## Étape 2 : évaluations et entrées d'horaire
 
-Conception et décisions : `notes/migration-evaluations.md`. Les évaluations proviennent du plan SharePoint par l'[importation de l'historique](/docs/fr/internal/nsep/operations/import-history/), et non des certifications de acc, qui ne fournissent que le NOIR ID.
+Conception et décisions : `notes/migration/evaluations.md`. Les évaluations proviennent du plan SharePoint par l'[importation de l'historique](/docs/fr/internal/nsep/operations/import-history/), et non des certifications de acc, qui ne fournissent que le NOIR ID.
 
 1. **Lire SharePoint (lecture seule)** avec Microsoft Graph : la liste PlanFromApp et le suivi 2025 au format JSON, ainsi que le classeur de planification final de chaque année. Enregistrez-les dans `flows/out/migration/in/sharepoint/`.
 2. **Exécuter l'importation de l'historique** avec la correspondance des initiales fournie par le responsable, ce qui écrit `report.md`, `evaluations.csv` et `entries.csv` dans `flows/out/migration/history/`.
@@ -103,7 +103,7 @@ Chaque importation de cette étape, y compris une réexécution, s'effectue avec
 
 ## Étape 3 : demandes provenant du Request Tracker
 
-Conception : `notes/migration-requests.md`. Les lignes du suivi deviennent des demandes, avec leurs soumissions QTG et, lorsqu'elles ont une date de début d'évaluation, des évaluations ; c'est là que se trouvent les visites de 2026. Cette étape exige le schéma comprenant le statut de demande On hold, les types de demande Upgrade et Relocation ainsi que la colonne Priority level.
+Conception : `notes/migration/requests.md`. Les lignes du suivi deviennent des demandes, avec leurs soumissions QTG et, lorsqu'elles ont une date de début d'évaluation, des évaluations ; c'est là que se trouvent les visites de 2026. Cette étape exige le schéma comprenant le statut de demande On hold, les types de demande Upgrade et Relocation ainsi que la colonne Priority level.
 
 1. **Lire le suivi (lecture seule)** avec Microsoft Graph dans `flows/out/migration/in/sharepoint/requests.json`.
 2. **Exporter la cible avec CMT** à l'aide de `target-evaluations.xml` (utilisateurs, simulateurs, entreprises).
@@ -128,7 +128,7 @@ Conception : `notes/migration-requests.md`. Les lignes du suivi deviennent des d
 
 ## Types d'aéronefs OACI depuis Databricks (preuve de concept)
 
-Les types d'aéronefs OACI proviennent du Registre d'immatriculation des aéronefs civils canadiens dans Databricks, et non de acc. Conception, constats et synchronisation automatisée à venir : `notes/aircraft-types-databricks.md`.
+Les types d'aéronefs OACI proviennent du Registre d'immatriculation des aéronefs civils canadiens dans Databricks, et non de acc. Conception, constats et synchronisation automatisée à venir : `notes/inputs/aircraft-types-databricks.md`.
 
 1. **Exporter (lecture seule).** Dans Databricks, exécutez la requête enregistrée **Aircraft Types** et téléchargez le résultat en CSV, enregistré sous `flows/out/migration/in/databricks/aircraft-types.csv`.
 2. **Construire le paquet.**
@@ -157,7 +157,7 @@ Chaque type d'aéronef v1 pointe vers son type OACI (`nopspi_icaotypeid`). La co
 
 ## Exigences des QPS du TP 9685
 
-Les exigences des QPS viennent de la source structurée des QPS, pas d'acc : le XML que `flows/qps.py source` écrit à partir du fichier Word du TP, avec les décisions du responsable du PNES appliquées (`notes/lead-tp9685-material.md`). La source et le fichier Word sont internes et restent hors du dépôt.
+Les exigences des QPS viennent de la source structurée des QPS, pas d'acc : le XML que `flows/qps.py source` écrit à partir du fichier Word du TP, avec les décisions du responsable du PNES appliquées (`notes/inputs/lead-tp9685-material.md`). La source et le fichier Word sont internes et restent hors du dépôt.
 
 1. **Construire la source.** `uv run python flows/qps.py source --docx <fichier Word du TP 9685> --lead <classeur QPS du responsable> --edition 3 --tables all --decisions <classeur de révision rempli> --titles <titres proposés>` écrit le XML et son classeur de révision. Le dernier classeur révisé par le responsable suffit à reconstruire une source révisée : un titre gardé est celui qu'il montrait, un titre changé est le sien. `--titles` ne remplit que les titres qu'aucun classeur n'a encore tranchés. `--levels <classeur des niveaux des tableaux du responsable>` donne à chaque tableau ses niveaux (B2B : B; C3E et D3B : niveau 4, avec PT, ST, MT comme marques) et corrige les titres qui nomment un autre tableau; une exigence sans aucun des niveaux de son tableau les reçoit.
 2. **Construire le paquet.**

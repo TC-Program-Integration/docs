@@ -29,7 +29,7 @@ body = {Request.operator.bind_key: bind_path("nopspi_enterpriseses", operator_id
 
 Les entreprises (`Enterprise`) et les utilisateurs (`SystemUser`) appartiennent à d'autres solutions : les flux les référencent
 et ne les modifient jamais. La colonne SLA de l'entreprise est `Enterprise.sla` (`nopspi_sla`, Oui/Non) : la réception reprend le statut SLA
-d'une demande à partir de celui de son exploitant (trouvé dans `notes/v1-data` et `notes/v1-data-acc`).
+d'une demande à partir de celui de son exploitant (trouvé dans `notes/v1/data-dev` et `notes/v1/data-acc`).
 
 ## Valeurs
 
@@ -71,7 +71,7 @@ Les boîtes aux lettres, l'adresse de l'environnement et l'identifiant de l'appl
 ## Variables d'environnement
 
 `flows/lib/nsep/environment.py` contient une `EnvironmentVariable` par ligne du tableau de la section 12 de
-`notes/v2-flows-spec.md` : les boîtes aux lettres (`NSEP_SHARED_MAILBOX`, `NSEP_LEAD_TEAM_EMAIL`), l'adresse de l'environnement
+`notes/design/flows-spec.md` : les boîtes aux lettres (`NSEP_SHARED_MAILBOX`, `NSEP_LEAD_TEAM_EMAIL`), l'adresse de l'environnement
 (`NSEP_ENVIRONMENT_URL`, avec un `/` final), l'identifiant de l'application (`NSEP_APP_ID`), les valeurs de réception (`NSEP_INTAKE_FOLDER_ID`,
 `NSEP_INTAKE_TEMP_FOLDER`) et le modèle de profil (`NSEP_PROFILE_TEMPLATE_SOURCE`,
 `NSEP_PROFILE_TEMPLATE_DRIVE`, `NSEP_PROFILE_TEMPLATE_FILE`). Chacune est de type String avec sa valeur par défaut de développement. Un flux
