@@ -69,12 +69,16 @@ same meaning.
 ## Questions to answers
 
 The GC Forms form keeps the **same 32 questions, sections and choice lists** as the Letter of Intent form
-(`notes/intake/form-spec.md`), plus the six application answers of the lead's decision 27 (33 to 38): the evaluation
-route and the device use on the Request page, and on the Comments page the form's QTG timing question (the QTG
-commitment), the alternate means of compliance requested and the two optional BASA SIP questions (Canadian airport
-scenes, Canadian companies using the device). Each question maps to its answer as `flows/lib/intake_gcforms/questions.py` says. What differs is how
-a question is found: by the GC Forms element id, in `ELEMENT_IDS` (`flows/lib/intake_gcforms/settings.py`). The labels
-of the choices are the same maps (`flows/lib/intake/choices.py`).
+(`notes/intake/form-spec.md`), plus the six application answers of the lead's decision 27 (33 to 38 — as well as
+39 QTG presentation and 40 cost recovery contact from decision 30 — on the Request and Comments pages), and the
+**32 initial eligibility answers** of decision 39 (answers 41 to 72) asked on the **New simulator** branch across five
+pages: **Applicant Information**, **Other Type** (when Applicant Type is Other legally recognized organization),
+**Training and Regulatory Credit**, **QPS and QTG Readiness**, and **Recurrent Support and Confirmation**. Each question
+maps to its answer as `flows/lib/intake_gcforms/questions.py` and `flows/lib/intake_gcforms/eligibility.py` say. What
+differs is how a question is found: answers 41 to 72 are read exclusively from the form's save plan (`nopspi_saveplan`,
+driven by `flows/lib/intake/answer_catalog.json`), while legacy answers 1 to 40 also keep `ELEMENT_IDS`
+(`flows/lib/intake_gcforms/settings.py`) as fallback. The labels of the choices are in `flows/lib/intake/choices.py`
+and `flows/lib/intake/eligibility_choices.py`.
 
 - **Answer key**: a numeric element id, stable across the form's versions.
 - **Language**: bilingual by design, with English and French text on each element.
@@ -89,10 +93,12 @@ larger than 10 MB: it comes through the operator's S-Filer channel, as the ackno
 
 ## Settings and placeholders
 
-- `ELEMENT_IDS`: filled from the form built in GC Forms on 2026-11-18 (the Simulator section shares one element between
-  each New simulator question and its existing-simulator comparison). The five new questions of decision 27 have the
-  element ids after the form's last one, given on their question rows before the form file is generated. The ids are checked against the form's template
-  after any rebuild; a changed id stops the answers from being read, so keep the flow off until the ids match.
+- `ELEMENT_IDS`: legacy element-id map kept as fallback for answers 1 to 40 (the Simulator section shares one element
+  between each New simulator question and its existing-simulator comparison); `nopspi_saveplan` on
+  the intake form is the primary lookup for generated versions, and answers 41 to 72 (initial eligibility, decision 39)
+  have no hard-coded entries in `ELEMENT_IDS` at all — they are read solely from the save plan (returning `null` on older
+  form versions). The ids are checked against the form's template after any rebuild; a changed id stops the answers from
+  being read if the save plan is absent, so keep the save plan current.
 - The register row's `nopspi_DocumentElements` (a column of the GC Forms form register): the element ids that are file
   elements, with the kind of document each one gives (QTG, Modification sheet, SLA agreement, Other, Signed Cost
   Recovery Form). It belongs to the Function, not to the flow, and each generation writes it from the file questions'

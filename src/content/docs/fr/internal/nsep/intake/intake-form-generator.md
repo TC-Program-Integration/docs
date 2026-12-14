@@ -228,9 +228,12 @@ la demande.
 
 ## État en développement
 
-- Le formulaire approuvé (**NSEP Letter of Intent / Lettre d'intention du NSEP**) est chargé en dev, avec 7 pages, 34 questions,
-  35 options et 7 itinéraires. Le 2026-12-09, la question du niveau (16) a reçu trois options, FTD niveau 1, MCC et IPC
-  (38 options), et la version 18 du fichier a été générée, importée (version 21 dans GC Forms), publiée et vérifiée.
+- Le formulaire approuvé (**NSEP Letter of Intent / Lettre d'intention du NSEP**) est chargé en dev. Après la version 18
+  (7 pages, 34 questions, 38 options, 7 itinéraires le 2026-12-09) et la version 19 (40 éléments, téléversement du
+  formulaire de recouvrement des coûts signé, publiée dans Formulaires GC version 22 et vérifiée le 2026-12-11), la
+  version 20 (12 pages, 81 éléments, 104 options — ajout des cinq pages d'admissibilité initiale sur la branche
+  **Nouveau simulateur** selon la décision 39, empreinte `443d6820`) a été générée en dev le 2026-12-14 et est prête
+  à être importée et publiée dans Formulaires GC.
 - La génération s'est exécutée le 2026-11-18 : la version 1 est générée, avec 34 éléments et les groupes `start`, `review` et `end`.
 - L'application NSEP affiche **Intake forms** dans sa navigation, et le formulaire principal affiche le fichier et les colonnes de statut. Les deux
   ont été publiés le 2026-11-18.
@@ -241,7 +244,7 @@ la demande.
 - **Formulaires structurés en dev.** Jusqu'au 2026-11-26, le formulaire principal de la question de réception n'affichait que le texte anglais,
   si bien qu'un administrateur ne pouvait pas modifier une question dans l'application. Il a été structuré en dev ce jour-là :
   - une section Question : le texte et l'aide, en anglais et en français ;
-  - une section Placement : formulaire, page, position, type, obligatoire, ainsi que l'identifiant d'élément et le numéro de réponse, tous deux en lecture seule.
+  - une section Placement : formulaire, page, position, type, obligatoire, identifiant d'élément et numéro de réponse (tous deux en lecture seule), ainsi que Genre de document (`nopspi_documentkind`), Limite de caractères (`nopspi_maxlength`) et Format de la réponse (`nopspi_format`).
 
   Comme la propre mise en page du formulaire de réception, il vit en dev, pas dans le dépôt : il parvient en test et en production avec la solution NSEP exportée de dev.
 

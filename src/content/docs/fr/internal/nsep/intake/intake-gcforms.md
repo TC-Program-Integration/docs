@@ -69,12 +69,17 @@ même sens.
 ## Des questions aux réponses
 
 Le formulaire Formulaires GC conserve les **mêmes 32 questions, sections et listes de choix** que le formulaire de lettre d'intention
-(`notes/intake/form-spec.md`), plus les six réponses liées à l'application issues de la décision 27 du responsable (33 à 38) : le parcours
-d'évaluation et l'utilisation de l'appareil sur la page Demande, et sur la page Commentaires la question du formulaire sur l'échéancier du QTG (l'engagement relatif au
-QTG), les moyens de conformité équivalents demandés et les deux questions facultatives BASA SIP (scènes d'aéroport canadiennes,
-entreprises canadiennes utilisant l'appareil). Chaque question correspond à sa réponse selon ce qu'indique `flows/lib/intake_gcforms/questions.py`. Ce qui diffère est la manière de
-trouver une question : par l'identifiant d'élément Formulaires GC, dans `ELEMENT_IDS` (`flows/lib/intake_gcforms/settings.py`). Les libellés
-des choix utilisent les mêmes tableaux de correspondance (`flows/lib/intake/choices.py`).
+(`notes/intake/form-spec.md`), plus les réponses sur la demande de la décision 27 (33 à 38 — ainsi que 39 présentation
+du QTG et 40 contact pour le recouvrement des coûts de la décision 30 — sur les pages Demande et Commentaires), et les
+**32 réponses d'admissibilité initiale** de la décision 39 (réponses 41 à 72) posées sur la branche **Nouveau simulateur**
+à travers cinq pages : **Applicant Information**, **Other Type** (lorsque le type de demandeur est Autre organisation
+légalement reconnue), **Training and Regulatory Credit**, **QPS and QTG Readiness** et **Recurrent Support and
+Confirmation**. Chaque question correspond à sa réponse selon `flows/lib/intake_gcforms/questions.py` et
+`flows/lib/intake_gcforms/eligibility.py`. Ce qui diffère est la manière de trouver une question : les réponses 41 à 72
+sont lues exclusivement depuis le plan d'enregistrement du formulaire (`nopspi_saveplan`, piloté par
+`flows/lib/intake/answer_catalog.json`), tandis que les réponses existantes 1 à 40 conservent `ELEMENT_IDS`
+(`flows/lib/intake_gcforms/settings.py`) comme solution de repli. Les libellés des choix utilisent
+`flows/lib/intake/choices.py` et `flows/lib/intake/eligibility_choices.py`.
 
 - **Clé de réponse** : un identifiant d'élément numérique, stable d'une version à l'autre du formulaire.
 - **Langue** : bilingue dès la conception, avec texte anglais et français sur chaque élément.
@@ -89,10 +94,14 @@ la créer dès la réception ferait passer la demande à l'examen QTG avant que 
 
 ## Paramètres et espaces réservés
 
-- `ELEMENT_IDS` : renseigné à partir du formulaire construit dans Formulaires GC le 2026-11-18 (la section Simulateur partage un même élément entre
-  chaque question Nouveau simulateur et sa comparaison avec un simulateur existant). Les cinq nouvelles questions de la décision 27 ont les
-  identifiants d'élément situés après le dernier du formulaire, attribués sur leurs lignes de question avant la génération du fichier de formulaire. Les identifiants sont vérifiés par rapport au modèle du formulaire
-  après toute reconstruction ; un identifiant modifié empêche la lecture des réponses, gardez donc le flux désactivé tant que les identifiants ne concordent pas.
+- `ELEMENT_IDS` : carte d'identifiants conservée comme solution de repli pour les réponses 1 à 40 (la section Simulateur
+  partage un même élément entre chaque question Nouveau simulateur et sa comparaison avec un simulateur existant) ; le
+  plan d'enregistrement (`nopspi_saveplan`) sur le formulaire de réception est la source principale pour les versions
+  générées, et les réponses 41 à 72 (admissibilité initiale, décision 39) n'ont aucune entrée codée en dur dans
+  `ELEMENT_IDS` : elles sont lues uniquement depuis le plan d'enregistrement (et valent `null` sur les versions antérieures
+  du formulaire). Les identifiants sont vérifiés par rapport au modèle du formulaire après toute reconstruction ; un
+  identifiant modifié empêche la lecture des réponses en l'absence de plan d'enregistrement, gardez donc ce dernier à
+  jour.
 - La colonne `nopspi_DocumentElements` de la ligne du registre (une colonne du registre des formulaires Formulaires GC) : les identifiants des éléments qui sont des éléments de
   fichier, avec le type de document produit par chacun (QTG, fiche de modification, entente sur les niveaux de service, autre,
   formulaire de recouvrement des coûts signé). Cela appartient à la Fonction, et non au flux, et chaque génération l'écrit d'après le

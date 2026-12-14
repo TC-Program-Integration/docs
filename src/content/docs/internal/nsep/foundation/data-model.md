@@ -71,7 +71,7 @@ schema/
     aircraft-type.ts
     qualification-basis.ts
   requests/
-    request/               index.ts (the table), intake.ts, outcome.ts
+    request/               index.ts (the table), intake.ts, outcome.ts, application.ts, eligibility.ts, eligibility-details.ts, eligibility-choices.ts
     qtg-submission.ts
     request-document.ts
     gcforms/
@@ -339,14 +339,28 @@ Status Reason (design section 3), set by the request-status and qtg-review flows
 | `nopspi_qtgpresentation`           | choice (local)                                 |             | How the QTG tests are presented: Manual tests, Automatic tests                                                   |
 | `nopspi_costrecoverycontact`       | multiple lines 2,000                           |             | Foreign evaluation: who signs and pays the Cost Recovery Form (company, name, position, address, email, phone)   |
 | `nopspi_amcrequested`              | multiple lines 4,000                           |             | The alternate means of compliance the operator asks for                                                          |
-| `nopspi_airportscenes`             | multiple lines 4,000                           |             | BASA SIP: the Canadian airport scenes the device will use                                                        |
+| `nopspi_airportscenes`              | multiple lines 4,000                           |             | BASA SIP: the Canadian airport scenes the device will use                                                        |
 | `nopspi_canadiancompanies`         | multiple lines 4,000                           |             | BASA SIP: the Canadian companies that will use the device                                                        |
+| `nopspi_applicantlegalname`        | text 200                                       |             | Initial eligibility: legal name of the applicant submitting the Letter of Intent                                 |
+| `nopspi_applicanttype`             | choice (local)                                 |             | Legal form: Corporation (897630000), Partnership, Individual, Government entity, Other legally recognized organization (897630004) |
+| `nopspi_applicantisoperator`, `nopspi_applicantissponsor` | yes/no                 |             | Whether the applicant will be the operator named on the FSTD certificate; whether the applicant will act as sponsor |
+| `nopspi_eligibilitycertificate`    | choice (local)                                 |             | Certificate held or active application under TP 9685 Rev 3 §2.6: Private Operator Certificate (CAR Part VI) (897630000), Air Operator Certificate (CAR Part VII), Flight Training Unit Operator Certificate (CAR Part IV), Canadian ATO certificate (CAR Part IV), Foreign equivalent ATO certificate, Transport Canada ATO Pilot Project participant, Type Rating Training Organization certification, None of the above (897630007) |
+| `nopspi_approvedtrainingprogram`, `nopspi_trainingprogram` | yes/no; multiple lines 2,000 |    | Whether the FSTD is for a TC-approved flight training program; program and approval authority identified         |
+| `nopspi_useflightcrewtraining`, `nopspi_usepilotproficiencycheck`, `nopspi_useskillsassessment`, `nopspi_uselicenceissuance`, `nopspi_usetyperatingendorsement`, `nopspi_userecencyactivity`, `nopspi_useothercreditactivity` | yes/no | | Regulatory credit uses under the CARs (flight-crew training, PPC, skills assessment, licence issuance, type-rating endorsement, recency/qualification, other CAR Part IV/VI/VII credit) |
+| `nopspi_qpsappendix`              | choice (QPS appendix)                          |             | Requested TP 9685 QPS chapter and appendix (A to F)                                                              |
+| `nopspi_currentqpsproposed`, `nopspi_deviationoramcrequested` | yes/no                  |             | Current applicable QPS proposed; deviation or alternate means of compliance requested                            |
+| `nopspi_managementrepresentative`  | text 200                                       |             | Name and position of the sponsor's management representative                                                       |
+| `nopspi_qtgincludesobjectivetests`, `nopspi_independentvalidationdata`, `nopspi_operationstaskscompleted`, `nopspi_designatedpilotsqualified` | yes/no | | QTG includes objective tests; independent validation data proposed; Operations Tasks completed; designated pilots qualified |
+| `nopspi_supportsrecurrentcycle`, `nopspi_recurrentresourcesready`, `nopspi_pathwayconfirmedwithnsep`, `nopspi_declarationconfirmed` | yes/no | | Sponsor supports 6/12-month recurrent cycle; recurrent resources available; regulatory pathway confirmed with NSEP; declaration confirmed |
+| `nopspi_ownershipandauthority`, `nopspi_certificateappstatus`, `nopspi_foreigncertificatedetails`, `nopspi_qtgvalidationnotes`, `nopspi_foreignacceptancescope` | multiple lines 4,000 | | Conditional follow-up notes: ownership and operational authority; certificate application status; foreign ATO certificate details; QTG validation notes; foreign/BASA acceptance scope |
+| `nopspi_otherapplicanttypedetails` | multiple lines 2,000                           |             | Follow-up when Applicant type is Other legally recognized organization: legal form and governing registration     |
 
 From `nopspi_requestedevaluationdate` on, the columns are the request's own Letter of Intent answers (the form:
-`notes/intake/form-spec.md`); the last six are the application answers of the lead's decision 27.
-Answers that describe the device (aircraft type, manufacturer, type and level, location, qualification
-standard) are not copied onto the request: intake fills them on a new Proposed simulator, and for a
-known simulator lists the differences in Intake issues.
+`notes/intake/form-spec.md`): decisions 27 and 30 added the application answers (`nopspi_evaluationroute` to
+`nopspi_canadiancompanies`), and decision 39 added the 32 initial eligibility columns for the **New simulator** branch
+(`nopspi_applicantlegalname` to `nopspi_otherapplicanttypedetails`). Answers that describe the device (aircraft type,
+manufacturer, type and level, location, qualification standard) are not copied onto the request: intake fills them on a
+new Proposed simulator, and for a known simulator lists the differences in Intake issues.
 
 Relationships: QTG submissions are its children; evaluations may point to it.
 

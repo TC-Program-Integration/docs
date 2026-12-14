@@ -71,7 +71,7 @@ schema/
     aircraft-type.ts
     qualification-basis.ts
   requests/
-    request/               index.ts (la table), intake.ts, outcome.ts
+    request/               index.ts (la table), intake.ts, outcome.ts, application.ts, eligibility.ts, eligibility-details.ts, eligibility-choices.ts
     qtg-submission.ts
     request-document.ts
     gcforms/
@@ -344,12 +344,27 @@ Raison du statut (conception, section 3), définie par les flux request-status e
 | `nopspi_amcrequested` | multiligne 4 000 | | L'autre moyen de conformité demandé par l'exploitant |
 | `nopspi_airportscenes` | multiligne 4 000 | | BASA SIP : les scènes d'aéroports canadiens que l'appareil utilisera |
 | `nopspi_canadiancompanies` | multiligne 4 000 | | BASA SIP : les entreprises canadiennes qui utiliseront l'appareil |
+| `nopspi_applicantlegalname` | texte 200 | | Admissibilité initiale : nom légal du demandeur soumettant la lettre d'intention |
+| `nopspi_applicanttype` | choix (local) | | Forme juridique : Société (897630000), Société de personnes, Particulier, Entité gouvernementale, Autre organisation légalement reconnue (897630004) |
+| `nopspi_applicantisoperator`, `nopspi_applicantissponsor` | Oui/Non | | Si le demandeur sera l'exploitant nommé sur le certificat du FSTD ; s'il agira comme commanditaire |
+| `nopspi_eligibilitycertificate` | choix (local) | | Certificat détenu ou demande active en vertu du TP 9685 rév. 3, par. 2.6 : Certificat d'exploitant privé (RAC partie VI) (897630000), Certificat d'exploitation aérienne (RAC partie VII), Certificat d'exploitation d'unité de formation au pilotage (RAC partie IV), Certificat d'ATO canadien (RAC partie IV), Certificat d'ATO étranger équivalent, Participant au projet pilote d'ATO de Transports Canada, Certification d'organisme de formation de qualification de type, Aucune de ces réponses (897630007) |
+| `nopspi_approvedtrainingprogram`, `nopspi_trainingprogram` | Oui/Non ; multiligne 2 000 | | Si le FSTD est destiné à un programme de formation au pilotage approuvé par TC ; programme et autorité d'approbation indiqués |
+| `nopspi_useflightcrewtraining`, `nopspi_usepilotproficiencycheck`, `nopspi_useskillsassessment`, `nopspi_uselicenceissuance`, `nopspi_usetyperatingendorsement`, `nopspi_userecencyactivity`, `nopspi_useothercreditactivity` | Oui/Non | | Utilisations réglementaires aux fins de crédit selon le RAC (formation de l'équipage de vol, contrôle de compétence pilote, évaluation des compétences, délivrance de licences, annotation de qualification de type, mise à jour ou qualification, autre crédit RAC parties IV, VI ou VII) |
+| `nopspi_qpsappendix` | choix (appendice des QPS) | | Chapitre et appendice QPS du TP 9685 demandés (A à F) |
+| `nopspi_currentqpsproposed`, `nopspi_deviationoramcrequested` | Oui/Non | | QPS applicable actuel proposé ; dérogation ou moyen de conformité alternatif demandé |
+| `nopspi_managementrepresentative` | texte 200 | | Nom et poste du représentant de la direction du commanditaire |
+| `nopspi_qtgincludesobjectivetests`, `nopspi_independentvalidationdata`, `nopspi_operationstaskscompleted`, `nopspi_designatedpilotsqualified` | Oui/Non | | Le QTG comprend les essais objectifs ; données de validation indépendantes proposées ; tâches opérationnelles accomplies ; pilotes désignés qualifiés |
+| `nopspi_supportsrecurrentcycle`, `nopspi_recurrentresourcesready`, `nopspi_pathwayconfirmedwithnsep`, `nopspi_declarationconfirmed` | Oui/Non | | Peut soutenir le cycle périodique (6/12 mois) ; ressources disponibles ; voie réglementaire confirmée avec le PNES ; déclaration confirmée |
+| `nopspi_ownershipandauthority`, `nopspi_certificateappstatus`, `nopspi_foreigncertificatedetails`, `nopspi_qtgvalidationnotes`, `nopspi_foreignacceptancescope` | multiligne 4 000 | | Précisions conditionnelles : propriété et autorité opérationnelle ; statut de la demande de certificat ; détails du certificat d'ATO étranger ; notes sur la validation du QTG ; portée de l'acceptation étrangère ou BASA/SIP |
+| `nopspi_otherapplicanttypedetails` | multiligne 2 000 | | Précisions lorsque le type de demandeur est Autre organisation légalement reconnue : forme juridique et enregistrement légal |
 
-À partir de `nopspi_requestedevaluationdate`, les colonnes représentent les réponses de la lettre d'intention propres à la demande (le formulaire :
-`notes/intake/form-spec.md`) ; les six dernières sont les réponses de la demande issues de la décision 27 du responsable.
-Les réponses qui décrivent l'appareil (type d'aéronef, fabricant, type et niveau, emplacement, norme de qualification)
-ne sont pas copiées sur la demande : la réception les inscrit sur un nouveau simulateur Proposé et, pour un
-simulateur connu, énumère les différences dans Problèmes de réception (`nopspi_intakeissues`).
+À partir de `nopspi_requestedevaluationdate`, les colonnes représentent les réponses de la lettre d'intention propres à la
+demande (le formulaire : `notes/intake/form-spec.md`) : la décision 27 a ajouté les réponses sur la demande
+(`nopspi_evaluationroute` à `nopspi_canadiancompanies`), et la décision 39 a ajouté les 32 colonnes d'admissibilité
+initiale pour la branche **Nouveau simulateur** (`nopspi_applicantlegalname` à `nopspi_otherapplicanttypedetails`). Les
+réponses qui décrivent l'appareil (type d'aéronef, fabricant, type et niveau, emplacement, norme de qualification) ne sont
+pas copiées sur la demande : la réception les inscrit sur un nouveau simulateur Proposé et, pour un simulateur connu,
+énumère les différences dans Problèmes de réception (`nopspi_intakeissues`).
 
 Relations : les soumissions QTG sont ses enfants ; des évaluations peuvent pointer vers elle.
 

@@ -32,6 +32,7 @@ textuelle qui n'a pas été fournie est vide.
 | `affects_training`, `impacts_mqtg`, `dynamics_changes` | booléens |
 | `training_changes`, `modification_description`, `details` | les réponses concernant les modifications et les commentaires |
 | `sla` | booléen ; l'indicateur SLA de la demande est vrai lorsque cette valeur est vraie ou que l'indicateur SLA de l'exploitant est vrai (voir l'étape 5) |
+| clés d'admissibilité initiale (réponses 41–72) | nom légal, type et rôle du demandeur, certificat d'admissibilité, programme de formation et 7 indicateurs de crédit réglementaire, préparation QPS/QTG et notes, qualification des pilotes, soutien périodique et déclaration confirmée (`flows/lib/intake/answers.py`) |
 
 ## Les étapes, dans l'ordre
 
@@ -122,9 +123,12 @@ le comportement actuel du courriel de réception, de sorte qu'un canal qui n'en 
 - Le libellé des courriels se trouve dans `flows/lib/intake/acknowledgement.py` (l'accusé de réception) et `texts.py` (son objet, le
   paragraphe des anomalies et l'avis au responsable). Les mentions « reference to confirm » de `notes/intake/form-spec.md` sont conservées dans
   le texte jusqu'à leur confirmation par l'équipe.
-- La demande reçoit les six réponses liées à l'application issues de la décision 27 du responsable (parcours d'évaluation, utilisation de l'appareil, engagement relatif au
-  QTG, moyens de conformité équivalents, ainsi que les scènes d'aéroport canadiennes et les entreprises canadiennes pour la BASA SIP). Un canal qui
-  ne les demande pas les laisse vides ; le fichier Word du canal courriel n'en demande aucune.
+- La demande reçoit les réponses sur la demande des décisions 27 et 30 (parcours d'évaluation, utilisation de
+  l'appareil, engagement relatif au QTG, présentation du QTG, contact pour le recouvrement des coûts, moyens de
+  conformité équivalents, scènes d'aéroport canadiennes et entreprises canadiennes pour la BASA SIP) ainsi que les
+  32 réponses d'admissibilité initiale de la décision 39 (`flows/lib/intake/answers.py` et `eligibility_choices.py`). Un
+  canal ou type de demande qui ne les demande pas les laisse vides ; le fichier Word du canal courriel n'en demande
+  aucune.
 
 ## Valeurs dynamiques
 
