@@ -225,9 +225,12 @@ for an email request or an older form without limits; Dataverse would refuse the
 
 ## Dev status
 
-- The approved form (**NSEP Letter of Intent / Lettre d'intention du NSEP**) is loaded in dev, with 7 pages, 34 questions,
-  35 options and 7 routes. On 2026-12-09 the level question (16) got three options, FTD Level 1, MCC and IPC
-  (38 options), and version 18 of the file was generated, imported (GC Forms version 21), published and verified.
+- The approved form (**NSEP Letter of Intent / Lettre d'intention du NSEP**) is loaded in dev. After version 18 (7 pages,
+  34 questions, 38 options, 7 routes on 2026-12-09) and version 19 (40 elements, signed Cost Recovery Form upload,
+  published in GC Forms version 22 and verified on 2026-12-11), version 20 (12 pages, 81 elements, 104 options — adding
+  the five initial eligibility pages on the **New simulator** branch under decision 39, build stamp `443d6820`) was
+  generated on 2026-12-14, imported and published in GC Forms (GC Forms version 23), **Verified in GC Forms**, and
+  tested end to end on the **New simulator** branch.
 - The generation ran on 2026-11-18: version 1 is generated, with 34 elements and the start, review and end groups.
 - The NSEP app shows **Intake forms** in its navigation, and the main form shows the file and the status columns. Both
   were published on 2026-11-18.
@@ -238,7 +241,8 @@ for an email request or an older form without limits; Dataverse would refuse the
 - **Forms laid out in dev.** Until 2026-11-26 the intake question's main form showed only the English text,
   so an admin could not edit a question in the app. It was laid out in dev that day:
   - a Question section: the text and help, in English and French;
-  - a Placement section: form, page, position, kind, required, and the element ID and answer number, both read-only.
+  - a Placement section: form, page, position, kind, required, element ID and answer number (both read-only), plus
+    Document kind (`nopspi_documentkind`), Character limit (`nopspi_maxlength`) and Answer format (`nopspi_format`).
 
   Like the intake form's own layout, it lives in dev, not in the repo: it reaches test and production with the NSEP
   solution exported from dev.

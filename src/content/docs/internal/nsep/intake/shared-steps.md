@@ -32,6 +32,7 @@ answer that was not given is empty.
 | `affects_training`, `impacts_mqtg`, `dynamics_changes` | booleans |
 | `training_changes`, `modification_description`, `details` | the change answers and the comments |
 | `sla` | boolean; the request's SLA is true when this is true or the operator's SLA flag is true (see step 5) |
+| initial eligibility keys (answers 41–72) | applicant legal name/type/role flags, eligibility certificate, training program and 7 regulatory credit flags, QPS/QTG readiness flags and notes, pilot qualification, recurrent support/resources, declaration confirmed (`flows/lib/intake/answers.py`) |
 
 ## The steps, in order
 
@@ -122,9 +123,11 @@ what the intake email does today, so a channel that passes none gets the same ac
 - The email wording is in `flows/lib/intake/acknowledgement.py` (the acknowledgement) and `texts.py` (its subject, the
   issues paragraph and the lead notice). The "reference to confirm" markers of `notes/intake/form-spec.md` are kept in
   the text until the team confirms them.
-- The request gets the six application answers of the lead's decision 27 (evaluation route, device use, QTG
-  commitment, alternate means of compliance, and the BASA SIP airport scenes and Canadian companies). A channel that
-  does not ask them leaves them empty; the email channel's Word file asks none.
+- The request gets the application answers of decisions 27 and 30 (evaluation route, device use, QTG
+  commitment, QTG presentation, cost recovery contact, alternate means of compliance, and the BASA SIP airport scenes
+  and Canadian companies) plus the 32 initial eligibility answers of decision 39 (`flows/lib/intake/answers.py` and
+  `eligibility_choices.py`). A channel or request type that does not ask them leaves them empty; the email channel's
+  Word file asks none.
 
 ## Dynamic values
 
