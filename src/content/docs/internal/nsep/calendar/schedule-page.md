@@ -127,8 +127,8 @@ phone. A web resource runs in an iframe, so everything below follows the width o
   closed, the header is stacked, the dock and the toasts use the whole width, and the list becomes **cards** (one for each
   entry, with the column names in front of the values; the headings are buttons that still sort).
 - **Below 600 px**: dialogs are sheets from the bottom.
-- **Below 480 px**: the choices with an icon and a word (Show as) show only the icon; the word is its tooltip and its name.
-- **Below 1200 px**: the words **Group by** in front of the list's dropdown are hidden (still its name); the chosen grouping says what it does.
+- **Below 480 px**: the choices with an icon and a word (Show as, Group by) show only the icon; the word is its tooltip and its name.
+- **When the header has no room**: if the list's Group by row would push a part of the header onto another line, Group by becomes one button that looks like its chosen button (icon, name and a chevron) and opens the same choices as a vertical menu. It goes back to the row once the window is wider than it was then.
 - **Team view**: the names stay in view while the days scroll sideways; the name and day columns are fluid.
 - **Touch** (a finger or a pen): every button, choice and field is 44 px high instead of 32 px, the grips on bars are
   always shown and bigger, fields use 16 px text so a phone does not zoom in, and nothing waits for a hover.
@@ -242,7 +242,7 @@ makes its row taller), with travel as lighter bands. It plans the same way as th
 
 ## List, link and print
 
-- **Show as** (Calendar, Team, List) is a row of joined buttons with icons: one is chosen, the arrow keys move the choice. In the list, **Group by** (No grouping, Person, Month, Type, Stage, Operator, Location) is a dropdown, so the list's header takes no more room than the calendar's and stays one row on a laptop. **Copy link** and **Print** are icon buttons (their words are the tooltip). Every button of the header is 32 px high.
+- **Show as** (Calendar, Team, List) and, in the list, **Group by** (No grouping, Person, Month, Type, Stage, Operator, Location) are rows of joined buttons with icons: one is chosen, the arrow keys move the choice. In a header with no room, Group by is one button with a menu (see the widths above): the focus goes to the chosen item, the arrow keys, Home and End move, Escape closes it. **Copy link** and **Print** are icon buttons (their words are the tooltip). Every button of the header is 32 px high.
 - **Show as: List** draws the entries on the days shown as a table (entry, type, person, first and last day, stage, warnings,
   pending), sortable by any column, with the same filters, the same selection and the same Previous, Next and Today as the
   calendar. **Group by** person, month, type, stage, operator or location puts a heading and a count over each group. Operator and location come from the simulator of the evaluation (location is the city and province, then the country); an entry with none of them is in a group named **Unknown operator** or **Unknown location**, which is listed last. Selecting an entry opens its
