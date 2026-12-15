@@ -96,7 +96,9 @@ Dataverse-backed builders (`choice`, `yesNo`, `lookup`, `checkboxes`) add `load(
 | Export | Behavior |
 |---|---|
 | `mountPage(page)` | Waits for `DOMContentLoaded`, ensures `#root` exists (throws `"page.html has no #root element."` otherwise), calls `startPreferences()` before first paint to prevent theme/motion flashes, and renders `<StrictMode><LanguageProvider>{page}<StandaloneLookupHost /></LanguageProvider></StrictMode>`. |
-| `<Page title titleActions? children />` | Renders `<main class="pp-page">`, localized `<h1>`, optional right-aligned `titleActions` slot (for `<LanguageSwitch />` and `<SettingsButton />`), and children. Respects notch/home-bar safe areas. |
+| `<Page title titleActions? background? children />` | Renders `<main class="pp-page">`, localized `<h1>`, optional right-aligned `titleActions` slot (for `<LanguageSwitch />` and `<SettingsButton />`), and children. Set `background="app"` (`.pp-page-bg`) for the subtle page backdrop behind cards. Respects notch/home-bar safe areas. |
+| `<Card as? title? actions? className? children />` | Elevated surface card (`.pp-card`) using `--pp-shadow-card`, `--pp-radius-lg`, a transparent forced-colors border, and an optional header row (`title` + `actions`). `as` defaults to `"section"` (`"section" \| "article" \| "div"`). |
+| `<VisuallyHidden as? children />` | Hides `children` visually via `.pp-sr-only` while keeping it available to screen readers (`as?: "span" \| "div" \| "p"`, default `"span"`). |
 | `<Section title children />` | Titled `<fieldset class="pp-section">` with `<legend>`. |
 | `<Row children />` | Multi-column flex/grid container (`.pp-row`) collapsing to one column on narrow panes and taking zero space when all child `<Field>` elements are hidden. |
 
@@ -106,7 +108,7 @@ Dataverse-backed builders (`choice`, `yesNo`, `lookup`, `checkboxes`) add `load(
 |---|---|
 | `useSaveBar(onSave)` | State machine controller (`SaveBarController`): `{ status, saveDisabled, open, save, ready, loadFailed, info, error }`. Call `ready()` once data finishes loading or `loadFailed(err)` on load error (leaves Save disabled). When clicked, `save()` ignores re-entrant clicks, shows `"Saving..."` / `"Enregistrement…"`, and runs `await onSave({ info, error })`. Returning `false` cancels saving without disabling Save; returning `SaveResult` (`{ message?, open? }`) marks the form saved (locking `#save` and optionally displaying `#openRecord`); throwing displays `"Saving failed: ..."` and returns to ready for retry. |
 | `<SaveBar bar saveLabel? openLabel? />` | Footer (`<footer class="pp-actions">`) containing live status `<p id="status" role="status">`, optional `<Button id="openRecord" secondary>`, and `<Button id="save">`. |
-| `<Button id secondary? danger? disabled? onClick ref? children />` | Standard button (`<button type="button" id={id}>`) styled from Fluent tokens. |
+| `<Button id? variant? secondary? danger? icon? iconOnly? busy? type? disabled? onClick? ref? children />` | Accessible button styled from Fluent tokens (`min-height: var(--pp-target)`). Supports `variant?: "primary" \| "secondary" \| "danger" \| "link" \| "subtle"` (`secondary`/`danger` booleans kept as aliases), optional `id`, leading `icon`, `iconOnly` (keeps label as `aria-label`, `title`, and `.pp-sr-only`), `busy` (inline spinner, `aria-busy`, fixed width), and `type?: "button" \| "submit"`. Disabled buttons avoid fading text opacity so labels keep >= 3:1 contrast in all themes. |
 | `<TestDataBox onFill label? />` | Dashed developer box rendering `#fillTestData` **only when `isNonProduction()` is `true`**; returns `null` in production. |
 
 ```mermaid
@@ -121,13 +123,16 @@ stateDiagram-v2
   Failed --> [*]: Save remains disabled
 ```
 
-## Feedback components (`ui/alert/`, `ui/badge/`, `ui/spinner/`)
+## Feedback & async states (`ui/alert/`, `ui/badge/`, `ui/spinner/`, `ui/empty-state/`, `ui/loading/`, `ui/async/`)
 
-| Component | Props | Accessibility |
+| Component / hook | Props / API | Accessibility & behavior |
 |---|---|---|
-| `<Alert kind? title? children />` | `kind?: "info" \| "success" \| "warning" \| "error"` (default `"info"`), `title?: string`. | Uses `role="alert"` for `"error"` and `role="status"` for all others. |
-| `<Badge tone? children />` | `tone?: "neutral" \| "accent" \| "success" \| "warning" \| "error"` (default `"neutral"`). | Colour is decorative; always state status text inside `children`. |
-| `<Spinner label? />` | `label?: Localized` (default `"Loading..."` / `"Chargement…"`). | `role="status"`. Continues turning when `data-motion="off"` because busy state is essential information. |
+| `<Alert kind? title? action? onDismiss? details? children />` | `kind?: "info" \| "success" \| "warning" \| "error"` (default `"info"`), `title?: Localized`, `action?: { label: Localized; onClick }`, `onDismiss?: () => void`, `details?: string` (collapsible `"Technical details"` / `"Détails techniques"`). | Uses `role="alert"` for `"error"` and `role="status"` for all others. Uses `--pp-info` for `"info"`, wraps long text (`overflow-wrap: anywhere`), and adds a 1px border in High Contrast. |
+| `<Badge tone? children />` | `tone?: "neutral" \| "accent" \| "info" \| "success" \| "warning" \| "error"` (default `"neutral"`). | Colour is decorative; always state status text inside `children`. Uses `--pp-*-tint` fills and pill radius. |
+| `<EmptyState icon? title text? action? />` | `icon?: ReactNode`, `title: Localized`, `text?: Localized`, `action?: { label: Localized; onClick }`. | Centered panel with muted copy and an optional secondary `Button`; use instead of an info `Alert` when a list or table has no items yet. |
+| `<Spinner label? size? delay? srOnlyLabel? />` | `label?: Localized` (default `"Loading..."` / `"Chargement…"`), `size?: "sm" \| "md" \| "lg"`, `delay?: number` (default `0`), `srOnlyLabel?: boolean`. | `role="status"`. Continues turning when `data-motion="off"` because busy state is essential information. |
+| `<LoadingState label? delay? size? showLabel? />` | Centered loading placeholder backed by `Spinner`; `delay` defaults to `300` ms so fast loads do not flash, and `showLabel` defaults to `false`. | Announced politely via `role="status"` with `.pp-sr-only` text by default. |
+| `useAsync(load, deps)` | Returns `{ state: "loading" \| "done" \| "failed", data, error, retry }`. | Resets immediately to `"loading"` when `deps` change and drops responses from superseded runs. |
 
 ## Standalone pages
 

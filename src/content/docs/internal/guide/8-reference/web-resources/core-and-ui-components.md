@@ -34,7 +34,7 @@ Full reference: [UI: forms, layout & feedback](/docs/tools/libraries/power-kit/u
 | `Localized`, `BilingualText`, `localize(value, language)` | Lets you pass `"text"`, `{ en, fr }`, or `(lang) => string` to `@ui` components |
 | `text`, `number`, `date`, `choice`, `yesNo`, `lookup`, `checkboxes` | Declare fields with `label`, `hint`, `placeholder`, `requiredMessage` (`Localized`), `extraOptions`, and `load(language?)` |
 | `requiredMessage(spec, strings?)`, `requiredError(spec)`, `checkRequired(...)` | Validate visible required fields; `requiredError` redraws live when the user switches language |
-| `FormContext`, `Field`, `SaveBar`, `useSaveBar`, `Page`, `Row`, `Section` | Assemble accessible forms inside `mountPage()` with save-state management and `#openRecord` navigation |
+| `FormContext`, `Field`, `SaveBar`, `useSaveBar`, `Button`, `Page`, `Card`, `Row`, `Section`, `VisuallyHidden` | Assemble accessible forms inside `mountPage()` with save-state management, elevated `Card` containers, `Page background="app"`, flexible `Button` variants (`variant`, `icon`, `iconOnly`, `busy`, optional `id`), and `#openRecord` navigation |
 
 ## 3. Display components, modals, data and scheduler (`@ui`)
 
@@ -42,7 +42,7 @@ Full reference: [UI: data, charts, dialogs & icons](/docs/tools/libraries/power-
 
 | Category | Components | Bilingual details |
 |---|---|---|
-| Visual feedback | `Alert`, `Badge`, `Spinner`, `TestDataBox` | `Localized` labels and default kit strings in `uiStrings` |
+| Visual feedback & async | `Alert`, `Badge`, `Spinner`, `LoadingState`, `EmptyState`, `useAsync`, `TestDataBox` | `Localized` labels, `Alert` actions/dismiss/technical details, `Badge tone="info"`, delayed `LoadingState`, stale-safe `useAsync`, and default kit strings in `uiStrings` |
 | Overlays, tabs & controls | `Modal`, `ConfirmDialog`, `MenuButton`, `SegmentedControl`, `Tabs` | `Modal` defaults close button to `"Fermer"` in French (`closeLabel` optional); `ConfirmDialog` translates Cancel/OK |
 | Lists, tables & charts | `DescriptionList`, `ItemList`, `DataTable`, `Pagination`, `Chart`, `countBy`, `sumBy` | `DataTable` sorts with `"fr-CA"` or `"en-CA"`; `countBy` / `sumBy` accept `emptyLabel` |
 | Selection & scheduling | `RecordPicker` (internal host), `SchedulerCalendar`, `BacklogList`, `Legend`, `Toolbar`, `TeamGrid` | Complete French strings (`"En attente"`, `"Déplacement"`, `fr-CA` formatting) and timezone-safe `"YYYY-MM-DD"` dates |
