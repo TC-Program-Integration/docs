@@ -72,6 +72,11 @@ Notes on the choices:
 - **Read on GC Forms tables for the lead** matches [GC Forms access setup](/docs/internal/nsep/gcforms/gcforms-access/) (the register, the staging rows
   and the documents are for the Program Integration team and the leads to read). The lead creates a sync log row by pressing the
   button, which is why the lead has Create there.
+- **More than one role** (a lead who also evaluates, say) adds up: Dataverse gives the widest privilege of all the
+  person's roles, direct or through a team, and the pages read every NSEP role the same way (My work shows the cards
+  of each role, the Help pane the parts for each, the Calendar lets someone plan when any of their roles is a planner
+  role). Nothing is taken away by a second role. A person with no NSEP role, such as a System Administrator, sees every
+  card and all the help.
 - **The Function and the flows** do not use these roles. The Function's role is **NSEP GC Forms service**; the flows act as the
   team account, which is in the Lead team.
 

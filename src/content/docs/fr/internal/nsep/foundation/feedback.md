@@ -72,7 +72,7 @@ code ; les étapes se trouvent dans `flows/lib/feedback_received/`.
 | Rôle | Rétroaction |
 |---|---|
 | NSEP Lead, NSEP Evaluator, NSEP Reader | Création ; Lecture et Écriture sur les siennes (profondeur Utilisateur), afin de voir la réponse |
-| NSEP Integration | Création, Lecture, Écriture à profondeur Organisation : cette équipe répond à chaque ligne |
+| NSEP Integration | Tous les droits à profondeur Organisation, comme sur chaque table NSEP ([Rôles et accès](/docs/fr/internal/nsep/foundation/roles/)) : cette équipe répond à chaque ligne |
 
 La vue **Rétroactions ouvertes** (*Open feedback* — Nouveau et En cours, du plus récent au plus ancien) se trouve dans la zone Administration de l'application (groupe Soutien). La page Mon travail
 affiche à l'équipe Program Integration une carte des rétroactions ouvertes.

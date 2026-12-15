@@ -73,6 +73,11 @@ Notes sur les choix :
 - **Lecture sur les tables Formulaires GC pour le responsable** concorde avec [Configuration d'accès à Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-access/) (le registre, les lignes en zone de transit
   et les documents sont destinés à la lecture par l'équipe Program Integration et les responsables). Le responsable crée une ligne de journal de synchronisation en appuyant sur le
   bouton, raison pour laquelle le responsable dispose du privilège Création à cet endroit.
+- **Plusieurs rôles** (un responsable qui évalue aussi, par exemple) s'additionnent : Dataverse accorde le privilège le
+  plus large de tous les rôles de la personne, directs ou par une équipe, et les pages lisent chaque rôle NSEP de la même
+  façon (Mon travail affiche les cartes de chaque rôle, le volet d'aide les parties de chacun, le Calendrier permet de
+  planifier dès qu'un des rôles est un rôle de planificateur). Un second rôle ne retire rien. Une personne sans rôle
+  NSEP, comme un administrateur système, voit toutes les cartes et toute l'aide.
 - **La fonction et les flux** n'utilisent pas ces rôles. Le rôle de la fonction est **NSEP GC Forms service** ; les flux agissent sous le
   compte de l'équipe, qui fait partie de l'équipe Lead.
 
