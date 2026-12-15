@@ -229,7 +229,8 @@ for an email request or an older form without limits; Dataverse would refuse the
   34 questions, 38 options, 7 routes on 2026-12-09) and version 19 (40 elements, signed Cost Recovery Form upload,
   published in GC Forms version 22 and verified on 2026-12-11), version 20 (12 pages, 81 elements, 104 options — adding
   the five initial eligibility pages on the **New simulator** branch under decision 39, build stamp `443d6820`) was
-  generated in dev on 2026-12-14 and is ready to import and publish in GC Forms.
+  generated on 2026-12-14, imported and published in GC Forms (GC Forms version 23), **Verified in GC Forms**, and
+  tested end to end on the **New simulator** branch.
 - The generation ran on 2026-11-18: version 1 is generated, with 34 elements and the start, review and end groups.
 - The NSEP app shows **Intake forms** in its navigation, and the main form shows the file and the status columns. Both
   were published on 2026-11-18.

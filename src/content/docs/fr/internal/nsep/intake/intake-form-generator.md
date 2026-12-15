@@ -232,8 +232,9 @@ la demande.
   (7 pages, 34 questions, 38 options, 7 itinéraires le 2026-12-09) et la version 19 (40 éléments, téléversement du
   formulaire de recouvrement des coûts signé, publiée dans Formulaires GC version 22 et vérifiée le 2026-12-11), la
   version 20 (12 pages, 81 éléments, 104 options — ajout des cinq pages d'admissibilité initiale sur la branche
-  **Nouveau simulateur** selon la décision 39, empreinte `443d6820`) a été générée en dev le 2026-12-14 et est prête
-  à être importée et publiée dans Formulaires GC.
+  **Nouveau simulateur** selon la décision 39, empreinte `443d6820`) a été générée le 2026-12-14, importée et publiée
+  dans Formulaires GC (version 23 de Formulaires GC), **Vérifiée dans Formulaires GC** et testée de bout en bout sur
+  la branche **Nouveau simulateur**.
 - La génération s'est exécutée le 2026-11-18 : la version 1 est générée, avec 34 éléments et les groupes `start`, `review` et `end`.
 - L'application NSEP affiche **Intake forms** dans sa navigation, et le formulaire principal affiche le fichier et les colonnes de statut. Les deux
   ont été publiés le 2026-11-18.
