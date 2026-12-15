@@ -266,3 +266,23 @@ jobs:
           tenant-id: ${{ vars.PP_TENANT_ID }}
           solution-file: artifacts/ContosoTasks_1_0_0_0.zip
 ```
+
+## Recipe 7: Import a flow built in the designer, then keep it in sync
+
+Start from an exported flow instead of rewriting it by hand (needs `v2.6.0`).
+
+```powershell
+# 1. Export the flow (solution zip or flow.json), then turn it into Python
+flowkit import export.zip --workflow WeeklyDigest --name "Weekly digest"
+
+# 2. Read the "# unmapped:" comments, edit flows/weekly-digest/flow.py, then verify
+flowkit check
+flowkit build
+
+# 3. The rebuilt flow must match the export: no output differences expected
+flowkit diff export.zip --flow weekly-digest
+```
+
+Actions no helper can rebuild exactly stay as raw dicts marked `# unmapped: <type>`, so nothing is lost; in CI, `flowkit import --strict` fails if any remain. Existing connection reference names are carried over, so pin `workflow_id` as in Recipe 5 before importing the rebuilt solution.
+
+Later, after someone edits the flow in the designer, run `flowkit diff deployed.json --flow weekly-digest` on a fresh export: exit code `1` and a path-qualified list (`actions.Send_email.inputs.parameters.emailMessage/Subject: 'a' -> 'b'`) show exactly what drifted. See [Command line, import & diff](/docs/tools/libraries/power-flowkit/cli-and-import/).

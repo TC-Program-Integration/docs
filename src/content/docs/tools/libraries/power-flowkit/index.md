@@ -78,7 +78,7 @@ flowchart LR
 | Page | Covers |
 |---|---|
 | [Install & quickstart](/docs/tools/libraries/power-flowkit/getting-started/) | Installing via `uv` or `pip`, writing a standalone flow, running `check()`, and deploying `.zip` packages |
-| [Cookbook & patterns](/docs/tools/libraries/power-flowkit/cookbook/) | Six end-to-end recipes: sweeps + error capture, infinite-loop guards, HTTP webhooks, dynamic choices, adopting existing flows, and GitHub Actions CI/CD |
+| [Cookbook & patterns](/docs/tools/libraries/power-flowkit/cookbook/) | Seven end-to-end recipes: sweeps + error capture, infinite-loop guards, HTTP webhooks, dynamic choices, adopting existing flows, GitHub Actions CI/CD, and importing designer flows |
 | [Flows & triggers](/docs/tools/libraries/power-flowkit/flows-and-triggers/) | `Flow` dataclass, deterministic UUIDv5 IDs, preserving `connection_references`, all 6 trigger helpers, `trigger_options`, and `load_flow()` |
 | [Actions, control flow & options](/docs/tools/libraries/power-flowkit/actions-and-control/) | `chain()`, `ok()`/`failed()`/`when()`, variables, loops, conditions, `switch`, `try_catch`, `parallel`, `http`/`response`, `with_options()`, and `catch()`/`terminate_*` |
 | [Connectors & choice lookups](/docs/tools/libraries/power-flowkit/connectors-and-choices/) | Generic `connector()`, Dataverse (`list_rows`, `add_row`, `update_row`, `delete_row`, `perform_action`), Outlook, SharePoint, Teams, Office 365 Users, and dynamic `choice_lookup()` |

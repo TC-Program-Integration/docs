@@ -78,7 +78,7 @@ flowchart LR
 | Page | Contenu |
 |---|---|
 | [Installation et démarrage rapide](/docs/fr/tools/libraries/power-flowkit/getting-started/) | Installation `uv`/`pip`, écriture d'un flux autonome, `check()` et déploiement `.zip` |
-| [Livre de recettes et modèles](/docs/fr/tools/libraries/power-flowkit/cookbook/) | Six recettes prêtes à copier : balayages + capture d'erreurs, garde anti-boucle infinie, webhook HTTP, choix dynamiques, reprise de flux existant et pipeline CI/CD GitHub Actions |
+| [Livre de recettes et modèles](/docs/fr/tools/libraries/power-flowkit/cookbook/) | Sept recettes prêtes à copier : balayages + capture d'erreurs, garde anti-boucle infinie, webhook HTTP, choix dynamiques, reprise de flux existant, pipeline CI/CD GitHub Actions et import de flux du concepteur |
 | [Flux et déclencheurs](/docs/fr/tools/libraries/power-flowkit/flows-and-triggers/) | Classe `Flow`, GUID UUIDv5 déterministes, conservation de `connection_references`, 6 déclencheurs, `trigger_options` et `load_flow()` |
 | [Actions, contrôle et options](/docs/fr/tools/libraries/power-flowkit/actions-and-control/) | `chain()`, `ok()`/`failed()`/`when()`, variables, boucles, conditions, `switch`, `try_catch`, `parallel`, `http`/`response`, `with_options()` et `catch()`/`terminate_*` |
 | [Connecteurs et valeurs de choix](/docs/fr/tools/libraries/power-flowkit/connectors-and-choices/) | `connector()` générique, Dataverse (`list_rows`, `add_row`, `update_row`, `delete_row`, `perform_action`), Outlook, SharePoint, Teams, Office 365 Users et `choice_lookup()` |
