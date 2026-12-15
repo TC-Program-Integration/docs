@@ -79,3 +79,17 @@ class TestOverdueTasks(unittest.TestCase):
     def test_definition_valid(self) -> None:
         self.assertEqual(check(flow.definition()), [])
 ```
+
+### Secrets dans les actions HTTP (depuis 2.6.0)
+
+`check()` signale aussi les identifiants en clair dans `headers`, `queries` et `uri` des actions `http()` : valeurs `Bearer`/`Basic`, en-têtes comme `Authorization` ou `x-api-key`, noms de paramètres comme `api_key`, `password` ou `token`, `?password=` dans une URI et longs littéraux opaques. Les valeurs qui sont des expressions (`@parameters(...)`, `Bearer @{...}`) sont acceptées : gardez les secrets dans une [variable d'environnement](/docs/fr/tools/libraries/power-flowkit/environment-variables/) et masquez l'appel avec `runtimeConfiguration={"secureData": {"properties": ["inputs", "outputs"]}}`. Voir `examples/secure-http`.
+
+### Instantané du schéma Dataverse (facultatif, depuis 2.6.0)
+
+Fournissez un instantané de vos tables pour vérifier les noms de tables, les colonnes de `$select`/`$filter`/`item/<colonne>` et les valeurs de choix : `check(flow.definition(), schema=instantane)` ou `flowkit check --schema schema.json`. Sans instantané, rien de cela ne s'exécute et la bibliothèque ne contacte jamais Dataverse.
+
+```json
+{"entities": {"contoso_tasks": {"columns": ["contoso_name", "contoso_status"], "choices": {"contoso_status": [1, 2]}}}}
+```
+
+Les valeurs d'expression (`@...`) sont ignorées, tout comme les clés de recherche contenant `@odata.bind` et les colonnes commençant par `_`.

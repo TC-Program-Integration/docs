@@ -279,6 +279,7 @@ export const sidebars = {
         "tools/libraries/power-flowkit/environment-variables",
         "tools/libraries/power-flowkit/expressions-and-checks",
         "tools/libraries/power-flowkit/building-and-packaging",
+        "tools/libraries/power-flowkit/cli-and-import",
         "tools/libraries/power-flowkit/faq-and-troubleshooting",
         "tools/libraries/power-flowkit/contributing"
       ]

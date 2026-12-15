@@ -261,3 +261,23 @@ jobs:
           tenant-id: ${{ vars.PP_TENANT_ID }}
           solution-file: artifacts/ContosoTasks_1_0_0_0.zip
 ```
+
+## Recette 7 : Importer un flux conçu dans le concepteur, puis le garder synchronisé
+
+Partez d'un flux exporté plutôt que de le réécrire à la main (nécessite `v2.6.0`).
+
+```powershell
+# 1. Exportez le flux (zip de solution ou flow.json), puis convertissez-le en Python
+flowkit import export.zip --workflow WeeklyDigest --name "Weekly digest"
+
+# 2. Lisez les commentaires « # unmapped: », modifiez flows/weekly-digest/flow.py, puis vérifiez
+flowkit check
+flowkit build
+
+# 3. Le flux reconstruit doit correspondre à l'export : aucune différence attendue
+flowkit diff export.zip --flow weekly-digest
+```
+
+Les actions qu'aucun assistant ne peut reconstruire exactement restent des dicts bruts marqués `# unmapped: <type>` : rien n'est perdu ; en intégration continue, `flowkit import --strict` échoue s'il en reste. Les noms de références de connexion existants sont repris : fixez aussi `workflow_id` comme dans la recette 5 avant d'importer la solution reconstruite.
+
+Plus tard, après une modification du flux dans le concepteur, lancez `flowkit diff deployed.json --flow weekly-digest` sur un export récent : le code de sortie `1` et la liste avec chemins (`actions.Send_email.inputs.parameters.emailMessage/Subject: 'a' -> 'b'`) montrent exactement ce qui a dérivé. Voir [Ligne de commande, import et diff](/docs/fr/tools/libraries/power-flowkit/cli-and-import/).

@@ -4,7 +4,7 @@ sidebar:
   label: "Vue d'ensemble"
 ---
 
-> **Pour :** concevoir, vérifier statiquement et empaqueter des flux infonuagiques Power Automate en Python avec [`power-flowkit`](https://github.com/TC-Program-Integration/power-flowkit) (`v2.5.2`). **Résultat :** adoption autonome sans dépendance au socle de départ, comparaison avec les alternatives et documentation complète de l'API.
+> **Pour :** concevoir, vérifier statiquement et empaqueter des flux infonuagiques Power Automate en Python avec [`power-flowkit`](https://github.com/TC-Program-Integration/power-flowkit) (`v2.6.0`). **Résultat :** adoption autonome sans dépendance au socle de départ, comparaison avec les alternatives et documentation complète de l'API.
 
 `power-flowkit` (importé en Python sous le nom `flowkit`) est une bibliothèque Python (`>=3.10`) sous licence MIT sans aucune dépendance externe. Vous décrivez vos flux en Python, détectez les erreurs hors ligne via `check()` et produisez des archives `.zip` de solutions Dataverse non gérées prêtes à importer ainsi que les fichiers `flow.json`.
 
@@ -58,7 +58,7 @@ Solution(
 | Distribution PyPI | [`power-flowkit`](https://pypi.org/project/power-flowkit/) |
 | Nom d'import Python | `flowkit` (marqueur `py.typed` pour typage strict) |
 | Dépôt GitHub | [TC-Program-Integration/power-flowkit](https://github.com/TC-Program-Integration/power-flowkit) |
-| Dernière version | `v2.5.2` (licence MIT) |
+| Dernière version | `v2.6.0` (licence MIT) |
 | Compatibilité | Python `>=3.10`, bibliothèque standard uniquement |
 
 ## Chaîne de création et de livraison
@@ -78,7 +78,7 @@ flowchart LR
 | Page | Contenu |
 |---|---|
 | [Installation et démarrage rapide](/docs/fr/tools/libraries/power-flowkit/getting-started/) | Installation `uv`/`pip`, écriture d'un flux autonome, `check()` et déploiement `.zip` |
-| [Livre de recettes et modèles](/docs/fr/tools/libraries/power-flowkit/cookbook/) | Six recettes prêtes à copier : balayages + capture d'erreurs, garde anti-boucle infinie, webhook HTTP, choix dynamiques, reprise de flux existant et pipeline CI/CD GitHub Actions |
+| [Livre de recettes et modèles](/docs/fr/tools/libraries/power-flowkit/cookbook/) | Sept recettes prêtes à copier : balayages + capture d'erreurs, garde anti-boucle infinie, webhook HTTP, choix dynamiques, reprise de flux existant, pipeline CI/CD GitHub Actions et import de flux du concepteur |
 | [Flux et déclencheurs](/docs/fr/tools/libraries/power-flowkit/flows-and-triggers/) | Classe `Flow`, GUID UUIDv5 déterministes, conservation de `connection_references`, 6 déclencheurs, `trigger_options` et `load_flow()` |
 | [Actions, contrôle et options](/docs/fr/tools/libraries/power-flowkit/actions-and-control/) | `chain()`, `ok()`/`failed()`/`when()`, variables, boucles, conditions, `switch`, `try_catch`, `parallel`, `http`/`response`, `with_options()` et `catch()`/`terminate_*` |
 | [Connecteurs et valeurs de choix](/docs/fr/tools/libraries/power-flowkit/connectors-and-choices/) | `connector()` générique, Dataverse (`list_rows`, `add_row`, `update_row`, `delete_row`, `perform_action`), Outlook, SharePoint, Teams, Office 365 Users et `choice_lookup()` |
@@ -86,4 +86,5 @@ flowchart LR
 | [Expressions et vérificateur statique](/docs/fr/tools/libraries/power-flowkit/expressions-and-checks/) | Expressions Power Automate (`@`, `@{...}`, f-strings), filtres OData `$filter`, pièges fréquents et les 15 règles de `check()` |
 | [Compilation, solutions multiples et liens](/docs/fr/tools/libraries/power-flowkit/building-and-packaging/) | `Solution`, `load_settings`, `override_home`, `solutions_for`, `write_project` et mise à jour de `flows.links.json` |
 | [FAQ et dépannage](/docs/fr/tools/libraries/power-flowkit/faq-and-troubleshooting/) | Trouver éditeur/préfixe sans le socle, Peek code pour connecteurs arbitraires, `is_null()` vs `is_empty()`, export géré et erreurs `check()` |
+| [Ligne de commande, import et diff](/docs/fr/tools/libraries/power-flowkit/cli-and-import/) | La commande `flowkit` (`check`, `build`, `new`, `diff`, `import`), la détection de dérive par rapport à un flux déployé et l'import d'exports du concepteur en Python |
 | [Architecture des modules et contribution](/docs/fr/tools/libraries/power-flowkit/contributing/) | Couches internes acycliques, gabarits XML, vérifications Black/Ruff/Pyright/unittest et publication PyPI |
