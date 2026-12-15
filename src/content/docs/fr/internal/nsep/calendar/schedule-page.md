@@ -127,8 +127,8 @@ téléphone. Une ressource web s'exécute dans un iframe, donc tout ce qui suit 
   fermée, l'en-tête est empilé, le panneau du plan et les avis fugaces occupent toute la largeur, et la liste devient des **cartes** (une pour chaque
   entrée, avec les noms des colonnes devant les valeurs ; les en-têtes restent des boutons qui trient).
 - **Sous 600 px** : les boîtes de dialogue s'ouvrent en feuilles depuis le bas.
-- **Sous 480 px** : les choix dotés d'une icône et d'un mot (Afficher comme) n'affichent que l'icône ; le mot sert d'infobulle et de nom accessible.
-- **Sous 1 200 px** : les mots **Regrouper par** devant la liste déroulante de la liste sont masqués (ils restent son nom accessible) ; le regroupement choisi indique à quoi elle sert.
+- **Sous 480 px** : les choix dotés d'une icône et d'un mot (Afficher comme, Regrouper par) n'affichent que l'icône ; le mot sert d'infobulle et de nom accessible.
+- **Quand l'en-tête manque de place** : si la rangée Regrouper par de la liste ferait passer une partie de l'en-tête sur une autre ligne, Regrouper par devient un seul bouton qui a l'apparence de son bouton choisi (icône, nom et chevron) et ouvre les mêmes choix dans un menu vertical. La rangée revient dès que la fenêtre est plus large qu'à ce moment.
 - **Vue équipe** : les noms restent visibles pendant que les jours défilent horizontalement ; les colonnes des noms et des jours sont fluides.
 - **Tactile** (doigt ou stylet) : chaque bouton, choix et champ mesure 44 px de hauteur au lieu de 32 px, les poignées sur les barres sont
   toujours affichées et plus grandes, les champs utilisent du texte de 16 px afin qu'un téléphone ne zoome pas, et rien n'attend un survol.
@@ -245,7 +245,7 @@ rend sa rangée plus haute), avec les déplacements en bandes plus pâles. On y 
 
 ## Liste, lien et impression
 
-- **Afficher comme** (Calendrier, Équipe, Liste) est une rangée de boutons joints avec icônes : un seul est sélectionné, les touches fléchées déplacent la sélection. Dans la liste, **Regrouper par** (Aucun regroupement, Personne, Mois, Type, Étape, Exploitant, Lieu) est une liste déroulante : l'en-tête de la liste ne prend pas plus de place que celui du calendrier et reste sur une rangée sur un portable. **Copier le lien** et **Imprimer** sont des boutons icônes (leur libellé constitue l'infobulle). Chaque bouton de l'en-tête mesure 32 px de hauteur.
+- **Afficher comme** (Calendrier, Équipe, Liste) et, dans la liste, **Regrouper par** (Aucun regroupement, Personne, Mois, Type, Étape, Exploitant, Lieu) sont des rangées de boutons joints avec icônes : un seul est sélectionné, les touches fléchées déplacent la sélection. Dans un en-tête qui manque de place, Regrouper par est un seul bouton avec un menu (voir les largeurs ci-dessus) : le focus va à l'élément choisi, les touches fléchées, Début et Fin le déplacent, Échap le ferme. **Copier le lien** et **Imprimer** sont des boutons icônes (leur libellé constitue l'infobulle). Chaque bouton de l'en-tête mesure 32 px de hauteur.
 - **Afficher comme : Liste** dessine les entrées des jours affichés sous forme de tableau (entrée, type, personne, premier et dernier jour, étape, alertes,
   en attente), triable sur n'importe quelle colonne, avec les mêmes filtres, la même sélection et les mêmes boutons Précédent, Suivant et Aujourd'hui que le
   calendrier. **Regrouper par** personne, mois, type, étape, exploitant ou lieu place un en-tête et un décompte au-dessus de chaque groupe. L'exploitant et le lieu proviennent du simulateur de l'évaluation (le lieu correspond à la ville et à la province, puis au pays) ; une entrée qui n'en a aucun figure dans un groupe nommé **Exploitant inconnu** ou **Lieu inconnu**, placé en dernier. Sélectionner une entrée ouvre son
