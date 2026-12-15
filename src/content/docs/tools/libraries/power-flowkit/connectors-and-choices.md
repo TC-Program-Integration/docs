@@ -30,6 +30,8 @@ send = connector(
 | `shared_teams` | `Teams` |
 | `shared_office365users` | `Office365Users` |
 | `shared_approvals` | `Approvals` |
+| `shared_excelonlinebusiness` | `Excel` |
+| `shared_planner` | `Planner` |
 
 Any other connector ID falls back to `connection.removeprefix("shared_")`.
 
@@ -56,6 +58,21 @@ Dataverse **triggers** take the singular logical name (e.g. `"task"`), whereas D
 | `sharepoint_items(site, list_id, after=None, minimum_items=5000)` | `shared_sharepointonline` · `GetItems` | Configures pagination policy (`minimumItemCount: 5000` by default). Person field: `item?['Col']?['Email']`; Choice field: `item?['Col']?['Value']`; Date-only: never use `convertFromUtc`. |
 | `post_teams_message(team_id, channel_id, message, after=None)` | `shared_teams` · `PostMessageToConversation` | Posts HTML `message` as Flow bot to a Teams channel. *Confirm channel keys with Peek code before first use.* |
 | `get_user(user, after=None)` / `get_manager(user, after=None)` | `shared_office365users` · `UserProfile_V2` / `Manager_V2` | `user` is UPN/email or Entra object ID. |
+
+## Approvals, Excel & Planner (since 2.7.0)
+
+Their operation ids and parameters were checked against real flow exports, not written from memory.
+
+| Helper | Connector & parameters | Notes |
+|---|---|---|
+| `start_and_wait_for_approval(title, assigned_to, details=None, approval_type="Basic", item_link=None, after=None)` | `shared_approvals` · `StartAndWaitForAnApproval` | `assigned_to` is emails or user ids separated by `;`. Read the answer with `@body('<action>')?['outcome']`. |
+| `create_approval(title, assigned_to, details=None, approval_type="Basic", item_link=None, item_link_description=None, response_options=None, after=None)` | `shared_approvals` · `CreateAnApproval` | Does not wait; parameters are `ApprovalCreationInput/<name>`. Use `response_options=["Approve", "Reject"]` with `approval_type="CustomResponse"`. |
+| `wait_for_approval(create_action, after=None)` | `shared_approvals` · `WaitForAnApproval` | Waits for the approval made by the action named `create_action`. |
+| `excel_rows(source, drive, file, table, filter_=None, top=None, after=None)` | `shared_excelonlinebusiness` · `GetItems` | `source` is `"me"` or a SharePoint site URL; `drive` and `file` are the ids the designer shows. Rows are in `@outputs('<name>')?['body/value']`. |
+| `excel_add_row(source, drive, file, table, row, after=None)` | `shared_excelonlinebusiness` · `AddRowV2` | `row` is `{column header: value}`. |
+| `create_planner_task(group_id, plan_id, title, after=None)` | `shared_planner` · `CreateTask_V3` | Only the three required parameters; use `connector()` for others. |
+
+`connector()` also takes keyword-only `api_id` (a second connection to one connector keeps the first one's apiId) and `authentication` (`None` leaves the key out); `flowkit import` uses them to rebuild actions exactly.
 
 ## Dynamic choice lookups
 

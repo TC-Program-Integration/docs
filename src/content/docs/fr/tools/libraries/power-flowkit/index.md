@@ -4,7 +4,7 @@ sidebar:
   label: "Vue d'ensemble"
 ---
 
-> **Pour :** concevoir, vérifier statiquement et empaqueter des flux infonuagiques Power Automate en Python avec [`power-flowkit`](https://github.com/TC-Program-Integration/power-flowkit) (`v2.6.0`). **Résultat :** adoption autonome sans dépendance au socle de départ, comparaison avec les alternatives et documentation complète de l'API.
+> **Pour :** concevoir, vérifier statiquement et empaqueter des flux infonuagiques Power Automate en Python avec [`power-flowkit`](https://github.com/TC-Program-Integration/power-flowkit) (`v2.7.0`). **Résultat :** adoption autonome sans dépendance au socle de départ, comparaison avec les alternatives et documentation complète de l'API.
 
 `power-flowkit` (importé en Python sous le nom `flowkit`) est une bibliothèque Python (`>=3.10`) sous licence MIT sans aucune dépendance externe. Vous décrivez vos flux en Python, détectez les erreurs hors ligne via `check()` et produisez des archives `.zip` de solutions Dataverse non gérées prêtes à importer ainsi que les fichiers `flow.json`.
 
@@ -58,7 +58,7 @@ Solution(
 | Distribution PyPI | [`power-flowkit`](https://pypi.org/project/power-flowkit/) |
 | Nom d'import Python | `flowkit` (marqueur `py.typed` pour typage strict) |
 | Dépôt GitHub | [TC-Program-Integration/power-flowkit](https://github.com/TC-Program-Integration/power-flowkit) |
-| Dernière version | `v2.6.0` (licence MIT) |
+| Dernière version | `v2.7.0` (licence MIT) |
 | Compatibilité | Python `>=3.10`, bibliothèque standard uniquement |
 
 ## Chaîne de création et de livraison

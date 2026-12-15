@@ -4,7 +4,7 @@ sidebar:
   label: "Overview"
 ---
 
-> **For:** writing, statically checking, and packaging Power Automate cloud flows in Python with [`power-flowkit`](https://github.com/TC-Program-Integration/power-flowkit) (`v2.6.0`). **Result:** standalone adoption without cloning any starter repo, comparison with alternatives, and complete API documentation.
+> **For:** writing, statically checking, and packaging Power Automate cloud flows in Python with [`power-flowkit`](https://github.com/TC-Program-Integration/power-flowkit) (`v2.7.0`). **Result:** standalone adoption without cloning any starter repo, comparison with alternatives, and complete API documentation.
 
 `power-flowkit` (imported in Python as `flowkit`) is an MIT-licensed, zero-dependency Python (`>=3.10`) library. You declare cloud flows in Python modules, catch broken references offline with `check()`, and emit ready-to-import unmanaged Dataverse solution `.zip` packages alongside `flow.json` definitions.
 
@@ -58,7 +58,7 @@ Solution(
 | PyPI distribution | [`power-flowkit`](https://pypi.org/project/power-flowkit/) |
 | Python import name | `flowkit` (includes `py.typed` strict typing marker) |
 | GitHub repository | [TC-Program-Integration/power-flowkit](https://github.com/TC-Program-Integration/power-flowkit) |
-| Latest release | `v2.6.0` (MIT License) |
+| Latest release | `v2.7.0` (MIT License) |
 | Python compatibility | Python `>=3.10`, standard library only (zero runtime dependencies) |
 
 ## Authoring & deployment pipeline
