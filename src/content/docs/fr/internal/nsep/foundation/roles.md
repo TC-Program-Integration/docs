@@ -148,6 +148,6 @@ première version de la page du calendrier avait omis Append, et la matrice ci-d
 
 Une fois les rôles en place, connectez-vous avec un utilisateur de test par rôle et vérifiez ([Calendrier : rôles et configuration de l'application](/docs/fr/internal/nsep/calendar/calendar-setup/), section
 5, couvre le calendrier) : le lecteur ne peut rien créer ni modifier ; l'évaluateur peut ajouter une soumission QTG à une demande qu'il peut
-voir et ne peut pas modifier la demande ; l'utilisateur Intégration voit la zone Formulaires GC et aucune soumission QTG ; avec l'interrupteur 1 désactivé, une
+voir et ne peut pas modifier la demande ; l'utilisateur Intégration voit le groupe Formulaires GC de la zone Réception et aucune soumission QTG ; avec l'interrupteur 1 désactivé, une
 demande non partagée est invisible pour un évaluateur, et lorsqu'il est activé, elle est visible ; avec l'interrupteur 2 désactivé, l'onglet des réponses est verrouillé pour un
 évaluateur, et lorsqu'il est activé, il est lisible.

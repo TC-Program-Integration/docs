@@ -74,7 +74,7 @@ code; the steps are in `flows/lib/feedback_received/`.
 | NSEP Lead, NSEP Evaluator, NSEP Reader | Create; Read and Write their own (User depth), so they see the answer |
 | NSEP Integration | Create, Read, Write at Organization depth: they answer every row |
 
-The **Open feedback** view (New and In progress, newest first) is in the Settings area of the app. The My work page
+The **Open feedback** view (New and In progress, newest first) is in the Administration area of the app (group Support). The My work page
 shows the Program Integration team a card of the open ones.
 
 ## Deploy

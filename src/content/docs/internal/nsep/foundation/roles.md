@@ -148,6 +148,6 @@ first version of the calendar page left Append out, and the matrix above now has
 
 After the roles exist, sign in as one test user per role and check ([Calendar: roles and app setup](/docs/internal/nsep/calendar/calendar-setup/), section
 5, covers the calendar): the Reader cannot create or edit anything; the Evaluator can add a QTG submission to a request they can
-see and cannot change the request; the Integration user sees the GC Forms area and no QTG submission; with switch 1 off an
+see and cannot change the request; the Integration user sees the GC Forms group of the Intake area and no QTG submission; with switch 1 off an
 unshared request is invisible to an Evaluator, and with it on it is visible; with switch 2 off the answers tab is locked for an
 Evaluator, and with it on it is readable.
