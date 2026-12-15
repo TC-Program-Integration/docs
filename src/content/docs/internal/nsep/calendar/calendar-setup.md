@@ -50,19 +50,29 @@ for the next team to own); the page reads the row each time it opens.
 
 ## 3. The app and its site map
 
-In the model-driven app **NSEP**, add an area **Calendar** (the design, section 6) with:
+The model-driven app **NSEP** has six areas, one per audience (regrouped on 2026-12-15). Each area has at most two
+groups of at most five entries, and a list that a My work card already gives (My requests, Needs a decision, Overdue)
+is not repeated in the navigation: its card's **See all** opens the view.
 
-| Subarea | Type | Points to |
+| Area | Group | Entries |
 |---|---|---|
-| Calendar | Web resource | `nopspi_schedule_page.html` |
-| Evaluations | Table | the Evaluation main grid (it carries the **Open calendar** button, see [the buttons](/docs/internal/nsep/calendar/schedule-page/)) |
-| Schedule entries | Table | a grid of the entries: the export and the place to fix a row by hand |
-| Plan changes | Table | the drafts: a planner who left a draft can be found and discarded here |
-| Calendar settings | Table | the one settings row |
+| Home | Home | My work (`nopspi_my_work_page.html`) |
+| Requests | Requests | Open requests, QTG submissions to review, Documents received, Finished requests |
+| Simulators | Register | Simulators, Due for evaluation, Evaluation periods |
+| | Reference | Aircraft types, ICAO aircraft types, Qualification bases, QPS requirements |
+| Evaluations | Planning | Calendar (`nopspi_schedule_page.html`), Evaluations, Flagged evaluations, Plan changes |
+| | Results | Reports, Certificate extensions |
+| Intake | Form design | Intake forms, Form map (`nopspi_intake_map_page.html`), Pages, Questions, Choices |
+| | GC Forms | Forms, Submissions, Sync log |
+| Administration | Rules | Service standards, Calendar setting |
+| | Support | Feedback, Users |
 
-Give the **Calendar** subarea to the three NSEP roles; the others to the Lead only (Reader: Evaluations and Calendar).
-Then publish the web resources and the two **Open in calendar** buttons the way the [GC Forms button](/docs/internal/nsep/gcforms/gcforms-sync-button/)
-page describes.
+Who sees an entry follows the table privileges of the roles ([Roles and access](/docs/internal/nsep/foundation/roles/)):
+an entry on a table the user cannot read is hidden, and an area with no entry left is hidden. The web resource entries
+and the view entries carry the same rule as a `Privilege` element (Form map: write on the intake form; the GC Forms
+entries: read on their table). The Evaluation grid carries the **Open calendar** button (see
+[the buttons](/docs/internal/nsep/calendar/schedule-page/)); publish the web resources and the two **Open in calendar**
+buttons the way the [GC Forms button](/docs/internal/nsep/gcforms/gcforms-sync-button/) page describes.
 
 ## 4. People and onboarding
 

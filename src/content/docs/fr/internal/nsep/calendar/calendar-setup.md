@@ -50,18 +50,29 @@ schéma (une table d'une seule ligne destinée à deux ou trois responsables n'a
 
 ## 3. L'application et son plan de site
 
-Dans l'application pilotée par modèle **NSEP**, ajoutez une zone **Calendrier** (conception, section 6) contenant :
+L'application pilotée par modèle **NSEP** compte six zones, une par public (regroupées le 2026-12-15). Chaque zone a au
+plus deux groupes d'au plus cinq entrées, et une liste qu'une carte de Mon travail donne déjà (Mes demandes, À décider,
+En retard) n'est pas répétée dans la navigation : le lien **Tout voir** de sa carte ouvre la vue.
 
-| Sous-zone | Type | Pointe vers |
+| Zone | Groupe | Entrées |
 |---|---|---|
-| Calendrier | Ressource web | `nopspi_schedule_page.html` |
-| Évaluations | Table | la grille principale Évaluation (elle porte le bouton **Ouvrir le calendrier**, voir [les boutons](/docs/fr/internal/nsep/calendar/schedule-page/)) |
-| Entrées d'horaire | Table | une grille des entrées : l'exportation et l'endroit où corriger une ligne à la main |
-| Modifications du plan | Table | les brouillons : on peut y retrouver et rejeter un brouillon laissé par un planificateur |
-| Paramètres du calendrier | Table | l'unique ligne des paramètres |
+| Accueil | Accueil | Mon travail (`nopspi_my_work_page.html`) |
+| Demandes | Demandes | Demandes ouvertes, Soumissions QTG à examiner, Documents reçus, Demandes terminées |
+| Simulateurs | Registre | Simulateurs, À évaluer, Périodes d'évaluation |
+| | Référence | Types d'aéronef, Types d'aéronef OACI, Bases de qualification, Exigences des QPS |
+| Évaluations | Planification | Calendrier (`nopspi_schedule_page.html`), Évaluations, Évaluations signalées, Changements au plan |
+| | Résultats | Rapports, Prolongations de certificat |
+| Réception | Conception du formulaire | Formulaires de réception, Carte du formulaire (`nopspi_intake_map_page.html`), Pages, Questions, Choix |
+| | Formulaires GC | Formulaires, Soumissions, Journal de synchronisation |
+| Administration | Règles | Normes de service, Paramètre du calendrier |
+| | Soutien | Commentaires, Utilisateurs |
 
-Attribuez la sous-zone **Calendrier** aux trois rôles NSEP ; les autres au responsable seulement (NSEP Reader : Évaluations et Calendrier).
-Publiez ensuite les ressources web et les deux boutons **Ouvrir dans le calendrier** de la manière décrite à la page
+Qui voit une entrée suit les privilèges de table des rôles ([Rôles et accès](/docs/fr/internal/nsep/foundation/roles/)) :
+une entrée sur une table que l'utilisateur ne peut pas lire est masquée, et une zone sans entrée restante est masquée.
+Les entrées de ressource web et de vue portent la même règle sous forme d'élément `Privilege` (Carte du formulaire :
+écriture sur le formulaire de réception ; entrées Formulaires GC : lecture sur leur table). La grille Évaluation porte le
+bouton **Ouvrir le calendrier** (voir [les boutons](/docs/fr/internal/nsep/calendar/schedule-page/)) ; publiez les
+ressources web et les deux boutons **Ouvrir dans le calendrier** de la manière décrite à la page
 [bouton Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-sync-button/).
 
 ## 4. Personnes et intégration

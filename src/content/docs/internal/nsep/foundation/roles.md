@@ -20,7 +20,7 @@ app only hide what a user cannot do.
 | **NSEP Lead** | the lead team (2 to 3) | Decides requests, assigns, plans and applies the calendar, edits the settings |
 | **NSEP Evaluator** | inspectors and evaluators | Reviews QTG submissions, runs evaluations, plans their own schedule |
 | **NSEP Reader** | a few observers | Reads, changes nothing |
-| **NSEP Integration** | the Program Integration team | Keeps the GC Forms register, keys and sync; no part in deciding requests |
+| **NSEP Integration** | the Program Integration team | Builds and runs the app: the intake form design, the GC Forms register, keys and sync, support; all rights on every NSEP table |
 
 The service accounts are separate: the flows run on the team's account (a member of the Lead team), and the GC Forms Function
 has its own role **NSEP GC Forms service** ([GC Forms access setup](/docs/internal/nsep/gcforms/gcforms-access/)).
@@ -28,43 +28,55 @@ has its own role **NSEP GC Forms service** ([GC Forms access setup](/docs/intern
 ## 2. The privilege matrix
 
 Letters: **C** create, **R** read, **W** write, **D** delete, **A** append (attach this row to another), **AT** append to (let
-other rows attach to this one). The depth is **Organization** for every privilege unless a note says otherwise; a dash is no access.
+other rows attach to this one). **all** is every privilege the table has (C R W D A AT, and assign and share on a
+user-owned table). The depth is **Organization** for every privilege unless a note says otherwise; a dash is no access.
 A child table needs **Append** on itself and **Append To** on its parent, so the matrix gives both.
 
 | Table | NSEP Lead | NSEP Evaluator | NSEP Reader | NSEP Integration |
 |---|---|---|---|---|
-| Request `nopspi_request` | C R W A AT | R AT (see switch 1) | R (see switch 1) | R |
-| QTG submission `nopspi_qtgsubmission` | C R W D A AT | C R W A | R | - |
-| Request document `nopspi_requestdocument` | C R W D A | R A | R | R |
-| Simulator `nopspi_simulator` | C R W A AT | R AT (an extension points to it) | R | R |
-| Simulator contact `nopspi_simulatorcontact` | C R W D A | R | R | - |
-| Aircraft type `nopspi_aircrafttype`, qualification basis `nopspi_qualificationbasis` | C R W A AT | R | R | R |
-| Evaluation `nopspi_evaluation` | C R W A AT | R W AT | R | R |
-| Evaluation report `nopspi_evaluationreport` | C R W D A | C R W A AT | R | - |
-| Evaluation period `nopspi_evaluationperiod` | C R W D A AT | R AT | R | C R W D A AT |
-| Certificate extension `nopspi_certificateextension` | C R W D A AT, assign, share | C R W A AT, D at User depth | R | C R W D A AT, assign, share |
-| Service standard `nopspi_servicestandard` | C R W AT | R | R | R |
-| Schedule entry `nopspi_scheduleentry` | C R W D A AT | C R W A AT (see the calendar setting) | R | - |
-| Plan change `nopspi_planchange` | C R W D A | C R W A | R | - |
-| Calendar setting `nopspi_calendarsetting` | C R W | R | R | R |
-| GC Forms register `nopspi_gcformsform` | R | - | - | C R W |
-| GC Forms submission `nopspi_gcformssubmission` | R | - | - | R W |
-| GC Forms sync log `nopspi_gcformssynclog` | C R | - | - | C R W |
+| Request `nopspi_request` | C R W A AT | R AT (see switch 1) | R (see switch 1) | all |
+| QTG submission `nopspi_qtgsubmission` | C R W D A AT | C R W A | R | all |
+| Request document `nopspi_requestdocument` | C R W D A | R A | R | all |
+| Simulator `nopspi_simulator` | C R W A AT | R AT (an extension points to it) | R | all |
+| Simulator contact `nopspi_simulatorcontact` | C R W D A | R | R | all |
+| Aircraft type `nopspi_aircrafttype`, qualification basis `nopspi_qualificationbasis` | C R W A AT | R | R | all |
+| Evaluation `nopspi_evaluation` | C R W A AT | R W AT | R | all |
+| Evaluation report `nopspi_evaluationreport` | C R W D A | C R W A AT | R | all |
+| Evaluation period `nopspi_evaluationperiod` | C R W D A AT | R AT | R | all |
+| Certificate extension `nopspi_certificateextension` | C R W D A AT, assign, share | C R W A AT, D at User depth | R | all |
+| Service standard `nopspi_servicestandard` | C R W AT | R | R | all |
+| Schedule entry `nopspi_scheduleentry` | C R W D A AT | C R W A AT (see the calendar setting) | R | all |
+| Plan change `nopspi_planchange` | C R W D A | C R W A | R | all |
+| Calendar setting `nopspi_calendarsetting` | C R W | R | R | all |
+| GC Forms register `nopspi_gcformsform` | R | - | - | all |
+| GC Forms submission `nopspi_gcformssubmission` | R | - | - | all |
+| GC Forms sync log `nopspi_gcformssynclog` | C R | - | - | all |
+| QTG review item `nopspi_qtgreviewitem` | C R W D A AT | C R W A at User depth | R at User depth | all |
+| QPS requirement `nopspi_qpsrequirement` | C R W D A AT | R AT | R | all |
+| ICAO aircraft type `nopspi_icaoaircrafttype` | C R W A AT | R | R | all |
+| Intake design: form `nopspi_intakeform`, page `nopspi_intakepage`, question `nopspi_intakequestion`, choice `nopspi_intakechoice`, route `nopspi_intakeroute` | - | - | - | all |
 | Enterprise `nopspi_enterprises` (owned by the NOIR solution) | R AT | R | R | R |
-| Feedback `nopspi_feedback` | C, R W at User depth | C, R W at User depth | C, R W at User depth | C R W A |
+| Feedback `nopspi_feedback` | C, R W at User depth | C, R W at User depth | C, R W at User depth | all |
 | User `systemuser`, business unit | R | R | R | R |
 
 Notes on the choices:
 - **Evaluator on Request.** An evaluator reads requests and attaches QTG submissions and notes to them, but does not write them:
   the status is set by the flows, the lead assigns the inspector. Evaluator write on Evaluation is for the dates and travel days a
   planner proposes; the Schedule page applies them in one batch, so it needs the write.
-- **Integration** has no part in deciding requests and has no access to QTG submissions, evaluation reports, entries or
-  drafts. It reads the request only to follow a problem back to the request a submission created.
+- **Integration has all rights** (decided 2026-12-15): the Program Integration team builds and runs the app, so the role
+  has every privilege at Organization depth on every NSEP table, the intake design tables included, and a new NSEP table
+  gives it the same in the change that adds it. Deciding requests is still the lead's job by practice, not by privilege.
+  The column security profiles (switch 2 and the staging answers) are separate and unchanged.
 - **Delete** is given only where the data is the user's own working data (documents, contacts, reports, drafts, entries) and to
   the lead. Requests, simulators and evaluations are never deleted: they end Completed, Rejected, Withdrawn or Cancelled.
 - **Read on GC Forms tables for the lead** matches [GC Forms access setup](/docs/internal/nsep/gcforms/gcforms-access/) (the register, the staging rows
   and the documents are for the Program Integration team and the leads to read). The lead creates a sync log row by pressing the
   button, which is why the lead has Create there.
+- **More than one role** (a lead who also evaluates, say) adds up: Dataverse gives the widest privilege of all the
+  person's roles, direct or through a team, and the pages read every NSEP role the same way (My work shows the cards
+  of each role, the Help pane the parts for each, the Calendar lets someone plan when any of their roles is a planner
+  role). Nothing is taken away by a second role. A person with no NSEP role, such as a System Administrator, sees every
+  card and all the help.
 - **The Function and the flows** do not use these roles. The Function's role is **NSEP GC Forms service**; the flows act as the
   team account, which is in the Lead team.
 
@@ -148,6 +160,6 @@ first version of the calendar page left Append out, and the matrix above now has
 
 After the roles exist, sign in as one test user per role and check ([Calendar: roles and app setup](/docs/internal/nsep/calendar/calendar-setup/), section
 5, covers the calendar): the Reader cannot create or edit anything; the Evaluator can add a QTG submission to a request they can
-see and cannot change the request; the Integration user sees the GC Forms area and no QTG submission; with switch 1 off an
+see and cannot change the request; the Integration user sees every area, the Form design group included, and can change any NSEP row; with switch 1 off an
 unshared request is invisible to an Evaluator, and with it on it is visible; with switch 2 off the answers tab is locked for an
 Evaluator, and with it on it is readable.
