@@ -62,10 +62,18 @@ All kit components use `--pp-*` custom properties. Because your project bundles 
 | Token | Default (light) | Purpose |
 |---|---|---|
 | `--pp-text`, `--pp-muted` | `#323130`, `#605e5c` | Primary body copy and helper/secondary labels |
-| `--pp-surface`, `--pp-surface-alt` | `#ffffff`, `#f3f2f1` | Card/dialog background and zebra/subtle fills |
+| `--pp-surface`, `--pp-surface-alt`, `--pp-page-bg` | `#ffffff`, `#f3f2f1`, `4% text on surface` | Card/dialog background, subtle fills, and tinted app page backdrop (`<Page background="app">`) |
 | `--pp-border` | `#8a8886` | Control borders |
 | `--pp-accent`, `--pp-on-accent` | `#0f6cbd`, `#ffffff` | Primary buttons, focus accents, and text on accent fill |
-| `--pp-error`, `--pp-success`, `--pp-warning` | `#a4262c`, `#107c10`, `#8a5a00` | Semantic alert, badge, and status colours |
+| `--pp-error`, `--pp-success`, `--pp-warning`, `--pp-info` | `#a4262c`, `#107c10`, `#8a5a00`, `#005a9e` | Semantic alert, badge, toast, and status colours (dark: `#f1707b`/`#92c353`/`#f7c46c`/`#62abf5`; high contrast verified to WCAG 2.2 AA) |
+| `--pp-accent-tint`, `--pp-error-tint`, `--pp-success-tint`, `--pp-warning-tint`, `--pp-info-tint` | `12% colour on surface` | Soft tinted fills for alerts, badges, and button hover/active states (`>= 4.5:1` contrast with status foreground) |
+| `--pp-text-xs`…`--pp-text-2xl` | `12/14rem`…`24/14rem` | Fluid type scale (`14px`–`16px` root; min `12px` floor; scheduler `--sc-text-*` aliases map here) |
+| `--pp-leading-tight`, `--pp-leading`, `--pp-weight-strong` | `1.25`, `1.5`, `600` | Heading/body line heights and strong font weight |
+| `--pp-radius-sm`, `md`, `lg`, `pill` | `4px`, `6px`, `8px`, `999px` | Standard corner radii for inputs, menus/dialogs, cards, and chips |
+| `--pp-shadow-card`, `raised`, `overlay` | Fluent ramp (`1px border` in High Contrast) | Surface elevation for `<Card>`, menus/popovers/toasts, and modal dialogs |
+| `--pp-focus-ring-width`, `-offset`, `-colour` | `2px`, `2px`, `var(--pp-accent)` | Zero-specificity `:where(...):focus-visible` ring tokens (`stroke` SVG child shapes manually where CSS `outline` is unsupported) |
+| `--pp-stagger-step` | `40ms` | Delay step for `.pp-stagger > *` (children 1–6) alongside `.pp-skeleton` (`pp-shimmer` disabled in reduced/off motion) |
+| Utility classes | CSS classes | `.pp-sr-only`, `.pp-truncate`, `.pp-wrap-anywhere`, plus `@media (forced-colors: active)` system borders |
 | `--pp-chart-1`…`--pp-chart-6` | Fluent 6-colour palette | Bar/line/pie series palette |
 | `--pp-chart-height` | `280px` | `<Chart />` container height |
 | `--pp-gap`, `--pp-pad-x`, `--pp-pad-y` | Fluid `clamp(...)` values | Viewport-scaled layout spacing (phones `360px` to desktops `>=1100px`) |
@@ -94,6 +102,6 @@ Because web resources frequently render inside model-driven iframes or side pane
 | `SHEET_BELOW` | `800` px | Below 800 px, `useFormFactor().narrow` is `true` and scheduler side panels become slide-over sheets. |
 | `COMPACT_BELOW` | `480` px | Below 480 px, `useFormFactor().compact` is `true` and `<SegmentedControl>` buttons with icons hide visible text while retaining accessible names. |
 | `useFormFactor()` | Hook | Reactive `{ narrow: boolean; compact: boolean; coarse: boolean }` via `matchMedia`. |
-| `< 720px` (CSS) | `max-width: 719px` | `.pp-table` (`DataTable`) transforms rows into stacked labeled cards (`data-label`). |
-| `< 600px` (CSS) | `max-width: 599px` | `.pp-dialog` / `.pp-modal` docks to the bottom edge (`max-height: 92dvh`) as a mobile bottom sheet with safe-area padding. |
+| `TABLE_BELOW` (`< 720px`) | `720` px | `.pp-table` (`DataTable`) transforms rows into stacked labeled cards (`data-label`). |
+| `DIALOG_BELOW` (`< 600px`) | `600` px | `.pp-dialog` / `.pp-modal` docks to the bottom edge (`max-height: 92dvh`) as a mobile bottom sheet with safe-area padding. |
 | `pointer: coarse` (CSS) | Touch / pen | Sets `--pp-target: 44px` and enforces `font-size: max(16px, 1em)` on `input`, `select`, and `textarea` to prevent mobile browser auto-zoom. |

@@ -34,7 +34,7 @@ Référence complète : [UI : formulaires, mise en page et rétroaction](/docs/f
 | `Localized`, `BilingualText`, `localize(value, language)` | Permet de passer `"texte"`, `{ en, fr }` ou `(lang) => string` à chaque composant `@ui` |
 | `text`, `number`, `date`, `choice`, `yesNo`, `lookup`, `checkboxes` | Spécifications avec `label`, `hint`, `placeholder`, `requiredMessage` (`Localized`), `extraOptions` et `load(language?)` |
 | `requiredMessage(spec, strings?)`, `requiredError(spec)`, `checkRequired(...)` | Valident les champs obligatoires visibles (`requiredError` suit les changements de langue en direct) |
-| `FormContext`, `Field`, `SaveBar`, `useSaveBar`, `Page`, `Row`, `Section` | Assemblent un formulaire accessible avec `mountPage()`, gestion d'état d'enregistrement et bouton `#openRecord` |
+| `FormContext`, `Field`, `SaveBar`, `useSaveBar`, `Button`, `Page`, `Card`, `Row`, `Section`, `VisuallyHidden` | Assemblent un formulaire accessible avec `mountPage()`, des conteneurs `Card`, `Page background="app"`, des variantes `Button` (`variant`, `icon`, `iconOnly`, `busy`, `id` optionnel) et le bouton `#openRecord` |
 
 ## 3. Composants d'affichage, modales, données et planificateur (`@ui`)
 
@@ -42,7 +42,7 @@ Référence complète : [UI : données, graphiques, dialogues et icônes](/docs/
 
 | Catégorie | Composants | Particularités bilingues |
 |---|---|---|
-| Retour visuel | `Alert`, `Badge`, `Spinner`, `TestDataBox` | Messages et étiquettes `Localized` ; chaînes par défaut dans `uiStrings` |
+| Retour visuel et chargement | `Alert`, `Badge`, `Spinner`, `LoadingState`, `EmptyState`, `useAsync`, `TestDataBox` | Étiquettes `Localized`, `Alert` avec action/fermeture/détails techniques, `Badge tone="info"`, `LoadingState` temporisé, `useAsync` anti-réponses périmées et chaînes par défaut dans `uiStrings` |
 | Superpositions et onglets | `Modal`, `ConfirmDialog`, `MenuButton`, `SegmentedControl`, `Tabs` | `Modal` utilise `"Fermer"` par défaut en français (`closeLabel` optionnel) ; `ConfirmDialog` traduit Annuler/OK |
 | Listes, tableaux et graphiques | `DescriptionList`, `ItemList`, `DataTable`, `Pagination`, `Chart`, `countBy`, `sumBy` | `DataTable` trie selon `"fr-CA"` ou `"en-CA"` ; `countBy` / `sumBy` acceptent `emptyLabel` |
 | Sélection et planification | `RecordPicker` (interne), `SchedulerCalendar`, `BacklogList`, `Legend`, `Toolbar`, `TeamGrid` | Chaînes françaises complètes, formatage `fr-CA` et dates `"AAAA-MM-JJ"` sans décalage horaire |

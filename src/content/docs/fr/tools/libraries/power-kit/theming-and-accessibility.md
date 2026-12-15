@@ -61,10 +61,18 @@ Surchargez les variables `--pp-*` dans le fichier `page.css` de votre fonctionna
 | Jeton | Valeur claire par défaut | Rôle |
 |---|---|---|
 | `--pp-text`, `--pp-muted` | `#323130`, `#605e5c` | Texte principal et libellés secondaires |
-| `--pp-surface`, `--pp-surface-alt` | `#ffffff`, `#f3f2f1` | Fonds de page/dialogue et fonds secondaires |
+| `--pp-surface`, `--pp-surface-alt`, `--pp-page-bg` | `#ffffff`, `#f3f2f1`, `4% text sur surface` | Fonds de carte/dialogue, surfaces secondaires et arrière-plan de page (`<Page background="app">`) |
 | `--pp-border` | `#8a8886` | Bordures de champs |
 | `--pp-accent`, `--pp-on-accent` | `#0f6cbd`, `#ffffff` | Accent principal et texte contrasté dessus |
-| `--pp-error`, `--pp-success`, `--pp-warning` | `#a4262c`, `#107c10`, `#8a5a00` | Alertes, badges et statuts sémantiques |
+| `--pp-error`, `--pp-success`, `--pp-warning`, `--pp-info` | `#a4262c`, `#107c10`, `#8a5a00`, `#005a9e` | Alertes, badges, notifications toast et statuts sémantiques (sombre : `#f1707b`/`#92c353`/`#f7c46c`/`#62abf5`, conformes WCAG 2.2 AA) |
+| `--pp-accent-tint`, `--pp-error-tint`, `--pp-success-tint`, `--pp-warning-tint`, `--pp-info-tint` | `12% couleur sur surface` | Fonds doux pour alertes, badges et survol de boutons (`>= 4,5:1` avec la couleur de texte associée) |
+| `--pp-text-xs`…`--pp-text-2xl` | `12/14rem`…`24/14rem` | Échelle typographique fluide (base `14px`–`16px`, plancher `12px` ; les alias `--sc-text-*` du planificateur y pointent) |
+| `--pp-leading-tight`, `--pp-leading`, `--pp-weight-strong` | `1.25`, `1.5`, `600` | Interlignes des titres/corps et graisse forte |
+| `--pp-radius-sm`, `md`, `lg`, `pill` | `4px`, `6px`, `8px`, `999px` | Rayons d'angle normalisés pour champs, menus/dialogues, cartes et pastilles |
+| `--pp-shadow-card`, `raised`, `overlay` | Ombres Fluent (`bordure 1px` en contraste élevé) | Élévation des surfaces `<Card>`, menus/toasts et fenêtres modales |
+| `--pp-focus-ring-width`, `-offset`, `-colour` | `2px`, `2px`, `var(--pp-accent)` | Anneau par défaut `:where(...):focus-visible` à spécificité nulle (tracez `stroke` sur les formes SVG interactives) |
+| `--pp-stagger-step` | `40ms` | Délai progressif pour `.pp-stagger > *` (6 premiers enfants) et `.pp-skeleton` (`pp-shimmer` figé si réduit/coupé) |
+| Classes utilitaires | Classes CSS | `.pp-sr-only`, `.pp-truncate`, `.pp-wrap-anywhere` et bordures système `@media (forced-colors: active)` |
 | `--pp-chart-1`…`--pp-chart-6` | Palette Fluent à 6 couleurs | Séries de graphiques et barres |
 | `--pp-chart-height` | `280px` | Hauteur de `<Chart />` |
 | `--pp-gap`, `--pp-pad-x`, `--pp-pad-y` | `clamp(...)` fluides | Espacements fluides des mobiles (`360px`) aux grands écrans (`>=1100px`) |
@@ -89,6 +97,6 @@ Surchargez les variables `--pp-*` dans le fichier `page.css` de votre fonctionna
 | `SHEET_BELOW` | `800` px | `useFormFactor().narrow` vaut `true` ; les panneaux latéraux passent en volets coulissants. |
 | `COMPACT_BELOW` | `480` px | `useFormFactor().compact` vaut `true` ; les boutons à icône de `<SegmentedControl>` masquent leur texte visible tout en gardant `aria-label`. |
 | `useFormFactor()` | Crochet React | `{ narrow, compact, coarse }` suivi par `matchMedia`. |
-| `< 720px` (CSS) | `max-width: 719px` | `.pp-table` (`DataTable`) s'affiche en cartes empilées lisant `td[data-label]`. |
-| `< 600px` (CSS) | `max-width: 599px` | `.pp-dialog` / `.pp-modal` s'ancre en bas d'écran (`max-height: 92dvh`) avec marges `safe-area-inset`. |
+| `TABLE_BELOW` (`< 720px`) | `720` px | `.pp-table` (`DataTable`) s'affiche en cartes empilées lisant `td[data-label]`. |
+| `DIALOG_BELOW` (`< 600px`) | `600` px | `.pp-dialog` / `.pp-modal` s'ancre en bas d'écran (`max-height: 92dvh`) avec marges `safe-area-inset`. |
 | `pointer: coarse` (CSS) | Tactile / stylet | `--pp-target: 44px` et `font-size: max(16px, 1em)` sur les champs pour éviter le zoom automatique sur iOS/Android. |

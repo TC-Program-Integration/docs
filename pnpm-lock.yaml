@@ -21,8 +21,8 @@ importers:
         specifier: 0.43.2
         version: 0.43.2(astro@7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1))(typescript@6.0.3)
       '@tc-program-integration/power-kit':
-        specifier: ^2.5.1
-        version: 2.5.1(@types/xrm@9.0.97)(chart.js@4.6.3)(react-big-calendar@1.20.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^2.7.0
+        version: 2.7.0(@types/xrm@9.0.97)(chart.js@4.6.3)(react-big-calendar@1.20.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       astro:
         specifier: 7.4.14
         version: 7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1)
@@ -945,9 +945,9 @@ packages:
   '@shikijs/vscode-textmate@10.1.0':
     resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
-  '@tc-program-integration/power-kit@2.5.1':
-    resolution: {integrity: sha512-MXTR1OArLEDybFTIw50zBuedx0RgzNbPd6hCD/1mOv8ym0YeoTk2yh5eta6rhzM15OBLtucfFZPihyaJWmEBUw==}
-    engines: {node: '>=24 <25'}
+  '@tc-program-integration/power-kit@2.7.0':
+    resolution: {integrity: sha512-vbCarrzfG5sSPIbof51/seiFPDhzOYBzl4ms5XKjuMMadVtsa1j10yhhnT3WfJDE80O2bxXNZDR3+3JN3VO17A==}
+    engines: {node: '>=22'}
     peerDependencies:
       '@types/xrm': ^9.0.97
       chart.js: ^4.5.1
@@ -3525,7 +3525,7 @@ snapshots:
 
   '@shikijs/vscode-textmate@10.1.0': {}
 
-  '@tc-program-integration/power-kit@2.5.1(@types/xrm@9.0.97)(chart.js@4.6.3)(react-big-calendar@1.20.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tc-program-integration/power-kit@2.7.0(@types/xrm@9.0.97)(chart.js@4.6.3)(react-big-calendar@1.20.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
       '@types/xrm': 9.0.97
       chart.js: 4.6.3

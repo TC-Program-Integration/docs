@@ -94,7 +94,9 @@ Les listes déroulantes (`choice`, `yesNo`, `lookup`) acceptent en outre `extraO
 | Export | Comportement |
 |---|---|
 | `mountPage(page)` | Attend `DOMContentLoaded`, vérifie `#root`, appelle `startPreferences()` avant le premier affichage pour éviter tout scintillement de thème, puis rend `<StrictMode><LanguageProvider>{page}<StandaloneLookupHost /></LanguageProvider></StrictMode>`. |
-| `<Page title titleActions? children />` | Conteneur `<main class="pp-page">`, titre `<h1>`, zone d'actions à droite `titleActions` (`<LanguageSwitch />`, `<SettingsButton />`) et marge de sécurité (`safe-area-inset`). |
+| `<Page title titleActions? background? children />` | Conteneur `<main class="pp-page">`, titre `<h1>`, zone d'actions à droite `titleActions` (`<LanguageSwitch />`, `<SettingsButton />`) et marge de sécurité (`safe-area-inset`). Passez `background="app"` (`.pp-page-bg`) pour le fond nuancé derrière des cartes. |
+| `<Card as? title? actions? className? children />` | Carte élevée (`.pp-card`) utilisant `--pp-shadow-card`, `--pp-radius-lg`, une bordure transparente révélée en contraste forcé et un en-tête optionnel (`title` + `actions`). `as` vaut `"section"` par défaut (`"section" \| "article" \| "div"`). |
+| `<VisuallyHidden as? children />` | Masque visuellement `children` via `.pp-sr-only` tout en le conservant pour les lecteurs d'écran (`as?: "span" \| "div" \| "p"`, défaut `"span"`). |
 | `<Section title children />` | Groupe `<fieldset class="pp-section">` avec `<legend>`. |
 | `<Row children />` | Disposition horizontale `.pp-row` passant à une colonne sur écran étroit ; n'occupe aucun espace si tous ses `<Field>` sont masqués. |
 
@@ -104,7 +106,7 @@ Les listes déroulantes (`choice`, `yesNo`, `lookup`) acceptent en outre `extraO
 |---|---|
 | `useSaveBar(onSave)` | Retourne `SaveBarController` : `{ status, saveDisabled, open, save, ready, loadFailed, info, error }`. Appelez `ready()` une fois les données chargées ou `loadFailed(err)` en cas d'échec. Lors du clic sur Enregistrer, ignore les doubles clics, exécute `await onSave({ info, error })` ; retourner `false` réactive le bouton sans erreur ; retourner `SaveResult` (`{ message?, open? }`) passe l'état à enregistré (désactive `#save` et affiche éventuellement `#openRecord`) ; lever une erreur affiche `"Échec de l’enregistrement : ..."` et autorise une nouvelle tentative. |
 | `<SaveBar bar saveLabel? openLabel? />` | Pied de page `<footer class="pp-actions">` affichant `<p id="status" role="status">`, `<Button id="openRecord" secondary>` optionnel et `<Button id="save">`. |
-| `<Button id secondary? danger? disabled? onClick ref? children />` | Bouton stylisé Fluent portant obligatoirement un `id`. |
+| `<Button id? variant? secondary? danger? icon? iconOnly? busy? type? disabled? onClick? ref? children />` | Bouton accessible stylisé Fluent (`min-height: var(--pp-target)`). Accepte `variant?: "primary" \| "secondary" \| "danger" \| "link" \| "subtle"` (les booléens `secondary` / `danger` restent supportés), un `id` optionnel, `icon`, `iconOnly` (conserve le texte dans `aria-label`, `title` et `.pp-sr-only`), `busy` (indicateur intégré, `aria-busy`, largeur fixe) et `type?: "button" \| "submit"`. L'état désactivé préserve au moins 3:1 de contraste. |
 | `<TestDataBox onFill label? />` | Boîte en pointillés affichant `#fillTestData` **uniquement lorsque `isNonProduction()` est vrai** ; ne rend rien en production. |
 
 ```mermaid
@@ -119,13 +121,16 @@ stateDiagram-v2
   Échec --> [*]: bouton Save désactivé
 ```
 
-## Rétroaction (`ui/alert/`, `ui/badge/`, `ui/spinner/`)
+## Rétroaction et états asynchrones (`ui/alert/`, `ui/badge/`, `ui/spinner/`, `ui/empty-state/`, `ui/loading/`, `ui/async/`)
 
-| Composant | Props | Accessibilité |
+| Composant / crochet | Props / API | Accessibilité et comportement |
 |---|---|---|
-| `<Alert kind? title? children />` | `kind?: "info" \| "success" \| "warning" \| "error"` (défaut `"info"`), `title?: string`. | `role="alert"` pour `"error"`, `role="status"` pour les autres variantes. |
-| `<Badge tone? children />` | `tone?: "neutral" \| "accent" \| "success" \| "warning" \| "error"` (défaut `"neutral"`). | La couleur est complémentaire : indiquez toujours l'état dans `children`. |
-| `<Spinner label? />` | `label?: Localized` (défaut `"Chargement…"`). | `role="status"`. Continue de tourner même sous `data-motion="off"` car l'attente est informative. |
+| `<Alert kind? title? action? onDismiss? details? children />` | `kind?: "info" \| "success" \| "warning" \| "error"` (défaut `"info"`), `title?: Localized`, `action?: { label: Localized; onClick }`, `onDismiss?: () => void`, `details?: string` (volet repliable `"Détails techniques"` / `"Technical details"`). | `role="alert"` pour `"error"`, `role="status"` pour les autres variantes. Utilise `--pp-info`, gère les mots longs (`overflow-wrap: anywhere`) et ajoute une bordure 1px en contraste élevé. |
+| `<Badge tone? children />` | `tone?: "neutral" \| "accent" \| "info" \| "success" \| "warning" \| "error"` (défaut `"neutral"`). | La couleur est complémentaire : indiquez toujours l'état dans `children`. Utilise les teintes `--pp-*-tint`. |
+| `<EmptyState icon? title text? action? />` | `icon?: ReactNode`, `title: Localized`, `text?: Localized`, `action?: { label: Localized; onClick }`. | Panneau centré avec texte atténué et bouton d'action secondaire optionnel, à utiliser à la place d'une `Alert` info pour un contenu vide. |
+| `<Spinner label? size? delay? srOnlyLabel? />` | `label?: Localized` (défaut `"Chargement…"`), `size?: "sm" \| "md" \| "lg"`, `delay?: number` (défaut `0`), `srOnlyLabel?: boolean`. | `role="status"`. Continue de tourner même sous `data-motion="off"` car l'attente est informative. |
+| `<LoadingState label? delay? size? showLabel? />` | Conteneur de chargement centré utilisant `Spinner` ; `delay` vaut `300` ms par défaut pour éviter les clignotements rapides et `showLabel` vaut `false` par défaut. | Annoncé poliment via `role="status"` avec texte `.pp-sr-only` par défaut. |
+| `useAsync(load, deps)` | Retourne `{ state: "loading" \| "done" \| "failed", data, error, retry }`. | Repasse immédiatement à `"loading"` lorsque `deps` changent et ignore les réponses périmées. |
 
 ## Pages autonomes
 
