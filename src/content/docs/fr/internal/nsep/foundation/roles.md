@@ -20,7 +20,7 @@ l'application se contentent de masquer ce qu'un utilisateur ne peut pas faire.
 | **NSEP Lead** | l'équipe des responsables (2 à 3) | Décide des demandes, affecte, planifie et applique le calendrier, modifie les paramètres |
 | **NSEP Evaluator** | inspecteurs et évaluateurs | Révise les soumissions QTG, mène les évaluations, planifie son propre horaire |
 | **NSEP Reader** | quelques observateurs | Lit, ne modifie rien |
-| **NSEP Integration** | l'équipe Program Integration | Tient le registre Formulaires GC, les clés et la synchronisation ; n'intervient pas dans les décisions sur les demandes |
+| **NSEP Integration** | l'équipe Program Integration | Construit et exploite l'application : la conception du formulaire de réception, le registre Formulaires GC, les clés et la synchronisation, le soutien ; tous les droits sur chaque table NSEP |
 
 Les comptes de service sont distincts : les flux s'exécutent sous le compte de l'équipe (un membre de l'équipe Lead), et la fonction Formulaires GC
 possède son propre rôle **NSEP GC Forms service** ([Configuration d'accès à Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-access/)).
@@ -28,38 +28,46 @@ possède son propre rôle **NSEP GC Forms service** ([Configuration d'accès à 
 ## 2. La matrice des privilèges
 
 Lettres : **C** création (*Create*), **R** lecture (*Read*), **W** écriture (*Write*), **D** suppression (*Delete*), **A** ajout (*Append* : joindre cette ligne à une autre), **AT** ajout à (*Append To* : permettre à
-d'autres lignes de se joindre à celle-ci). La profondeur est **Organisation** pour chaque privilège, sauf mention contraire en note ; un tiret indique l'absence d'accès.
+d'autres lignes de se joindre à celle-ci). **tout** désigne chaque privilège de la table (C R W D A AT, plus attribution et
+partage sur une table appartenant à un utilisateur). La profondeur est **Organisation** pour chaque privilège, sauf mention contraire en note ; un tiret indique l'absence d'accès.
 Une table enfant a besoin de **Append** sur elle-même et de **Append To** sur son parent, la matrice donne donc les deux.
 
 | Table | NSEP Lead | NSEP Evaluator | NSEP Reader | NSEP Integration |
 |---|---|---|---|---|
-| Demande `nopspi_request` | C R W A AT | R AT (voir interrupteur 1) | R (voir interrupteur 1) | R |
-| Soumission QTG `nopspi_qtgsubmission` | C R W D A AT | C R W A | R | - |
-| Document de demande `nopspi_requestdocument` | C R W D A | R A | R | R |
-| Simulateur `nopspi_simulator` | C R W A AT | R AT (une prolongation pointe vers lui) | R | R |
-| Personne-ressource du simulateur `nopspi_simulatorcontact` | C R W D A | R | R | - |
-| Type d'aéronef `nopspi_aircrafttype`, base de qualification `nopspi_qualificationbasis` | C R W A AT | R | R | R |
-| Évaluation `nopspi_evaluation` | C R W A AT | R W AT | R | R |
-| Rapport d'évaluation `nopspi_evaluationreport` | C R W D A | C R W A AT | R | - |
-| Période d'évaluation `nopspi_evaluationperiod` | C R W D A AT | R AT | R | C R W D A AT |
-| Prolongation de certificat `nopspi_certificateextension` | C R W D A AT, attribution, partage | C R W A AT, D à profondeur Utilisateur | R | C R W D A AT, attribution, partage |
-| Norme de service `nopspi_servicestandard` | C R W AT | R | R | R |
-| Entrée d'horaire `nopspi_scheduleentry` | C R W D A AT | C R W A AT (voir le paramètre du calendrier) | R | - |
-| Modification de plan `nopspi_planchange` | C R W D A | C R W A | R | - |
-| Paramètre du calendrier `nopspi_calendarsetting` | C R W | R | R | R |
-| Registre Formulaires GC `nopspi_gcformsform` | R | - | - | C R W |
-| Soumission Formulaires GC `nopspi_gcformssubmission` | R | - | - | R W |
-| Journal de synchronisation Formulaires GC `nopspi_gcformssynclog` | C R | - | - | C R W |
+| Demande `nopspi_request` | C R W A AT | R AT (voir interrupteur 1) | R (voir interrupteur 1) | tout |
+| Soumission QTG `nopspi_qtgsubmission` | C R W D A AT | C R W A | R | tout |
+| Document de demande `nopspi_requestdocument` | C R W D A | R A | R | tout |
+| Simulateur `nopspi_simulator` | C R W A AT | R AT (une prolongation pointe vers lui) | R | tout |
+| Personne-ressource du simulateur `nopspi_simulatorcontact` | C R W D A | R | R | tout |
+| Type d'aéronef `nopspi_aircrafttype`, base de qualification `nopspi_qualificationbasis` | C R W A AT | R | R | tout |
+| Évaluation `nopspi_evaluation` | C R W A AT | R W AT | R | tout |
+| Rapport d'évaluation `nopspi_evaluationreport` | C R W D A | C R W A AT | R | tout |
+| Période d'évaluation `nopspi_evaluationperiod` | C R W D A AT | R AT | R | tout |
+| Prolongation de certificat `nopspi_certificateextension` | C R W D A AT, attribution, partage | C R W A AT, D à profondeur Utilisateur | R | tout |
+| Norme de service `nopspi_servicestandard` | C R W AT | R | R | tout |
+| Entrée d'horaire `nopspi_scheduleentry` | C R W D A AT | C R W A AT (voir le paramètre du calendrier) | R | tout |
+| Modification de plan `nopspi_planchange` | C R W D A | C R W A | R | tout |
+| Paramètre du calendrier `nopspi_calendarsetting` | C R W | R | R | tout |
+| Registre Formulaires GC `nopspi_gcformsform` | R | - | - | tout |
+| Soumission Formulaires GC `nopspi_gcformssubmission` | R | - | - | tout |
+| Journal de synchronisation Formulaires GC `nopspi_gcformssynclog` | C R | - | - | tout |
+| Élément de revue QTG `nopspi_qtgreviewitem` | C R W D A AT | C R W A à profondeur Utilisateur | R à profondeur Utilisateur | tout |
+| Exigence des QPS `nopspi_qpsrequirement` | C R W D A AT | R AT | R | tout |
+| Type d'aéronef OACI `nopspi_icaoaircrafttype` | - | - | - | tout |
+| Conception de la réception : formulaire `nopspi_intakeform`, page `nopspi_intakepage`, question `nopspi_intakequestion`, choix `nopspi_intakechoice`, parcours `nopspi_intakeroute` | - | - | - | tout |
 | Entreprise `nopspi_enterprises` (détenue par la solution NOIR) | R AT | R | R | R |
-| Rétroaction `nopspi_feedback` | C, R W à profondeur Utilisateur | C, R W à profondeur Utilisateur | C, R W à profondeur Utilisateur | C R W A |
+| Rétroaction `nopspi_feedback` | C, R W à profondeur Utilisateur | C, R W à profondeur Utilisateur | C, R W à profondeur Utilisateur | tout |
 | Utilisateur `systemuser`, division | R | R | R | R |
 
 Notes sur les choix :
 - **Évaluateur sur Demande.** Un évaluateur lit les demandes et y joint des soumissions QTG et des notes, mais ne les modifie pas :
   le statut est défini par les flux, le responsable affecte l'inspecteur. L'écriture par l'évaluateur sur Évaluation concerne les dates et les jours de déplacement qu'un
   planificateur propose ; la page Calendrier les applique en un seul lot, elle a donc besoin du droit d'écriture.
-- **Intégration** n'intervient pas dans les décisions sur les demandes et n'a aucun accès aux soumissions QTG, aux rapports d'évaluation, aux entrées ni aux
-  brouillons. Ce rôle lit uniquement la demande afin de remonter un problème jusqu'à la demande créée par une soumission.
+- **Intégration a tous les droits** (décidé le 2026-12-15) : l'équipe Program Integration construit et exploite
+  l'application ; le rôle a donc chaque privilège à profondeur Organisation sur chaque table NSEP, y compris les tables
+  de conception de la réception, et une nouvelle table NSEP lui donne les mêmes droits dans la modification qui l'ajoute.
+  Décider des demandes reste le travail du responsable par pratique, non par privilège. Les profils de sécurité de
+  colonne (interrupteur 2 et réponses en zone de transit) sont distincts et inchangés.
 - **Suppression** n'est accordée que lorsque les données sont les données de travail propres de l'utilisateur (documents, personnes-ressources, rapports, brouillons, entrées) et au
   responsable. Les demandes, les simulateurs et les évaluations ne sont jamais supprimés : ils se terminent à Terminée, Rejetée, Retirée ou Annulée.
 - **Lecture sur les tables Formulaires GC pour le responsable** concorde avec [Configuration d'accès à Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-access/) (le registre, les lignes en zone de transit
@@ -148,6 +156,6 @@ première version de la page du calendrier avait omis Append, et la matrice ci-d
 
 Une fois les rôles en place, connectez-vous avec un utilisateur de test par rôle et vérifiez ([Calendrier : rôles et configuration de l'application](/docs/fr/internal/nsep/calendar/calendar-setup/), section
 5, couvre le calendrier) : le lecteur ne peut rien créer ni modifier ; l'évaluateur peut ajouter une soumission QTG à une demande qu'il peut
-voir et ne peut pas modifier la demande ; l'utilisateur Intégration voit le groupe Formulaires GC de la zone Réception et aucune soumission QTG ; avec l'interrupteur 1 désactivé, une
+voir et ne peut pas modifier la demande ; l'utilisateur Intégration voit toutes les zones, y compris le groupe Conception du formulaire, et peut modifier toute ligne NSEP ; avec l'interrupteur 1 désactivé, une
 demande non partagée est invisible pour un évaluateur, et lorsqu'il est activé, elle est visible ; avec l'interrupteur 2 désactivé, l'onglet des réponses est verrouillé pour un
 évaluateur, et lorsqu'il est activé, il est lisible.
