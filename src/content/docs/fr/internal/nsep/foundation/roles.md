@@ -53,7 +53,7 @@ Une table enfant a besoin de **Append** sur elle-même et de **Append To** sur s
 | Journal de synchronisation Formulaires GC `nopspi_gcformssynclog` | C R | - | - | tout |
 | Élément de revue QTG `nopspi_qtgreviewitem` | C R W D A AT | C R W A à profondeur Utilisateur | R à profondeur Utilisateur | tout |
 | Exigence des QPS `nopspi_qpsrequirement` | C R W D A AT | R AT | R | tout |
-| Type d'aéronef OACI `nopspi_icaoaircrafttype` | - | - | - | tout |
+| Type d'aéronef OACI `nopspi_icaoaircrafttype` | C R W A AT | R | R | tout |
 | Conception de la réception : formulaire `nopspi_intakeform`, page `nopspi_intakepage`, question `nopspi_intakequestion`, choix `nopspi_intakechoice`, parcours `nopspi_intakeroute` | - | - | - | tout |
 | Entreprise `nopspi_enterprises` (détenue par la solution NOIR) | R AT | R | R | R |
 | Rétroaction `nopspi_feedback` | C, R W à profondeur Utilisateur | C, R W à profondeur Utilisateur | C, R W à profondeur Utilisateur | tout |

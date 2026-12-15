@@ -53,7 +53,7 @@ A child table needs **Append** on itself and **Append To** on its parent, so the
 | GC Forms sync log `nopspi_gcformssynclog` | C R | - | - | all |
 | QTG review item `nopspi_qtgreviewitem` | C R W D A AT | C R W A at User depth | R at User depth | all |
 | QPS requirement `nopspi_qpsrequirement` | C R W D A AT | R AT | R | all |
-| ICAO aircraft type `nopspi_icaoaircrafttype` | - | - | - | all |
+| ICAO aircraft type `nopspi_icaoaircrafttype` | C R W A AT | R | R | all |
 | Intake design: form `nopspi_intakeform`, page `nopspi_intakepage`, question `nopspi_intakequestion`, choice `nopspi_intakechoice`, route `nopspi_intakeroute` | - | - | - | all |
 | Enterprise `nopspi_enterprises` (owned by the NOIR solution) | R AT | R | R | R |
 | Feedback `nopspi_feedback` | C, R W at User depth | C, R W at User depth | C, R W at User depth | all |
