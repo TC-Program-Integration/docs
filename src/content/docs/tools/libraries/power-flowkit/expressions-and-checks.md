@@ -108,3 +108,17 @@ class TestOverdueTasks(unittest.TestCase):
     def test_definition_passes_static_checks(self) -> None:
         self.assertEqual(check(flow.definition()), [])
 ```
+
+### Secrets in HTTP actions (since 2.6.0)
+
+`check()` also reports literal credentials in the `headers`, `queries` and `uri` of `http()` actions: `Bearer`/`Basic` values, headers such as `Authorization` or `x-api-key`, query names such as `api_key`, `password` or `token`, `?password=` in a URI, and long opaque literals. Values that are expressions (`@parameters(...)`, `Bearer @{...}`) are fine: keep secrets in an [environment variable](/docs/tools/libraries/power-flowkit/environment-variables/) and hide the call with `runtimeConfiguration={"secureData": {"properties": ["inputs", "outputs"]}}`. See `examples/secure-http`.
+
+### Dataverse schema snapshot (opt-in, since 2.6.0)
+
+Pass a snapshot of your tables to check table names, `$select`/`$filter`/`item/<column>` columns and choice values: `check(flow.definition(), schema=snapshot)` or `flowkit check --schema schema.json`. Without a snapshot, none of this runs, and the library never contacts Dataverse.
+
+```json
+{"entities": {"contoso_tasks": {"columns": ["contoso_name", "contoso_status"], "choices": {"contoso_status": [1, 2]}}}}
+```
+
+Expression values (`@...`) are skipped, as are lookup keys containing `@odata.bind` and columns starting with `_`.
