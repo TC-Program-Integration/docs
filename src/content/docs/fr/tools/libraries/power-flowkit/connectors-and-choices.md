@@ -30,6 +30,8 @@ action = connector(
 | `shared_teams` | `Teams` |
 | `shared_office365users` | `Office365Users` |
 | `shared_approvals` | `Approvals` |
+| `shared_excelonlinebusiness` | `Excel` |
+| `shared_planner` | `Planner` |
 
 Tout autre connecteur utilise `connection.removeprefix("shared_")`.
 
@@ -56,6 +58,21 @@ Les **déclencheurs** Dataverse utilisent le nom logique singulier (`"task"`), t
 | `sharepoint_items(site, list_id, after=None, minimum_items=5000)` | `shared_sharepointonline` (`GetItems`), pagination jusqu'à `minimum_items`. |
 | `post_teams_message(team_id, channel_id, message, after=None)` | `shared_teams` (`PostMessageToConversation`, en tant que Flow bot). *Confirmer les clés avec « Aperçu du code » avant usage.* |
 | `get_user(user, after=None)` / `get_manager(user, after=None)` | `shared_office365users` (`UserProfile_V2` / `Manager_V2`). |
+
+## Approvals, Excel et Planner (depuis 2.7.0)
+
+Leurs identifiants d'opération et paramètres ont été vérifiés dans de vrais exports de flux, pas écrits de mémoire.
+
+| Assistant | Connecteur et paramètres | Remarques |
+|---|---|---|
+| `start_and_wait_for_approval(title, assigned_to, details=None, approval_type="Basic", item_link=None, after=None)` | `shared_approvals` · `StartAndWaitForAnApproval` | `assigned_to` : courriels ou identifiants séparés par `;`. Lisez la réponse avec `@body('<action>')?['outcome']`. |
+| `create_approval(title, assigned_to, details=None, approval_type="Basic", item_link=None, item_link_description=None, response_options=None, after=None)` | `shared_approvals` · `CreateAnApproval` | N'attend pas ; paramètres `ApprovalCreationInput/<nom>`. Utilisez `response_options=["Approve", "Reject"]` avec `approval_type="CustomResponse"`. |
+| `wait_for_approval(create_action, after=None)` | `shared_approvals` · `WaitForAnApproval` | Attend l'approbation créée par l'action nommée `create_action`. |
+| `excel_rows(source, drive, file, table, filter_=None, top=None, after=None)` | `shared_excelonlinebusiness` · `GetItems` | `source` : `"me"` ou l'URL d'un site SharePoint ; `drive` et `file` sont les identifiants affichés par le concepteur. Lignes dans `@outputs('<nom>')?['body/value']`. |
+| `excel_add_row(source, drive, file, table, row, after=None)` | `shared_excelonlinebusiness` · `AddRowV2` | `row` : `{en-tête de colonne: valeur}`. |
+| `create_planner_task(group_id, plan_id, title, after=None)` | `shared_planner` · `CreateTask_V3` | Seulement les trois paramètres obligatoires ; utilisez `connector()` pour les autres. |
+
+`connector()` accepte aussi `api_id` (une seconde connexion à un connecteur garde l'apiId de la première) et `authentication` (`None` omet la clé), uniquement par mot-clé ; `flowkit import` s'en sert pour reconstruire exactement les actions.
 
 ## Recherche dynamique des choix
 
