@@ -68,10 +68,13 @@ Une lecture prend quelques secondes et utilise environ 0,3 crédit Copilot.
 `flows/request-mail/flow.py` (clé `RequestMail`, nom affiché « NSEP Request mail ») :
 
 1. **Déclencheur** : un nouveau courriel dans la boîte de réception de la boîte `nopspi_NsepAiMailbox`, une exécution
-   par courriel, seulement si l'objet contient un numéro de demande (`NSEP-`) et si l'expéditeur figure dans
-   `nopspi_NsepAiMailSenders`.
-2. Il lit le numéro de demande dans l'objet et trouve la demande. Sans demande portant ce numéro, l'exécution se
-   termine comme Annulée, et rien n'est écrit.
+   par courriel, seulement si l'objet ou le corps contient un numéro de demande (`NSEP-`) et si l'expéditeur figure
+   dans `nopspi_NsepAiMailSenders`.
+2. Il lit le numéro de demande dans l'objet. Si l'objet n'en contient pas (un nouveau courriel de l'exploitant plutôt
+   qu'une réponse), il lit tous les numéros de demande du corps. Le courriel n'est rattaché que si exactement un de ces
+   numéros est une demande; aucun, ou plusieurs, termine l'exécution comme Annulée, et rien n'est écrit. Seul le
+   numéro de demande sert : jamais l'expéditeur, un ID de TC ou une date, de sorte qu'un courriel n'est jamais rattaché
+   à une demande devinée.
 3. Il lit jusqu'à cinq messages antérieurs de la demande.
 4. Il conserve le courriel comme message de la demande (lecture par l'IA **En attente**) : le corps est le HTML du
    courriel à partir de sa balise body, coupé à 100 000 caractères ; les pièces jointes sont listées par nom, jamais
