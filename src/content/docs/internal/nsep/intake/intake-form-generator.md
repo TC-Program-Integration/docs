@@ -59,6 +59,11 @@ A GC Forms form is a series of pages. After each page, GC Forms decides which pa
   request for?" is Change, go to Change* shows the change questions only to people who picked Change. Only radio-button
   and drop-down questions can have routes, and only one question per page. It can be anywhere on its page: every question
   of a page shows to everyone, and GC Forms picks the next page from that answer when the respondent leaves the page.
+- **Exit page.** A page with **Exit page** set to Yes ends the form for a respondent who cannot continue, for example
+  *If "Will the applicant be the operator?" is No, go to "Your request cannot continue"*. GC Forms shows its name with a
+  way back to the start, and nothing is submitted, so no request is created. It has no questions, next page or routes,
+  and only an answer route may lead to it (GC Forms refuses an exit page on the only way to the review page). It can sit
+  after the last page in the order; the last page that is not an exit page goes to review.
   Putting it last reads best.
 - **Any other answer.** A route with no answer ("any other answer goes to") sends every answer without a route of its
   own. The lead's pattern: route **Other** to a details page whose next page is Page Y, and send any other answer straight
@@ -114,12 +119,13 @@ it writes nothing):
 
 - **The map.** A box per page in form order, then **Review and submit**. Arrows show each page's next page, each route
   (labelled with its answer; a long answer is cut, the whole of it on hover) and each any-other-answer route (dashed).
-  A draft page is grey with a dashed border; a page with problems has a red border and says how many. Select a page to
-  open it.
+  A draft page is grey with a dashed border; an exit page has a dotted border; a page with problems has a red border and
+  says how many. Select a page to open it.
 - **Path preview.** Go through the pages a respondent gets one at a time with **Previous page** and **Next page**
   ("Page 2 of 8"): each page shows its questions, the required ones marked. On a page with a branching question, pick
   an answer (the first option until you pick one) to change the path. Below the page, the preview says whether the
-  path reaches the review page, stops on a page that leads nowhere, or comes back to a page already seen. Select a
+  path reaches the review page, ends on an exit page, stops on a page that leads nowhere, or comes back to a page
+  already seen. Select a
   question to open it. The path is highlighted on the map, and the page shown has a stronger outline.
 
 Arrows that skip pages run down the side of the map, each in its own lane: the shorter ones nearer the pages, and each
@@ -193,6 +199,7 @@ The **Form file** column and the other columns are on the form's main page of th
 - Each question has an element id, given once, and the ids of a form are never reused.
 - Radio and drop-down questions have at least two options, at positions 0 to n-1.
 - Every page leads to a page that exists, the last page goes to review, and every page can be reached.
+- An exit page has no questions, next page, routes or review, and only an answer route leads to it.
 - Routes come from options of radio and drop-down questions only; every option has a route, or the page has an
   any-other-answer route (one at most, on a page with a radio or drop-down question).
 - Every short and long answer has a character limit (`limits.ts`).

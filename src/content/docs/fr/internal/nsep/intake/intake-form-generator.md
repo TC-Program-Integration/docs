@@ -59,6 +59,12 @@ Un formulaire Formulaires GC est une suite de pages. Après chaque page, Formula
   request for? » vaut Change, aller à Change* n'affiche les questions de modification qu'aux personnes ayant choisi Change. Seules les questions à boutons radio
   et les listes déroulantes peuvent avoir des itinéraires, et une seule question par page. Elle peut être n'importe où sur sa page :
   chaque question d'une page s'affiche pour tous, et Formulaires GC choisit la page suivante d'après cette réponse quand le répondant quitte la page.
+- **Page de sortie (`Exit page`).** Une page dont **Exit page** est réglé à Yes termine le formulaire pour un répondant
+  qui ne peut pas continuer, par exemple *Si « Will the applicant be the operator? » vaut No, aller à « Votre demande ne
+  peut pas continuer »*. Formulaires GC affiche son nom avec un moyen de revenir au début, et rien n'est envoyé : aucune
+  demande n'est créée. Elle n'a ni questions, ni page suivante, ni itinéraires, et seul un itinéraire selon une réponse
+  peut y mener (Formulaires GC refuse une page de sortie sur le seul chemin vers la page d'examen). Elle peut se placer
+  après la dernière page dans l'ordre ; la dernière page qui n'est pas une page de sortie mène à l'examen.
   La placer en dernier se lit mieux.
 - **Toute autre réponse.** Un itinéraire sans réponse (« toute autre réponse va à ») envoie chaque réponse qui n'a pas son propre
   itinéraire. Le modèle du responsable : diriger **Autre** vers une page de détails dont la page suivante est la page Y, et envoyer
@@ -115,12 +121,12 @@ réception (ouverte à quiconque peut lire les formulaires de réception; elle n
 - **La carte.** Une boîte par page dans l'ordre du formulaire, puis **Examen et envoi**. Les flèches montrent la page
   suivante de chaque page, chaque itinéraire (avec sa réponse; une réponse longue est coupée, en entier au survol) et
   chaque itinéraire « toute autre réponse » (pointillé). Une page en brouillon est grise à bordure pointillée; une page
-  qui a des problèmes a une bordure rouge et en donne le nombre. Sélectionnez une page pour l'ouvrir.
+  de sortie a une bordure à petits points; une page qui a des problèmes a une bordure rouge et en donne le nombre. Sélectionnez une page pour l'ouvrir.
 - **Aperçu du parcours.** Parcourez une à une les pages qu'obtient un répondant avec **Page précédente** et
   **Page suivante** (« Page 2 sur 8 ») : chaque page montre ses questions, les obligatoires marquées. Sur une page
   qui a une question qui oriente le parcours, choisissez une réponse (la première option tant qu'aucune n'est choisie)
-  pour changer le parcours. Sous la page, l'aperçu indique si le parcours atteint la page d'examen, s'arrête sur une
-  page qui ne mène nulle part ou revient à une page déjà vue. Sélectionnez une question pour l'ouvrir. Le parcours est
+  pour changer le parcours. Sous la page, l'aperçu indique si le parcours atteint la page d'examen, se termine sur
+  une page de sortie, s'arrête sur une page qui ne mène nulle part ou revient à une page déjà vue. Sélectionnez une question pour l'ouvrir. Le parcours est
   mis en évidence sur la carte, et la page affichée a un contour plus marqué.
 
 Les flèches qui sautent des pages descendent le long de la carte, chacune dans son couloir : les plus courtes plus près
@@ -195,6 +201,8 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
 - Chaque question possède un identifiant d'élément, attribué une seule fois, et les identifiants d'un formulaire ne sont jamais réutilisés.
 - Les questions à boutons radio et listes déroulantes ont au moins deux options, aux positions 0 à n-1.
 - Chaque page mène à une page existante, la dernière page mène à `review`, et chaque page est atteignable.
+- Une page de sortie n'a ni questions, ni page suivante, ni itinéraires, ni examen, et seul un itinéraire selon une
+  réponse y mène.
 - Les itinéraires proviennent uniquement des options de questions à boutons radio et listes déroulantes; chaque option a un
   itinéraire, ou la page a un itinéraire « toute autre réponse » (un seul, sur une page qui a une question à boutons radio ou une liste déroulante).
 - Chaque réponse courte ou longue a une limite de caractères (`limits.ts`).
