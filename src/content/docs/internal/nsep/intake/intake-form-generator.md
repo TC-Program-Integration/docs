@@ -116,10 +116,14 @@ it writes nothing):
   (labelled with its answer; a long answer is cut, the whole of it on hover) and each any-other-answer route (dashed).
   A draft page is grey with a dashed border; a page with problems has a red border and says how many. Select a page to
   open it.
-- **Path preview.** Pick an answer to each branching question on the path (the first option until you pick one) and
-  see the pages and questions that respondent gets, in order, the required ones marked, and whether the path reaches
-  the review page, stops on a page that leads nowhere, or comes back to a page already seen. Select a question to open
-  it. The path is highlighted on the map.
+- **Path preview.** Go through the pages a respondent gets one at a time with **Previous page** and **Next page**
+  ("Page 2 of 8"): each page shows its questions, the required ones marked. On a page with a branching question, pick
+  an answer (the first option until you pick one) to change the path. Below the page, the preview says whether the
+  path reaches the review page, stops on a page that leads nowhere, or comes back to a page already seen. Select a
+  question to open it. The path is highlighted on the map, and the page shown has a stronger outline.
+
+Arrows that skip pages run down the side of the map, each in its own lane: the shorter ones nearer the pages, and each
+leaving from the side of its page, so they do not cross each other.
 
 The map reads the same active rows and uses the generator's own branching rules as Check form, so what it shows is what
 the generated file does.

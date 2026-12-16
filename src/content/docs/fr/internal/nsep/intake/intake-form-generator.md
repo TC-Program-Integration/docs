@@ -116,10 +116,15 @@ réception (ouverte à quiconque peut lire les formulaires de réception; elle n
   suivante de chaque page, chaque itinéraire (avec sa réponse; une réponse longue est coupée, en entier au survol) et
   chaque itinéraire « toute autre réponse » (pointillé). Une page en brouillon est grise à bordure pointillée; une page
   qui a des problèmes a une bordure rouge et en donne le nombre. Sélectionnez une page pour l'ouvrir.
-- **Aperçu du parcours.** Choisissez une réponse à chaque question qui oriente le parcours (la première option tant
-  qu'aucune n'est choisie) et voyez les pages et questions que ce répondant obtient, dans l'ordre, les obligatoires
-  marquées, et si le parcours atteint la page d'examen, s'arrête sur une page qui ne mène nulle part ou revient à une
-  page déjà vue. Sélectionnez une question pour l'ouvrir. Le parcours est mis en évidence sur la carte.
+- **Aperçu du parcours.** Parcourez une à une les pages qu'obtient un répondant avec **Page précédente** et
+  **Page suivante** (« Page 2 sur 8 ») : chaque page montre ses questions, les obligatoires marquées. Sur une page
+  qui a une question qui oriente le parcours, choisissez une réponse (la première option tant qu'aucune n'est choisie)
+  pour changer le parcours. Sous la page, l'aperçu indique si le parcours atteint la page d'examen, s'arrête sur une
+  page qui ne mène nulle part ou revient à une page déjà vue. Sélectionnez une question pour l'ouvrir. Le parcours est
+  mis en évidence sur la carte, et la page affichée a un contour plus marqué.
+
+Les flèches qui sautent des pages descendent le long de la carte, chacune dans son couloir : les plus courtes plus près
+des pages, et chacune part du côté de sa page, de sorte qu'elles ne se croisent pas.
 
 La carte lit les mêmes lignes actives et applique les propres règles d'orientation du générateur, comme Vérifier le
 formulaire : ce qu'elle montre est ce que fait le fichier généré.
