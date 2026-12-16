@@ -37,6 +37,7 @@ Une table enfant a besoin de **Append** sur elle-même et de **Append To** sur s
 | Demande `nopspi_request` | C R W A AT | R AT (voir interrupteur 1) | R (voir interrupteur 1) | tout |
 | Soumission QTG `nopspi_qtgsubmission` | C R W D A AT | C R W A | R | tout |
 | Document de demande `nopspi_requestdocument` | C R W D A | R A | R | tout |
+| Message de la demande `nopspi_requestmessage` (projet pilote de l'assistant IA) | R W A AT | R | R | tout |
 | Simulateur `nopspi_simulator` | C R W A AT | R AT (une prolongation pointe vers lui) | R | tout |
 | Personne-ressource du simulateur `nopspi_simulatorcontact` | C R W D A | R | R | tout |
 | Type d'aéronef `nopspi_aircrafttype`, base de qualification `nopspi_qualificationbasis` | C R W A AT | R | R | tout |

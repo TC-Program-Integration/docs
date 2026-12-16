@@ -39,6 +39,7 @@ erDiagram
   nopspi_gcformsform ||--o{ nopspi_gcformssubmission : "formulaire (restreindre)"
   nopspi_gcformsform |o--o{ nopspi_gcformssynclog : "formulaire"
   nopspi_request ||--o{ nopspi_requestdocument : "demande (parent)"
+  nopspi_request ||--o{ nopspi_requestmessage : "demande (parent)"
   nopspi_gcformssubmission |o--o{ nopspi_requestdocument : "soumission"
   nopspi_evaluation |o--o{ nopspi_scheduleentry : "évaluation"
   nopspi_evaluation |o--o{ nopspi_planchange : "évaluation"
@@ -517,6 +518,37 @@ le responsable, et l'on demande au requérant d'envoyer de nouveau le fichier.
 
 Clés : `nopspi_RequestDocument_submissionAttachment` (soumission + identifiant de pièce jointe) assure une ligne par fichier d'une
 soumission, de sorte qu'une nouvelle tentative de la fonction n'ajoute pas de copie.
+
+## Message de la demande (`nopspi_requestmessage`)
+
+Le courriel d'un exploitant au sujet d'une demande, avec la lecture qu'en fait l'IA
+([assistant IA pour les courriels](/docs/fr/internal/nsep/intake/request-mail/), décision 42, projet pilote).
+Appartient à l'utilisateur. Le flux request-mail crée la ligne et écrit la lecture ; l'onglet Messages des exploitants
+du formulaire Demande l'affiche. Rien ici ne modifie la demande.
+
+| Colonne | Type | Obligatoire | Signification |
+| --- | --- | --- | --- |
+| `nopspi_name` | texte 400, principale | | L'objet du courriel |
+| `nopspi_requestid` | recherche vers demande, parentale | | La demande nommée par le numéro dans l'objet |
+| `nopspi_sender` | texte 320 | | L'adresse de l'expéditeur |
+| `nopspi_receivedon` | date et heure, heure locale | | Quand la boîte l'a reçu |
+| `nopspi_body` | texte multiligne 100 000 | | Le HTML du courriel à partir de sa balise body ; l'onglet l'affiche en texte |
+| `nopspi_attachments` | texte multiligne 2 000 | | Les noms des pièces jointes, un par ligne ; l'IA ne les lit pas |
+| `nopspi_messageid` | texte 400 | | L'identifiant du courriel dans la boîte |
+| `nopspi_assessmentstatus` | choix : En attente, Terminé, Échec | oui | Où en est la lecture par l'IA |
+| `nopspi_assessedon` | date et heure, heure locale | | Quand l'IA l'a lu |
+| `nopspi_language` | texte 2 | | La langue de l'exploitant : `en` ou `fr` |
+| `nopspi_summary` | texte multiligne 4 000 | | Ce que l'exploitant a dit (généré par l'IA) |
+| `nopspi_provided` | texte multiligne 4 000 | | Les éléments fournis par le courriel, un par ligne (généré par l'IA) |
+| `nopspi_missing` | texte multiligne 4 000 | | Les éléments du dossier toujours manquants, un par ligne (généré par l'IA) |
+| `nopspi_questions` | texte multiligne 4 000 | | Les questions posées par l'exploitant, une par ligne (généré par l'IA) |
+| `nopspi_suggestedstatus` | texte 100 | | Un libellé de statut suggéré par l'IA, ou vide ; une personne l'applique |
+| `nopspi_nextstep` | texte multiligne 2 000 | | Ce que l'équipe du PNES devrait faire ensuite (généré par l'IA) |
+| `nopspi_draftreply` | texte multiligne 8 000 | | Une réponse dans la langue de l'exploitant, à revoir et envoyer par une personne |
+| `nopspi_confidence` | choix : Élevée, Moyenne, Faible | | Le degré de certitude indiqué par l'IA |
+| `nopspi_assessmenterror` | texte 1 000 | | Pourquoi la lecture par l'IA a échoué, le cas échéant |
+
+Clés : `nopspi_RequestMessage_messageId` (l'identifiant du courriel dans la boîte) ne conserve un courriel qu'une fois.
 
 ## Évaluation (`nopspi_evaluation`)
 

@@ -39,6 +39,7 @@ erDiagram
   nopspi_gcformsform ||--o{ nopspi_gcformssubmission : "form (restrict)"
   nopspi_gcformsform |o--o{ nopspi_gcformssynclog : "form"
   nopspi_request ||--o{ nopspi_requestdocument : "request (parent)"
+  nopspi_request ||--o{ nopspi_requestmessage : "request (parent)"
   nopspi_gcformssubmission |o--o{ nopspi_requestdocument : "submission"
   nopspi_evaluation |o--o{ nopspi_scheduleentry : "evaluation"
   nopspi_evaluation |o--o{ nopspi_planchange : "evaluation"
@@ -512,6 +513,36 @@ the lead, and the requester is asked to send the file again.
 
 Keys: `nopspi_RequestDocument_submissionAttachment` (submission + attachment id) makes one row per file of a
 submission, so a retry of the Function does not add a copy.
+
+## Request message (`nopspi_requestmessage`)
+
+An operator's email about a request, with the AI's reading of it ([AI email assistant](/docs/internal/nsep/intake/request-mail/),
+decision 42, a pilot). User owned. The request-mail flow creates the row and writes the reading; the Operator messages
+tab on the Request form shows it. Nothing here changes the request.
+
+| Column                    | Type                                   | Required | Meaning                                                                  |
+| ------------------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------ |
+| `nopspi_name`             | text 400, primary                      |          | The email's subject                                                      |
+| `nopspi_requestid`        | lookup to request, parental            |          | The request named by the number in the subject                           |
+| `nopspi_sender`           | text 320                               |          | The sender's address                                                     |
+| `nopspi_receivedon`       | date and time, user local              |          | When the mailbox received it                                             |
+| `nopspi_body`             | multiline 100,000                      |          | The email's HTML from its body tag on; the tab shows it as text          |
+| `nopspi_attachments`      | multiline 2,000                        |          | The attachments' names, one per line; the AI does not read them          |
+| `nopspi_messageid`        | text 400                               |          | The mailbox's id of the email                                            |
+| `nopspi_assessmentstatus` | choice: Pending, Done, Failed          | yes      | Where the AI reading is                                                  |
+| `nopspi_assessedon`       | date and time, user local              |          | When the AI read it                                                      |
+| `nopspi_language`         | text 2                                 |          | The operator's language: `en` or `fr`                                    |
+| `nopspi_summary`          | multiline 4,000                        |          | What the operator said (AI-generated)                                    |
+| `nopspi_provided`         | multiline 4,000                        |          | Items the email supplies, one per line (AI-generated)                    |
+| `nopspi_missing`          | multiline 4,000                        |          | Package items still not supplied, one per line (AI-generated)            |
+| `nopspi_questions`        | multiline 4,000                        |          | Questions the operator asked, one per line (AI-generated)                |
+| `nopspi_suggestedstatus`  | text 100                               |          | A request status label the AI suggests, or empty; a person applies it    |
+| `nopspi_nextstep`         | multiline 2,000                        |          | What the NSEP team should do next (AI-generated)                         |
+| `nopspi_draftreply`       | multiline 8,000                        |          | A reply in the operator's language, for a person to edit and send        |
+| `nopspi_confidence`       | choice: High, Medium, Low              |          | How sure the AI says it is                                               |
+| `nopspi_assessmenterror`  | text 1,000                             |          | Why the AI reading failed, when it did                                   |
+
+Keys: `nopspi_RequestMessage_messageId` (the mailbox's message id) stores an email once.
 
 ## Evaluation (`nopspi_evaluation`)
 
