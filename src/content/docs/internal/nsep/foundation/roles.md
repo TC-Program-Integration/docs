@@ -37,6 +37,7 @@ A child table needs **Append** on itself and **Append To** on its parent, so the
 | Request `nopspi_request` | C R W A AT | R AT (see switch 1) | R (see switch 1) | all |
 | QTG submission `nopspi_qtgsubmission` | C R W D A AT | C R W A | R | all |
 | Request document `nopspi_requestdocument` | C R W D A | R A | R | all |
+| Request message `nopspi_requestmessage` (AI email assistant pilot) | R W A AT | R | R | all |
 | Simulator `nopspi_simulator` | C R W A AT | R AT (an extension points to it) | R | all |
 | Simulator contact `nopspi_simulatorcontact` | C R W D A | R | R | all |
 | Aircraft type `nopspi_aircrafttype`, qualification basis `nopspi_qualificationbasis` | C R W A AT | R | R | all |

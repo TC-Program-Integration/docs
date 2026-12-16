@@ -314,7 +314,8 @@ export const sidebars = {
             "internal/nsep/intake/shared-steps",
             "internal/nsep/intake/intake-email",
             "internal/nsep/intake/intake-gcforms",
-            "internal/nsep/intake/intake-form-generator"
+            "internal/nsep/intake/intake-form-generator",
+            "internal/nsep/intake/request-mail"
           ]
         },
         {
