@@ -123,7 +123,7 @@ it writes nothing):
   question to open it. The path is highlighted on the map, and the page shown has a stronger outline.
 
 Arrows that skip pages run down the side of the map, each in its own lane: the shorter ones nearer the pages, and each
-leaving from the side of its page, so they do not cross each other.
+leaving from the side of its page, so they do not cross each other. Their answer labels run along their own lanes.
 
 The map reads the same active rows and uses the generator's own branching rules as Check form, so what it shows is what
 the generated file does.

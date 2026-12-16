@@ -124,7 +124,8 @@ réception (ouverte à quiconque peut lire les formulaires de réception; elle n
   mis en évidence sur la carte, et la page affichée a un contour plus marqué.
 
 Les flèches qui sautent des pages descendent le long de la carte, chacune dans son couloir : les plus courtes plus près
-des pages, et chacune part du côté de sa page, de sorte qu'elles ne se croisent pas.
+des pages, et chacune part du côté de sa page, de sorte qu'elles ne se croisent pas. Leurs réponses sont écrites le
+long de leur propre couloir.
 
 La carte lit les mêmes lignes actives et applique les propres règles d'orientation du générateur, comme Vérifier le
 formulaire : ce qu'elle montre est ce que fait le fichier généré.
