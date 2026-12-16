@@ -64,9 +64,11 @@ One reading takes a few seconds and uses about 0.3 Copilot credits.
 `flows/request-mail/flow.py` (key `RequestMail`, display name "NSEP Request mail"):
 
 1. **Trigger**: a new email in the inbox of the mailbox `nopspi_NsepAiMailbox`, one run per email, only when the
-   subject holds a request number (`NSEP-`) and the sender is in `nopspi_NsepAiMailSenders`.
-2. It reads the request number from the subject and finds the request. No request with that number ends the run as
-   Cancelled, and nothing is written.
+   subject or the body holds a request number (`NSEP-`) and the sender is in `nopspi_NsepAiMailSenders`.
+2. It reads the request number from the subject. When the subject has none (an operator's new email rather than a
+   reply), it reads every request number in the body. The email is linked only when exactly one of those numbers is a
+   request; none, or more than one, ends the run as Cancelled, and nothing is written. Only the request number is used:
+   never the sender, a TC ID or a date, so an email is never attached to a guessed request.
 3. It reads up to five earlier messages of the request.
 4. It stores the email as a request message (AI reading **Pending**): the body is the email's HTML from its body tag
    on, cut to 100,000 characters; the attachments are listed by name, never read.
