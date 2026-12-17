@@ -85,6 +85,16 @@ l'activer, et ne créez pas d'exemption à moins que l'équipe infonuagique n'en
 3. Rien n'appelle la Fonction. Le bouton manuel écrit une ligne Requested dans le journal de synchronisation, et un minuteur dans la Fonction
    la lit (décision 23). Tout le trafic de la Fonction est sortant : Dataverse, Formulaires GC et Key Vault.
 
+:::caution
+
+Le flux de travail GitHub « Deploy GC Forms sync Function » ne peut pas joindre l'application de fonction privée depuis les
+exécuteurs hébergés par GitHub. Il est bloqué tant qu'un exécuteur sur le réseau de TC n'existe pas (variable de dépôt
+`DEPLOY_RUNNER`). D'ici là, déployez depuis le réseau de TC avec un déploiement zip (`az functionapp deployment source
+config-zip`), comme décrit dans [Fonction de synchronisation GC Forms](/docs/fr/internal/nsep/gcforms/gcforms-sync/#déploiement).
+Le flux de travail ne déploie que la branche `main`.
+
+:::
+
 :::note
 
 Il n'y a plus d'inscription d'application, plus de rôle d'application et plus aucune variable `nopspi_NsepGcFormsSyncUrl` ni `nopspi_NsepGcFormsApiResource`.

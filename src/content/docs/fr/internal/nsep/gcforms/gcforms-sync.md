@@ -34,12 +34,13 @@ applications de fonction (elle réécrit le réglage après chaque enregistremen
 derrière un point de terminaison privé. Le bouton écrit une ligne Requested, et la Fonction la repère d'elle-même en moins d'une minute ; ainsi,
 tout appel est sortant (Dataverse, Formulaires GC, Key Vault). La boîte de dialogue du bouton lit la ligne pendant un maximum de 3 minutes.
 
-Une exécution dispose d'un **budget de temps de 8 minutes** : une fois écoulé, l'exécution ne démarre aucun nouveau formulaire, se termine à **Partial** avec la note « The run stopped before it read every form » et le type d'erreur `time-budget`, et l'exécution suivante lit le reste. Cela maintient l'exécution sous la limite de 10 minutes de l'hôte.
+Une exécution dispose d'un **budget de temps de 8 minutes**, vérifié avant chaque soumission : une fois écoulé, l'exécution ne démarre aucune nouvelle soumission, se termine à **Partial** avec la note « The run stopped before it read every form » et le type d'erreur `time-budget`, et l'exécution suivante lit le reste. Cela maintient l'exécution sous la limite de 10 minutes de l'hôte. Sur le minuteur des demandes, chaque portée (formulaire) dispose de son propre budget de 8 minutes à l'intérieur d'une **limite de cycle de 9 minutes**. Une portée qui commencerait après la limite du cycle reste à Requested pour le cycle suivant.
 
 Une exécution :
 
 1. Prend un **bail d'objet blob** (`locks/gcforms-sync` dans le compte de stockage de la Fonction ; renouvelé pendant que l'exécution se poursuit). Une exécution
    qui ne peut l'obtenir laisse le travail à celle qui le détient (une demande continue d'attendre, voir ci-dessus). Il n'y a donc qu'une seule exécution à la fois.
+   Le bail est renouvelé toutes les 20 secondes. Si un renouvellement échoue, l'exécution considère le verrou comme perdu et ne démarre aucune nouvelle soumission : une exécution qui a déjà fait du travail se termine à **Partial**, sinon à **Failed**, avec la note « The run lost its lock (a renewal of its lease failed), so it stopped. The next run reads the rest. ».
 2. Lit le registre `nopspi_gcformsform` une fois, et pour chaque formulaire **actif** :
    1. lit la **dernière version** du secret Key Vault du formulaire (ainsi, la rotation d'une clé ne nécessite aucun redéploiement) ;
    2. obtient un jeton (mis en cache en mémoire par formulaire et identifiant de clé, renouvelé à la 25e de ses 30 minutes) ;
@@ -59,6 +60,8 @@ soumission), un document seulement s'il n'existe pas (soumission + identifiant d
 confirmée compte comme terminée. Un plantage entre deux étapes est achevé par l'exécution suivante. Rien n'est confirmé avant que la ligne soit
 à Received, si bien qu'aucune soumission n'est perdue.
 
+Chaque liste lue dans Dataverse suit les liens de page `@odata.nextLink`, jusqu'à 50 pages. Une liste plus longue se termine par une erreur plutôt que d'être tronquée en silence.
+
 ### Fichiers
 
 Formulaires GC autorise 10 Mo par fichier, 50 fichiers dans un ensemble répétitif, et les formats pdf, txt, doc, docx, jpg, jpeg, png, xls, xlsx et csv
@@ -68,17 +71,22 @@ document passe à **Quarantined**, avec le nom, le MD5 et le chemin, et une colo
 après une nouvelle tentative avec de nouveaux liens de téléchargement (les liens durent 10 secondes), passe à **Integrity failed** et la soumission devient
 Problem.
 
+Un lien de téléchargement n'est suivi que s'il est en https et sur un hôte `canada.ca`. Un fichier n'est téléchargé que si son extension fait partie de : `pdf`, `doc`, `docx`, `xls`, `xlsx`, `csv`, `txt`, `jpg`, `jpeg`, ou `png`. Tout autre lien ou toute autre extension est refusé avant l'envoi de toute requête.
+
 ### Erreurs
 
 | Ce qui arrive | Résultat |
 |---|---|
 | Le fournisseur d'identité (IdP) rejette la clé (400/401), ou l'API répond 401 après un rafraîchissement | dernière erreur du registre « Key rejected », ligne de journal **Failed**, courriel d'alerte |
 | 403 | « token not valid for this form; check the form id and the secret » : ligne de journal Failed, courriel d'alerte |
-| 429 | attend `Retry-After` (sinon `X-RateLimit-Reset`, sinon recul exponentiel avec gigue), jusqu'à 5 essais ; la limite est de 500 requêtes par minute et par formulaire |
-| 5xx, délai expiré | le même mécanisme de recul |
+| 429 | attend `Retry-After` (sinon `X-RateLimit-Reset`, sinon recul exponentiel avec gigue), jusqu'à 5 essais ; la limite est de 500 requêtes par minute et par formulaire. Un serveur qui demande d'attendre plus de 60 secondes n'est pas attendu : l'erreur est de type `rate-limited` et l'appel échoue immédiatement |
+| 5xx, délai expiré | le même mécanisme de recul (GET, PUT et DELETE seulement ; voir le paragraphe suivant) |
 | Un signalement de problème n'atteint pas Formulaires GC | la ligne est déjà à **Problem**, et la soumission reste New dans Formulaires GC ; l'exécution suivante la liste de nouveau, voit la ligne Problem et renvoie le signalement (elle n'est jamais confirmée). L'exécution compte une erreur pour celle-ci |
 | Formulaires GC rejette une confirmation (400) | une erreur (type `confirm-rejected`, ligne de journal **Failed** ou **Partial**) et la ligne conserve le texte « GC Forms rejected the confirmation code ». La soumission reste New dans Formulaires GC, mais les exécutions suivantes la laissent de côté afin que le formulaire n'échoue pas à chaque exécution ; une ligne de journal Warning quotidienne alerte l'équipe jusqu'à résolution (le résumé d'exécution comporte une note lorsqu'une ligne de journal est écrite) |
 | Un formulaire échoue | les autres formulaires s'exécutent tout de même ; la ligne de journal est **Partial** |
+| Le nom du secret dans le registre n'est pas `gcforms-key-<identifiant du formulaire>` | l'exécution du formulaire se termine avec le type d'erreur `secret-name-not-allowed` ; aucun secret n'est lu pour ce formulaire |
+
+Une requête qui crée quelque chose (un POST, comme un signalement de problème ou une création Dataverse) n'est reprise que sur un 429, ou lorsque la connexion a été refusée avant l'envoi de quoi que ce soit ; ainsi, rien n'est envoyé deux fois.
 
 Le texte d'erreur nomme l'étape en échec et le statut HTTP. Il ne contient jamais de réponse, de nom, de courriel, de jeton ni de clé.
 
@@ -90,6 +98,7 @@ Les paramètres d'application (`local.settings.example.json` contient les noms ;
 |---|---|
 | `GCFORMS_SYNC_SCHEDULE` | expression NCRONTAB du minuteur, par défaut `0 */15 * * * *` |
 | `GCFORMS_REQUESTS_SCHEDULE` | expression NCRONTAB du minuteur de demandes, par défaut `0 */1 * * * *` (chaque minute) |
+| `GCFORMS_SYNC_REQUESTERS` | facultatif : identifiants d'utilisateur Dataverse, séparés par des virgules, autorisés à demander une exécution **Sync now**. Une demande d'une autre personne se termine à Skipped avec « Not allowed to request a sync ». Vide : toute personne ayant le privilège de création sur le journal de synchronisation peut en demander une, comme auparavant |
 | `DATAVERSE_URL` | l'adresse de l'environnement, `https://<org>.crm3.dynamics.com` |
 | `KEY_VAULT_URL` | l'adresse du coffre de clés |
 | `AZURE_CLIENT_ID` | l'identifiant client de l'identité managée attribuée par l'utilisateur |
@@ -133,7 +142,7 @@ conservés avec la demande.
 
 `host.json` fixe le niveau à Warning, et à Information pour la propre journalisation de la Fonction. Une exécution écrit une ligne de résumé. Le
 journaliseur accepte un ensemble fermé de champs sûrs (identifiant de formulaire, nom de soumission, décomptes, codes de statut, noms d'étapes, l'empreinte de version) ; rien d'autre ne peut
-être consigné, si bien qu'aucune réponse, ni nom, courriel, jeton ou clé n'atteint Application Insights. L'environnement est Protégé B.
+être consigné, si bien qu'aucune réponse, ni nom, courriel, jeton ou clé n'atteint Application Insights. L'environnement est Protégé B. Un échec de libération du verrou est consigné sous `lock.release.failed`, et un échec d'écriture du statut sous `sync.status.failed` (les deux en Warning).
 
 ## Courriels d'alerte et de santé
 
@@ -196,7 +205,7 @@ Le code est déployé par le flux de travail GitHub Actions `.github/workflows/d
 de l'environnement. La connexion utilise **OIDC** : un justificatif d'identité fédéré sur une inscription d'application de déploiement dotée du
 rôle Website Contributor sur l'application de fonction uniquement, il n'y a donc aucun secret stocké. Les environnements GitHub `dev`, `test`
 et `prod` contiennent les identifiants Azure (identifiant client, identifiant de locataire, identifiant d'abonnement, nom de l'application de fonction) sous forme de variables, et
-`test` et `prod` exigent des réviseurs. Le dépôt doit se trouver dans l'organisation TC-Program-Integration.
+`test` et `prod` exigent des réviseurs. Le dépôt doit se trouver dans l'organisation TC-Program-Integration. Le flux de travail ne déploie que la branche `main`. Il ne peut pas joindre l'application de fonction privée depuis les exécuteurs hébergés par GitHub : il est bloqué tant qu'un exécuteur sur le réseau de TC n'existe pas (voir [Configuration des accès Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-access/)) ; d'ici là, déployez comme décrit ci-dessous.
 
 Sans le flux de travail (par exemple lorsque les minutes Actions sont épuisées), déployez depuis le réseau de TC avec l'interface en ligne de commande Azure (Azure CLI),
 connecté avec un rôle Contributor sur le groupe de ressources : `pnpm run build` dans `functions/gcforms-sync/`, compressez en zip
@@ -208,8 +217,11 @@ connecté avec un rôle Contributor sur le groupe de ressources : `pnpm run buil
 
 Chaque version construite porte une **empreinte** : 8 chiffres hexadécimaux, un hachage du code source de la Fonction et
 du catalogue de réponses qu'elle inclut, si bien que deux déploiements du même code ont la même empreinte. `pnpm build`
-l'écrit dans `src/formfile/build-stamp.ts` (`pnpm stamp` ne fait que cela), et un test échoue quand le fichier n'est
-pas à jour : l'empreinte du dépôt est toujours celle du code. La Fonction l'écrit dans la ligne de journal de chaque
+l'écrit dans `src/formfile/build-stamp.ts` (`pnpm stamp` ne fait que cela). `pnpm check` ne fait que la vérifier :
+`pnpm stamp:check` échoue avec « build stamp is stale: run pnpm stamp » quand le fichier n'est pas à jour, si bien que
+l'empreinte du dépôt est toujours celle du code. Le catalogue de réponses qu'elle hache est lu depuis `--catalog <chemin>`,
+sinon depuis le paramètre `GCFORMS_ANSWER_CATALOG`, sinon depuis le chemin par défaut du dépôt des flux ; un catalogue
+absent produit une erreur qui nomme les deux. La Fonction l'écrit dans la ligne de journal de chaque
 exécution (`build`), dans chaque ligne du journal de synchronisation (**Version de la fonction**, `nopspi_build`) et
 sur le formulaire de réception à chaque génération (**Généré par la version**, `nopspi_generatorbuild`). L'application
 inclut le même fichier : Vérifier le formulaire avertit quand la version publiée a été générée par une autre version,

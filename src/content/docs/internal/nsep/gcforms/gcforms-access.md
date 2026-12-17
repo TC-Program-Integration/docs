@@ -85,6 +85,15 @@ it on, and do not create an exemption unless the cloud team offers one.
 3. Nothing calls the Function. The manual button writes a Requested row to the sync log, and a timer in the Function
    reads it (decision 23). All the Function's traffic is outbound: Dataverse, GC Forms and Key Vault.
 
+:::caution
+
+The GitHub workflow "Deploy GC Forms sync Function" cannot reach the private Function app from GitHub-hosted runners.
+It is blocked until a runner on the TC network exists (repository variable `DEPLOY_RUNNER`). Until then, deploy from the
+TC network with a zip deploy (`az functionapp deployment source config-zip`), as described in
+[GC Forms sync Function](/docs/internal/nsep/gcforms/gcforms-sync/#deployment). The workflow deploys `main` only.
+
+:::
+
 :::note
 
 There is no app registration, no app role and no `nopspi_NsepGcFormsSyncUrl` or `nopspi_NsepGcFormsApiResource`

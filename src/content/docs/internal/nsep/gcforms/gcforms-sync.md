@@ -34,12 +34,19 @@ Function apps (it rewrites the setting after every save), so Power Automate coul
 behind a private endpoint. The button writes a Requested row, and the Function finds it by itself within a minute, so
 every call is outbound (Dataverse, GC Forms, Key Vault). The button's dialog reads the row for up to 3 minutes.
 
-A run has a **time budget of 8 minutes**: once it is spent the run starts no new form, ends **Partial** with the note "The run stopped before it read every form" and the error kind `time-budget`, and the next run reads the rest. This keeps a run inside the host's 10 minute limit.
+A run has a **time budget of 8 minutes**, checked before each submission: once it is spent the run starts no new
+submission, ends **Partial** with the note "The run stopped before it read every form" and the error kind `time-budget`,
+and the next run reads the rest. This keeps a run inside the host's 10 minute limit. On the request timer, each scope
+(form) has its own 8-minute budget inside a **9-minute tick limit**. A scope that would start after the tick's limit stays
+Requested for the next tick.
 
 A run:
 
 1. Takes a **blob lease** (`locks/gcforms-sync` in the Function's storage account; renewed while the run goes on). A run
    that cannot get it leaves the work to the run that holds it (a request keeps waiting, see above). So there is one run at a time.
+   The lease is renewed every 20 seconds. If a renewal fails, the run treats the lock as lost and starts no new submission:
+   a run that had done some work ends **Partial**, otherwise **Failed**, with the note "The run lost its lock (a renewal of
+   its lease failed), so it stopped. The next run reads the rest."
 2. Reads the register `nopspi_gcformsform` once, and for each **active** form:
    1. reads the **latest version** of the form's Key Vault secret (so a rotated key needs no redeploy);
    2. gets a token (cached in memory per form and key id, renewed at 25 of its 30 minutes);
@@ -59,6 +66,9 @@ name), a document only if it does not exist (submission + attachment id), and a 
 confirmed counts as done. A crash between two steps is finished by the next run. Nothing is confirmed before the row is
 Received, so no submission is lost.
 
+Every list read from Dataverse follows the `@odata.nextLink` page links, up to 50 pages. A longer list ends with an error
+rather than being cut short.
+
 ### Files
 
 GC Forms allows 10 MB per file, 50 files in a repeating set, and pdf, txt, doc, docx, jpg, jpeg, png, xls, xlsx and csv
@@ -68,17 +78,25 @@ document row is **Quarantined**, with the name, MD5 and path and an empty file c
 after one retry with fresh download links (the links last 10 seconds), is **Integrity failed** and the submission is a
 Problem.
 
+A download link is followed only when it is https and on a `canada.ca` host. A file is downloaded only when its
+extension is one of `pdf`, `doc`, `docx`, `xls`, `xlsx`, `csv`, `txt`, `jpg`, `jpeg`, or `png`. Any other link or
+extension is refused before any request is sent.
+
 ### Errors
 
 | What happens | Result |
 |---|---|
 | The IdP rejects the key (400/401), or the API answers 401 after one refresh | register last error "Key rejected", log row **Failed**, alert email |
 | 403 | "token not valid for this form; check the form id and the secret": log row Failed, alert email |
-| 429 | waits for `Retry-After` (else `X-RateLimit-Reset`, else exponential backoff with jitter), up to 5 tries; the limit is 500 requests a minute per form |
-| 5xx, timeout | the same backoff |
+| 429 | waits for `Retry-After` (else `X-RateLimit-Reset`, else exponential backoff with jitter), up to 5 tries; the limit is 500 requests a minute per form. A server that asks to wait more than 60 seconds is not waited for: the error is `rate-limited` and the call fails at once |
+| 5xx, timeout | the same backoff (GET, PUT and DELETE only; see the next paragraph) |
 | A problem report does not reach GC Forms | the row is already **Problem**, and the submission stays New in GC Forms; the next run lists it again, sees the Problem row and sends the report again (it is never confirmed). The run counts one error for it |
 | GC Forms rejects a confirmation (400) | one error (kind `confirm-rejected`, log row **Failed** or **Partial**) and the row keeps the text "GC Forms rejected the confirmation code". The submission stays New in GC Forms, but later runs leave it alone, so the form does not fail every run; a daily Warning log row alerts the team until it is resolved (the run summary carries a note when a log row is written) |
 | One form fails | the other forms still run; the log row is **Partial** |
+| The register's secret name is not `gcforms-key-<form id>` | the form's run ends with the error kind `secret-name-not-allowed`; no secret is read for that form |
+
+A request that creates something (a POST, such as a problem report or a Dataverse create) is retried only on 429, or
+when the connection was refused before anything was sent, so nothing is sent twice.
 
 The error text names the failing step and the HTTP status. It never has an answer, a name, an email, a token or a key.
 
@@ -90,6 +108,7 @@ The app settings (`local.settings.example.json` has the names; the values are se
 |---|---|
 | `GCFORMS_SYNC_SCHEDULE` | NCRONTAB expression of the timer, default `0 */15 * * * *` |
 | `GCFORMS_REQUESTS_SCHEDULE` | NCRONTAB expression of the request timer, default `0 */1 * * * *` (every minute) |
+| `GCFORMS_SYNC_REQUESTERS` | optional: comma-separated Dataverse user ids allowed to request a **Sync now** run. A request from anyone else is finished Skipped with "Not allowed to request a sync". Empty: anyone with the create privilege on the sync log may request one, as before |
 | `DATAVERSE_URL` | the environment's address, `https://<org>.crm3.dynamics.com` |
 | `KEY_VAULT_URL` | the vault's address |
 | `AZURE_CLIENT_ID` | the client id of the user-assigned managed identity |
@@ -133,7 +152,8 @@ kept with the request.
 
 `host.json` sets the level to Warning, and Information for the Function's own logging. A run writes one summary line. The
 logger accepts a closed set of safe fields (form id, submission name, counts, status codes, step names, the build stamp); nothing else can
-be logged, so no answer, name, email, token or key reaches Application Insights. The environment is Protected B.
+be logged, so no answer, name, email, token or key reaches Application Insights. The environment is Protected B. A failed lock release is logged as `lock.release.failed`, and a failed status write as
+`sync.status.failed` (both Warning).
 
 ## Alert and health emails
 
@@ -204,7 +224,9 @@ kit's `release.yml`): it checks (`pnpm check:functions`), builds the bundle `dis
 login of the environment. The login uses **OIDC**: a federated credential on a deployment app registration with the
 role Website Contributor on the Function app only, so there is no stored secret. The GitHub environments `dev`, `test`
 and `prod` hold the Azure identifiers (client id, tenant id, subscription id, Function app name) as variables, and
-`test` and `prod` require reviewers. The repository must be in the TC-Program-Integration organisation.
+`test` and `prod` require reviewers. The repository must be in the TC-Program-Integration organisation. The workflow deploys `main` only. It cannot reach the
+private Function app from GitHub-hosted runners, so it is blocked until a runner on the TC network exists (see
+[GC Forms access setup](/docs/internal/nsep/gcforms/gcforms-access/)); until then, deploy as described below.
 
 Without the workflow (for example when the Actions minutes are used up), deploy from the TC network with the Azure CLI,
 signed in with a Contributor role on the resource group: `pnpm run build` in `functions/gcforms-sync/`, zip
@@ -215,9 +237,11 @@ signed in with a Contributor role on the resource group: `pnpm run build` in `fu
 ### Build stamp
 
 Each build carries a **build stamp**: 8 hex digits, a hash of the Function's source and of the answer catalog it
-bundles, so two deployments of the same code have the same stamp. `pnpm build` writes it to
-`src/formfile/build-stamp.ts` (`pnpm stamp` does only that), and a test fails when the file is out of date, so the stamp
-in the repository is always the code's. The Function writes it on each run's log line (`build`), on each sync log row
+bundles, so two deployments of the same code have the same stamp. `pnpm build` and `pnpm stamp` write it to
+`src/formfile/build-stamp.ts`. `pnpm check` only checks it: `pnpm stamp:check` fails with "build stamp is stale: run
+pnpm stamp" when the file is out of date, so the stamp in the repository is always the code's. The answer catalog it
+hashes is read from `--catalog <path>`, else from the `GCFORMS_ANSWER_CATALOG` setting, else from the default path in
+the flows repository; a missing catalog is an error that names both. The Function writes it on each run's log line (`build`), on each sync log row
 (**Function build**, `nopspi_build`) and on the intake form at each generation (**Generated by build**,
 `nopspi_generatorbuild`). The app bundles the same file: Check form warns when the version live was generated by
 another build, since the generator's rules may then not be the check's. Deploy the Function and the app from the same
