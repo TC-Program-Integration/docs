@@ -148,6 +148,10 @@ kind stops a generation, so no answer is published that the intake would lose. A
 its **Document kind** says what it holds, and each generation lists it on the GC Forms register, so the sync files the
 uploads by kind (no kind: Other). Only a file upload takes a document kind.
 
+The map keeps the element ids of the current and the previous version only. If it would pass 2,000 characters, the
+generation stops with an error. The file is already written at that point, so the status becomes **Failed** and the
+version is not recorded, as in the steps below.
+
 At generation, the Function writes a **save plan** on the intake form: the GC Forms element each answer number is read
 from. The GC Forms intake flow reads it, so an answer is always read from the element the published form gives it
 (`ELEMENT_IDS` in `flows/lib/intake_gcforms/settings.py` is only the fallback).
@@ -161,8 +165,10 @@ and its mapping in the intake flow, in one pull request; then give the question 
    Draft, and press **Check form** until it says the form is ready.
 2. Set the form's status to **Generation requested**.
 3. The generation timer runs every minute. It checks the form, assigns any new element ids (no id is reused), and writes
-   the file to **Form file**, named `nsep-intake-v<version>.json`. The status becomes **Generated**, the version goes up
-   by one, and **Generated on** is set. The **Last element ID** is saved to the form.
+   the file to **Form file**, named `nsep-intake-v<version>.json`. The status, the version (up by one) and **Generated on**
+   are written in one final update, so a failure never claims a version that was not recorded. The **Last element ID** is
+   saved to the form. If a step fails after the file is written, the status becomes **Failed** and **Problem** says that
+   the version was not recorded: generate again, and the same version name is written again.
 4. If the check fails (for example a page id is reused, or a route points nowhere), the status becomes **Failed** and
    **Problem** says what to fix. No file is written.
 5. Download the file from **Form file** and load it in GC Forms. Imports are manual: the GC Forms API is read-only for

@@ -150,6 +150,10 @@ type empêche une génération, de sorte qu'aucune réponse publiée ne serait p
 son **Genre de document** dit ce qu'il contient, et chaque génération l'inscrit au registre Formulaires GC, pour que la
 synchronisation classe les fichiers reçus par genre (sans genre : Autre). Seul un téléversement prend un genre de document.
 
+La carte ne conserve que les identifiants d'élément de la version actuelle et de la version précédente. Si elle dépasse
+2 000 caractères, la génération s'arrête avec une erreur. Le fichier est déjà écrit à ce moment-là : le statut devient
+**Failed** et la version n'est pas enregistrée, comme dans les étapes ci-dessous.
+
 À la génération, la Fonction écrit un **plan d'enregistrement** sur le formulaire de réception : l'élément Formulaires GC d'où chaque
 numéro de réponse est lu. Le flux de réception GC Forms le lit, donc une réponse est toujours lue dans l'élément que lui donne le
 formulaire publié (`ELEMENT_IDS` dans `flows/lib/intake_gcforms/settings.py` ne sert que de solution de repli).
@@ -163,8 +167,11 @@ catalogue et sa correspondance dans le flux de réception, dans une même demand
    page en brouillon, et utilisez **Vérifier le formulaire** jusqu'à ce qu'il indique que le formulaire est prêt.
 2. Passez le statut du formulaire à **Generation requested**.
 3. Le minuteur de génération s'exécute chaque minute. Il vérifie le formulaire, attribue tout nouvel identifiant d'élément (aucun identifiant n'est réutilisé) et écrit
-   le fichier dans **Form file**, nommé `nsep-intake-v<version>.json`. Le statut devient **Generated**, la version augmente
-   de un, et **Generated on** est renseigné. Le champ **Last element ID** est enregistré sur le formulaire.
+   le fichier dans **Form file**, nommé `nsep-intake-v<version>.json`. Le statut, la version (augmentée de un) et **Generated on**
+   sont écrits en une seule mise à jour finale, si bien qu'un échec ne revendique jamais une version qui n'a pas été
+   enregistrée. Le champ **Last element ID** est enregistré sur le formulaire. Si une étape échoue après l'écriture du
+   fichier, le statut devient **Failed** et **Problem** indique que la version n'a pas été enregistrée : générez de nouveau,
+   et le même nom de version est réécrit.
 4. Si la vérification échoue (par exemple, un identifiant de page est réutilisé ou un itinéraire ne mène nulle part), le statut devient **Failed** et
    **Problem** indique ce qu'il faut corriger. Aucun fichier n'est écrit.
 5. Téléchargez le fichier depuis **Form file** et chargez-le dans Formulaires GC. Les importations sont manuelles : l'API de Formulaires GC est en lecture seule pour les
