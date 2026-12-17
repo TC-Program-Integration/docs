@@ -20,8 +20,9 @@ l'importation de la solution NSEP laisse le flux v1 intact. Sa définition est
 3. **Initialiser les jours ajoutés** (*Initialize days added*) : 0.
 4. **Si jours à ajouter** (*If days to add*, le nombre est supérieur à 0), trois étapes, les deux premières avant la boucle :
    1. **Lister les jours fériés** (*List holidays*) : répertorie les entrées d'horaire de type Jour férié (`nopspi_scheduleentries`, type Holiday,
-      `statecode` actif) qui commencent à la date de début ou après celle-ci, en ne conservant que leur début.
-   2. **Sélectionner les dates des jours fériés** (*Select holiday dates*) : transforme ces débuts en un tableau de dates de l'Est (`yyyy-MM-dd`).
+      `statecode` actif) qui se terminent à la date de début ou après celle-ci, en conservant leur début et leur fin.
+   2. **Développer les jours fériés** (*Expand holidays*) : pour chaque jour férié, ajoute à un tableau la date de l'Est (`yyyy-MM-dd`)
+      de chaque jour, du début à la fin, les deux jours inclus.
    3. **Ajouter des jours ouvrables** (*Add working days*), une boucle Do until qui répète :
       1. **Jour suivant** (*Next day*) : le lendemain de la date courante.
       2. **Passer au jour suivant** (*Move to next day*) : la date courante devient ce jour.
@@ -51,10 +52,11 @@ La date de début elle-même n'est pas comptée : vendredi plus 1 jour ouvrable 
 ## Les jours fériés sont sautés
 
 Un jour est sauté lorsqu'il s'agit d'un samedi, d'un dimanche ou d'un jour férié. Les jours fériés proviennent des entrées d'horaire de type
-Jour férié dans Dataverse (`nopspi_scheduleentries`, type Holiday, actif), celles qui commencent à la date de début ou après celle-ci.
-Elles sont lues une seule fois, avant la boucle, et converties en dates de l'Est, afin que le début d'un jour férié
-(stocké en UTC) soit comparé en tant que jour civil. La date de début elle-même n'est pas comptée ; un jour férié qui tombe ce jour-là ne change donc
-rien. Ce flux ne fait que lire les entrées.
+Jour férié dans Dataverse (`nopspi_scheduleentries`, type Holiday, actif), celles qui se terminent à la date de début ou après celle-ci (une entrée sans fin compte pour un jour).
+Un jour férié va de son début à sa fin, les deux jours inclus : chaque jour de cette plage est sauté, et un jour férié
+commencé avant la date de début saute encore ses jours restants.
+Elles sont lues une seule fois, avant la boucle, et converties en dates de l'Est, afin que le début et la fin d'un jour férié
+(stockés en UTC) soient comparés en tant que jours civils. La date de début elle-même n'est pas comptée. Ce flux ne fait que lire les entrées.
 
 Dans la v1, un jour férié tombant un jour de semaine comptait comme un jour ouvrable. La v2 le saute.
 
@@ -99,7 +101,7 @@ numéros des jours de fin de semaine, les limites de boucle (`LOOP_COUNT` 200, `
 ## Tests
 
 `flows/lib/calculate_working_days/tests/test_calculate_working_days.py` vérifie l'identifiant de flux de travail, les
-clés d'entrée et de sortie, les limites de boucle, la liste des jours fériés (avant la boucle, type Holiday, actif, à partir de la
-date de début), les dates des jours fériés (heure de l'Est), la garde des jours ouvrables (fin de semaine et jours fériés), la garde à 0 jour,
+clés d'entrée et de sortie, les limites de boucle, la liste des jours fériés (avant la boucle, type Holiday, actif, se terminant à la
+date de début ou après), les jours des plages de jours fériés (heure de l'Est), la garde des jours ouvrables (fin de semaine et jours fériés), la garde à 0 jour,
 l'échec en cas de limite atteinte et la correspondance entre le `flow.json` documenté et ce que le code génère. Exécuté par `pnpm test:flows`, et donc par
 `pnpm check`.

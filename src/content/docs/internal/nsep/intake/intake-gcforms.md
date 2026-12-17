@@ -29,7 +29,9 @@ solution, with a fixed workflow id (set in `flows/solution.json`). Its definitio
 1. **Trigger**: a staging row is modified. The trigger watches the column `nopspi_status` only, so the Function's other
    writes (the answers, the attachment count) do not start a run.
 2. **If_not_received**: ends the run at once when the row is not **Received**. A row is Received once; after the run it is
-   Processed or Failed, so a second modification does not create a second request.
+   Processed or Failed, so a second modification does not create a second request. Then **Get_current_submission**
+   reads the row as it is now, and **If_already_requested** ends the run as Succeeded when the row already has a
+   request, so a re-run of a submission never makes a second one.
 3. **Try_Intake** (a scope), with **Catch_Intake** after it:
    1. **Parse_answers**: the row's `nopspi_answers` (a JSON object keyed by GC Forms element id), parsed once. A made-up example of the object, with the element ids and values invented for illustration:
 
@@ -42,13 +44,15 @@ solution, with a fixed workflow id (set in `flows/solution.json`). Its definitio
       14 to 17 take the answer of 26 to 29 when empty, and the TC ID is question 13, else 25. The received date is the
       submission's `createdAt`, as the Eastern calendar date. The requested evaluation date (question 8) comes from
       GC Forms as an object, `{"YYYY": 2027, "MM": 3, "DD": 15}`, and is joined into `yyyy-MM-dd` text (null when it is
-      not answered), the form the shared steps compare and write. Before 2026-11-26 the object was passed on as it was,
+      not answered), the form the shared steps compare and write. A date that was answered but cannot be read adds an
+      intake issue line (the requester is asked for it), and the run goes on. Before 2026-11-26 the object was passed on as it was,
       and a submission with a requested date failed at `If_requested_date_given`.
    3. **The shared steps**, with three options: the channel check for flagged files, the acknowledgement paragraph for
       attached documents, and the two actions that run before the email-errors check.
-4. **Failure**: when a step before the request exists fails, **Catch_Intake** sets the staging row to **Failed** with the
-   step's name and error message (no answer text), then ends the run as Failed. Once the request exists the row always
-   ends **Processed**, so a request is never created twice.
+4. **Failure**: when a step before the request exists fails, **Catch_Intake** sets the staging row to **Failed** with only
+   the failed step and its error code (`<step>: <code>`, no message text, since a message may quote answers), sends the
+   lead team an email titled **NSEP intake failed** with a button to the run, then ends the run as Failed. Once the
+   request exists the row always ends **Processed**, so a request is never created twice.
 
 ### Documents
 
@@ -61,12 +65,19 @@ solution, with a fixed workflow id (set in `flows/solution.json`). Its definitio
 Both run before `If_email_errors`, which stays the last action, and both are skipped when the chain stopped before
 `Create_request`.
 
+A document that could not be bound to the request adds one line (its file name and the error) to the run's errors.
+The run then ends Failed with one line, **Documents not linked**, that names the files. The request and the other
+documents are kept.
+
 The acknowledgement uses the `DOCUMENTS_ATTACHED` paragraph: "The documents you attached to the form have been received
 with your request. To send comments or other documents, email the shared mailbox with the request number and the TC ID
 in the subject line." Then the S-Filer paragraph asks for the QTG and other large files there. The French text has the
 same meaning.
 
 ## Questions to answers
+
+The save plan is read from the register's newest intake form: the highest generated version (`nopspi_version`), then
+the latest created.
 
 The GC Forms form keeps the **same 32 questions, sections and choice lists** as the Letter of Intent form
 (`notes/intake/form-spec.md`), plus the six application answers of the lead's decision 27 (33 to 38 — as well as

@@ -17,7 +17,7 @@ Les flux v2 utilisent quatre connecteurs. Chaque référence de connexion est no
 | Connecteur | Suffixe de la référence de connexion | Flux qui l'utilisent |
 |---|---|---|
 | Dataverse | `Dataverse` | Tous les flux |
-| Office 365 Outlook | `Outlook` | Deadlines, Intake email, QTG review, Request status |
+| Office 365 Outlook | `Outlook` | Deadlines, GC Forms health, Intake email, QTG review, Request status |
 | OneDrive for Business | `onedriveforbusiness` | Intake email |
 | Word Online (Business) | `wordonlinebusiness` | Qualification profile |
 
@@ -29,6 +29,7 @@ Les références de connexion de chaque flux listé ici :
 | NSEP Deadlines | `nopspi_DeadlinesDataverse`, `nopspi_DeadlinesOutlook` |
 | NSEP Evaluation completed | `nopspi_EvaluationCompletedDataverse` |
 | NSEP Evaluation schedule | `nopspi_EvaluationScheduleDataverse` |
+| NSEP GC Forms health | `nopspi_GcFormsHealthDataverse`, `nopspi_GcFormsHealthOutlook` |
 | NSEP Intake email | `nopspi_IntakeEmailDataverse`, `nopspi_IntakeEmailOutlook`, `nopspi_IntakeEmailonedriveforbusiness` |
 | NSEP QTG review | `nopspi_QtgReviewDataverse`, `nopspi_QtgReviewOutlook` |
 | NSEP Qualification profile | `nopspi_QualificationProfileDataverse`, `nopspi_QualificationProfilewordonlinebusiness` |

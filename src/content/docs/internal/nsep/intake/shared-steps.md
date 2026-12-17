@@ -92,6 +92,10 @@ the English half.
    [The package lists](/docs/internal/nsep/lifecycle/request-status/#the-package-lists)); the S-Filer paragraph asks for the QTG
    and other large files there; each language ends with the lead's signature. The text is the "Acknowledgement email"
    of `notes/intake/form-spec.md`, in `flows/lib/intake/acknowledgement.py`.
+
+   The operator's name, the TC ID and each intake issue line are HTML-escaped in the acknowledgement and in the lead
+   notice (`html_text` in `flows/lib/nsep/email_layout.py`, the one helper the flows share), so a value with `<`, `&`
+   or a quote shows as text.
 9. **Send_lead_notice**: to the NSEP lead team variable (`nopspi_NsepLeadTeamEmail`), subject `New request <number> - <type> / Nouvelle demande <number> -
    <type>` (English, then French), the request's link, the operator, the TC ID and the issue lines as a list (or "No
    intake issues").

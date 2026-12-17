@@ -19,8 +19,8 @@ Il possède son propre identifiant de flux de travail fixe (défini dans `flows/
 `flow.json` (dans le dépôt du projet), générée par `pnpm flows:build`.
 
 1. **Trigger** (Déclencheur) : `When a new email arrives` sur la boîte aux lettres partagée (`SharedMailboxOnNewEmailV2` d'Office 365, la boîte aux lettres et
-   le dossier provenant de leurs variables d'environnement, avec pièces jointes). La condition est celle de la v1 : le nom d'une pièce jointe contient `.docx`. Une exécution par
-   courriel (fractionnement sur la liste des courriels).
+   le dossier provenant de leurs variables d'environnement, avec pièces jointes). La condition est qu'un nom de pièce jointe se termine par `.docx` (`notes.docx.pdf` ne démarre
+   pas d'exécution). Une exécution par courriel (fractionnement sur la liste des courriels).
 2. **Word_attachments** : les pièces jointes dont le nom se termine par `.docx` (sans égard à la casse). Seule la première est
    lue.
 3. **Other_attachments** et **Other_attachment_names** : toutes les autres pièces jointes, par nom. Elles ne sont pas lues ; leurs
@@ -77,7 +77,10 @@ Les **balises** des contrôles de contenu du modèle Word constituent le contrat
 | `Qualification_Level` | `qualification_level` | les libellés de la lettre d'intention de Formulaires GC (en anglais ou en français) convertis vers le niveau v2 ; tout autre texte est vide |
 | `Qualification_Standard` | `qualification_standard` | texte ; les étapes partagées indiquent « Qualification basis to set » lorsqu'il est fourni |
 
-Les clés sans balise sont vides : `contact_name`, `contact_phone`, `requested_evaluation_date`, `aircraft_type`,
+`contact_name` est la partie de l'adresse de l'expéditeur qui précède le `@` (par exemple `jane.doe` pour jane.doe@example.org),
+car le canal courriel n'a pas de champ de nom. Le formulaire Word n'a pas de contrôle de nom de contact.
+
+Les autres clés sans balise sont vides : `contact_phone`, `requested_evaluation_date`, `aircraft_type`,
 `type_rating`, `authority_id`, `approval_authority`, `training_changes`, `modification_description` et
 `qualification_issue` (le courriel ne comporte aucun contrôle de ce type). Les trois clés Oui/Non (`affects_training`, `impacts_mqtg`,
 `dynamics_changes`) valent `false`. `priority` vaut Regular (le formulaire n'en demande aucune ; la même valeur par défaut que la réception Formulaires GC).
@@ -117,7 +120,7 @@ Received, le statut de simulateur Proposed et les textes des types de demandes e
 
 ## Règles
 
-- Une exécution démarre pour chaque courriel contenant un fichier `.docx`, quoi qu'il renferme par ailleurs. Seul le premier `.docx` est lu.
+- Une exécution démarre pour chaque courriel contenant un fichier dont le nom se termine par `.docx`, quoi qu'il renferme par ailleurs. Seul le premier `.docx` est lu.
 - Un formulaire sans type de demande reçoit la ligne d'anomalie des vérifications partagées (« request type missing ») ; la demande est tout de même
   créée, avec les autres réponses.
 - Une lecture en échec (le fichier ne peut être extrait, aucun contrôle de contenu) fait échouer l'exécution. Le dossier temporaire est tout de même

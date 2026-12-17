@@ -41,7 +41,7 @@ solution. Its definition is `flow.json` (in the project repo), generated from th
    - **Information required**: the contact is emailed (bilingual): the request is missing information or documents,
      please fix the items below and resubmit. The intake issues of the request are listed when there are any, then
      the request's "complete package" list (see [The package lists](#the-package-lists)).
-   - **Scheduled**: when no evaluation has this request, one is created: the request's simulator, the request, type
+   - **Scheduled**: when the request has no ACTIVE evaluation (a cancelled one no longer counts), one is created: the request's simulator, the request, type
      Initial for a new simulator, Recurrent for a recurrent request, Special otherwise, planned start the on-site
      date (or today when there is none), the same day as planned end (a new evaluation covers one day until a planner
      changes it, so the calendar has a start and an end), status Planned (no statecode is set on the create). The evaluation's name
@@ -85,8 +85,8 @@ bad address does not stop the others. The run ends as Failed at the end when any
   one.
 - **No standard, no date.** When no service standard is found, no date is written; an error is recorded instead, and the
   run ends as Failed.
-- **One evaluation per request.** The evaluations of the request are listed first; the evaluation is created only when
-  there is none.
+- **One evaluation per request.** The active evaluations of the request are listed first; the evaluation is created only
+  when there is none. If two runs race and both create one, the newer one is cancelled (`flows/lib/nsep/dedupe.py`).
 - **Simulator by request type.** Only a voluntary suspension and a reinstatement change the simulator. Its statecode
   goes with its status (active).
 - **Rejection text by reason.** The contact's email depends on the request's rejection reason:

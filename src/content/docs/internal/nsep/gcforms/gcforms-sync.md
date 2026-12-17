@@ -135,6 +135,19 @@ kept with the request.
 logger accepts a closed set of safe fields (form id, submission name, counts, status codes, step names, the build stamp); nothing else can
 be logged, so no answer, name, email, token or key reaches Application Insights. The environment is Protected B.
 
+## Alert and health emails
+
+The `gcforms-alerts` flow emails the Program Integration team when a sync run is **Failed**. During an outage the
+Function writes a Failed row every 15 minutes, so the flow emails only the first Failed run: a Failed run is emailed
+only when no other Failed run happened in the 6 hours before it. A Warning row is always emailed. Each later Failed run
+stays in the sync log.
+
+The `NSEP GC Forms health` flow (`flows/gcforms-health/`) runs every hour, Eastern time. It reads the register's
+**Last success on**, which the Function sets on every successful read, empty runs included. Each hour it emails the
+GC Forms team address (`nopspi_NsepGcFormsTeamEmail`, the Program Integration team) the active forms whose last success became 2 to 3 hours old, so each gap is
+reported once. At 09:00 Eastern it also lists the active forms that have never had a successful sync. The email is
+sent only when a form is listed.
+
 ## Key rotation
 
 GC Forms issues one API key per form, in its web UI only (Settings, API integration): the JSON file

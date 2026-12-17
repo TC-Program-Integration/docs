@@ -135,6 +135,12 @@ conservés avec la demande.
 journaliseur accepte un ensemble fermé de champs sûrs (identifiant de formulaire, nom de soumission, décomptes, codes de statut, noms d'étapes, l'empreinte de version) ; rien d'autre ne peut
 être consigné, si bien qu'aucune réponse, ni nom, courriel, jeton ou clé n'atteint Application Insights. L'environnement est Protégé B.
 
+## Courriels d'alerte et de santé
+
+Le flux `gcforms-alerts` envoie un courriel à l'équipe Intégration du programme lorsqu'une exécution de synchronisation est **Failed** (en échec). Pendant une panne, la Fonction écrit une ligne Failed toutes les 15 minutes ; le flux n'envoie donc un courriel que pour la première exécution en échec : une exécution Failed n'est courriellée que si aucune autre exécution Failed n'a eu lieu dans les 6 heures qui précèdent. Une ligne Warning est toujours envoyée par courriel. Chaque exécution en échec suivante reste dans le journal de synchronisation.
+
+Le flux `NSEP GC Forms health` (`flows/gcforms-health/`) s'exécute chaque heure, à l'heure de l'Est. Il lit la colonne **Dernière réussite le** du registre, que la Fonction définit à chaque lecture réussie, y compris les exécutions vides. Chaque heure, il envoie à l'adresse de l'équipe Formulaires GC (`nopspi_NsepGcFormsTeamEmail`, l'équipe Intégration du programme) les formulaires actifs dont la dernière réussite remonte à 2 ou 3 heures, de sorte que chaque écart n'est signalé qu'une fois. À 9 h (heure de l'Est), il répertorie aussi les formulaires actifs qui n'ont jamais eu de synchronisation réussie. Le courriel n'est envoyé que lorsqu'un formulaire est répertorié.
+
 ## Rotation des clés
 
 Formulaires GC délivre une clé d'API par formulaire, dans son interface web uniquement (Paramètres, Intégration API) : le fichier JSON
