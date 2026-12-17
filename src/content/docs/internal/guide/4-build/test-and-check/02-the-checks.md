@@ -28,13 +28,13 @@ sidebar:
 Prettier and Black only format. They cannot know that a function has no comment; ESLint (web) and
 Ruff (Python) check that, and they fail the build the same way a type error does.
 
-## Run everything before you push
+## Where the checks run
 
 ```mermaid
 flowchart TB
   edit["Edit"] -->|"git commit"| pc["pre-commit<br/>format and fix staged files"]
   pc --> push["git push"]
-  push -->|"pre-push hook"| chk["pnpm check"]
+  push -->|"pre-push hook"| chk["pnpm format:check<br/>and pnpm lint"]
   chk --> pr["Pull request"]
   pr --> web["CI: web"]
   pr --> e2e["CI: e2e"]
@@ -48,14 +48,14 @@ flowchart TB
   ok -->|"any red"| edit
 ```
 
-*A change meets the same checks three times: on commit, before push, and in CI. Only a green CI can merge.*
+*A change meets checks on commit, before push (formatting and lint), and in CI (all of them). Only a green CI can merge.*
 
 ```powershell
 pnpm check
 ```
 
-It runs `check:web` (format, lint, types, tests with coverage), `check:flows` (Black, Ruff, Pyright, flow
-tests). Add `pnpm test:e2e` when a page changed. To fix what can be fixed
+It is optional locally. It runs `check:web` (format, lint, types, tests with coverage), `check:flows` (Black, Ruff,
+Pyright, flow tests), the same checks CI runs except the browser tests. Add `pnpm test:e2e` when a page changed. To fix what can be fixed
 automatically: `pnpm format`, `pnpm lint --fix`, `pnpm format:flows`, `pnpm lint:flows --fix`.
 
 ## Git hooks
@@ -64,7 +64,9 @@ automatically: `pnpm format`, `pnpm lint --fix`, `pnpm format:flows`, `pnpm lint
 
 - **pre-commit** formats and fixes only the files you staged (lint-staged), so a commit is never
   badly formatted.
-- **pre-push** runs `pnpm check`. A push with a failing check is stopped before it leaves your machine.
+- **pre-push** runs `node tools/kit.mjs hook`, then `pnpm format:check` and `pnpm lint`. A push with a failing
+  format check or lint error is stopped before it leaves your machine. Types, tests, flow checks and the browser
+  tests run in CI.
 
 In an emergency `git push --no-verify` skips the hook. CI still runs, and a failing CI cannot be merged.
 

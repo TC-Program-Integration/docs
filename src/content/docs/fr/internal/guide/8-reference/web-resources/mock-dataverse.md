@@ -10,6 +10,7 @@ title: "Dataverse simulé"
 | Fichier | Rôle |
 |---|---|
 | `tools/preview/mock-xrm.js` | le faux objet `Xrm` (sa recherche de lignes et son filtrage sont dans `mock-query.js`) |
+| `tools/preview/mock-filter.js` | lit le `$filter` OData comme Dataverse (comparaisons, `contains`/`startswith`/`endswith`, `and`/`or`/`not`, crochets) ; un filtre qu'il ne peut pas lire lève une erreur |
 | `tools/preview/mock-metadata.mjs` | répond aux requêtes de métadonnées Web API (`EntityDefinitions`, choix, relations) |
 | `tools/preview/mock-data.json` | données pour l'aperçu ; modifiez-le librement |
 | `test/fixtures/mock-data.json` | données pour les tests ; modifiez-le uniquement avec les tests |

@@ -66,7 +66,7 @@ gets `kit.json` re-synced by it).
 The `pre-push` git hook can run the same thing. Put this in the project's `package.json`:
 
 ```json
-"simple-git-hooks": { "pre-commit": "pnpm exec lint-staged", "pre-push": "node tools/kit.mjs hook && pnpm check" }
+"simple-git-hooks": { "pre-commit": "pnpm exec lint-staged", "pre-push": "node tools/kit.mjs hook && pnpm format:check && pnpm lint" }
 ```
 
 and in `kit.json` `"starterRepo": "..."` and `"autopush": "pr"` (or the environment variables

@@ -45,11 +45,11 @@ Tables, colonnes, choix, relations et clés écrits en TypeScript : [Définir le
 
 | Commande | Rôle | Prérequis |
 |---|---|---|
-| `pnpm check` | toutes les vérifications exécutées par l'IC sauf les tests navigateur : `check:web` et `check:flows`. Le crochet pre-push l'exécute. | uv |
+| `pnpm check` | toutes les vérifications exécutées par l'IC sauf les tests navigateur : `check:web` et `check:flows`. L'IC l'exécute sur chaque demande de tirage. | uv |
 | `pnpm check:web` | `format:check`, `lint`, `type-check`, `test:coverage` | |
 | `pnpm check:flows` | `format:flows:check`, `lint:flows`, `type-check:flows`, `test:flows` | uv |
 | `pnpm format` / `pnpm format:check` | Prettier (`.prettierrc.json`, largeur 120) reformate / vérifie uniquement le code web, les outils et les fichiers de configuration | |
-| `pnpm lint` / `pnpm lint --fix` | ESLint (`eslint.config.mjs`) sur les fichiers `.ts`/`.tsx` de `src/`, `test/` et `docs/theme/` : règles strictes de typage, règles des hooks React, accessibilité JSX, commentaire de documentation sur chaque fonction, classe, méthode, interface et type dans `src/`. `pnpm lint --fix` corrige ce qu'il peut. | |
+| `pnpm lint` / `pnpm lint --fix` | ESLint (`eslint.config.mjs`) sur les fichiers `.ts`/`.tsx` de `src/`, `test/` et `schema/`, et sur les fichiers `.mjs`/`.js` de `tools/` (sans information de type) : règles strictes de typage, règles des hooks React, accessibilité JSX, commentaire de documentation sur chaque fonction, classe, méthode, interface et type dans `src/`. `pnpm lint --fix` corrige ce qu'il peut. | |
 | `pnpm type-check` | TypeScript sur `src/` (types navigateur), puis sur `test/` et les configurations (types Node), puis sur `docs/theme/` du site de documentation | |
 | `pnpm test` | tests unitaires et de composants (`test/unit/**/*.test.{ts,tsx}`) | |
 | `pnpm test:watch` | identique, relancé à l'enregistrement | |
@@ -58,8 +58,9 @@ Tables, colonnes, choix, relations et clés écrits en TypeScript : [Définir le
 | `pnpm check:all` | `check` et les tests navigateur (`test:e2e`) : tout ce que l'IC exécute | Edge, uv |
 
 Crochets Git (installés par `pnpm install`) : **pre-commit** exécute ESLint `--fix` et Prettier sur les
-fichiers web indexés, Black et Ruff `--fix` sur les fichiers Python indexés ; **pre-push** exécute `pnpm check`. Les
-vérifications sont expliquées dans [Les vérifications](/docs/fr/internal/guide/4-build/test-and-check/02-the-checks/).
+fichiers web indexés, Black et Ruff `--fix` sur les fichiers Python indexés ; **pre-push** exécute `node tools/kit.mjs hook`,
+`pnpm format:check` et `pnpm lint`. L'IC exécute toutes les vérifications (les tests navigateur aussi) sur chaque
+demande de tirage et sur main, et `pnpm check` les exécute localement. Les vérifications sont expliquées dans [Les vérifications](/docs/fr/internal/guide/4-build/test-and-check/02-the-checks/).
 
 ## Compilation
 

@@ -116,7 +116,7 @@ explains the rules.
 |---|---|---|
 | `include` | files and folders (ending in `/`) that are the kit | copied from the starter at each update |
 | `exclude` | kit files projects do not take | **your own list**, kept by every update |
-| `packageJson` | the `scripts`, `dependencies` and `devDependencies` a project takes | |
+| `packageJson` | the `scripts`, `dependencies`, `devDependencies` and git hooks (`simple-git-hooks`) a project takes | |
 | `source`, `version`, `files` | | written by `kit:update`: the starter, its version, and a hash of each kit file as installed |
 | `starterRepo`, `starter`, `autopush` | | by hand, kept by every update: the starter's git URL, or a local checkout; `autopush` `"pr"` makes the `pre-push` hook open a pull request, `true` copies into the checkout. [Send kit changes back](/docs/internal/guide/7-maintain/send-kit-changes-back/), [update the kit](/docs/internal/guide/7-maintain/update-the-kit/) |
 

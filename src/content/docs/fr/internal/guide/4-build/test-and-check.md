@@ -36,7 +36,7 @@ pnpm check          # formatage, lint, types, tests unitaires avec couverture, v
 pnpm test:e2e       # également, lorsqu'une page a changé
 ```
 
-Les mêmes vérifications s'exécutent trois fois : le crochet **pre-commit** formate ce que vous avez indexé, le crochet **pre-push** exécute `pnpm check`, et l'**intégration continue** (CI) les exécute toutes sur la demande de tirage. Un `pnpm check` vert signifie une demande de tirage verte.
+Les vérifications s'exécutent à trois endroits : le crochet **pre-commit** formate ce que vous avez indexé, le crochet **pre-push** exécute la vérification du formatage et le lint, et l'**intégration continue** (CI) les exécute toutes sur la demande de tirage. L'IC est le point de contrôle : une demande de tirage verte est ce qui compte. `pnpm check` est facultatif en local ; il exécute les mêmes vérifications que l'IC, sauf les tests navigateur.
 
 ## Dans ce guide
 

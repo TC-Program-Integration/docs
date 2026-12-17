@@ -89,8 +89,8 @@ title: "Conventions"
 
 - Petites validations (commits), un changement chacune, message à l'impératif (« Add the site visit dialog »).
 - Une modification d'une commande, d'un paramètre ou d'une fonction met à jour sa page dans `docs/8-reference/` dans le même changement.
-- `pnpm check` réussit avant de pousser (le crochet pre-push l'exécute), plus `pnpm test:e2e` lorsqu'une page
-  a changé. L'IC exécute les mêmes vérifications.
+- L'IC réussit sur la demande de tirage (`pnpm check` exécute les mêmes vérifications en local), plus
+  `pnpm test:e2e` lorsqu'une page a changé.
 - `dist/` et `flows/out/` sont des sorties de compilation et ne sont pas validés dans Git. `webresources.links.xml` et
   `flows/flows.links.json` sont validés : l'équipe partage les liens.
 
