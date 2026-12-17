@@ -61,9 +61,13 @@ A GC Forms form is a series of pages. After each page, GC Forms decides which pa
   of a page shows to everyone, and GC Forms picks the next page from that answer when the respondent leaves the page.
 - **Exit page.** A page with **Exit page** set to Yes ends the form for a respondent who cannot continue, for example
   *If "Will the applicant be the operator?" is No, go to "Your request cannot continue"*. GC Forms shows its name with a
-  way back to the start, and nothing is submitted, so no request is created. It has no questions, next page or routes,
+  way back to the start, and its **page text**, and nothing is submitted, so no request is created. It has no
+  questions, next page or routes,
   and only an answer route may lead to it (GC Forms refuses an exit page on the only way to the review page). It can sit
   after the last page in the order; the last page that is not an exit page goes to review.
+- **Page text.** Any page can have a **Page text (EN)** and **Page text (FR)**: a paragraph shown at the top of the
+  page, written as a GC Forms "page text" element. On an exit page it says why the respondent cannot continue and what
+  to do. Its element id (**GC Forms text element ID**) is given once at generation, like a question's.
   Putting it last reads best.
 - **Any other answer.** A route with no answer ("any other answer goes to") sends every answer without a route of its
   own. The lead's pattern: route **Other** to a details page whose next page is Page Y, and send any other answer straight
@@ -200,6 +204,7 @@ The **Form file** column and the other columns are on the form's main page of th
 - Radio and drop-down questions have at least two options, at positions 0 to n-1.
 - Every page leads to a page that exists, the last page goes to review, and every page can be reached.
 - An exit page has no questions, next page, routes or review, and only an answer route leads to it.
+- A page text is in both languages. Check against GC Forms also checks each page text element and its English text.
 - Routes come from options of radio and drop-down questions only; every option has a route, or the page has an
   any-other-answer route (one at most, on a page with a radio or drop-down question).
 - Every short and long answer has a character limit (`limits.ts`).
