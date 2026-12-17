@@ -46,11 +46,11 @@ Tables, columns, choices, relationships and keys written in TypeScript: [Define 
 
 | Command | Does | Needs |
 |---|---|---|
-| `pnpm check` | every check CI runs except the browser tests: `check:web` and `check:flows`. The pre-push hook runs it. | uv |
+| `pnpm check` | every check CI runs except the browser tests: `check:web` and `check:flows`. CI runs it on every pull request. | uv |
 | `pnpm check:web` | `format:check`, `lint`, `type-check`, `test:coverage` | |
 | `pnpm check:flows` | `format:flows:check`, `lint:flows`, `type-check:flows`, `test:flows` | uv |
 | `pnpm format` / `pnpm format:check` | Prettier (`.prettierrc.json`, width 120) rewrites / only checks the web code, tools and config files | |
-| `pnpm lint` / `pnpm lint --fix` | ESLint (`eslint.config.mjs`) on `src/`, `test/` and `docs/theme/` `.ts`/`.tsx`: strict type-aware rules, React hooks rules, JSX accessibility, a doc comment on every function, class, method, interface and type in `src/`. `pnpm lint --fix` fixes what it can. | |
+| `pnpm lint` / `pnpm lint --fix` | ESLint (`eslint.config.mjs`) on `src/`, `test/` and `schema/` `.ts`/`.tsx`, and on `tools/` `.mjs`/`.js` (without type information): strict type-aware rules, React hooks rules, JSX accessibility, a doc comment on every function, class, method, interface and type in `src/`. `pnpm lint --fix` fixes what it can. | |
 | `pnpm type-check` | TypeScript on `src/` (browser types), then on `test/` and the configs (Node types), then on the docs site's `docs/theme/` | |
 | `pnpm test` | unit and component tests (`test/unit/**/*.test.{ts,tsx}`) | |
 | `pnpm test:watch` | the same, rerun on save | |
@@ -59,8 +59,9 @@ Tables, columns, choices, relationships and keys written in TypeScript: [Define 
 | `pnpm check:all` | `check` and the browser tests (`test:e2e`): everything CI runs | Edge, uv |
 
 Git hooks (installed by `pnpm install`): **pre-commit** runs ESLint `--fix` and Prettier on the
-staged web files, Black and Ruff `--fix` on staged Python; **pre-push** runs `pnpm check`. The
-checks are explained in [The checks](/docs/internal/guide/4-build/test-and-check/02-the-checks/).
+staged web files, Black and Ruff `--fix` on staged Python; **pre-push** runs `node tools/kit.mjs hook`,
+`pnpm format:check` and `pnpm lint`. CI runs every check (the browser tests too) on each pull request and on
+main, and `pnpm check` runs them locally. The checks are explained in [The checks](/docs/internal/guide/4-build/test-and-check/02-the-checks/).
 
 ## Build
 

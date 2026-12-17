@@ -116,7 +116,7 @@ explique les règles.
 |---|---|---|
 | `include` | fichiers et dossiers (terminés par `/`) qui constituent le kit | copiés depuis le gabarit de départ à chaque mise à jour |
 | `exclude` | fichiers du kit que les projets ne prennent pas | **votre propre liste**, conservée à chaque mise à jour |
-| `packageJson` | les `scripts`, `dependencies` et `devDependencies` qu'un projet récupère | |
+| `packageJson` | les `scripts`, `dependencies`, `devDependencies` et crochets git (`simple-git-hooks`) qu'un projet récupère | |
 | `source`, `version`, `files` | | écrits par `kit:update` : le gabarit de départ, sa version et une empreinte de chaque fichier du kit tel qu'installé |
 | `starterRepo`, `starter`, `autopush` | | à la main, conservés à chaque mise à jour : URL Git du gabarit de départ, ou un clone local ; `autopush` `"pr"` fait que le crochet `pre-push` ouvre une demande de tirage, `true` copie dans le clone. [Renvoyer les modifications du kit](/docs/fr/internal/guide/7-maintain/send-kit-changes-back/), [mettre à jour le kit](/docs/fr/internal/guide/7-maintain/update-the-kit/) |
 

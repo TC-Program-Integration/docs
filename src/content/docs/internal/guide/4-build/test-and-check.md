@@ -40,9 +40,10 @@ pnpm check          # format, lint, types, unit tests with coverage, flow checks
 pnpm test:e2e       # also, when a page changed
 ```
 
-The same checks run three times: the **pre-commit** hook formats what you staged, the
-**pre-push** hook runs `pnpm check`, and **CI** runs them all on the pull request. A green
-`pnpm check` means a green pull request.
+The checks run in three places: the **pre-commit** hook formats what you staged, the **pre-push**
+hook runs the format check and lint, and **CI** runs them all on the pull request. CI is the gate:
+a green pull request is what counts. `pnpm check` is optional locally, and runs the same checks as CI
+except the browser tests.
 
 ## In this guide
 

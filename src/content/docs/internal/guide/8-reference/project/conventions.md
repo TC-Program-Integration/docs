@@ -91,8 +91,8 @@ title: "Conventions"
 
 - Small commits, one change each, message in the imperative ("Add the site visit dialog").
 - A change to a command, setting or function updates its page in `docs/8-reference/` in the same change.
-- `pnpm check` passes before pushing (the pre-push hook runs it), plus `pnpm test:e2e` when a page
-  changed. CI runs the same checks.
+- CI passes on the pull request (`pnpm check` runs the same checks locally), plus `pnpm test:e2e` when a page
+  changed.
 - `dist/` and `flows/out/` are build output and are not committed. `webresources.links.xml` and
   `flows/flows.links.json` are committed: the team shares the links.
 

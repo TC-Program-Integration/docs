@@ -26,13 +26,13 @@ sidebar:
 
 Prettier et Black ne font que formater. Ils ne peuvent pas savoir qu'une fonction n'a pas de commentaire ; ESLint (web) et Ruff (Python) le vérifient, et ils font échouer la compilation au même titre qu'une erreur de typage.
 
-## Tout exécuter avant de pousser
+## Où s'exécutent les vérifications
 
 ```mermaid
 flowchart TB
   edit["Modifier"] -->|"git commit"| pc["pre-commit<br/>formate et corrige les fichiers indexés"]
   pc --> push["git push"]
-  push -->|"crochet pre-push"| chk["pnpm check"]
+  push -->|"crochet pre-push"| chk["pnpm format:check<br/>et pnpm lint"]
   chk --> pr["Demande de tirage"]
   pr --> web["CI : web"]
   pr --> e2e["CI : e2e"]
@@ -46,20 +46,22 @@ flowchart TB
   ok -->|"un seul est rouge"| edit
 ```
 
-*Une modification subit les mêmes vérifications trois fois : à la validation, avant l'envoi, et en CI. Seule une CI verte peut être fusionnée.*
+*Une modification subit des vérifications à la validation, avant l'envoi (formatage et lint), et en CI (toutes). Seule une CI verte peut être fusionnée.*
 
 ```powershell
 pnpm check
 ```
 
-Elle exécute `check:web` (formatage, lint, types, tests avec couverture) et `check:flows` (Black, Ruff, Pyright, tests de flux). Ajoutez `pnpm test:e2e` lorsqu'une page a changé. Pour corriger ce qui peut l'être automatiquement : `pnpm format`, `pnpm lint --fix`, `pnpm format:flows`, `pnpm lint:flows --fix`.
+Elle est facultative en local. Elle exécute `check:web` (formatage, lint, types, tests avec couverture) et `check:flows` (Black, Ruff, Pyright, tests de flux), soit les mêmes vérifications que l'IC, sauf les tests navigateur. Ajoutez `pnpm test:e2e` lorsqu'une page a changé. Pour corriger ce qui peut l'être automatiquement : `pnpm format`, `pnpm lint --fix`, `pnpm format:flows`, `pnpm lint:flows --fix`.
 
 ## Crochets Git
 
 `pnpm install` installe deux crochets Git (simple-git-hooks) :
 
 - **pre-commit** formate et corrige uniquement les fichiers que vous avez indexés (lint-staged), afin qu'une validation ne soit jamais mal formatée.
-- **pre-push** exécute `pnpm check`. Un envoi comportant une vérification en échec est arrêté avant de quitter votre poste.
+- **pre-push** exécute `node tools/kit.mjs hook`, puis `pnpm format:check` et `pnpm lint`. Un envoi comportant une
+  vérification du formatage ou du lint en échec est arrêté avant de quitter votre poste. Les types, les tests, les
+  vérifications de flux et les tests navigateur s'exécutent en CI.
 
 En cas d'urgence, `git push --no-verify` contourne le crochet. La CI s'exécute quand même, et une CI en échec ne peut pas être fusionnée.
 
