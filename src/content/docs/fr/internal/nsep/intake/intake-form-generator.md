@@ -61,10 +61,14 @@ Un formulaire Formulaires GC est une suite de pages. Après chaque page, Formula
   chaque question d'une page s'affiche pour tous, et Formulaires GC choisit la page suivante d'après cette réponse quand le répondant quitte la page.
 - **Page de sortie (`Exit page`).** Une page dont **Exit page** est réglé à Yes termine le formulaire pour un répondant
   qui ne peut pas continuer, par exemple *Si « Will the applicant be the operator? » vaut No, aller à « Votre demande ne
-  peut pas continuer »*. Formulaires GC affiche son nom avec un moyen de revenir au début, et rien n'est envoyé : aucune
-  demande n'est créée. Elle n'a ni questions, ni page suivante, ni itinéraires, et seul un itinéraire selon une réponse
+  peut pas continuer »*. Formulaires GC affiche son nom avec un moyen de revenir au début et son **texte de page**, et
+  rien n'est envoyé : aucune demande n'est créée. Elle n'a ni questions, ni page suivante, ni itinéraires, et seul un itinéraire selon une réponse
   peut y mener (Formulaires GC refuse une page de sortie sur le seul chemin vers la page d'examen). Elle peut se placer
   après la dernière page dans l'ordre ; la dernière page qui n'est pas une page de sortie mène à l'examen.
+- **Texte de la page.** Toute page peut avoir un **Page text (EN)** et un **Page text (FR)** : un paragraphe affiché en
+  haut de la page, écrit comme un élément « texte de page » de Formulaires GC. Sur une page de sortie, il explique
+  pourquoi le répondant ne peut pas continuer et quoi faire. Son identifiant d'élément (**GC Forms text element ID**)
+  est donné une seule fois à la génération, comme celui d'une question.
   La placer en dernier se lit mieux.
 - **Toute autre réponse.** Un itinéraire sans réponse (« toute autre réponse va à ») envoie chaque réponse qui n'a pas son propre
   itinéraire. Le modèle du responsable : diriger **Autre** vers une page de détails dont la page suivante est la page Y, et envoyer
@@ -203,6 +207,8 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
 - Chaque page mène à une page existante, la dernière page mène à `review`, et chaque page est atteignable.
 - Une page de sortie n'a ni questions, ni page suivante, ni itinéraires, ni examen, et seul un itinéraire selon une
   réponse y mène.
+- Un texte de page est dans les deux langues. La vérification auprès de Formulaires GC vérifie aussi chaque élément
+  texte de page et son texte anglais.
 - Les itinéraires proviennent uniquement des options de questions à boutons radio et listes déroulantes; chaque option a un
   itinéraire, ou la page a un itinéraire « toute autre réponse » (un seul, sur une page qui a une question à boutons radio ou une liste déroulante).
 - Chaque réponse courte ou longue a une limite de caractères (`limits.ts`).
