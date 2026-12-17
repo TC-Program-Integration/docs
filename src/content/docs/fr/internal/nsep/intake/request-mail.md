@@ -36,6 +36,9 @@ Deux boutons agissent sur la lecture :
 Pendant que l'IA lit un nouveau courriel, la carte l'indique ; **Actualiser** relit l'onglet. Si la lecture a échoué,
 la carte en donne la raison, et le courriel reste affiché.
 
+Un message d'un expéditeur qui n'est pas un contact connu de la demande n'est pas lu par l'IA. Sa carte affiche une note
+à la place du résumé, demandant à une personne de vérifier le courriel.
+
 ## Ce qui est conservé
 
 Une ligne de **Message de la demande** (`nopspi_requestmessage`, `schema/requests/request-message/`) par courriel,
@@ -73,15 +76,26 @@ Une lecture prend quelques secondes et utilise environ 0,3 crédit Copilot.
 2. Il lit le numéro de demande dans l'objet. Si l'objet n'en contient pas (un nouveau courriel de l'exploitant plutôt
    qu'une réponse), il lit tous les numéros de demande du corps. Le courriel n'est rattaché que si exactement un de ces
    numéros est une demande; aucun, ou plusieurs, termine l'exécution comme Annulée, et rien n'est écrit. Seul le
-   numéro de demande sert : jamais l'expéditeur, un ID de TC ou une date, de sorte qu'un courriel n'est jamais rattaché
+   numéro de demande sert à rattacher le courriel : jamais l'expéditeur, un ID de TC ou une date, de sorte qu'un courriel n'est jamais rattaché
    à une demande devinée.
 3. Il lit jusqu'à cinq messages antérieurs de la demande.
-4. Il conserve le courriel comme message de la demande (lecture par l'IA **En attente**) : le corps est le HTML du
-   courriel à partir de sa balise body, coupé à 100 000 caractères ; les pièces jointes sont listées par nom, jamais
-   lues. Une nouvelle livraison du même courriel (même identifiant de message de la boîte aux lettres, déjà conservé sur
-   cette demande) est ignorée : rien n'est conservé et l'invite ne s'exécute pas de nouveau.
-5. Il exécute l'invite (**Exécuter une invite** du connecteur Dataverse) et écrit la lecture sur la ligne
-   (**Terminé**). Si l'invite ou la lecture échoue, la ligne est marquée **Échec** avec la raison.
+4. Il vérifie si l'expéditeur est un contact connu de la demande. L'expéditeur est connu quand son adresse est le
+   courriel du contact de la demande, ou le courriel d'un contact actif du simulateur de la demande.
+5. Il conserve le courriel comme message de la demande (lecture par l'IA **En attente**), avec **L'expéditeur est un
+   contact connu** à oui ou non : le corps est le HTML du courriel à partir de sa balise body, coupé à 100 000
+   caractères ; les pièces jointes sont listées par nom, jamais lues. Une nouvelle livraison du même courriel (même
+   identifiant de message de la boîte aux lettres, déjà conservé sur cette demande) est ignorée : rien n'est conservé et
+   l'invite ne s'exécute pas de nouveau.
+6. Pour un expéditeur connu, il exécute l'invite (**Exécuter une invite** du connecteur Dataverse) et écrit la lecture
+   sur la ligne (**Terminé**). Si l'invite ou la lecture échoue, la ligne est marquée **Échec** avec la raison. Pour tout
+   autre expéditeur, l'invite ne s'exécute pas : la ligne est marquée **Terminé**, et son résumé indique que l'IA n'a
+   pas lu le message et qu'une personne doit le vérifier.
+
+:::note
+L'adresse de l'expéditeur d'un courriel peut être falsifiée. La vérification de l'expéditeur limite seulement ce que
+l'IA lit. Elle ne protège pas contre un courriel falsifié : un courriel falsifié à partir d'une adresse connue est tout
+de même lu.
+:::
 
 Le flux n'envoie jamais de courriel et n'écrit jamais dans la demande. Ses étapes sont dans `flows/lib/request_mail/`.
 

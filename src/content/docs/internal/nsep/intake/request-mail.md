@@ -33,6 +33,9 @@ Two buttons act on the reading:
 While the AI reads a new email, the card says so; **Refresh** reads the tab again. If the reading failed, the card says
 why, and the email is still shown.
 
+A message from a sender who is not a known contact of the request is not read by the AI. Its card shows a note in place
+of the summary, asking a person to check the email.
+
 ## What is kept
 
 One row of **Request message** (`nopspi_requestmessage`, `schema/requests/request-message/`) per email, a child of
@@ -67,15 +70,24 @@ One reading takes a few seconds and uses about 0.3 Copilot credits.
    subject or the body holds a request number (`NSEP-`) and the sender is in `nopspi_NsepAiMailSenders`.
 2. It reads the request number from the subject. When the subject has none (an operator's new email rather than a
    reply), it reads every request number in the body. The email is linked only when exactly one of those numbers is a
-   request; none, or more than one, ends the run as Cancelled, and nothing is written. Only the request number is used:
-   never the sender, a TC ID or a date, so an email is never attached to a guessed request.
+   request; none, or more than one, ends the run as Cancelled, and nothing is written. Only the request number is used
+   to link the email: never the sender, a TC ID or a date, so an email is never attached to a guessed request.
 3. It reads up to five earlier messages of the request.
-4. It stores the email as a request message (AI reading **Pending**): the body is the email's HTML from its body tag
-   on, cut to 100,000 characters; the attachments are listed by name, never read. A repeated delivery of the same email
-   (the same mailbox message id, already stored on this request) is ignored: nothing is stored and the prompt does not
-   run again.
-5. It runs the prompt (the Dataverse connector's **Run a prompt**) and writes the reading on the row (**Done**). If the
-   prompt or the reading fails, the row is marked **Failed** with the reason.
+4. It checks whether the sender is a known contact of the request. The sender is known when its address is the
+   request's contact email, or the email of an active contact of the request's simulator.
+5. It stores the email as a request message (AI reading **Pending**), with **Sender is a known contact** set to yes or
+   no: the body is the email's HTML from its body tag on, cut to 100,000 characters; the attachments are listed by name,
+   never read. A repeated delivery of the same email (the same mailbox message id, already stored on this request) is
+   ignored: nothing is stored and the prompt does not run again.
+6. For a known sender, it runs the prompt (the Dataverse connector's **Run a prompt**) and writes the reading on the row
+   (**Done**). If the prompt or the reading fails, the row is marked **Failed** with the reason. For any other sender the
+   prompt does not run: the row is marked **Done**, and its summary says that the AI did not read the message and a
+   person should check it.
+
+:::note
+The From address of an email can be forged. The known-sender check only limits what the AI reads. It is not a defence
+against forged mail: a forged email from a known address is still read.
+:::
 
 The flow never sends an email and never writes to the request. Its steps are in `flows/lib/request_mail/`.
 

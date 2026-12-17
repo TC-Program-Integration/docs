@@ -171,7 +171,7 @@ importée avec sa date.
 
 1. Dans Formulaires GC, ouvrez les Paramètres, Intégration API du formulaire et créez une nouvelle clé. Téléchargez le fichier dans un dossier qui n'est
    **pas** dans un dépôt Git et **pas** synchronisé par OneDrive (pas dans Téléchargements, si ce dossier est synchronisé).
-2. Connectez-vous à Azure (`az login`) avec un compte possédant le rôle **Key Vault Secrets Officer** sur le coffre, et définissez
+2. Connectez-vous à Azure (`az login`) avec un compte possédant le rôle **key importer** sur le coffre, et définissez
    `KEY_VAULT_URL` à l'adresse du coffre.
 3. Exécutez `pnpm gcforms:key:import <path to the file> --issued-on yyyy-mm-dd`, par exemple `pnpm gcforms:key:import C:\Users\you\GCForms\key.json --issued-on 2026-11-25` (la date à laquelle Formulaires GC a délivré la clé ; aujourd'hui si
    omis). La commande :
@@ -203,7 +203,8 @@ Le code est déployé par le flux de travail GitHub Actions `.github/workflows/d
 `release.yml` du kit) : il effectue les vérifications (`pnpm check:functions`), compile le paquet `dist/main.js`, le compresse en zip avec `host.json` et
 `package.json` (le `.funcignore` exclut tout le reste, y compris `dist/tools/`) et le déploie avec la connexion Azure
 de l'environnement. La connexion utilise **OIDC** : un justificatif d'identité fédéré sur une inscription d'application de déploiement dotée du
-rôle Website Contributor sur l'application de fonction uniquement, il n'y a donc aucun secret stocké. Les environnements GitHub `dev`, `test`
+rôle personnalisé **function publisher** sur l'application de fonction uniquement (le rôle de publication seule du modèle ;
+Website Contributor si la politique de TC refuse les rôles personnalisés), il n'y a donc aucun secret stocké. Les environnements GitHub `dev`, `test`
 et `prod` contiennent les identifiants Azure (identifiant client, identifiant de locataire, identifiant d'abonnement, nom de l'application de fonction) sous forme de variables, et
 `test` et `prod` exigent des réviseurs. Le dépôt doit se trouver dans l'organisation TC-Program-Integration. Le flux de travail ne déploie que la branche `main`. Il ne peut pas joindre l'application de fonction privée depuis les exécuteurs hébergés par GitHub : il est bloqué tant qu'un exécuteur sur le réseau de TC n'existe pas (voir [Configuration des accès Formulaires GC](/docs/fr/internal/nsep/gcforms/gcforms-access/)) ; d'ici là, déployez comme décrit ci-dessous.
 

@@ -189,7 +189,7 @@ imported with its date.
 
 1. In GC Forms, open the form's Settings, API integration, and create a new key. Download the file into a folder that is
    **not** in a git repository and **not** synced by OneDrive (not Downloads, if that is synced).
-2. Sign in to Azure (`az login`) with an account that has **Key Vault Secrets Officer** on the vault, and set
+2. Sign in to Azure (`az login`) with an account that has the **key importer** role on the vault, and set
    `KEY_VAULT_URL` to the vault's address.
 3. Run `pnpm gcforms:key:import <path to the file> --issued-on yyyy-mm-dd`, for example `pnpm gcforms:key:import C:\Users\you\GCForms\key.json --issued-on 2026-11-25` (the date GC Forms issued the key; today when
    omitted). The command:
@@ -222,7 +222,8 @@ The code is deployed by the GitHub Actions workflow `.github/workflows/deploy-gc
 kit's `release.yml`): it checks (`pnpm check:functions`), builds the bundle `dist/main.js`, zips it with `host.json` and
 `package.json` (the `.funcignore` leaves everything else out, including `dist/tools/`) and deploys it with the Azure
 login of the environment. The login uses **OIDC**: a federated credential on a deployment app registration with the
-role Website Contributor on the Function app only, so there is no stored secret. The GitHub environments `dev`, `test`
+custom **function publisher** role on the Function app only (the template's publish-only role; Website Contributor if TC's
+policy refuses custom roles), so there is no stored secret. The GitHub environments `dev`, `test`
 and `prod` hold the Azure identifiers (client id, tenant id, subscription id, Function app name) as variables, and
 `test` and `prod` require reviewers. The repository must be in the TC-Program-Integration organisation. The workflow deploys `main` only. It cannot reach the
 private Function app from GitHub-hosted runners, so it is blocked until a runner on the TC network exists (see

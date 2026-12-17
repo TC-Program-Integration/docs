@@ -43,16 +43,18 @@ Dataverse ; ainsi que des noms choisis par l'équipe (remplacez `<env>` par `dev
 1. Créez le coffre : contrôle d'accès basé sur les rôles Azure (aucune stratégie d'accès), **suppression réversible activée**, **protection contre le vidage activée**,
    accès réseau public selon les exigences des règles réseau de TC.
 2. Accordez à l'identité managée le rôle **Key Vault Secrets User** sur le coffre (elle lit les valeurs des secrets, rien d'autre).
-3. Accordez au groupe d'intégration des programmes le rôle **Key Vault Secrets Officer** sur le coffre (il importe les clés et en effectue la rotation avec
-   `pnpm gcforms:key:import`).
+3. Accordez au groupe d'intégration des programmes le rôle personnalisé **key importer** sur le coffre. Il peut définir des
+   secrets et lire leurs métadonnées, jamais leurs valeurs ; il importe donc les clés et en effectue la rotation avec
+   `pnpm gcforms:key:import` sans les lire. Seule la Fonction lit les valeurs des clés.
 4. Notez l'adresse du coffre : il s'agit de `KEY_VAULT_URL`.
 
 ## 3. Stockage
 
 1. Créez le compte de stockage (standard, redondance locale, Canada Central). Désactivez l'**accès par clé partagée** et l'**accès public
    aux objets blob**.
-2. Accordez à l'identité managée le rôle **Storage Blob Data Owner** dessus (l'hôte de la Fonction y conserve son propre état, et la
-   Fonction utilise un bail et un conteneur).
+2. Accordez à l'identité managée le rôle **Storage Blob Data Contributor** sur le compte, et le rôle **Storage Blob Data
+   Owner** sur le conteneur `deploy` seulement : Flex Consumption lit et écrit son paquet de déploiement avec l'identité.
+   Le compte n'a aucun rôle de file d'attente, car la file n'est pas utilisée.
 3. Créez le conteneur `quarantine` (privé). Ajoutez une règle de gestion du cycle de vie qui **supprime les objets blob 30 jours après leur
    création** dans celui-ci. Accordez au groupe d'intégration des programmes le rôle **Storage Blob Data Reader** sur ce conteneur uniquement : ce sont les
    personnes autorisées à examiner un fichier signalé.
@@ -67,6 +69,20 @@ Dataverse ; ainsi que des noms choisis par l'équipe (remplacez `<env>` par `dev
    `AzureWebJobsStorage__credential` = `managedidentity` et `AzureWebJobsStorage__clientId`).
 3. Définissez les paramètres d'application indiqués sur [la page de la Fonction](/docs/fr/internal/nsep/gcforms/gcforms-sync/#paramètres). Les secrets ne sont pas des paramètres d'application : il n'y en a aucun.
 4. Désactivez le FTP et l'authentification de base pour le déploiement, et réglez la version TLS minimale à 1.2 avec HTTPS uniquement.
+5. Accordez au déployeur (l'application de déploiement GitHub, ou l'identité d'un exécuteur auto-hébergé) le rôle
+   personnalisé **function publisher** sur l'application de fonction, et **Storage Blob Data Contributor** sur le conteneur
+   `deploy`. Ce rôle ne fait que publier le paquet ; il ne peut pas modifier les paramètres de l'application. Si la
+   politique de TC refuse les rôles personnalisés, le paramètre du modèle `useBuiltInDeployerRole` donne plutôt
+   **Website Contributor**.
+
+:::caution
+
+Un déploiement de modèle ne retire pas les attributions de rôle qui ne figurent plus dans le modèle. Après le prochain
+déploiement, retirez-les à la main, dans le centre d'administration : l'ancien rôle **Key Vault Secrets Officer** sur le
+coffre (le groupe d'intégration des programmes), le rôle **Storage Blob Data Owner** à l'échelle du compte sur le compte de
+stockage (l'identité), et le rôle **Storage Queue Data Contributor** de l'identité.
+
+:::
 
 ## 5. Réseau
 
@@ -75,6 +91,12 @@ existe pour la production) comporte quatre politiques **Modify**, dont « Config
 access ». Azure réinitialise **Public network access** à **Disabled** à chaque enregistrement de l'application de fonction, et le portail
 indique tout de même que l'enregistrement a réussi. Les restrictions d'accès, étiquettes de service et règles IP ne font donc rien. N'essayez pas de
 l'activer, et ne créez pas d'exemption à moins que l'équipe infonuagique n'en propose une.
+
+Le modèle comporte aussi des règles réseau pour le coffre et le compte de stockage. Elles sont désactivées par défaut
+(`restrictNetwork` est à false) ; l'accès à ces deux ressources est donc contrôlé par les rôles seulement, ce qui constitue
+une exception consignée. Quand le réseau de TC fournira des points de terminaison privés pour elles, réglez le paramètre
+du modèle `restrictNetwork` à true : le coffre et le compte de stockage refuseront alors le trafic de tous les réseaux,
+sauf celui des services Azure de confiance.
 
 1. Demandez à l'équipe infonuagique un **point de terminaison privé** pour l'application de fonction, dans le réseau virtuel (VNet) et le sous-réseau fournis par TC (une politique
    bloque la création d'un VNet). La demande se trouve dans `notes/azure/cloud-team-request.md`.
