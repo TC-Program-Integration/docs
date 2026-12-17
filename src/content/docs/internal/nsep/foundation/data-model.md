@@ -525,6 +525,7 @@ tab on the Request form shows it. Nothing here changes the request.
 | `nopspi_name`             | text 400, primary                      |          | The email's subject                                                      |
 | `nopspi_requestid`        | lookup to request, parental            |          | The request named by the number in the subject                           |
 | `nopspi_sender`           | text 320                               |          | The sender's address                                                     |
+| `nopspi_senderknown`      | yes or no                              |          | Yes when the sender is a contact of the request or of its simulator      |
 | `nopspi_receivedon`       | date and time, user local              |          | When the mailbox received it                                             |
 | `nopspi_body`             | multiline 100,000                      |          | The email's HTML from its body tag on; the tab shows it as text          |
 | `nopspi_attachments`      | multiline 2,000                        |          | The attachments' names, one per line; the AI does not read them          |

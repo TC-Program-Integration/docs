@@ -531,6 +531,7 @@ du formulaire Demande l'affiche. Rien ici ne modifie la demande.
 | `nopspi_name` | texte 400, principale | | L'objet du courriel |
 | `nopspi_requestid` | recherche vers demande, parentale | | La demande nommée par le numéro dans l'objet |
 | `nopspi_sender` | texte 320 | | L'adresse de l'expéditeur |
+| `nopspi_senderknown` | oui ou non | | Oui quand l'expéditeur est un contact de la demande ou de son simulateur |
 | `nopspi_receivedon` | date et heure, heure locale | | Quand la boîte l'a reçu |
 | `nopspi_body` | texte multiligne 100 000 | | Le HTML du courriel à partir de sa balise body ; l'onglet l'affiche en texte |
 | `nopspi_attachments` | texte multiligne 2 000 | | Les noms des pièces jointes, un par ligne ; l'IA ne les lit pas |

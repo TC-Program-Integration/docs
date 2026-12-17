@@ -43,16 +43,18 @@ Dataverse environment; and the names the team chose (replace `<env>` with dev, t
 1. Create the vault: Azure role-based access control (no access policies), **soft delete on**, **purge protection on**,
    public network access as the TC network rules require.
 2. Give the managed identity **Key Vault Secrets User** on the vault (it reads secret values, nothing else).
-3. Give the Program Integration group **Key Vault Secrets Officer** on the vault (they import and rotate keys with
-   `pnpm gcforms:key:import`).
+3. Give the Program Integration group the custom role **key importer** on the vault. It can set secrets and read their
+   metadata, never their values, so they import and rotate keys with `pnpm gcforms:key:import` without reading them. Only
+   the Function reads key values.
 4. Write the vault address down: it is `KEY_VAULT_URL`.
 
 ## 3. Storage
 
 1. Create the storage account (standard, locally redundant, Canada Central). Turn **shared key access off** and **public
    blob access off**.
-2. Give the managed identity **Storage Blob Data Owner** on it (the Function host keeps its own state there, and the
-   Function uses a lease and a container).
+2. Give the managed identity **Storage Blob Data Contributor** on the account. Give it **Storage Blob Data Owner** on the
+   `deploy` container only: Flex Consumption reads and writes its deployment package with the identity. The account has
+   no queue role, because the queue is not used.
 3. Create the container `quarantine` (private). Add a lifecycle management rule that **deletes blobs 30 days after
    creation** in it. Give the Program Integration group **Storage Blob Data Reader** on that container only: they are the
    people who may look at a flagged file.
@@ -67,6 +69,19 @@ Dataverse environment; and the names the team chose (replace `<env>` with dev, t
    `AzureWebJobsStorage__credential` = `managedidentity` and `AzureWebJobsStorage__clientId`).
 3. Set the app settings of [the Function page](/docs/internal/nsep/gcforms/gcforms-sync/#settings). The secrets are not app settings: there are none.
 4. Turn off FTP and basic authentication for deployment, and set the minimum TLS version to 1.2 and HTTPS only.
+5. Give the deployer (the GitHub deployment app, or the identity of a self-hosted runner) the custom **function
+   publisher** role on the Function app, and **Storage Blob Data Contributor** on the `deploy` container. The publisher
+   role can only publish the package; it cannot change the app's settings. If TC's policy refuses custom roles, the
+   template parameter `useBuiltInDeployerRole` gives **Website Contributor** instead.
+
+:::caution
+
+A template deployment does not remove role assignments that left the template. After the next deployment, remove these
+by hand, in the admin centre: the old **Key Vault Secrets Officer** on the vault (the Program Integration group), the
+account-wide **Storage Blob Data Owner** on the storage account (the identity), and the **Storage Queue Data
+Contributor** role of the identity.
+
+:::
 
 ## 5. Network
 
@@ -75,6 +90,11 @@ exists for production) has four **Modify** policies, including "Configure Functi
 access". Azure resets **Public network access** to **Disabled** every time the Function app is saved, and the portal
 still says the save succeeded. Access restrictions, service tags and IP rules therefore do nothing. Do not try to turn
 it on, and do not create an exemption unless the cloud team offers one.
+
+The template also has network rules for the vault and the storage account. They are off by default (`restrictNetwork`
+is false), so access to those two is controlled by roles only; that is a recorded exception. Once TC's network provides
+private endpoints for them, set the template parameter `restrictNetwork` to true: the vault and the storage account then
+deny traffic from all networks except trusted Azure services.
 
 1. Ask the cloud team for a **private endpoint** for the Function app, in the VNet and subnet TC provides (a policy
    blocks creating a VNet). The request is in `notes/azure/cloud-team-request.md`.
