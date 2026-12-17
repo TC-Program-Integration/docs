@@ -27,7 +27,8 @@ is one flow in the NSEP solution. Its definition is `flow.json` (in the project 
      due date is set.
 5. **Otherwise** (qualified, qualified with restrictions, or an empty result):
    - **Update simulator**: date last certified = the completed date. Next evaluation due = by the simulator's
-     [evaluation period](/docs/internal/nsep/lifecycle/evaluation-periods/): see "Dates" below.
+     [evaluation period](/docs/internal/nsep/lifecycle/evaluation-periods/): see "Dates" below. A later date
+     already on the simulator (for example one moved by a certificate extension) is kept.
    - **Find certificate standard**: finds the Certificate service standard (deadline Certificate) for the
      evaluation's request: the request's type and SLA. An evaluation without a request uses type Recurrent and
      no SLA. See "Certificate due" below.
@@ -40,7 +41,8 @@ is one flow in the NSEP solution. Its definition is `flow.json` (in the project 
      simulator with type Recurrent, planned start = the next evaluation due, statuscode Planned, and the name
      `<TC ID> - Recurrent - <due date yyyy-MM-dd>` (the TC ID of the simulator, for example
      `1234 - Recurrent - 2027-05-01`). No statecode is set on the create: the Planned status is active, so the row
-     is active.
+     is active. If two runs race and both create one, the newer one is cancelled (statuscode Cancelled, statecode 1),
+     so one stays active (`flows/lib/nsep/dedupe.py`).
    - **If request active**: when the evaluation has a request and the request has statecode 0, **Complete
      request** sets statuscode Completed, with statecode 1 in the same update. An evaluation without a request, or
      with a request that is already closed, leaves the request alone.
@@ -75,8 +77,9 @@ All dates are `yyyy-MM-dd`. The completed date is the date in the evaluation, no
 The next due date is worked out by the same formula for the simulator's date and the planned start of the
 new evaluation, so the two always agree. It follows CARs 606.03(6) and the exemptions (`due_date.py`):
 
-- **Months rule**: the certificate stays in force until the first day of the month (completed month + months + 1),
-  so the next evaluation is due the day before: `addDays(addToTime(startOfMonth(completed), months + 1, 'Month'), -1)`.
+- **Months rule**: the next evaluation is due on the last day of the month that is the period's months after the
+  completed month. The certificate stays in force until the first day of the following month, so the formula is
+  `addDays(addToTime(startOfMonth(completed), months + 1, 'Month'), -1)`.
   Evaluated 2026-03-15 under 6 months: in force to 2026-10-01, due 2026-09-30. The months are the period's; a
   simulator with no period yet uses its old frequency (6, 24, or 12 otherwise and when empty).
 - **Foreign-expiry rule** (BASA SIP, EASA): the simulator's foreign valid to, when it is filled in; else the months
@@ -96,7 +99,8 @@ certificate due date.
 
 The code is split by job: `steps.py` (the evaluation read and closed, the simulator, the request completed),
 `branches.py` (the not qualified check, the request rejected, the certificate due date) and `next_evaluation.py`
-(the next recurrent evaluation), and `due_date.py` (the next evaluation due date).
+(the next recurrent evaluation), `due_date.py` (the next evaluation due date), and `flows/lib/nsep/dedupe.py` (the
+race guard after a create, shared with request-status).
 
 ## Open points
 

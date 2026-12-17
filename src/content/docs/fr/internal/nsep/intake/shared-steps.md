@@ -92,6 +92,10 @@ la moitié anglaise.
    [The package lists](/docs/fr/internal/nsep/lifecycle/request-status/#les-listes-de-dossier-complet)) ; le paragraphe S-Filer invite à y déposer le QTG
    et les autres fichiers volumineux ; chaque langue se termine par la signature du responsable. Le texte correspond à la section « Acknowledgement email »
    de `notes/intake/form-spec.md`, dans `flows/lib/intake/acknowledgement.py`.
+
+   Le nom de l'exploitant, l'identifiant TC et chaque ligne d'anomalie sont échappés en HTML dans l'accusé de réception et
+   dans l'avis au responsable (`html_text` dans `flows/lib/nsep/email_layout.py`, l'unique assistant partagé par les flux), de sorte
+   qu'une valeur contenant `<`, `&` ou un guillemet s'affiche comme du texte.
 9. **Send_lead_notice** : envoyé à la variable de l'équipe des responsables du NSEP (`nopspi_NsepLeadTeamEmail`), objet `New request <number> - <type> / Nouvelle demande <number> -
    <type>` (anglais, puis français), contenant le lien vers la demande, l'exploitant, l'identifiant TC et les lignes d'anomalies sous forme de liste (ou « No
    intake issues »).

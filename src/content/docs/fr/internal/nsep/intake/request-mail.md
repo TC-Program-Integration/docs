@@ -78,7 +78,8 @@ Une lecture prend quelques secondes et utilise environ 0,3 crédit Copilot.
 3. Il lit jusqu'à cinq messages antérieurs de la demande.
 4. Il conserve le courriel comme message de la demande (lecture par l'IA **En attente**) : le corps est le HTML du
    courriel à partir de sa balise body, coupé à 100 000 caractères ; les pièces jointes sont listées par nom, jamais
-   lues.
+   lues. Une nouvelle livraison du même courriel (même identifiant de message de la boîte aux lettres, déjà conservé sur
+   cette demande) est ignorée : rien n'est conservé et l'invite ne s'exécute pas de nouveau.
 5. Il exécute l'invite (**Exécuter une invite** du connecteur Dataverse) et écrit la lecture sur la ligne
    (**Terminé**). Si l'invite ou la lecture échoue, la ligne est marquée **Échec** avec la raison.
 

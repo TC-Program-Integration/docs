@@ -71,7 +71,9 @@ One reading takes a few seconds and uses about 0.3 Copilot credits.
    never the sender, a TC ID or a date, so an email is never attached to a guessed request.
 3. It reads up to five earlier messages of the request.
 4. It stores the email as a request message (AI reading **Pending**): the body is the email's HTML from its body tag
-   on, cut to 100,000 characters; the attachments are listed by name, never read.
+   on, cut to 100,000 characters; the attachments are listed by name, never read. A repeated delivery of the same email
+   (the same mailbox message id, already stored on this request) is ignored: nothing is stored and the prompt does not
+   run again.
 5. It runs the prompt (the Dataverse connector's **Run a prompt**) and writes the reading on the row (**Done**). If the
    prompt or the reading fails, the row is marked **Failed** with the reason.
 

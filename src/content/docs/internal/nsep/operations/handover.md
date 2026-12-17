@@ -23,7 +23,7 @@ Solutions > NSEP > the connection reference.
 | Connector | Connection reference suffix | Flows that use it |
 |---|---|---|
 | Dataverse | `Dataverse` | All flows |
-| Office 365 Outlook | `Outlook` | Deadlines, Intake email, QTG review, Request status |
+| Office 365 Outlook | `Outlook` | Deadlines, GC Forms health, Intake email, QTG review, Request status |
 | OneDrive for Business | `onedriveforbusiness` | Intake email |
 | Word Online (Business) | `wordonlinebusiness` | Qualification profile |
 
@@ -35,6 +35,7 @@ The connection references of each flow listed here:
 | NSEP Deadlines | `nopspi_DeadlinesDataverse`, `nopspi_DeadlinesOutlook` |
 | NSEP Evaluation completed | `nopspi_EvaluationCompletedDataverse` |
 | NSEP Evaluation schedule | `nopspi_EvaluationScheduleDataverse` |
+| NSEP GC Forms health | `nopspi_GcFormsHealthDataverse`, `nopspi_GcFormsHealthOutlook` |
 | NSEP Intake email | `nopspi_IntakeEmailDataverse`, `nopspi_IntakeEmailOutlook`, `nopspi_IntakeEmailonedriveforbusiness` |
 | NSEP QTG review | `nopspi_QtgReviewDataverse`, `nopspi_QtgReviewOutlook` |
 | NSEP Qualification profile | `nopspi_QualificationProfileDataverse`, `nopspi_QualificationProfilewordonlinebusiness` |

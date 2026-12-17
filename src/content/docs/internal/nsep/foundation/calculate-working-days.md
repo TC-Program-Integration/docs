@@ -20,8 +20,9 @@ importing the NSEP solution leaves the v1 flow alone. Its definition is
 3. **Initialize days added**: 0.
 4. **If days to add** (the number is more than 0), three steps, the first two before the loop:
    1. **List holidays**: lists the Holiday schedule entries (`nopspi_scheduleentries`, type Holiday,
-      statecode active) that start on or after the start date, keeping only their start.
-   2. **Select holiday dates**: turns those starts into an array of Eastern dates (`yyyy-MM-dd`).
+      statecode active) that end on or after the start date, keeping their start and end.
+   2. **Expand holidays**: for each holiday, adds the Eastern date (`yyyy-MM-dd`) of every day from its start to its
+      end, both days included, to an array.
    3. **Add working days**, a Do until that repeats:
       1. **Next day**: the day after the current date.
       2. **Move to next day**: the current date becomes that day.
@@ -51,10 +52,11 @@ The start date itself is not counted: Friday plus 1 working day is the next Mond
 ## Holidays are skipped
 
 A day is passed over when it is a Saturday, a Sunday, or a holiday. The holidays come from the Holiday
-schedule entries in Dataverse (`nopspi_scheduleentries`, type Holiday, active), the ones that start on or after
-the start date. They are read once, before the loop, and turned into Eastern dates, so a holiday's start
-(stored in UTC) is compared as a calendar day. The start date itself is not counted, so a holiday on it changes
-nothing. This flow only reads the entries.
+schedule entries in Dataverse (`nopspi_scheduleentries`, type Holiday, active), the ones that end on or after
+the start date (an entry with no end is one day). A holiday runs from its start to its end, both days included:
+every day in that range is skipped, and a holiday that began before the start date still skips its remaining days.
+They are read once, before the loop, and turned into Eastern dates, so a holiday's start and end (stored in UTC)
+are compared as calendar days. The start date itself is not counted. This flow only reads the entries.
 
 In v1 a statutory holiday on a weekday counted as a working day. v2 skips it.
 
@@ -99,7 +101,7 @@ weekend day numbers, the loop limits (`LOOP_COUNT` 200, `LOOP_TIMEOUT` `PT1H`) a
 ## Tests
 
 `flows/lib/calculate_working_days/tests/test_calculate_working_days.py` checks the workflow id, the
-input and output keys, the loop limits, the holiday list (before the loop, Holiday type, active, from the
-start date), the holiday dates (Eastern), the working-day guard (weekend and holidays), the 0-days guard,
+input and output keys, the loop limits, the holiday list (before the loop, Holiday type, active, ending on or
+after the start date), the holiday days (every day of each range, Eastern), the working-day guard (weekend and holidays), the 0-days guard,
 the failure on a limit, and that the documented `flow.json` matches what the code builds. Run by `pnpm test:flows`, and so by
 `pnpm check`.
