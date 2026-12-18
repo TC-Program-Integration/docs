@@ -57,8 +57,9 @@ Tables, colonnes, choix, relations et clés écrits en TypeScript : [Définir le
 | `pnpm test:e2e` | tests navigateur (`test/e2e/`) sur un aperçu avec `test/fixtures/mock-data.json`, port 5655 | Edge |
 | `pnpm check:all` | `check` et les tests navigateur (`test:e2e`) : tout ce que l'IC exécute | Edge, uv |
 
-Crochets Git (installés par `pnpm install`) : **pre-commit** exécute ESLint `--fix` et Prettier sur les
-fichiers web indexés, Black et Ruff `--fix` sur les fichiers Python indexés ; **pre-push** exécute `node tools/kit.mjs hook`,
+Crochets Git (installés par `pnpm install`) : **pre-commit** exécute lint-staged (`--max-arg-length 4000`, pour qu'un
+commit de nombreux fichiers fonctionne sous Windows) : ESLint `--fix` et Prettier sur les fichiers web indexés,
+Black et Ruff `--fix` sur les fichiers Python indexés ; **pre-push** exécute `node tools/kit.mjs hook`,
 `pnpm format:check` et `pnpm lint`. L'IC exécute toutes les vérifications (les tests navigateur aussi) sur chaque
 demande de tirage et sur main, et `pnpm check` les exécute localement. Les vérifications sont expliquées dans [Les vérifications](/docs/fr/internal/guide/4-build/test-and-check/02-the-checks/).
 
@@ -114,11 +115,15 @@ Exemple : `uv run python flows/build-all.py --only-solution MyProjectReminders`.
 
 | Commande | Rôle | Prérequis |
 |---|---|---|
+| `pnpm deploy:dev [--only <étapes>] [--dry-run] [--yes] [--allow-branch]` | déploie le projet dans son environnement dev Dataverse en une seule commande : `schema`, `flows`, `webresources`, `buttons` et `function`, dans cet ordre, en s'arrêtant à la première erreur. Puis `dv:verify`, puis une étiquette locale `deployed/dev/<heure>` (jamais poussée). Les étapes et la connexion viennent de `deploy.config.json` (plus bas). Refuse un arbre modifié, et une branche autre que `main` sauf avec `--allow-branch`. Demande confirmation, en nommant la connexion XrmToolBox et l'organisation pac, sauf avec `--yes`. `--only` prend une liste séparée par des virgules de ces noms d'étapes. `--dry-run` affiche les commandes et la cible, sans rien exécuter. Un nouveau flux se crée une fois dans la fenêtre XrmToolBox (Flows as Code, **Plus**, **Créer de nouveaux flux...**) : la commande ne met à jour que des flux existants. | XrmToolBox CLI, uv, pac (l'organisation affichée), az (fonction seulement) |
 | `pnpm version patch\|minor\|major` | définit la version dans `package.json` et crée une étiquette Git `v<version>`. Exécute d'abord la vérification de mise à niveau ci-dessous ; un échec l'arrête. | git |
 | `release:upgrade-check` (gabarit uniquement, non envoyé aux projets) | simule la mise à niveau effectuée par un projet : copie la version précédente (étiquette `v*` la plus récente), enregistre son kit comme le fait un projet, le met à jour depuis l'arbre de travail de ce gabarit, puis installe et exécute `pnpm check` sur place. Affiche une ligne par étape ; prend plusieurs minutes. `--keep` conserve son dossier temporaire. | git, uv, Edge |
 | `pnpm release` | copie le projet dans un dossier propre, puis y exécute : `pnpm install --frozen-lockfile`, `pnpm check`, les tests navigateur, la compilation. Si tout réussit, écrit `release/<name>-<version>.zip` et `release/<name>-<version>.md` (les notes). Rien n'est compressé si une vérification échoue. | uv, Edge |
 | `pnpm release --skip-e2e` | identique sans les tests navigateur | uv |
 | `pnpm release --no-check` | zip uniquement ; les notes indiquent qu'il n'a pas été vérifié | |
+
+`pnpm deploy:dev` lit `deploy.config.json` à la racine du projet. Ce fichier est ignoré par Git, parce qu'il nomme votre
+environnement : copiez `deploy.config.example.json` et remplissez-le ([Configuration](/docs/fr/internal/guide/8-reference/project/configuration/#deployconfigjson)).
 
 Pousser une étiquette `v*` (`git push --follow-tags`) déclenche `.github/workflows/release.yml` : le flux vérifie que
 l'étiquette correspond à `package.json`, exécute `pnpm release` et joint l'archive zip et les notes à une publication GitHub

@@ -40,6 +40,28 @@ commande `dv:` accepte `--env https://<org>.crm3.dynamics.com` pour cibler un au
 sélectionné dans `pac`, et fonctionne uniquement en lecture seule. Si le problème concerne les accès, consultez
 [accès et sécurité](/docs/fr/internal/guide/9-help/access-and-security/) avant d'essayer autre chose.
 
+## Une seule commande
+
+`pnpm deploy:dev` fait les étapes 1 à 5 ci-dessous en un seul passage : le schéma, les flux, les ressources web, les
+boutons de commande et, si le projet en a une, la fonction Azure. Il s'arrête à la première erreur, exécute
+`pnpm dv:verify`, puis marque le commit localement par `deployed/dev/<heure>` (l'étiquette n'est pas poussée). Il a
+besoin de `deploy.config.json` à la racine du projet, et refuse un arbre modifié ainsi que toute branche autre que
+`main`. Il demande confirmation avant de s'exécuter, et nomme la connexion XrmToolBox dans la question :
+
+```powershell
+pnpm deploy:dev --dry-run               # les commandes et l'organisation cible, rien n'est exécuté
+pnpm deploy:dev                         # demande confirmation, puis déploie chaque étape configurée
+pnpm deploy:dev --only flows,webresources
+```
+
+Un nouveau flux doit toujours être créé une fois dans XrmToolBox (Flows as Code, **Plus**, **Créer de nouveaux
+flux...**) : la commande ne met à jour que les flux qui existent. Les options et le fichier sont décrits dans
+[les commandes](/docs/fr/internal/guide/8-reference/project/commands/#livraison) et
+[la configuration](/docs/fr/internal/guide/8-reference/project/configuration/#deployconfigjson).
+
+Les étapes ci-dessous font le même travail, une à la fois. Utilisez-les quand une seule étape doit s'exécuter seule,
+ou quand la commande s'arrête et que vous voulez voir où.
+
 ## 1. Compiler
 
 ```powershell

@@ -10,6 +10,7 @@ title: "Configuration"
 | [`webresources.config.mjs`](#webresourcesconfigmjs) | par projet | préfixe d'éditeur, fonctionnalités, boutons de barre de commandes |
 | [`flows/solution.json`](#flowssolutionjson) | par projet | la solution et l'éditeur pour lesquels les flux sont compilés |
 | [`kit.json`](#kitjson) | rarement | en quoi consiste le kit partagé et la version du kit installée |
+| [`deploy.config.json`](#deployconfigjson) | par projet, ignoré par Git | la connexion XrmToolBox, la solution, l'application et la fonction pour `pnpm deploy:dev` |
 | [`webresources.links.xml`](#webresourceslinksxml) | non : `pnpm build` l'écrit | fichiers compilés liés aux ressources web, pour Web Resources Manager |
 | [`dist/deploy.json`](#distdeployjson) | non : `pnpm build` l'écrit | ressources web et boutons, pour `dv:verify` et Command Buttons |
 | [`flows/out/flows.json`](#flowsoutflowsjson) | non : `pnpm flows:build` l'écrit | clé, nom et identifiant de chaque flux, pour `dv:verify` |
@@ -119,6 +120,34 @@ explique les règles.
 | `packageJson` | les `scripts`, `dependencies`, `devDependencies` et crochets git (`simple-git-hooks`) qu'un projet récupère | |
 | `source`, `version`, `files` | | écrits par `kit:update` : le gabarit de départ, sa version et une empreinte de chaque fichier du kit tel qu'installé |
 | `starterRepo`, `starter`, `autopush` | | à la main, conservés à chaque mise à jour : URL Git du gabarit de départ, ou un clone local ; `autopush` `"pr"` fait que le crochet `pre-push` ouvre une demande de tirage, `true` copie dans le clone. [Renvoyer les modifications du kit](/docs/fr/internal/guide/7-maintain/send-kit-changes-back/), [mettre à jour le kit](/docs/fr/internal/guide/7-maintain/update-the-kit/) |
+
+## deploy.config.json
+
+Lu par [`pnpm deploy:dev`](/docs/fr/internal/guide/6-ship/deploy/#une-seule-commande). Il nomme votre environnement, donc il est
+**ignoré par Git** : copiez `deploy.config.example.json` vers `deploy.config.json` et remplissez-le. La commande refuse
+de s'exécuter sans lui.
+
+```json
+{
+  "cli": "C:\\Users\\you\\XrmToolBox\\XrmToolBox.Cli.exe",
+  "connection": "my-dev-connection",
+  "solution": "MySolution",
+  "app": "my_app_unique_name",
+  "function": { "dir": "function", "resourceGroup": "my-resource-group", "name": "my-function-app" }
+}
+```
+
+| Clé | Requise | Sens |
+|---|---|---|
+| `solution` | oui | le nom unique de la solution où vont les ressources web, les boutons, le schéma et les flux |
+| `cli` | non | le programme en ligne de commande de XrmToolBox. La variable d'environnement `XTB_CLI` fait la même chose |
+| `connection` | non | le nom de la connexion dans XrmToolBox. La variable d'environnement `XTB_CONNECTION` fait la même chose |
+| `app` | non | le nom unique de l'application : s'il est défini, l'étape des boutons de commande s'exécute |
+| `function` | non | `dir` (le dossier de l'application de fonctions), `resourceGroup` et `name`, tous trois en texte : s'il est défini, l'étape de la fonction Azure s'exécute (compilation, zip, `az functionapp deployment source config-zip`) |
+
+Une étape ne s'exécute que si le projet a ce qu'il lui faut : `schema` avec un dossier `schema/`, `flows` avec
+`flows/build-all.py`, `webresources` toujours, `buttons` avec `app`, `function` avec `function`. Les clés inconnues
+sont refusées. Utilisez `pnpm deploy:dev --dry-run` pour voir les commandes avant qu'il ne se passe quoi que ce soit.
 
 ## Fichiers générés par la compilation
 
