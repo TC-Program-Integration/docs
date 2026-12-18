@@ -40,6 +40,28 @@ command takes `--env https://<org>.crm3.dynamics.com` to look at another environ
 current one, and only reads. If access is the problem, read [access and security](/docs/internal/guide/9-help/access-and-security/)
 before you try anything else.
 
+## One command
+
+`pnpm deploy:dev` runs steps 1 to 5 below in one go: the schema, the flows, the web resources, the
+command buttons and, when the project has one, the Azure Function. It stops at the first failure,
+runs `pnpm dv:verify`, then tags the commit locally as `deployed/dev/<time>` (the tag is not pushed).
+It needs `deploy.config.json` at the project root, and it refuses a dirty tree and any branch but
+`main`. It asks before it runs, and names the XrmToolBox connection in the question:
+
+```powershell
+pnpm deploy:dev --dry-run               # the commands and the target org, nothing run
+pnpm deploy:dev                         # asks first, then deploys every configured step
+pnpm deploy:dev --only flows,webresources
+```
+
+A new flow still has to be created once in XrmToolBox (Flows as Code, **More**, **Create new
+flows...**): the command only updates flows that exist. The options and the file are in
+[the commands](/docs/internal/guide/8-reference/project/commands/#ship) and
+[configuration](/docs/internal/guide/8-reference/project/configuration/#deployconfigjson).
+
+The steps below are the same work, one at a time. Use them when a single step has to run alone, or
+when the command stops and you want to see where.
+
 ## 1. Build
 
 ```powershell

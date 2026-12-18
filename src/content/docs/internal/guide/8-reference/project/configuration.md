@@ -10,6 +10,7 @@ title: "Configuration"
 | [`webresources.config.mjs`](#webresourcesconfigmjs) | per project | publisher prefix, features, command buttons |
 | [`flows/solution.json`](#flowssolutionjson) | per project | the solution and publisher the flows are built for |
 | [`kit.json`](#kitjson) | rarely | what the shared kit is, and the kit version installed |
+| [`deploy.config.json`](#deployconfigjson) | per project, git-ignored | the XrmToolBox connection, the solution, the app and the function for `pnpm deploy:dev` |
 | [`webresources.links.xml`](#webresourceslinksxml) | no: `pnpm build` writes it | built files linked to web resources, for the Web Resources Manager |
 | [`dist/deploy.json`](#distdeployjson) | no: `pnpm build` writes it | web resources and buttons, for `dv:verify` and Command Buttons |
 | [`flows/out/flows.json`](#flowsoutflowsjson) | no: `pnpm flows:build` writes it | each flow's key, name and id, for `dv:verify` |
@@ -119,6 +120,34 @@ explains the rules.
 | `packageJson` | the `scripts`, `dependencies`, `devDependencies` and git hooks (`simple-git-hooks`) a project takes | |
 | `source`, `version`, `files` | | written by `kit:update`: the starter, its version, and a hash of each kit file as installed |
 | `starterRepo`, `starter`, `autopush` | | by hand, kept by every update: the starter's git URL, or a local checkout; `autopush` `"pr"` makes the `pre-push` hook open a pull request, `true` copies into the checkout. [Send kit changes back](/docs/internal/guide/7-maintain/send-kit-changes-back/), [update the kit](/docs/internal/guide/7-maintain/update-the-kit/) |
+
+## deploy.config.json
+
+Read by [`pnpm deploy:dev`](/docs/internal/guide/6-ship/deploy/#one-command). It names your environment, so it is
+**git-ignored**: copy `deploy.config.example.json` to `deploy.config.json` and fill it in. Nothing in it
+The command refuses to run without it.
+
+```json
+{
+  "cli": "C:\\Users\\you\\XrmToolBox\\XrmToolBox.Cli.exe",
+  "connection": "my-dev-connection",
+  "solution": "MySolution",
+  "app": "my_app_unique_name",
+  "function": { "dir": "function", "resourceGroup": "my-resource-group", "name": "my-function-app" }
+}
+```
+
+| Key | Required | Meaning |
+|---|---|---|
+| `solution` | yes | the unique name of the solution the web resources, buttons, schema and flows go in |
+| `cli` | no | the XrmToolBox command-line program. `XTB_CLI` in the environment does the same |
+| `connection` | no | the connection name in XrmToolBox. `XTB_CONNECTION` in the environment does the same |
+| `app` | no | the app's unique name: when set, the command buttons step runs |
+| `function` | no | `dir` (the function app's folder), `resourceGroup` and `name`, all three text: when set, the Azure Function step runs (build, zip, `az functionapp deployment source config-zip`) |
+
+A step runs only when the project has what it needs: `schema` with a `schema/` folder, `flows` with
+`flows/build-all.py`, `webresources` always, `buttons` with `app`, `function` with `function`. Unknown
+keys are refused. Use `pnpm deploy:dev --dry-run` to see the commands before anything runs.
 
 ## Files the build writes
 

@@ -58,8 +58,9 @@ Tables, columns, choices, relationships and keys written in TypeScript: [Define 
 | `pnpm test:e2e` | browser tests (`test/e2e/`) on a preview with `test/fixtures/mock-data.json`, port 5655 | Edge |
 | `pnpm check:all` | `check` and the browser tests (`test:e2e`): everything CI runs | Edge, uv |
 
-Git hooks (installed by `pnpm install`): **pre-commit** runs ESLint `--fix` and Prettier on the
-staged web files, Black and Ruff `--fix` on staged Python; **pre-push** runs `node tools/kit.mjs hook`,
+Git hooks (installed by `pnpm install`): **pre-commit** runs lint-staged (`--max-arg-length 4000`, so a
+commit with many files works on Windows): ESLint `--fix` and Prettier on the staged web files, Black
+and Ruff `--fix` on staged Python; **pre-push** runs `node tools/kit.mjs hook`,
 `pnpm format:check` and `pnpm lint`. CI runs every check (the browser tests too) on each pull request and on
 main, and `pnpm check` runs them locally. The checks are explained in [The checks](/docs/internal/guide/4-build/test-and-check/02-the-checks/).
 
@@ -115,11 +116,15 @@ Example: `uv run python flows/build-all.py --only-solution MyProjectReminders`.
 
 | Command | Does | Needs |
 |---|---|---|
+| `pnpm deploy:dev [--only <steps>] [--dry-run] [--yes] [--allow-branch]` | deploys the project to its Dataverse dev environment in one command: `schema`, `flows`, `webresources`, `buttons` and `function`, in that order, stopping at the first failure. Then `dv:verify`, then a local tag `deployed/dev/<time>` (never pushed). The steps and the connection come from `deploy.config.json` (below). Refuses a dirty tree, and a branch other than `main` unless `--allow-branch`. Asks first, naming the XrmToolBox connection and the pac org, unless `--yes`. `--only` takes a comma-separated list of those step names. `--dry-run` prints the commands and the target, and runs nothing. A new flow is created once in the XrmToolBox window (Flows as Code, More, Create new flows...): the command only updates existing flows. | XrmToolBox CLI, uv, pac (the org shown), az (function only) |
 | `pnpm version patch\|minor\|major` | sets the version in `package.json` and makes a `v<version>` git tag. First runs the upgrade check below; a failing check stops it. | git |
 | `release:upgrade-check` (starter only, not sent to projects) | simulates the upgrade a project makes: copies the previous release (highest `v*` tag), records its kit as a project does, updates it from this starter's working tree, then installs and runs `pnpm check` there. Prints a line per step; takes several minutes. `--keep` leaves its temporary folder. | git, uv, Edge |
 | `pnpm release` | copies the project to a clean folder, then there: `pnpm install --frozen-lockfile`, `pnpm check`, the browser tests, the build. If all pass, writes `release/<name>-<version>.zip` and `release/<name>-<version>.md` (the notes). Nothing is zipped when a check fails. | uv, Edge |
 | `pnpm release --skip-e2e` | the same without the browser tests | uv |
 | `pnpm release --no-check` | zip only; the notes say it was not checked | |
+
+`pnpm deploy:dev` reads `deploy.config.json` at the project root. It is git-ignored, because it names your environment:
+copy `deploy.config.example.json` and fill it in ([Configuration](/docs/internal/guide/8-reference/project/configuration/#deployconfigjson)).
 
 Pushing a `v*` tag (`git push --follow-tags`) runs `.github/workflows/release.yml`: it checks the
 tag matches `package.json`, runs `pnpm release` and attaches the zip and notes to a GitHub
