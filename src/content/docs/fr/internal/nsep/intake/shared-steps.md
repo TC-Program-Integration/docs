@@ -32,7 +32,7 @@ textuelle qui n'a pas été fournie est vide.
 | `affects_training`, `impacts_mqtg`, `dynamics_changes` | booléens |
 | `training_changes`, `modification_description`, `details` | les réponses concernant les modifications et les commentaires |
 | `sla` | booléen ; l'indicateur SLA de la demande est vrai lorsque cette valeur est vraie ou que l'indicateur SLA de l'exploitant est vrai (voir l'étape 5) |
-| clés d'admissibilité initiale (réponses 41–72) | nom légal, type et rôle du demandeur, certificat d'admissibilité, programme de formation et 7 indicateurs de crédit réglementaire, préparation QPS/QTG et notes, qualification des pilotes, soutien périodique et déclaration confirmée (`flows/lib/intake/answers.py`) |
+| clés d'admissibilité initiale (réponses 41–72) | nom légal, type et rôle du demandeur, certificat d'admissibilité, programme de formation et 7 indicateurs de crédit réglementaire, préparation QPS/QTG et notes, qualification des pilotes, soutien périodique et déclaration confirmée (`flows/lib/intake/answers.py`) ; écrites dans la ligne d'admissibilité de la demande (étape 5a) |
 
 ## Les étapes, dans l'ordre
 
@@ -68,6 +68,11 @@ la moitié anglaise.
    le simulateur lorsqu'ils ont été trouvés (un nom partagé par deux entreprises n'est pas lié). **SLA** : Oui lorsque la réponse `sla` est
    vraie ou, lorsque l'exploitant a été trouvé une seule fois, lorsque `nopspi_sla` de l'entreprise vaut Oui (la colonne de la table des entreprises de NOIR) ;
    une valeur nulle dans l'un ou l'autre cas équivaut à Non. Le champ SLA de la demande vaut Oui ou Non, jamais vide.
+5a. **If_request_eligibility** et **Create_request_eligibility** : après `Create_request`, la réception ajoute une ligne
+   `nopspi_requesteligibility` liée à la nouvelle demande, avec les 32 réponses d'admissibilité initiale (réponses 41 à 72)
+   dans leurs colonnes ; chaque texte est tronqué à la limite de sa colonne. La ligne n'est ajoutée que lorsque la demande
+   concerne un nouveau simulateur ou lorsqu'une de ces réponses est donnée. La demande ne conserve aucune de ces réponses
+   (décision 47) : la ligne est leur seul emplacement, et il y a au plus une ligne par demande.
 6. **If_no_simulator** (lorsqu'aucun simulateur n'a été trouvé) :
    - **Create_simulator** : une ligne dans `nopspi_simulators` avec le `statuscode` Proposed et sans `statecode`, l'identifiant TC (la réponse
      lorsqu'elle est valide, sinon `NEW-` suivi du numéro de demande, par exemple `NEW-NSEP-00001`), le constructeur, l'emplacement, le niveau de qualification,
@@ -130,7 +135,8 @@ le comportement actuel du courriel de réception, de sorte qu'un canal qui n'en 
 - La demande reçoit les réponses sur la demande des décisions 27 et 30 (parcours d'évaluation, utilisation de
   l'appareil, engagement relatif au QTG, présentation du QTG, contact pour le recouvrement des coûts, moyens de
   conformité équivalents, scènes d'aéroport canadiennes et entreprises canadiennes pour la BASA SIP) ainsi que les
-  32 réponses d'admissibilité initiale de la décision 39 (`flows/lib/intake/answers.py` et `eligibility_choices.py`). Un
+  32 réponses d'admissibilité initiale de la décision 39 (`flows/lib/intake/answers.py` et `eligibility_choices.py`) vont
+  à la ligne d'admissibilité de la demande, et non à la demande (étape 5a). Un
   canal ou type de demande qui ne les demande pas les laisse vides ; le fichier Word du canal courriel n'en demande
   aucune.
 

@@ -360,6 +360,7 @@ export const sidebars = {
           "collapsed": true,
           "items": [
             "internal/nsep/operations/migration",
+            "internal/nsep/operations/data-moves",
             "internal/nsep/operations/import-history",
             "internal/nsep/operations/practice-environment",
             "internal/nsep/operations/rollout",

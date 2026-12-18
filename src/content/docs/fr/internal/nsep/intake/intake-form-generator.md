@@ -53,7 +53,7 @@ N'utilisez pas les positions 0 à 6 dans du code ou dans un flux.
 
 Un formulaire Formulaires GC est une suite de pages. Après chaque page, Formulaires GC décide quelle page vient ensuite :
 
-- **Page suivante (`Next page`).** Par défaut, le formulaire passe à la page définie comme **Next page** de la page. La dernière page a
+- **Page suivante (`Next page`).** Par défaut, le formulaire passe à la page de l'itinéraire sans réponse de la page (sa page suivante par défaut ; la colonne **Next page** de la page est en voie d'abandon). La dernière page a
   **Last page: goes to the review page** réglé à Yes plutôt : le répondant vérifie alors ses réponses et soumet.
 - **Itinéraires (`Routes`).** Un itinéraire envoie le répondant vers une autre page selon une réponse. Par exemple, *Si « What is the
   request for? » vaut Change, aller à Change* n'affiche les questions de modification qu'aux personnes ayant choisi Change. Seules les questions à boutons radio
@@ -122,9 +122,9 @@ Le menu **Related** (Associés) comprend **Routes from this page**, **Routes to 
 **Carte du formulaire**, dans la navigation de l'application sous Formulaires de réception, dessine un formulaire de
 réception (ouverte à quiconque peut lire les formulaires de réception; elle n'écrit rien) :
 
-- **La carte.** Une boîte par page dans l'ordre du formulaire, puis **Examen et envoi**. Les flèches montrent la page
-  suivante de chaque page, chaque itinéraire (avec sa réponse; une réponse longue est coupée, en entier au survol) et
-  chaque itinéraire « toute autre réponse » (pointillé). Une page en brouillon est grise à bordure pointillée; une page
+- **La carte.** Une boîte par page dans l'ordre du formulaire, puis **Examen et envoi**. Les flèches montrent chaque
+  itinéraire, avec sa réponse (l'itinéraire sans réponse est la page suivante par défaut de la page ; une réponse longue est
+  coupée, en entier au survol), et chaque itinéraire « toute autre réponse » (pointillé). Une page en brouillon est grise à bordure pointillée; une page
   de sortie a une bordure à petits points; une page qui a des problèmes a une bordure rouge et en donne le nombre. Sélectionnez une page pour l'ouvrir.
 - **Aperçu du parcours.** Parcourez une à une les pages qu'obtient un répondant avec **Page précédente** et
   **Page suivante** (« Page 2 sur 8 ») : chaque page montre ses questions, les obligatoires marquées. Sur une page
@@ -144,7 +144,7 @@ formulaire : ce qu'elle montre est ce que fait le fichier généré.
 
 Chaque question, sauf un téléversement de fichier, a un **numéro de réponse** : quelle réponse de la réception elle remplit. Les
 réponses que la réception connaît sont listées dans `flows/lib/intake/answer_catalog.json` (numéro de réponse, clé des réponses de la
-réception, colonne de la demande ou logique propre à la réception, et types de question acceptés). Les tests des flux le comparent au
+réception, table et colonne où la réponse est stockée (la demande, ou l'admissibilité de la demande pour les réponses 41 à 72, que le catalogue donne sous `table`), ou logique propre à la réception, et types de question acceptés). Les tests des flux le comparent au
 flux, et le générateur et Vérifier le formulaire le lisent : une question sans numéro de réponse, avec un numéro inconnu ou du mauvais
 type empêche une génération, de sorte qu'aucune réponse publiée ne serait perdue. Un téléversement n'a pas de numéro de réponse;
 son **Genre de document** dit ce qu'il contient, et chaque génération l'inscrit au registre Formulaires GC, pour que la
@@ -211,7 +211,7 @@ La colonne **Form file** et les autres colonnes se trouvent sur la page principa
   `review` et `end` sont réservés à Formulaires GC.
 - Chaque question possède un identifiant d'élément, attribué une seule fois, et les identifiants d'un formulaire ne sont jamais réutilisés.
 - Les questions à boutons radio et listes déroulantes ont au moins deux options, aux positions 0 à n-1.
-- Chaque page mène à une page existante, la dernière page mène à `review`, et chaque page est atteignable.
+- Chaque page qui n'est pas une page de sortie a un itinéraire sans réponse (sa page suivante par défaut) qui mène à une page existante, la dernière page mène à `review`, et chaque page est atteignable.
 - Une page de sortie n'a ni questions, ni page suivante, ni itinéraires, ni examen, et seul un itinéraire selon une
   réponse y mène.
 - Un texte de page est dans les deux langues. La vérification auprès de Formulaires GC vérifie aussi chaque élément

@@ -67,17 +67,16 @@ solution. Its definition is `flow.json` (in the project repo), generated from th
 7. **Select submissions**, **Create submissions table** and **Submissions table html**: one row per submission:
    the request number (a link to the request), the submission number, the review due date and the reviewer.
 8. **List certificates**: the evaluations whose certificate due date (`nopspi_certificatedue`) is from today minus
-   365 days to today plus 5 days, earliest first. `$expand` reads each evaluation's reports with their issued on date
-   (`nopspi_issuedon`).
-9. **Filter certificates** (a Filter array): keeps the evaluations with no report issued (see Rules).
-10. **Select certificates**, **Create certificates table** and **Certificates table html**: one row per evaluation:
+   365 days to today plus 5 days, and whose Has an issued report (`nopspi_hasissuedreport`) is not true, earliest first.
+   One OData filter does both.
+9. **Select certificates**, **Create certificates table** and **Certificates table html**: one row per evaluation:
     a link to the evaluation record, and its certificate due date.
-11. **List GC Forms forms** (`flows/lib/deadlines/gcforms.py`): the active register rows (`nopspi_active`) whose
+10. **List GC Forms forms** (`flows/lib/deadlines/gcforms.py`): the active register rows (`nopspi_active`) whose
     last success (`nopspi_lastsuccesson`) is before one hour ago (in UTC, the look-back `GCFORMS_HOURS`), or is
     empty. Ordered by last success, oldest first. **Select GC Forms forms** gives the form's name, its last success
     (Eastern, `yyyy-MM-dd HH:mm`, or "never") and its last error; **Create GC Forms table** is the HTML table.
     The table has no links, so the email uses its markup as it is.
-12. **List calendar warnings** (`flows/lib/deadlines/calendar_warnings.py`): the schedule entries (`nopspi_scheduleentry`)
+11. **List calendar warnings** (`flows/lib/deadlines/calendar_warnings.py`): the schedule entries (`nopspi_scheduleentry`)
     that are active (`statecode` 0), of type Evaluation, have a flag (`nopspi_flags` is not null), and whose days reach
     from today to 14 days ahead: the start is before the Eastern midnight after that day, and the end is today's
     midnight or later. Ordered by start, earliest first. `$expand` reads the person's full name (`nopspi_PersonId`).
@@ -85,7 +84,7 @@ solution. Its definition is `flow.json` (in the project repo), generated from th
     day (Eastern, `yyyy-MM-dd`), the person and the flag names. The names come from the choice lookup, from the flag
     numbers in the stored list. **Create calendar warnings table** is the HTML table; **Calendar warnings table html**
     is its markup with the escaped links unescaped, as for the requests.
-13. **If any rows**: any of the five lists has at least one row. Then:
+12. **If any rows**: any of the five lists has at least one row. Then:
     1. **Send deadlines email**: from the shared mailbox to the lead team (`nopspi_NsepLeadTeamEmail`), with retries (2).
        The subject is English then French; the body is English, in the NSEP email layout, with the five lists under a
        heading each (a list with no rows says "Nothing to list.").
@@ -107,15 +106,11 @@ solution. Its definition is `flow.json` (in the project repo), generated from th
   moves on from the three review statuses.
 - A submission counts only while it has no outcome. A submission that is accepted or has changes
   required leaves the list.
-- A certificate counts as issued when an evaluation report of the evaluation has an issued on date. An evaluation
-  with no report, or whose reports have no issued on date, stays listed until one is issued, for up to 365 days
-  after its certificate due date. An evaluation whose certificate was due more than 365 days ago is not listed.
-  Evaluations due more than 5 days ahead are not listed yet.
-- The no-report check is a Filter array, not an OData filter: OData cannot filter on the reports of an evaluation.
-  The expanded reports of each evaluation are read as text, and an evaluation is kept when that text has no
-  issued on date. In the text, a set date is a quoted string after `"nopspi_issuedon":`, and an empty date is
-  `null`. The navigation property is `nopspi_evaluation_evaluationreport_evaluationid` (the one-to-many relationship
-  from evaluation to evaluation report in `dist/schema.json`).
+- A certificate counts as issued when the evaluation's Has an issued report (`nopspi_hasissuedreport`) is true. The
+  NSEP Evaluation report issued flow sets it from its reports' issued on dates. An evaluation whose flag is not true
+  (no report, or no issued on date) stays listed until one is issued, for up to 365 days after its certificate due
+  date. An evaluation whose certificate was due more than 365 days ago is not listed. Evaluations due more than 5 days
+  ahead are not listed yet.
 - A calendar warning counts while its entry is active, of type Evaluation, and has at least one flag. Its days are the
   Eastern dates of its start and its end: an entry that ended before today, or that starts after the look-ahead day,
   is not listed. The schedule check sets flags on Evaluation entries only, so the list has no holidays or vacations.
@@ -169,9 +164,9 @@ The recurrence trigger is unchanged. `statecode` 0 (active) stays a number: it i
 
 - The request table shows the next due date, the preliminary evaluation date and the on-site date in three
   columns, not one "date" column: a request can be due on any of them.
-- The certificate check reads the expanded reports as JSON text (see Rules). Check on the first dev run that
-  the expanded reports come back with `nopspi_issuedon` as a quoted date when set and `null` when empty, and
-  that the navigation property name is the one above. If it is not, the Filter array is the only place to change.
+- The certificate list depends on the Has an issued report flag being set on every evaluation. Existing evaluations get
+  it from the `issued-reports` data move (run after the schema push); check on the first dev run that a newly issued
+  report sets the flag on its evaluation.
 - The links are built from the environment URL variable (`environment_record_link` in
   `flows/lib/nsep/links.py`): check on the first dev run that the link opens the record.
 - The status label relies on the formatted-value annotation of the choice column; check it on the first
@@ -185,7 +180,7 @@ The recurrence trigger is unchanged. `statecode` 0 (active) stays a number: it i
 `flows/lib/deadlines/tests/test_lists.py` checks the request order (SLA descending, then received on ascending) in
 both request lists, the SLA column, the request filter (next due date within the look-ahead or passed, and the forfeited
 rule: SLA, active, past the preliminary date, the three review statuses only), the certificates filter (365 days
-back to 5 days ahead) and order, the expanded reports, the Filter array and that the select and
+back to 5 days ahead, and the issued flag) and order, and that the select and
 table read it in order. `flows/lib/deadlines/tests/test_deadlines.py` checks the flow passes `check()`, the daily 07:00
 trigger in Eastern time, the weekday guard, the open submissions filter and expand, the email condition (a send only
 when any of the five lists has rows, to the lead team variable), the English then French subject with the five tables, the retries
