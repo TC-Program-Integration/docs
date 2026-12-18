@@ -90,6 +90,10 @@ sont lues exclusivement depuis le plan d'enregistrement du formulaire (`nopspi_s
 (`flows/lib/intake_gcforms/settings.py`) comme solution de repli. Les libellés des choix utilisent
 `flows/lib/intake/choices.py` et `flows/lib/intake/eligibility_choices.py`.
 
+Les 32 réponses d'admissibilité initiale ne sont pas écrites sur la demande. Une fois la demande créée, l'étape partagée de
+la réception ajoute une ligne d'admissibilité de la demande (`nopspi_requesteligibility`) qui lui est liée, lorsque la
+demande concerne un nouveau simulateur ou lorsqu'une de ces réponses est donnée (étape 5a de [Réception : les étapes partagées](/docs/fr/internal/nsep/intake/shared-steps/) ; décision 47).
+
 - **Clé de réponse** : un identifiant d'élément numérique, stable d'une version à l'autre du formulaire.
 - **Langue** : bilingue dès la conception, avec texte anglais et français sur chaque élément.
 - **Fichiers** : éléments de fichier de 10 Mo chacun (pdf, txt, doc, docx, jpg, jpeg, png, xls, xlsx, csv ; aucun zip), jusqu'à 50

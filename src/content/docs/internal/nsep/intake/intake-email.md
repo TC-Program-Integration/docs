@@ -8,7 +8,7 @@ An operator (or staff) emails the NSEP request form, the Word template with cont
 in the Pending Requests folder. The flow reads the form, maps its content controls to the answers object of the shared
 intake, and runs the shared steps ([Intake: the shared steps](/docs/internal/nsep/intake/shared-steps/)): the request, the device (a Proposed
 simulator when TC does not know it yet), the intake issues, the acknowledgement to the contact and the lead team
-notice. It also stores the Word file in the request's request form column. It is one of the two intake channels; the other is
+notice. It also stores the Word file as a request document (source Email) of the request. It is one of the two intake channels; the other is
 [Intake GC Forms](/docs/internal/nsep/intake/intake-gcforms/). It replaces the v1 flow `GenericEmailtodataversetableV2`, which created the
 request from the same form.
 
@@ -42,11 +42,13 @@ It has its own fixed workflow id (set in `flows/solution.json`). Its definition 
 6. **Answers**: the answers object of the shared intake (keys in `flows/lib/intake/answers.py`), built from
    `Word_fields` and the email, as the table below says.
 7. **The shared steps** (`Initialize_intake_issues` to `If_email_errors`), in the order of the shared page.
-8. **Write_request_form_file**: `UpdateEntityFileImageFieldContent` on the new request, column `nopspi_requestform`,
-   with the Word file as the email had it. It runs after `Create_request` succeeded, in parallel with the simulator and
-   email steps that follow it.
+8. **Create_request_document** and **Write_request_document_file**: the Word file is stored as a request document
+   (`nopspi_requestdocument`) bound to the new request, with kind Other and source Email, status Stored. The row is
+   created first (its name is the file name), then `UpdateEntityFileImageFieldContent` writes the file, with the Word file
+   as the email had it, into the document's File column. It runs after `Create_request` succeeded, in parallel with the
+   simulator and email steps that follow it. The request has no file column for the form any more (being retired).
 9. **Temp_files** and **Delete_temp_files**: list the copied Word file and the extracted files (not folders), then
-   delete each by id (`DeleteFile`). They run after **Write_request_form_file** and the sends
+   delete each by id (`DeleteFile`). They run after **Write_request_document_file** and the sends
    (`If_contact_email_valid`, `Send_lead_notice` and its handler), in any status (Succeeded, Failed, Skipped or
    TimedOut), so nothing runs in parallel with them and a failed step still cleans up. A failed read skips the shared
    steps, and skipped actions count as finished, so the files are still deleted. OneDrive for Business cannot delete
@@ -142,7 +144,7 @@ status, the Proposed simulator status and the request type and level texts).
 `flows/lib/intake_email/tests/` checks: the flow passes flowkit's checks (with the development folder id as the default); the workflow id and
 connectors (no SharePoint); the trigger (mailbox, folder, split on, the `.docx` condition); the first `.docx` and the
 other attachments; the order (read, then Answers, then the shared steps); the temporary folder (name from the run id,
-deleted after the request form write and the sends in any status, with the email-errors check last); the request file column (`nopspi_requestform`, after Create_request); the
+deleted after the request document write and the sends in any status, with the email-errors check last); the request document (`nopspi_requestdocument`, after Create_request); the
 tag mapping (both TCID tags, the request types, SLA, the cleaning of keys, checkboxes); the parse loops (one at a time,
 `document` parts only); the Answers keys (the set of `lib/intake/answers.py`); and that the documented `flow.json`
 matches the build.

@@ -8,7 +8,7 @@ Un exploitant (ou un membre du personnel) envoie par courriel le formulaire de d
 dans le dossier Pending Requests. Le flux lit le formulaire, associe ses contrôles de contenu à l'objet de réponses de la réception
 partagée et exécute les étapes partagées ([Réception : les étapes partagées](/docs/fr/internal/nsep/intake/shared-steps/)) : la demande, l'appareil (un simulateur
 Proposed lorsque TC ne le connaît pas encore), les anomalies de réception, l'accusé de réception envoyé à la personne-ressource et l'avis à l'équipe des
-responsables. Il enregistre également le fichier Word dans la colonne du formulaire de demande de la demande. C'est l'un des deux canaux de réception ; l'autre est
+responsables. Il enregistre également le fichier Word comme document de demande (source Courriel) de la demande. C'est l'un des deux canaux de réception ; l'autre est
 [Réception Formulaires GC](/docs/fr/internal/nsep/intake/intake-gcforms/). Il remplace le flux v1 `GenericEmailtodataversetableV2`, qui créait la
 demande à partir du même formulaire.
 
@@ -42,11 +42,13 @@ Il possède son propre identifiant de flux de travail fixe (défini dans `flows/
 6. **Answers** : l'objet de réponses de la réception partagée (clés dans `flows/lib/intake/answers.py`), construit à partir de
    `Word_fields` et du courriel, selon le tableau ci-dessous.
 7. **Les étapes partagées** (`Initialize_intake_issues` à `If_email_errors`), dans l'ordre indiqué sur la page partagée.
-8. **Write_request_form_file** : `UpdateEntityFileImageFieldContent` sur la nouvelle demande, colonne `nopspi_requestform`,
-   avec le fichier Word tel que reçu dans le courriel. S'exécute une fois `Create_request` réussi, en parallèle avec les étapes du simulateur et
-   des courriels qui suivent.
+8. **Create_request_document** et **Write_request_document_file** : le fichier Word est enregistré comme document de demande
+   (`nopspi_requestdocument`) lié à la nouvelle demande, de type Autre et de source Courriel, au statut Stocké. La ligne est
+   créée d'abord (son nom est celui du fichier), puis `UpdateEntityFileImageFieldContent` écrit le fichier, tel que reçu dans
+   le courriel, dans la colonne Fichier du document. S'exécute une fois `Create_request` réussi, en parallèle avec les étapes
+   du simulateur et des courriels qui suivent. La demande n'a plus de colonne de fichier pour le formulaire (en voie d'abandon).
 9. **Temp_files** et **Delete_temp_files** : listent le fichier Word copié et les fichiers extraits (pas les dossiers), puis
-   suppriment chacun par son identifiant (`DeleteFile`). Ils s'exécutent après **Write_request_form_file** et les envois
+   suppriment chacun par son identifiant (`DeleteFile`). Ils s'exécutent après **Write_request_document_file** et les envois
    (`If_contact_email_valid`, `Send_lead_notice` et son gestionnaire), quel que soit leur statut (`Succeeded`, `Failed`, `Skipped` ou
    `TimedOut`), de sorte que rien ne s'exécute en parallèle avec eux et qu'une étape en échec nettoie tout de même. Une lecture en échec ignore les étapes
    partagées, et les actions ignorées comptent comme terminées, si bien que les fichiers sont tout de même supprimés. OneDrive Entreprise ne peut pas supprimer
@@ -132,7 +134,7 @@ Received, le statut de simulateur Proposed et les textes des types de demandes e
 `flows/lib/intake_email/tests/` vérifie : que le flux passe les vérifications de flowkit (avec l'identifiant du dossier de développement comme valeur par défaut) ; l'identifiant du flux de travail et les
 connecteurs (aucun SharePoint) ; le déclencheur (boîte aux lettres, dossier, fractionnement, condition `.docx`) ; le premier `.docx` et les
 autres pièces jointes ; l'ordre (lecture, puis Answers, puis les étapes partagées) ; le dossier temporaire (nom issu de l'identifiant d'exécution,
-supprimé après l'écriture du formulaire de demande et les envois quel que soit leur statut, avec la vérification des erreurs de courriel en dernier) ; la colonne du fichier de demande (`nopspi_requestform`, après `Create_request`) ; la
+supprimé après l'écriture du document de demande et les envois quel que soit leur statut, avec la vérification des erreurs de courriel en dernier) ; le document de demande (`nopspi_requestdocument`, après `Create_request`) ; la
 correspondance des balises (les deux balises TCID, les types de demandes, le SLA, le nettoyage des clés, les cases à cocher) ; les boucles d'analyse (une à la fois,
 composants `document` uniquement) ; les clés d'Answers (l'ensemble de `lib/intake/answers.py`) ; et que le fichier `flow.json` documenté
 correspond à la compilation.

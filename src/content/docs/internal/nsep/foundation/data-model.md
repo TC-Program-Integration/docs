@@ -121,27 +121,38 @@ Status Reason: **Active** (built in), **Proposed** (intake creates a new simulat
 | `nopspi_evaluationfrequency`                                                                                                                                                                                                                                                                                       | choice                        |             | Every 6 months, Every 12 months, Every 24 months (to confirm; offered by the old tracker, not yet confirmed)                                                                                                                             |
 | `nopspi_nextevaluationdue`                                                                                                                                                                                                                                                                                         | date only                     |             | Day the next recurrent evaluation is due: date last certified + frequency, stored (not a formula) and set by the evaluation-completed flow                  |
 | `nopspi_location`, `nopspi_street`, `nopspi_cityprovince`, `nopspi_postalcode`, `nopspi_country`                                                                                                                                                                                                                   | text                          |             | Site and address of the device                                                                                                                              |
-| `nopspi_aerodynamicmodel`, `nopspi_enginedatarevision`, `nopspi_flightcontroldatarevision`, `nopspi_fmsmodel`, `nopspi_hostcomputer`, `nopspi_motionsystem`, `nopspi_primaryengine`, `nopspi_systemdisplay`, `nopspi_convertible`, `nopspi_approach1`, `nopspi_approach2`                                          | text                          |             | Technical profile                                                                                                                                           |
+| `nopspi_aerodynamicmodel`, `nopspi_enginedatarevision`, `nopspi_flightcontroldatarevision`, `nopspi_fmsmodel`, `nopspi_hostcomputer`, `nopspi_motionsystem`, `nopspi_primaryengine`, `nopspi_systemdisplay`, `nopspi_approach1`, `nopspi_approach2`                                          | text                          |             | Technical profile                                                                                                                                           |
 | `nopspi_yearofmanufacture`                                                                                                                                                                                                                                                                                         | whole number 1950-2100        |             | Year the device was built (a year in text in v1)                                                                                                            |
 | `nopspi_fadecversion`, `nopspi_avionicssuite`, `nopspi_avionicsstandardrevision`, `nopspi_primarythrust`, `nopspi_alternateengine`, `nopspi_alternateenginethrust`, `nopspi_visualgroundsegment`, `nopspi_efbclass`, `nopspi_gpsmodel`, `nopspi_projector`, `nopspi_imagegenerator`, `nopspi_controlloadingsystem` | text 200                      |             | Technical profile of the Qualification Profile (FADEC, avionics, thrust, alternate engine, visual, EFB, GPS, projector, image generator, control loading)   |
 | `nopspi_operatorfstdid`, `nopspi_naafstdid`, `nopspi_naaname`, `nopspi_naaqualificationbasis`, `nopspi_tcpilottyperating`, `nopspi_alternatemeansofcompliance`                                                                                                                                                     | text 200                      |             | Identifiers and approvals of the Qualification Profile: operator and NAA FSTD ids, NAA name and basis, TC pilot type rating, alternate means of compliance  |
 | `nopspi_naarecurrentdue`                                                                                                                                                                                                                                                                                           | date only                     |             | Day the NAA recurrent evaluation is due                                                                                                                     |
-| `nopspi_airports`, `nopspi_additionalqualifications`, `nopspi_restrictions`                                                                                                                                                                                                                                        | multiple lines 4,000          |             | Lists, one item per line                                                                                                                                    |
+| `nopspi_airports`, `nopspi_additionalqualifications`, `nopspi_restrictions`                                                                                                                                                                                                                                        | multiple lines 4,000          |             | Being retired: the lists are child rows (see Simulator lists), one item per line                                                                                                                                    |
 
-**Capability flags** (yes/no, default No; the same 38 columns are on the evaluation report):
-`nopspi_cati`, `nopspi_catii`, `nopspi_catiii`, `nopspi_autocoupledapproach`, `nopspi_autogoaround`,
-`nopspi_autoland`, `nopspi_rolloutguidance`, `nopspi_lnav`, `nopspi_barovnav`, `nopspi_lp`, `nopspi_lpv`,
-`nopspi_gls`, `nopspi_sbaswaas`, `nopspi_rnpapch`, `nopspi_rnpar` (RNP AR 0.3), `nopspi_ndb`,
-`nopspi_vordme`, `nopspi_circlingapproach`, `nopspi_steepapproach`, `nopspi_lowvisibility` (RVR 600),
-`nopspi_smgcs`, `nopspi_efis`, `nopspi_hudhgs`, `nopspi_evs`, `nopspi_svs`, `nopspi_nvg`, `nopspi_gpws`,
-`nopspi_egpwsraas`, `nopspi_taws`, `nopspi_tcas` (TCAS 7.1), `nopspi_wxradar`, `nopspi_windshear`,
-`nopspi_gustywind`, `nopspi_stalls`, `nopspi_uprt`, `nopspi_bouncedlanding`, `nopspi_extendedenvelope`,
-`nopspi_smoke`. They merge the v1 `cr161_*txt` texts of `cr161_simulatordevices` and the yes/no columns
-of `nopspi_certificateandreport`; HUD/HUG (a duplicate of HUD/HGS), Exemption approval (not a
-capability) and Convertible (a text of the profile) are not flags.
+**Capabilities** (`nopspi_capabilities`, multi-select, default empty): the capabilities the device is qualified for.
+Its options are the global choice Capability (`nopspi_capability`, 38 options, from CAT I to Smoke). The same column
+is on the evaluation report, where it holds the capabilities the evaluation confirmed. The stored value is the list of
+option numbers, for example `897630000,897630003`. The 38 yes/no capability columns (`nopspi_cati` to `nopspi_smoke`)
+are being retired: the data move `capabilities` copies them to this column, then they are deleted. They merged the v1
+`cr161_*txt` texts of `cr161_simulatordevices` and the yes/no columns of `nopspi_certificateandreport`; HUD/HUG (a
+duplicate of HUD/HGS), Exemption approval (not a capability) and Convertible (a text of the profile) are not capabilities.
 
 Relationships: requests and evaluations point to it (deleting a simulator that has any is refused).
 Its contacts are its children (deleted with it).
+
+## Simulator lists (child tables and Convertible to)
+
+The lists of a simulator are rows of child tables, not memos: one row per item, deleted with the simulator. The old text
+columns (`nopspi_airports`, `nopspi_additionalqualifications`, `nopspi_restrictions` and `nopspi_convertible`) are being
+retired; the data move `simulator-lists` copies them to these rows and links.
+
+| Table                              | Meaning                                                              | Columns                                        |
+| ---------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------- |
+| `nopspi_simulatorairport`          | An airport the device is used at (Simulator airport)                 | `nopspi_name` (primary), `nopspi_icaocode`, `nopspi_simulatorid` (parental) |
+| `nopspi_simulatorqualification`    | One additional qualification (Additional qualification)              | `nopspi_name` (primary), `nopspi_simulatorid` (parental)                     |
+| `nopspi_simulatorrestriction`      | One restriction on the device (Restriction)                          | `nopspi_name` (primary), `nopspi_details`, `nopspi_simulatorid` (parental)   |
+
+**Convertible to** (`nopspi_simulator_aircrafttype_convertible`) is a many-to-many relationship between simulators and
+aircraft types: the aircraft types a simulator converts to. It replaces the `nopspi_convertible` text of the profile.
 
 ## Simulator contact (`nopspi_simulatorcontact`)
 
@@ -165,22 +176,44 @@ per simulator.
 
 ## Aircraft type (`nopspi_aircrafttype`)
 
-An aircraft type a simulator represents. Reference data, migrated as is from acc
-`nopspi_simulatoraircrafttype` (139 rows, all used by simulators; its only column is the name).
-Organization owned.
+An aircraft type a simulator represents, one table for two sources (decision 28). Organization owned.
 
-| Column        | Type              | Required | Meaning                                                                                                            |
-| ------------- | ----------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
-| `nopspi_name` | text 100, primary | yes      | Name of the type; alternate key `nopspi_AircraftType_name`, so it is unique (intake and the migration match on it) |
-| `nopspi_icaotypeid` | lookup to ICAO aircraft type | no | The ICAO type the name stands for; empty for a generic training device (mapping reviewed by the lead) |
+The `nopspi_source` column (choice) says where a row comes from:
 
-Relationships: simulators point to it (deleting a type that a simulator uses is refused).
+- **Register**: loaded from the Canadian Civil Aircraft Register by the register sync. Created and updated only by the
+  sync, never by hand; a type that leaves the register is set inactive, not deleted. The sync waits for read access to
+  the register from the EBIDA team; until then the list is loaded by hand from the register query.
+- **Manual**: a generic, interim or new type the team adds (the default). The sync never touches it. Only the NSEP Lead
+  and NSEP Integration roles create and change Manual rows; everyone reads the table.
+
+The register columns hold the register's data for a Register row. A type is named by its full name (make, model, series,
+popular name) without the register's placeholder words.
+
+| Column                    | Type                   | Required | Meaning                                                                                                                  |
+| ------------------------- | ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `nopspi_name`             | text 100, primary      | yes      | Name of the type; alternate key `nopspi_AircraftType_name`, so it is unique (intake and the migration match on it)      |
+| `nopspi_source`           | choice Source          | yes      | Register (created by the sync) or Manual (added by the team); default Manual                                             |
+| `nopspi_icaodesignator`   | text 10                | no       | ICAO aircraft type designator, such as B738 (from the register)                                                          |
+| `nopspi_manufacturer`     | text 200               | no       | The make of the type                                                                                                     |
+| `nopspi_models`           | multi-line 4,000       | no       | Make, model and series of each register row, separated by `; `                                                           |
+| `nopspi_popularnames`     | text 1,000             | no       | Popular names, such as DASH 8 Q400                                                                                       |
+| `nopspi_category`         | text 50                | no       | Fixed wing, rotorcraft or lighter-than-air                                                                               |
+| `nopspi_engines`          | text 10                | no       | Number of engines                                                                                                        |
+| `nopspi_enginetype`       | text 50                | no       | Engine type                                                                                                              |
+| `nopspi_wakecategory`     | text 50                | no       | ICAO wake turbulence category                                                                                            |
+| `nopspi_typecertificates` | text 1,000             | no       | Canadian type certificate numbers, separated by `; `                                                                     |
+| `nopspi_refreshedon`      | date only              | no       | The day the register columns were last loaded                                                                            |
+| `nopspi_icaotypeid`       | lookup to ICAO aircraft type | no | Being retired: the register columns are on this table now. Kept until the aircraft types data move has read it          |
+
+Relationships: simulators point to it (deleting a type that a simulator uses is refused). Simulators convert to
+aircraft types through the Convertible to relationship (see Simulator lists).
 
 ## ICAO aircraft type (`nopspi_icaoaircrafttype`)
 
-An ICAO aircraft type designator of the Canadian Civil Aircraft Register, one row per designator, loaded from Databricks
-(proof of concept: `notes/inputs/aircraft-types-databricks.md`; the load is in [the migration page](/docs/internal/nsep/operations/migration/)). Each v1
-aircraft type points to one (`nopspi_icaotypeid`); the simulators do not yet. Organization owned.
+Being retired (decision 28): the register columns of each ICAO type are now on the aircraft type itself. The table is
+kept until the aircraft types data move (`aircraft-types`) has copied them, then it is deleted with its lookup. It was
+loaded from the Canadian Civil Aircraft Register in Databricks (proof of concept: `notes/inputs/aircraft-types-databricks.md`;
+the load is in [the migration page](/docs/internal/nsep/operations/migration/)). Organization owned.
 
 | Column                    | Type               | Required | Meaning                                                                           |
 | ------------------------- | ------------------ | -------- | --------------------------------------------------------------------------------- |
@@ -314,8 +347,8 @@ Status Reason (design section 3), set by the request-status and qtg-review flows
 | `nopspi_onsitedate`                | date only                                      |             | Day the on-site evaluation starts                                                                                |
 | `nopspi_nextduedate`               | date only                                      |             | The next day something is due on the request, set by the flows, never by hand (the Overdue view reads it)       |
 | `nopspi_details`                   | multiple lines 10,000                          |             | What the operator asks for                                                                                       |
-| `nopspi_requestform`               | file                                           |             | The file received by intake                                                                                      |
-| `nopspi_sladocument`               | file                                           |             | The signed agreement                                                                                             |
+| `nopspi_requestform`               | file                                           |             | Being retired: files are request documents. The file received by intake                                                                                      |
+| `nopspi_sladocument`               | file                                           |             | Being retired: files are request documents. The signed agreement                                                                                             |
 | `nopspi_refunddue`                 | yes/no                                         |             | 50% refund owed after five QTG reviews                                                                           |
 | `nopspi_paymentconfirmedon`        | date only                                      |             | Day the payment was confirmed                                                                                    |
 | `nopspi_receiptnumber`             | text 50                                        |             | The payment's receipt number, as finance gives it; set by NSEP staff                                             |
@@ -363,7 +396,34 @@ From `nopspi_requestedevaluationdate` on, the columns are the request's own Lett
 manufacturer, type and level, location, qualification standard) are not copied onto the request: intake fills them on a
 new Proposed simulator, and for a known simulator lists the differences in Intake issues.
 
-Relationships: QTG submissions are its children; evaluations may point to it.
+The 32 initial eligibility columns (`nopspi_applicantlegalname` to `nopspi_otherapplicanttypedetails`) are being retired:
+the answers are one row per request in [Request eligibility](#request-eligibility-nopspi_requesteligibility) (decision 47).
+The request's two file columns (`nopspi_requestform` and `nopspi_sladocument`) are being retired too: the files are
+[request documents](#request-document-nopspi_requestdocument).
+
+Relationships: QTG submissions, request documents and request messages are its children; evaluations may point to it.
+Its request eligibility row is its child (one row per request).
+
+## Request eligibility (`nopspi_requesteligibility`)
+
+The 32 initial eligibility answers (answers 41 to 72) of a New simulator request, on their own table (decision 47). One
+row per request: a 1:1 child with a required parental lookup `nopspi_requestid` (deleting the request deletes its row),
+and an alternate key on that lookup, so a second row for one request is refused. The intake writes the row after it
+creates the request, when the request is for a New simulator or when one of the answers is given. The columns keep the
+names and types the request had (the same descriptions), so the form and the reports read them by the same names.
+User owned.
+
+| Column             | Type                        | Required | Meaning                                                              |
+| ------------------ | --------------------------- | -------- | -------------------------------------------------------------------- |
+| `nopspi_name`      | text 20, primary            |          | Number, given by Dataverse on create (ELIG-00001)                    |
+| `nopspi_requestid` | lookup to request, parental | yes      | The request the answers belong to; one row per request               |
+
+The other columns are the 32 answers, with the names and types the request had (the same list as above, from
+`nopspi_applicantlegalname` to `nopspi_otherapplicanttypedetails`). An alternate key on the request lookup makes one row
+per request.
+
+Decision 32 now reads: every question has a column on its answer table (the request, or the request eligibility for the
+initial eligibility answers). The data move `eligibility` copies the existing values from the request into rows.
 
 ## QTG submission (`nopspi_qtgsubmission`)
 
@@ -492,7 +552,8 @@ A file received with a request: from GC Forms now, from email later. User owned.
 child table, not File columns on the submission: a submission can have up to 50 files, and the documents
 must outlive the staged submission.
 
-The sync Function creates the rows, and the intake-gcforms flow only sets each row's request. A file that GC Forms flagged as
+The intake email stores the Word request form it receives here too, with source Email (the email's file is no longer a
+column of the request). The sync Function creates the rows, and the intake-gcforms flow only sets each row's request. A file that GC Forms flagged as
 potentially malicious, or whose checksum failed, is not kept in the File column: the Function places it in
 the private quarantine container, and the row keeps its name, checksum and path. The intake issue line tells
 the lead, and the requester is asked to send the file again.
@@ -573,6 +634,7 @@ defaults until the NSEP manager confirms them.
 | `nopspi_visitid`        | text 50                  |          | The visit id of the old SharePoint schedule (alternate key; the migration key) |
 | `nopspi_source`         | text 200                 |          | Where a migrated row came from: the list, or the planner file and version   |
 | `nopspi_flags`          | multi-select Schedule flag |        | Overlap, vacation or holiday clash, weekend, holiday; set by the schedule-check flow |
+| `nopspi_hasissuedreport` | yes/no | | True when one of the evaluation's reports has an issued on date. Set by the NSEP Evaluation report issued flow (the data move `issued-reports` sets it for existing rows); the deadlines list keeps the evaluations where it is not true |
 
 Relationships: reports and schedule entries point to it (deleting an evaluation that has any is
 refused: cancel it instead).
@@ -589,7 +651,7 @@ The certificate and report of an evaluation (v1 `nopspi_certificateandreport`). 
 | `nopspi_issuedon`     | date only                |          | Day issued                                                                      |
 | `nopspi_validto`      | date only                |          | Last day the certificate is valid                                               |
 | `nopspi_file`         | file                     |          | The signed report and certificate, with the FSTD Qualification Profile document |
-| capability flags      | yes/no                   |          | The 38 flags of the simulator: what this evaluation confirmed                   |
+| `nopspi_capabilities` | multi-select Capability  |          | The capabilities this evaluation confirmed (the same options as the simulator's). The 38 yes/no flags are being retired |
 
 ## Schedule entry (`nopspi_scheduleentry`)
 
@@ -686,7 +748,7 @@ owned, so the team edits the same rows. The intake flow reads a question by its 
 | Table | What a row is | The columns that matter |
 | --- | --- | --- |
 | Intake form | one form (its titles, texts, status, generated file) | `nopspi_status` (Draft, Generation requested, Generated, Verification requested, Verified in GC Forms, Does not match GC Forms, Failed, Changed since last generation); `nopspi_lastelementid` (the highest element id given, so no id is reused); `nopspi_generatedfile`; `nopspi_privacyen` and `nopspi_privacyfr` (the privacy statement, required to generate); `nopspi_saveplan` (written at generation: the element each answer number is read from); `nopspi_designprints` (written at generation: a hash per page, question, option and route, to tell what changed since); `nopspi_generatorbuild` (written at generation: the build stamp of the Function that generated the file) |
-| Intake page | a page, in order | `nopspi_groupid`: the page's id in the GC Forms file, set once; `nopspi_nextpageid`: the default next page; `nopspi_goestoreview` on the last page; `nopspi_exitpage`: a page that ends the form for a respondent who cannot continue (nothing is submitted); `nopspi_texten` / `nopspi_textfr`: optional text at the top of the page, with its GC Forms element id in `nopspi_textelementid`; `nopspi_draft`: a page being built, checked but not published |
+| Intake page | a page, in order | `nopspi_groupid`: the page's id in the GC Forms file, set once; `nopspi_nextpageid`: being retired, the default next page is a route with no answer (the page's route with no answer); `nopspi_goestoreview` on the last page; `nopspi_exitpage`: a page that ends the form for a respondent who cannot continue (nothing is submitted); `nopspi_texten` / `nopspi_textfr`: optional text at the top of the page, with its GC Forms element id in `nopspi_textelementid`; `nopspi_draft`: a page being built, checked but not published |
 | Intake question | a question on one page | `nopspi_kind` (short, long, radio, drop-down, number, date, file); `nopspi_required`; `nopspi_answernumber` (which answer of the intake the question fills, from `flows/lib/intake/answer_catalog.json`; required except on a file question); `nopspi_elementid`: the GC Forms element id, set once and never reused; `nopspi_maxlength`: the character limit of a short or long answer (digits for a number), which GC Forms enforces and the help states; `nopspi_format`: Email address or Phone number (North America), checked by GC Forms; `nopspi_documentkind`: what a file upload holds (QTG, Modification sheet, SLA agreement, Other, Signed Cost Recovery Form), which generation lists on the register so each received file is filed by kind |
 | Intake choice | an option of a radio or drop-down question | `nopspi_position`: its index in the GC Forms element, which routes use, so it never changes |
 | Intake route | a route from a page | `nopspi_frompageid`; `nopspi_onchoiceid` (empty for the page's default); `nopspi_topageid` |
@@ -709,6 +771,8 @@ are filled in, and that choice positions are unique within a question. A check t
 | `nopspi_scheduleflag` Schedule flag             | Overlap (897630000), Vacation or holiday clash (897630001), Weekend (897630002), Holiday (897630003)                              |
 | `nopspi_flagpolicy` Flag policy                 | Allow (897630000), Warn (897630001), Block (897630002)                                                                            |
 | `nopspi_qpsappendix` QPS appendix               | A Aeroplane FFS (897630000), B Rotorcraft FFS, C Aeroplane type-specific FTD, D Rotorcraft type-specific FTD, E Aeroplane non-type-specific FTD, F Rotorcraft non-type-specific FTD (897630005) |
+
+| `nopspi_capability` Capability | 38 options, CAT I (897630000) to Smoke (897630037), in the order of the list in the Capabilities column |
 
 The other choices belong to one column each and are numbered from 897630000 in the order listed above.
 

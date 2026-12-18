@@ -91,6 +91,10 @@ driven by `flows/lib/intake/answer_catalog.json`), while legacy answers 1 to 40 
 (`flows/lib/intake_gcforms/settings.py`) as fallback. The labels of the choices are in `flows/lib/intake/choices.py`
 and `flows/lib/intake/eligibility_choices.py`.
 
+The 32 initial eligibility answers are not written to the request. After the request is created, the shared intake step
+adds one request eligibility row (`nopspi_requesteligibility`) bound to it, when the request is for a New simulator or
+one of those answers is given (step 5a of [Intake: the shared steps](/docs/internal/nsep/intake/shared-steps/); decision 47).
+
 - **Answer key**: a numeric element id, stable across the form's versions.
 - **Language**: bilingual by design, with English and French text on each element.
 - **Files**: file elements of 10 MB each (pdf, txt, doc, docx, jpg, jpeg, png, xls, xlsx, csv; no zip), with up to 50

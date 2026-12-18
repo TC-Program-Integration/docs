@@ -32,7 +32,7 @@ answer that was not given is empty.
 | `affects_training`, `impacts_mqtg`, `dynamics_changes` | booleans |
 | `training_changes`, `modification_description`, `details` | the change answers and the comments |
 | `sla` | boolean; the request's SLA is true when this is true or the operator's SLA flag is true (see step 5) |
-| initial eligibility keys (answers 41–72) | applicant legal name/type/role flags, eligibility certificate, training program and 7 regulatory credit flags, QPS/QTG readiness flags and notes, pilot qualification, recurrent support/resources, declaration confirmed (`flows/lib/intake/answers.py`) |
+| initial eligibility keys (answers 41–72) | applicant legal name/type/role flags, eligibility certificate, training program and 7 regulatory credit flags, QPS/QTG readiness flags and notes, pilot qualification, recurrent support/resources, declaration confirmed (`flows/lib/intake/answers.py`); written to the request eligibility row (step 5a) |
 
 ## The steps, in order
 
@@ -68,6 +68,11 @@ the English half.
    simulator binds when found (a name held by two enterprises is not bound). **SLA**: yes when the `sla` answer is
    true or, with the operator found once, the enterprise's `nopspi_sla` is yes (the column of the NOIR enterprise
    table); a null in either reads as no. The request's SLA is yes or no, never empty.
+5a. **If_request_eligibility** and **Create_request_eligibility**: after Create_request, the intake adds one
+   `nopspi_requesteligibility` row bound to the new request, with the 32 initial eligibility answers (41 to 72) in their
+   columns, each text cut to its column's limit. The row is added only when the request is for a New simulator or when one
+   of those answers is given. The request keeps none of them (decision 47): the row is the request's only home for them,
+   and there is at most one row per request.
 6. **If_no_simulator** (when no simulator was found):
    - **Create_simulator**: a `nopspi_simulators` row with statuscode Proposed and no statecode, the TC ID (the answer
      when valid, else `NEW-` and the request number, for example `NEW-NSEP-00001`), manufacturer, location, qualification
@@ -129,9 +134,9 @@ what the intake email does today, so a channel that passes none gets the same ac
   the text until the team confirms them.
 - The request gets the application answers of decisions 27 and 30 (evaluation route, device use, QTG
   commitment, QTG presentation, cost recovery contact, alternate means of compliance, and the BASA SIP airport scenes
-  and Canadian companies) plus the 32 initial eligibility answers of decision 39 (`flows/lib/intake/answers.py` and
-  `eligibility_choices.py`). A channel or request type that does not ask them leaves them empty; the email channel's
-  Word file asks none.
+  and Canadian companies). The 32 initial eligibility answers of decision 39 (`flows/lib/intake/answers.py` and
+  `eligibility_choices.py`) go to the request eligibility row, not to the request (step 5a). A channel or request type that
+  does not ask them leaves them empty; the email channel's Word file asks none.
 
 ## Dynamic values
 

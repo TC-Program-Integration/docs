@@ -53,7 +53,8 @@ Do not use the positions 0 to 6 in code or in a flow.
 
 A GC Forms form is a series of pages. After each page, GC Forms decides which page comes next:
 
-- **Next page.** By default the form goes to the page set as the page's **Next page**. The last page has
+- **Next page.** By default the form goes to the page's route with no answer (its default next page; the **Next page**
+  column of the page is being retired). The last page has
   **Last page: goes to the review page** set to Yes instead: the respondent then checks their answers and submits.
 - **Routes.** A route sends the respondent to a different page depending on an answer. For example, *If "What is the
   request for?" is Change, go to Change* shows the change questions only to people who picked Change. Only radio-button
@@ -84,7 +85,8 @@ The intake flow reads a radio or drop-down answer by its **label**, English or F
 same change. Otherwise the flow does not recognize the answer, and the request's field stays empty.
 :::
 
-In the NSEP app, a page's form shows its **Next page** and a grid of its routes (the answer and the page it leads to).
+In the NSEP app, a page's form shows a grid of its routes (the answer and the page it leads to). The page's default next
+page is its route with no answer (the **Next page** column of the page is being retired; see below).
 The **Related** menu has **Routes from this page**, **Routes to this page** and **Pages that lead here**. A route's
 **Summary** is a sentence for the team; GC Forms does not show it, and the generator does not read it.
 
@@ -121,8 +123,8 @@ The **Related** menu has **Routes from this page**, **Routes to this page** and 
 **Form map**, in the app's navigation under Intake forms, draws an intake form (open to whoever can read intake forms;
 it writes nothing):
 
-- **The map.** A box per page in form order, then **Review and submit**. Arrows show each page's next page, each route
-  (labelled with its answer; a long answer is cut, the whole of it on hover) and each any-other-answer route (dashed).
+- **The map.** A box per page in form order, then **Review and submit**. Arrows show each route, labelled with its answer (the route with no
+  answer is the page's default next page; a long answer is cut, the whole of it on hover), and each any-other-answer route (dashed).
   A draft page is grey with a dashed border; an exit page has a dotted border; a page with problems has a red border and
   says how many. Select a page to open it.
 - **Path preview.** Go through the pages a respondent gets one at a time with **Previous page** and **Next page**
@@ -142,7 +144,8 @@ the generated file does.
 
 Every question except a file upload has an **answer number**: which answer of the intake it fills. The answers the
 intake handles are listed in `flows/lib/intake/answer_catalog.json` (answer number, the key of the intake's answers,
-the request column or the intake's own logic, and the question kinds it takes). The flows' tests check it against the
+the table and column the answer is stored in (the request, or the request eligibility for answers 41 to 72, which the catalog
+gives as `table`), or the intake's own logic, and the question kinds it takes). The flows' tests check it against the
 flow, and the generator and Check form read it: a question with no answer number, an unknown one or one of the wrong
 kind stops a generation, so no answer is published that the intake would lose. A file upload has no answer number;
 its **Document kind** says what it holds, and each generation lists it on the GC Forms register, so the sync files the
@@ -208,7 +211,8 @@ The **Form file** column and the other columns are on the form's main page of th
   `review` and `end` are reserved for GC Forms.
 - Each question has an element id, given once, and the ids of a form are never reused.
 - Radio and drop-down questions have at least two options, at positions 0 to n-1.
-- Every page leads to a page that exists, the last page goes to review, and every page can be reached.
+- Every page that is not an exit page has a route with no answer (its default next page) that leads to a page that exists,
+  the last page goes to review, and every page can be reached.
 - An exit page has no questions, next page, routes or review, and only an answer route leads to it.
 - A page text is in both languages. Check against GC Forms also checks each page text element and its English text.
 - Routes come from options of radio and drop-down questions only; every option has a route, or the page has an

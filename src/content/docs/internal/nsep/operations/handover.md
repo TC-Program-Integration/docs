@@ -34,6 +34,7 @@ The connection references of each flow listed here:
 | NSEP Calculate working days | `nopspi_CalculateWorkingDaysDataverse` |
 | NSEP Deadlines | `nopspi_DeadlinesDataverse`, `nopspi_DeadlinesOutlook` |
 | NSEP Evaluation completed | `nopspi_EvaluationCompletedDataverse` |
+| NSEP Evaluation report issued | `nopspi_EvaluationReportIssuedDataverse` |
 | NSEP Evaluation schedule | `nopspi_EvaluationScheduleDataverse` |
 | NSEP GC Forms health | `nopspi_GcFormsHealthDataverse`, `nopspi_GcFormsHealthOutlook` |
 | NSEP Intake email | `nopspi_IntakeEmailDataverse`, `nopspi_IntakeEmailOutlook`, `nopspi_IntakeEmailonedriveforbusiness` |
