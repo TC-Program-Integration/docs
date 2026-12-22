@@ -110,7 +110,9 @@ The **Related** menu has **Routes from this page**, **Routes to this page** and 
   is never blocked: a page is built in steps.
 - **Draft pages.** Set **Draft (not published)** to Yes on a page you are building: it is checked (its problems are
   listed apart in Check form) but left out of the generated file and of the check after import. A published page may
-  not lead to a draft one. Set it to No when it is ready.
+  not lead to a draft one. Set it to No when it is ready. Give a draft page new questions: a question already on the
+  live form (it has a GC Forms element id) must not be moved onto a draft page, or the next publish would drop it from
+  GC Forms. Check form reports such a question, and generation stops until it is moved back.
 - **Deactivate** a page, question, option or route to take it out of the form entirely: the generator, the check after
   import and Check form read active rows only.
 - **Reorder.** **Reorder pages** on the intake form and **Reorder questions** on a page open a list of the active rows
@@ -244,7 +246,8 @@ no pages, shows a message instead of the list. Under **Other tools**, the page a
 - Every question but a file has an answer number the intake handles, of a kind it takes (`validate-answers.ts`).
 - No two pages, and no two questions on a page, share a position; no two questions share an answer number; no page
   leads back to the first page (`validate-positions.ts`).
-- A published page does not lead to a draft page (`design-scope.ts`).
+- A published page does not lead to a draft page, and no question with a GC Forms element id is on a draft page
+  (`design-scope.ts`).
 
 ### Limits and formats
 
