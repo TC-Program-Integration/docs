@@ -604,6 +604,11 @@ tab on the Request form shows it. Nothing here changes the request.
 | `nopspi_confidence`       | choice: High, Medium, Low              |          | How sure the AI says it is                                               |
 | `nopspi_assessmenterror`  | text 1,000                             |          | Why the AI reading failed, when it did                                   |
 
+Retention: when the environment variable `nopspi_NsepMessageRetentionMonths` is above 0, the NSEP Request message retention
+flow deletes a message that many months after its request closes (the request is inactive and its last change is older
+than the cutoff), oldest first, at most 500 a run. The flow runs daily and is created off with the variable at 0, so no
+message is deleted until the records office sets the period (decision 48). See [Handover](/docs/internal/nsep/operations/handover/).
+
 Keys: `nopspi_RequestMessage_messageId` (the mailbox's message id) stores an email once.
 
 ## Evaluation (`nopspi_evaluation`)

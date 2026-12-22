@@ -303,7 +303,8 @@ export const sidebars = {
             "internal/nsep/foundation/feedback",
             "internal/nsep/foundation/my-work",
             "internal/nsep/foundation/shared-flow-module",
-            "internal/nsep/foundation/calculate-working-days"
+            "internal/nsep/foundation/calculate-working-days",
+            "internal/nsep/foundation/accessibility"
           ]
         },
         {

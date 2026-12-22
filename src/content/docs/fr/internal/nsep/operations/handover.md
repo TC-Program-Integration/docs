@@ -34,9 +34,22 @@ Les références de connexion de chaque flux listé ici :
 | NSEP Intake email | `nopspi_IntakeEmailDataverse`, `nopspi_IntakeEmailOutlook`, `nopspi_IntakeEmailonedriveforbusiness` |
 | NSEP QTG review | `nopspi_QtgReviewDataverse`, `nopspi_QtgReviewOutlook` |
 | NSEP Qualification profile | `nopspi_QualificationProfileDataverse`, `nopspi_QualificationProfilewordonlinebusiness` |
+| NSEP Request message retention | `nopspi_RequestMessageRetentionDataverse` |
 | NSEP Request share | `nopspi_RequestShareDataverse` |
 | NSEP Request status | `nopspi_RequestStatusDataverse`, `nopspi_RequestStatusOutlook` |
 | NSEP Schedule entry moved | `nopspi_ScheduleEntryMovedDataverse` |
+
+## Variable d'environnement
+
+Le flux de conservation des messages de demande lit une variable d'environnement, définie dans chaque environnement :
+
+| Variable | Valeur par défaut | Signification |
+|---|---|---|
+| `nopspi_NsepMessageRetentionMonths` | 0 | Le nombre de mois pendant lesquels un courriel d'exploitant (message de demande) est conservé après la fermeture de sa demande. 0 conserve tous les courriels. |
+
+Le flux est créé désactivé, la variable étant à 0 : il ne supprime rien. Définissez la variable et activez le flux seulement
+lorsque le service de gestion des documents a fixé la période. Le flux supprime alors chaque jour les courriels des demandes
+fermées depuis plus longtemps que ce nombre de mois, les plus anciens d'abord, au plus 500 par jour.
 
 ## Qui
 
