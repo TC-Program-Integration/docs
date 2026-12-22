@@ -120,8 +120,11 @@ xtb run flows-as-code -c MyDevOrg -- push --folder C:\repo\flows --solution MySo
 | `diff` | `compare` | Oui | `-f`, `--folder <dir>`, `-s`, `--solution <name\|all>` |
 | `pull` | `save` | Oui | `-f`, `--folder <dir>`, `-s`, `--solution <name\|all>`, `--overwrite` |
 | `push` | `apply` | Oui | `-f`, `--folder <dir>`, `-s`, `--solution <name\|all>`, `--build`, `--allow-repo-build`, `--env-type <dev\|prod>` |
-| `turn-on` | `enable` | Oui | `-f`, `--folder <dir>`, `-s`, `--solution <name\|all>`, `--env-type <dev\|prod>` |
-| `turn-off` | `disable` | Oui | `-f`, `--folder <dir>`, `-s`, `--solution <name\|all>`, `--env-type <dev\|prod>` |
+| `create` | `new` | Oui | `-f`, `--folder <dir>`, `-s`, `--solution <name>`, `--env-type <dev\|prod>`, `--flow "<nom>;<nom>"` |
+| `turn-on` | `enable` | Oui | `-f`, `--folder <dir>`, `-s`, `--solution <name\|all>`, `--env-type <dev\|prod>`, `--flow "<nom>;<nom>"` |
+| `turn-off` | `disable` | Oui | `-f`, `--folder <dir>`, `-s`, `--solution <name\|all>`, `--env-type <dev\|prod>`, `--flow "<nom>;<nom>"` |
+
+`create` est **Create new flows...** sans la fenêtre : il crée, désactivés, les flux de `flows.links.json` absents de la solution, après leurs variables d'environnement et références de connexion manquantes. Une nouvelle référence de connexion est liée à une connexion qu'utilisent les autres références du même connecteur, en sautant celles que vous ne pouvez pas utiliser ; si aucune ne convient, elle est créée sans connexion. `--flow` limite `create`, `turn-on` et `turn-off` aux flux nommés, choisis sans invite.
 
 Prend en charge `--json`, `--non-interactive` et `--yes`, avec échec sécuritaire (code `5`) si `--env-type` est manquant ou vaut `prod`, si `buildCommand` n'est pas autorisé via `--allow-repo-build`, ou si `pull` tente d'écraser des modifications locales sans `--overwrite`.
 
