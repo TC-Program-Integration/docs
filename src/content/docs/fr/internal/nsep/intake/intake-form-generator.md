@@ -93,13 +93,18 @@ Le menu **Related** (Associés) comprend **Routes from this page**, **Routes to 
 
 - **Vérifier le formulaire**, sur le formulaire de réception (et sur la liste des formulaires de réception), applique les règles du
   générateur à la conception et liste ce qui empêche une génération; chaque problème ouvre la question ou la page qu'il nomme. Rien
-  n'est écrit. Il dit aussi si la version publiée correspond encore à la conception : « La version 18 est publiée. Depuis : 2 éléments
-  modifiés, 1 ajouté ». Il avertit quand cette version a été générée par une autre version de la Fonction que celle de
+  n'est écrit. Il dit aussi si la version publiée correspond encore à la conception, et nomme les pages et questions modifiées
+  (jusqu'à 10) : « La version 18 est publiée. Depuis : 2 éléments modifiés (Eligibility, Comments), 1 ajouté. Générez une
+  nouvelle version pour les publier. » Les options et les itinéraires sont seulement comptés. Il avertit quand cette version a été générée par une autre version de la Fonction que celle de
   l'application (leurs règles peuvent différer) : déployez les deux à partir du même code et générez de nouveau.
-- **Français.** Les règles écrivent leurs messages en anglais (la colonne Problème les garde ainsi). Vérifier le formulaire,
-  les bannières et la fenêtre Générer le fichier les affichent en français à un utilisateur francophone ; les noms des pages
-  et des questions restent tels qu'ils sont écrits. Un test échoue quand un message de règle n'a pas de forme française
-  (`intake-check/logic/french-rules.ts`) : une nouvelle règle apporte son français avec elle.
+- **Messages des problèmes.** Chaque problème a un code (par exemple `PAGE_NO_NEXT`), les enregistrements qu'il concerne
+  (sa page, sa question, son option ou son itinéraire, par identifiant de ligne) et les valeurs que son message nomme. Une
+  seule table donne à chaque code son texte anglais et son texte français (`shared/intake-model/formfile/messages*.ts`) ;
+  un code sans texte dans les deux langues est refusé par le compilateur. La Fonction écrit le texte anglais dans la colonne
+  Problème. Vérifier le formulaire, les bannières et la fenêtre Générer le fichier affichent le français à un utilisateur
+  francophone ; les noms des pages et des questions restent tels qu'ils sont écrits. Un problème ouvre son enregistrement par
+  identifiant : la question qu'il nomme, sinon sa page. Un problème d'itinéraire n'est listé que dans Vérifier le formulaire,
+  et non dans la bannière d'une page.
 - **Bannières.** Une question ou une page affiche ses propres problèmes dans une bannière jaune à l'ouverture et après chaque
   enregistrement. L'enregistrement n'est jamais bloqué : une page se construit par étapes.
 - **Pages en brouillon.** Mettez **Brouillon (non publiée)** à Oui sur une page en construction : elle est vérifiée (ses problèmes sont
@@ -195,6 +200,26 @@ catalogue et sa correspondance dans le flux de réception, dans une même demand
 
 La colonne **Form file** et les autres colonnes se trouvent sur la page principale du formulaire dans l'application NSEP. L'entrée de navigation
 **Intake forms** se trouve dans l'application NSEP.
+
+## Le concepteur du formulaire
+
+**Concepteur du formulaire**, un bouton du formulaire de réception, ouvre la liste de publication : les cinq étapes de
+la section [Comment un administrateur l'utilise](#comment-un-administrateur-lutilise), dans l'ordre. Chaque étape indique
+si elle est faite, à faire ou bloquée, donne la raison et son action. Le concepteur ne modifie rien lui-même ; chaque
+action ouvre l'outil qui fait le travail.
+
+| Étape | Faite quand, ou à faire quand | Action |
+|---|---|---|
+| 1. Vérifier le formulaire | Faite quand aucun problème n'empêche la génération ; à faire tant qu'il reste des problèmes, avec leur nombre | Ouvrir Vérifier le formulaire |
+| 2. Générer le fichier | Bloquée tant que Vérifier le formulaire signale des problèmes ; à faire s'il n'existe aucune version ou si des éléments ont changé depuis la version publiée ; faite quand la version publiée correspond à la conception | Générer |
+| 3. Télécharger le fichier | Bloquée tant qu'aucune version n'existe ; à faire ensuite | Télécharger le fichier |
+| 4. Téléverser et publier dans Formulaires GC | Bloquée tant qu'aucune version n'existe ; faite quand le statut est Vérifié dans Formulaires GC ; sinon à faire, avec ses instructions | Ouvrir le concepteur de Formulaires GC |
+| 5. Vérifier dans Formulaires GC | Bloquée tant qu'aucune version n'existe ; faite quand le statut est Vérifié dans Formulaires GC ; sinon à faire après la publication | Vérifier dans Formulaires GC |
+
+La page affiche chaque état en texte (Fait, À faire, Bloqué) avec la raison à côté. Un formulaire qui n'est pas encore
+enregistré, ou qui n'a pas de page, affiche un message à la place de la liste. Sous **Autres outils**, la page ouvre aussi
+la [Carte du formulaire](#la-carte-du-formulaire) et **Réordonner les pages** pour le formulaire (voir
+[Modifier le formulaire sans risque](#modifier-le-formulaire-sans-risque)).
 
 ## La Fonction
 

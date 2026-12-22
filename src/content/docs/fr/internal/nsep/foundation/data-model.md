@@ -617,6 +617,12 @@ du formulaire Demande l'affiche. Rien ici ne modifie la demande.
 | `nopspi_confidence` | choix : Élevée, Moyenne, Faible | | Le degré de certitude indiqué par l'IA |
 | `nopspi_assessmenterror` | texte 1 000 | | Pourquoi la lecture par l'IA a échoué, le cas échéant |
 
+Conservation : lorsque la variable d'environnement `nopspi_NsepMessageRetentionMonths` est supérieure à 0, le flux de
+conservation des messages de demande du PNES supprime un message ce nombre de mois après la fermeture de sa demande (la
+demande est inactive et sa dernière modification est antérieure à la date limite), les plus anciens d'abord, au plus 500
+par exécution. Le flux s'exécute chaque jour et est créé désactivé, la variable étant à 0 : aucun message n'est supprimé
+tant que le service de gestion des documents n'a pas fixé la période (décision 48). Voir [Passation](/docs/fr/internal/nsep/operations/handover/).
+
 Clés : `nopspi_RequestMessage_messageId` (l'identifiant du courriel dans la boîte) ne conserve un courriel qu'une fois.
 
 ## Évaluation (`nopspi_evaluation`)

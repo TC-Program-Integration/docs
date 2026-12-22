@@ -40,9 +40,22 @@ The connection references of each flow listed here:
 | NSEP Intake email | `nopspi_IntakeEmailDataverse`, `nopspi_IntakeEmailOutlook`, `nopspi_IntakeEmailonedriveforbusiness` |
 | NSEP QTG review | `nopspi_QtgReviewDataverse`, `nopspi_QtgReviewOutlook` |
 | NSEP Qualification profile | `nopspi_QualificationProfileDataverse`, `nopspi_QualificationProfilewordonlinebusiness` |
+| NSEP Request message retention | `nopspi_RequestMessageRetentionDataverse` |
 | NSEP Request share | `nopspi_RequestShareDataverse` |
 | NSEP Request status | `nopspi_RequestStatusDataverse`, `nopspi_RequestStatusOutlook` |
 | NSEP Schedule entry moved | `nopspi_ScheduleEntryMovedDataverse` |
+
+## The environment variable
+
+The retention flow reads one environment variable, set in each environment:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `nopspi_NsepMessageRetentionMonths` | 0 | The months an operator email (request message) is kept after its request closes. 0 keeps every email. |
+
+The flow is created off, with the variable at 0, so it deletes nothing. Set the variable and turn the flow on only once
+the records office has set the period. Then the flow deletes, each day, the emails of requests closed more than that many
+months ago, oldest first, at most 500 a day.
 
 ## Who
 
