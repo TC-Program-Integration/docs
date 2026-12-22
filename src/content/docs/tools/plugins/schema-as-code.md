@@ -81,7 +81,9 @@ xtb run schema-as-code -c MyDevOrg -- push --repo C:\repo --env-type dev
 |---|---|---|---|
 | `validate` | — | No | `-r`, `--repo <dir>` (default `.`) |
 | `scan` | `plan` | Yes | `-r`, `--repo <dir>` |
-| `push` | `apply` | Yes | `-r`, `--repo <dir>`, `-d`, `--allow-deletes`, `--env-type <dev\|prod>` |
+| `push` | `apply` | Yes | `-r`, `--repo <dir>`, `-d`, `--allow-deletes`, `--include "<name>;<name>"`, `--env-type <dev\|prod>` |
+
+`--include` also ticks the changes named (by name or path), so an *Adopt* or a delete, never ticked by default, can be pushed without the window. A delete still needs `--allow-deletes` and the typed confirmation (`--confirm-text <environment>`).
 
 Supports `--json` / `--format json`, `--non-interactive`, and `--yes`. In `--non-interactive` mode, missing `--env-type dev` (on unclassified environments), `--env-type prod`, disabled deletes when delete actions are requested, or unconfirmed `NeedsConfirmation` items without `--yes` fail closed (exit code `5`).
 
