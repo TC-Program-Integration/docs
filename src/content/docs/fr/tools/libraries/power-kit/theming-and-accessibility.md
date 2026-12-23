@@ -36,7 +36,7 @@ Chaque changement met également à jour `<html lang>` (`"en-CA"` ou `"fr-CA"`).
 |---|---|
 | `<SettingsButton />` | Bouton engrenage (`#openSettings`) à placer dans `<Page titleActions={<SettingsButton />} />`. Masqué automatiquement à l'impression. |
 | `<SettingsDialog open onClose />` | Boîte modale permettant de choisir : Langue (`en` \| `fr`), Thème (`"system"` \| `"light"` \| `"dark"`), Animations (`"system"` \| `"reduced"` \| `"off"`), Contraste (`"system"` \| `"standard"` \| `"high"`), Focus du clavier renforcé (`boolean`) et Rétablir les valeurs par défaut. |
-| `Preferences`, `defaultPreferences` | `{ theme: "system", motion: "reduced", contrast: "system", strongFocus: false }` (enregistré dans `localStorage["pp-preferences"]`). |
+| `Preferences`, `defaultPreferences` | `{ theme: "light", motion: "reduced", contrast: "system", strongFocus: false }` (enregistré dans `localStorage["pp-preferences"]`). Depuis la 2.8.1, le thème est clair par défaut, comme Power Apps; `"system"` suit l’appareil seulement si l’utilisateur le choisit. |
 | `startPreferences()` | Lit `localStorage`, applique `data-theme`, `data-motion`, `data-contrast` et `data-focus` sur `<html>`, et écoute les changements du système (`prefers-color-scheme`, `prefers-reduced-motion`, `prefers-contrast`). Appelé automatiquement par `mountPage()`. |
 | `applyPreferences(prefs)` | Résout `"system"` via `matchMedia` et met à jour les attributs de `:root`. |
 | `setPreferences(partial)`, `resetPreferences()`, `usePreferences()` | Lecture et mise à jour réactive partagée via `useSyncExternalStore`. |
@@ -63,6 +63,7 @@ Surchargez les variables `--pp-*` dans le fichier `page.css` de votre fonctionna
 | `--pp-text`, `--pp-muted` | `#323130`, `#605e5c` | Texte principal et libellés secondaires |
 | `--pp-surface`, `--pp-surface-alt`, `--pp-page-bg` | `#ffffff`, `#f3f2f1`, `4% text sur surface` | Fonds de carte/dialogue, surfaces secondaires et arrière-plan de page (`<Page background="app">`) |
 | `--pp-border` | `#8a8886` | Bordures de champs |
+| `--pp-border-subtle`, `--pp-border-neutral` | `#d1d1d1` | Séparateurs, comme le bord supérieur d'un pied de dialogue (`--pp-border-subtle`), et le contour des boutons secondaires neutres (`--pp-border-neutral`) |
 | `--pp-accent`, `--pp-on-accent` | `#0f6cbd`, `#ffffff` | Accent principal et texte contrasté dessus |
 | `--pp-error`, `--pp-success`, `--pp-warning`, `--pp-info` | `#a4262c`, `#107c10`, `#8a5a00`, `#005a9e` | Alertes, badges, notifications toast et statuts sémantiques (sombre : `#f1707b`/`#92c353`/`#f7c46c`/`#62abf5`, conformes WCAG 2.2 AA) |
 | `--pp-accent-tint`, `--pp-error-tint`, `--pp-success-tint`, `--pp-warning-tint`, `--pp-info-tint` | `12% couleur sur surface` | Fonds doux pour alertes, badges et survol de boutons (`>= 4,5:1` avec la couleur de texte associée) |
