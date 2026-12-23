@@ -36,7 +36,7 @@ Updates also synchronize `<html lang>` (`"en-CA"` or `"fr-CA"`).
 |---|---|
 | `<SettingsButton />` | Gear icon button (`#openSettings`) that goes inside `<Page titleActions={<SettingsButton />} />` and opens `<SettingsDialog />`. Automatically hidden in print stylesheets. |
 | `<SettingsDialog open onClose />` | Accessible modal letting the user choose Language (`en` \| `fr`), Theme (`"system"` \| `"light"` \| `"dark"`), Animations (`"system"` \| `"reduced"` \| `"off"`), Contrast (`"system"` \| `"standard"` \| `"high"`), Strong keyboard focus (`boolean`), and Reset to defaults. |
-| `Preferences`, `defaultPreferences` | `{ theme: "system", motion: "reduced", contrast: "system", strongFocus: false }` (stored in `localStorage["pp-preferences"]`). |
+| `Preferences`, `defaultPreferences` | `{ theme: "light", motion: "reduced", contrast: "system", strongFocus: false }` (stored in `localStorage["pp-preferences"]`). Since 2.8.1 the theme is light by default, to match Power Apps; `"system"` follows the device only when the user chooses it. |
 | `startPreferences()` | Loads saved preferences, sets `data-theme`, `data-motion`, `data-contrast`, and `data-focus` on `<html>`, and subscribes to OS `(prefers-color-scheme: dark)`, `(prefers-reduced-motion: reduce)`, and `(prefers-contrast: more)` changes. Called automatically by `mountPage()`. |
 | `applyPreferences(prefs)` | Resolves `"system"` values against `matchMedia` and updates root attributes immediately. |
 | `setPreferences(partial)`, `resetPreferences()`, `usePreferences()` | Read and update the shared reactive preferences store (`useSyncExternalStore`). |
@@ -64,6 +64,7 @@ All kit components use `--pp-*` custom properties. Because your project bundles 
 | `--pp-text`, `--pp-muted` | `#323130`, `#605e5c` | Primary body copy and helper/secondary labels |
 | `--pp-surface`, `--pp-surface-alt`, `--pp-page-bg` | `#ffffff`, `#f3f2f1`, `4% text on surface` | Card/dialog background, subtle fills, and tinted app page backdrop (`<Page background="app">`) |
 | `--pp-border` | `#8a8886` | Control borders |
+| `--pp-border-subtle`, `--pp-border-neutral` | `#d1d1d1` | Dividers, such as the top edge of a dialog footer (`--pp-border-subtle`), and the outline of neutral secondary buttons (`--pp-border-neutral`) |
 | `--pp-accent`, `--pp-on-accent` | `#0f6cbd`, `#ffffff` | Primary buttons, focus accents, and text on accent fill |
 | `--pp-error`, `--pp-success`, `--pp-warning`, `--pp-info` | `#a4262c`, `#107c10`, `#8a5a00`, `#005a9e` | Semantic alert, badge, toast, and status colours (dark: `#f1707b`/`#92c353`/`#f7c46c`/`#62abf5`; high contrast verified to WCAG 2.2 AA) |
 | `--pp-accent-tint`, `--pp-error-tint`, `--pp-success-tint`, `--pp-warning-tint`, `--pp-info-tint` | `12% colour on surface` | Soft tinted fills for alerts, badges, and button hover/active states (`>= 4.5:1` contrast with status foreground) |
