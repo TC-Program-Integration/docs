@@ -20,38 +20,38 @@ The v2 flows use four connectors. Each connection reference is named `nopspi_<Fl
 `pnpm flows:build` prints for each flow. A connection reference is filled once, with a connection, in Power Apps >
 Solutions > NSEP > the connection reference.
 
-| Connector | Connection reference suffix | Flows that use it |
-|---|---|---|
-| Dataverse | `Dataverse` | All flows |
-| Office 365 Outlook | `Outlook` | Deadlines, GC Forms health, Intake email, QTG review, Request status |
-| OneDrive for Business | `onedriveforbusiness` | Intake email |
-| Word Online (Business) | `wordonlinebusiness` | Qualification profile |
+| Connector              | Connection reference suffix | Flows that use it                                                    |
+| ---------------------- | --------------------------- | -------------------------------------------------------------------- |
+| Dataverse              | `Dataverse`                 | All flows                                                            |
+| Office 365 Outlook     | `Outlook`                   | Deadlines, GC Forms health, Intake email, QTG review, Request status |
+| OneDrive for Business  | `onedriveforbusiness`       | Intake email                                                         |
+| Word Online (Business) | `wordonlinebusiness`        | Qualification profile                                                |
 
 The connection references of each flow listed here:
 
-| Flow | Connection references |
-|---|---|
-| NSEP Calculate working days | `nopspi_CalculateWorkingDaysDataverse` |
-| NSEP Deadlines | `nopspi_DeadlinesDataverse`, `nopspi_DeadlinesOutlook` |
-| NSEP Evaluation completed | `nopspi_EvaluationCompletedDataverse` |
-| NSEP Evaluation report issued | `nopspi_EvaluationReportIssuedDataverse` |
-| NSEP Evaluation schedule | `nopspi_EvaluationScheduleDataverse` |
-| NSEP GC Forms health | `nopspi_GcFormsHealthDataverse`, `nopspi_GcFormsHealthOutlook` |
-| NSEP Intake email | `nopspi_IntakeEmailDataverse`, `nopspi_IntakeEmailOutlook`, `nopspi_IntakeEmailonedriveforbusiness` |
-| NSEP QTG review | `nopspi_QtgReviewDataverse`, `nopspi_QtgReviewOutlook` |
-| NSEP Qualification profile | `nopspi_QualificationProfileDataverse`, `nopspi_QualificationProfilewordonlinebusiness` |
-| NSEP Request message retention | `nopspi_RequestMessageRetentionDataverse` |
-| NSEP Request share | `nopspi_RequestShareDataverse` |
-| NSEP Request status | `nopspi_RequestStatusDataverse`, `nopspi_RequestStatusOutlook` |
-| NSEP Schedule entry moved | `nopspi_ScheduleEntryMovedDataverse` |
+| Flow                           | Connection references                                                                               |
+| ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| NSEP Calculate working days    | `nopspi_CalculateWorkingDaysDataverse`                                                              |
+| NSEP Deadlines                 | `nopspi_DeadlinesDataverse`, `nopspi_DeadlinesOutlook`                                              |
+| NSEP Evaluation completed      | `nopspi_EvaluationCompletedDataverse`                                                               |
+| NSEP Evaluation report issued  | `nopspi_EvaluationReportIssuedDataverse`                                                            |
+| NSEP Evaluation schedule       | `nopspi_EvaluationScheduleDataverse`                                                                |
+| NSEP GC Forms health           | `nopspi_GcFormsHealthDataverse`, `nopspi_GcFormsHealthOutlook`                                      |
+| NSEP Intake email              | `nopspi_IntakeEmailDataverse`, `nopspi_IntakeEmailOutlook`, `nopspi_IntakeEmailonedriveforbusiness` |
+| NSEP QTG review                | `nopspi_QtgReviewDataverse`, `nopspi_QtgReviewOutlook`                                              |
+| NSEP Qualification profile     | `nopspi_QualificationProfileDataverse`, `nopspi_QualificationProfilewordonlinebusiness`             |
+| NSEP Request message retention | `nopspi_RequestMessageRetentionDataverse`                                                           |
+| NSEP Request share             | `nopspi_RequestShareDataverse`                                                                      |
+| NSEP Request status            | `nopspi_RequestStatusDataverse`, `nopspi_RequestStatusOutlook`                                      |
+| NSEP Schedule entry moved      | `nopspi_ScheduleEntryMovedDataverse`                                                                |
 
 ## The environment variable
 
 The retention flow reads one environment variable, set in each environment:
 
-| Variable | Default | Meaning |
-|---|---|---|
-| `nopspi_NsepMessageRetentionMonths` | 0 | The months an operator email (request message) is kept after its request closes. 0 keeps every email. |
+| Variable                            | Default | Meaning                                                                                               |
+| ----------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
+| `nopspi_NsepMessageRetentionMonths` | 0       | The months an operator email (request message) is kept after its request closes. 0 keeps every email. |
 
 The flow is created off, with the variable at 0, so it deletes nothing. Set the variable and turn the flow on only once
 the records office has set the period. Then the flow deletes, each day, the emails of requests closed more than that many
@@ -59,29 +59,30 @@ months ago, oldest first, at most 500 a day.
 
 ## Who
 
-- **The connection owner** is the account that signs in to the connections. In dev, it is the developer's account for
-  now. For the MVP in test and production, it is a permanent program member, as the interim
-  owner. Interns' accounts are never used: the v1 owner's account was disabled and its flows stopped. A dedicated
-  NSEP automation account (TC pattern `TC.<Team>Automation-...`) replaces them after the MVP is accepted; see
-  [After the MVP](#after-the-mvp).
-- **The co-owners** of every v2 flow are two permanent program members, plus the program's Microsoft 365
-  group, National Simulator Evaluation Program, so the failure and turned-off emails reach the team and any of them
-  can repoint a connection. A former developer is the backup, and is not the connection owner.
+- **The automation account** owns the flows, their connection references and their connections. It is a TC service
+  account made for the program (not a person), with a premium Power Apps licence and Send As on the NSEP shared
+  mailbox, so a departure never stops a flow. The v1 flows stopped when their owner's account was disabled; that is why
+  no person's account is used.
+- **The credential holders** are permanent program members (and the developer). They keep the account's password, sign
+  in as it when a connection must be made or fixed, and change its password every 90 days.
+- **The co-owners** of every v2 flow are the program's Microsoft 365 group, National Simulator Evaluation Program, and
+  the permanent members, so the failure and turned-off emails reach the team.
 
 :::note
 
 A co-owner can edit, turn on and turn off a flow, but cannot change whose identity it runs as. A connection reference
 holds one connection, and a connection is one sign-in, so the flow runs as one account per connector in each
-environment. Only switching the connection (see [Switch the account](#switch-the-account)) changes that.
+environment. Only the connection's own account can put its connection in a connection reference.
 
 :::
 
-The connection owner's account needs:
+The automation account needs, in each environment:
 
-- a Power Automate licence;
-- Send As on the NSEP shared mailbox, and access to its intake folder;
+- a premium Power Apps or Power Automate licence (the flows use the Dataverse connector);
+- Full Access and Send As on the NSEP shared mailbox;
 - read access to the SharePoint site of the qualification profile template;
-- a Dataverse security role that can read and write the NSEP tables;
+- the Dataverse roles **NSEP Integration** (the NSEP tables) and **Environment Maker** (to own and edit its flows and
+  connection references);
 - its OneDrive, which holds the intake temporary folder (`nopspi_NsepIntakeTempFolder`).
 
 ## Add the co-owner group
@@ -92,36 +93,52 @@ After a flow is created, add the group as a co-owner:
 2. Open the flow, then Share.
 3. Under Edit details / Co-owners, add the program's Microsoft 365 group.
 
-Do this for every flow of the NSEP solution (sixteen at the time of writing), and add the two permanent members in the same step.
+Do this for every flow of the NSEP solution, and add the permanent members in the same step.
 
-## Switch the account
+## Set up the account in an environment
 
-Do this before the connection owner leaves, or after a failure.
+Do this once per environment (dev, test, production), and again after a failure.
 
-1. The new account signs in to [make.powerapps.com](https://make.powerapps.com) in the environment (dev, test or prod).
-2. It creates its connections, one per connector in the table above.
-3. In Solutions > NSEP, open each connection reference, choose Edit, pick the new connection and Save.
-4. Turn on any flow that was turned off.
-5. Check the next runs in the Flows as Code Runs tab, or in the run history of each flow in Power Automate.
-6. Once the new connections work, delete the old connections.
+1. An administrator adds the account to the environment and gives it the two roles above.
+2. A credential holder signs in as the account to [make.powerautomate.com](https://make.powerautomate.com), picks the
+   environment, and creates its four connections: **Microsoft Dataverse** (not "Microsoft Dataverse (legacy)"),
+   **Office 365 Outlook**, **OneDrive for Business** and **Word Online (Business)**, each with **OAuth** (sign in as the
+   account), never a service principal, certificate or federated credential.
+3. An administrator makes the account the owner of the NSEP flows and connection references.
+4. Signed in as the account, in Solutions > NSEP, open each connection reference, choose Edit, pick the account's
+   connection and Save. Then turn on the flows that were on.
+5. Check the next runs in the Flows as Code Runs tab, or in the run history of each flow in Power Automate. A flow
+   that sends mail should arrive from the shared mailbox.
+6. Once the runs succeed, delete the old connections that nothing uses any more.
 
 :::caution
 
-Delete the old connections only after step 5. A connection that is still in use cannot be repointed.
+Delete an old connection only after step 5, and only when no connection reference (of NSEP or of another solution)
+still uses it.
 
 :::
 
-## Before the developer leaves
+The flows that read mail (NSEP Intake email, NSEP Request mail) stay off in dev: there the shared mailbox setting is the
+real inbox, and dev must never read it.
 
-Do this at least three weeks before the end of 2026, in test and production:
+## The account's password
 
-1. The interim owner signs in and creates the five connections (the table above).
-2. Check that their account has the access listed above (licence, Send As on the shared mailbox, SharePoint read,
-   Dataverse role, their OneDrive for the intake temporary folder).
-3. Repoint every connection reference ([Switch the account](#switch-the-account)).
-4. Run each flow once and check the runs.
+The password must be changed before 90 days, or the account is suspended. On a TC laptop, on the TC network or VPN:
 
-The GC Forms sync needs nothing here: the Function runs as its managed identity and no flow calls it (decision 23).
+1. Press Ctrl+Alt+Del and choose **Change a password**.
+2. Replace the user name with the account's network login, then type the current password and the new one twice.
+3. Give the new password to the other credential holders by phone or in person, never by email or chat.
+
+The flows keep running: the connections hold a sign-in token, not the password. If a connection later shows "Fix
+connection", a credential holder signs in again as the account on that connection.
+
+:::tip
+
+On a TC laptop, the TC sign-in page signs in the laptop's Windows user on its own, so a browser sign-in as the account
+may ask for your own passkey instead. Change the password with Ctrl+Alt+Del as above, and for a browser sign-in choose
+"Use another account" or use a device that is not a TC laptop.
+
+:::
 
 ### Azure access for test and production
 
@@ -134,15 +151,8 @@ must be narrower, and each environment gets its own identity and resource group:
 - Put the Key Vault roles on the vault itself.
 - Keep a private endpoint for the Function and the storage in each environment, and resolve the policy findings on storage (private link
   and network restrictions) before go-live.
-- Write the identities and their roles in this page for the interim owner before the developer leaves.
 
-## After the MVP
-
-When the MVP is accepted:
-
-1. Request the NSEP automation account on the TC pattern (`TC.<Team>Automation-...`) and give it the access above.
-2. Repoint the connection references to it.
-3. Delete the interim owner's connections once the runs succeed.
+The GC Forms sync needs no connection: the Function runs as its managed identity and no flow calls it (decision 23).
 
 ## The legacy SharePoint flows
 
@@ -155,5 +165,6 @@ cut-over, so no one needs to take over their connection; until then the list kee
 - The team gets failure or turned-off emails from Power Automate about an NSEP flow.
 - Runs fail with an authorization or connection error.
 - A flow is shown as Off.
+- The account's password was not changed within 90 days (the account is suspended).
 
-When you see one of these, follow [Switch the account](#switch-the-account).
+When you see one of these, follow [Set up the account in an environment](#set-up-the-account-in-an-environment).
